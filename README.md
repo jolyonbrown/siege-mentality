@@ -3,7 +3,9 @@
 A casual horde-defence prototype. You hold a round citadel in the middle of the field and the enemy
 comes from every bearing at once. Your only control is turning the citadel.
 
-Open `index.html` in a browser. No build step, no dependencies.
+Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
+
+To run it locally, open `index.html` in a browser. No build step, no dependencies.
 
 ## Controls
 
