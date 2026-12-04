@@ -49,7 +49,17 @@ canvas:active{cursor:grabbing}
   background:linear-gradient(0deg,var(--gold) var(--f,0%),transparent var(--f,0%))}
 .oil i[hidden]{display:none}
 
-.hint{position:fixed;left:16px;right:16px;bottom:62px;text-align:center;font-size:18px;line-height:1.25;
+.horn{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;
+  font:inherit;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--gold);
+  border:2px solid var(--ink);border-radius:3px;padding:7px 14px 8px;min-height:44px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.horn[hidden]{display:none}
+.horn b{font-weight:400;font-size:20px;min-width:1.5em;padding:0 5px;background:var(--ink);color:var(--gold);border-radius:2px;font-variant-numeric:tabular-nums}
+.horn:active{transform:translate(-50%,3px);box-shadow:0 1px 0 var(--ink)}
+.horn:disabled{background:rgba(10,16,48,.72);color:rgba(239,227,194,.5);border-color:rgba(239,227,194,.3);box-shadow:none;cursor:default}
+.horn:disabled b{background:transparent;color:inherit}
+.horn:focus-visible{outline:2px solid var(--vellum);outline-offset:3px}
+
+.hint{position:fixed;left:16px;right:16px;bottom:104px;text-align:center;font-size:18px;line-height:1.25;
   text-wrap:balance;pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:0 1px 0 var(--ink),0 0 12px var(--night)}
 .hint.on{opacity:1}
 
@@ -86,7 +96,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil."></canvas>
+<canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil. The Sortie button, or the up arrow, sends riders out."></canvas>
 
 <header class="hud" id="hud" hidden>
   <div class="stat"><span>Wave</span><b id="wave">1</b></div>
@@ -102,6 +112,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </header>
 
 <div class="hint" id="hint" role="status"></div>
+<button class="horn" id="horn" type="button" hidden aria-label="Sound the horn: riders charge out where the ballista points">Sortie <b id="hornN">1</b></button>
 <div class="oil" id="oil" hidden><span>Oil</span><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="corner l"><button class="chip" id="snd" type="button">Sound on</button></div>
@@ -112,6 +123,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
     <button class="chip" id="labLose" type="button">Lose this wall</button>
     <button class="chip" id="labWave" type="button">Send next wave</button>
     <button class="chip" id="labTower" type="button">Raise a tower</button>
+    <button class="chip" id="labRiders" type="button">Give riders</button>
     <button class="chip" id="labAuto" type="button">Auto-defend off</button>
     <button class="chip" id="labSpeed" type="button">Speed ×1</button>
   </div>
@@ -122,7 +134,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
   <h1>Siege<br>Mentality</h1>
   <div class="foot">
     <p>They come from every side. Drag to turn the citadel so your ballista faces them.</p>
-    <p class="small">Break crates for towers. Gold gates multiply your bolts, red gates multiply the enemy. Tap the wall to pour boiling oil on whoever reaches it.</p>
+    <p class="small">Break crates for towers and riders. Tap the wall to pour boiling oil. Sound the horn and your riders charge out where the ballista points.</p>
     <button class="btn" id="start" type="button">Man the walls</button>
   </div>
 </section>
@@ -169,7 +181,10 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
    Losing a ring is a camera move: the world is scaled outwards until the next ring in sits at 100. */
 const WALL_R = 100, WALL_T = 14, WALL_OUT = WALL_R + WALL_T / 2, WALL_IN = WALL_R - WALL_T / 2;
 const SPAWN_R = 340, FOG_R = 300, CAT_R = 205, BOLT_SPD = 260;
-const TOWER_RANGE = 80, TOWER_RATE = 3;                  // archer towers aim for themselves and guard the ground near them
+const BURST_R = 6.5, FOOT = 5;                             // a ballista bolt bursts where it lands; nothing it does reaches the foot of the wall
+const TOWER_RANGE = 90, TOWER_RATE = 5, TOWER_BURST = 3.4; // archer towers aim for themselves and guard the ground near them
+const CRATE_PARK = 150, CRATE_WAIT = 18;                   // crates drift in, stop short of the wall and wait this long to be claimed
+const RIDER_SPD = 170, LANE_HW = 20, RIDER_DEPTH = 34;     // a sortie: riders charge out along a lane this wide and trample what is in it
 const OIL_HW = .42, OIL_DEPTH = 26, OIL_BURN = 2.6, OIL_CD = 7;   // boiling oil: half-arc, reach from the wall, burn time, refill time
 const GAP_PULL = .55, GAP_HW = .075;                       // how far along the wall a breach draws attackers, and its half-width
 const RINGS = [                                            // overrun: attackers inside at once before the ring is given up; garrison: kills a second inside
@@ -177,7 +192,7 @@ const RINGS = [                                            // overrun: attackers
   { name: 'Inner Wall', rr: 0.70, segs: 10, hp: 220, overrun: 40, garrison: 4 },
   { name: 'The Keep',   rr: 0.45, segs: 8,  hp: 340, overrun: 50, garrison: 6 },
 ];
-const MOUNT_SLOTS = [0, 180, 90, 270, 45, 225, 135, 315].map(d => d * Math.PI / 180);
+const MOUNT_SLOTS = [0, 144, 216, 72, 288].map(d => d * Math.PI / 180);   // the ballista, then up to four towers, evenly round the wall
 const UT = [                                   // small units, simulated as a crowd
   { r: 2.3, spd: 15,   hp: 1, dps: 0.4 },      // 0 grunt
   { r: 4.2, spd: 11.5, hp: 6, dps: 2.2 },      // 1 brute
@@ -186,7 +201,7 @@ const HV = {                                   // big things with a number on th
   ram:   { r: 8,   spd: 9.5, dps: 6,  score: 10 },
   giant: { r: 15,  spd: 6,   dps: 12, score: 50 },
   cat:   { r: 8.5, spd: 11,  dps: 0,  score: 15 },
-  crate: { r: 8.5, spd: 3.4, dps: 0,  score: 0 },
+  crate: { r: 8.5, spd: 5,   dps: 0,  score: 0 },
 };
 const REWARD = {
   tower:  { name: 'Tower',  msg: 'Archer tower raised', fn() { S.mounts.push({ a: MOUNT_SLOTS[S.mounts.length], type: 'archer', cd: rand(.3), kick: 0, aim: null }); hint('tower', 'Towers aim for themselves and guard the ground near them, right up to the wall', 6); } },
@@ -195,15 +210,16 @@ const REWARD = {
   pierce: { name: 'Pierce', msg: 'Bolts pierce +1',     fn() { S.stats.pierce++; } },
   masons: { name: 'Masons', msg: 'Walls repaired',      fn() { if (masons(.4, true)) this.msg = 'A breach walled up'; else this.msg = 'Walls repaired'; } },
   cauldron: { name: 'Cauldron', msg: 'One more cauldron of oil', fn() { S.oil.max++; S.oil.n++; } },
+  riders: { name: 'Riders', msg: 'Riders at the gate',  fn() { S.sortie.n++; hint('sortie', 'Sound the horn: riders charge out where the ballista points', 6); } },
 };
-const CAP = { rate: 2, multi: 3, pierce: 2, oil: 5 };       // how far crates can take the ballista and the cauldrons
-const NEWS = { 1: 'Turn the citadel to face them', 2: 'Two fronts', 3: 'Battering rams', 4: 'A red gate doubles what marches through', 5: 'A giant walks', 6: 'Catapults' };
+const CAP = { rate: 2, multi: 5, pierce: 2, oil: 5, riders: 3 };   // how far crates can take the ballista, the cauldrons and the stables
+const NEWS = { 1: 'Turn the citadel to face them', 2: 'Two fronts. Your riders are ready', 3: 'Battering rams', 4: 'A red gate doubles what marches through', 5: 'A giant walks', 6: 'Catapults' };
 
 /* ───────── storage: struct-of-arrays for the crowds ───────── */
 const MAXU = 1800, MAXB = 1400, MAXP = 900;
 const ux = new Float32Array(MAXU), uy = new Float32Array(MAXU), uhp = new Int16Array(MAXU), ut = new Uint8Array(MAXU), usq = new Uint16Array(MAXU),
       uin = new Uint8Array(MAXU), ugate = new Uint8Array(MAXU);   // uin: through a breach and inside the wall; ugate: last red gate crossed
-const bx = new Float32Array(MAXB), by = new Float32Array(MAXB), bvx = new Float32Array(MAXB), bvy = new Float32Array(MAXB), bp = new Int8Array(MAXB), bl = new Float32Array(MAXB);
+const bx = new Float32Array(MAXB), by = new Float32Array(MAXB), bvx = new Float32Array(MAXB), bvy = new Float32Array(MAXB), bp = new Int8Array(MAXB), bl = new Float32Array(MAXB), bk = new Uint8Array(MAXB);   // bk: 1 a ballista bolt, 0 a tower's arrow
 const px = new Float32Array(MAXP), py = new Float32Array(MAXP), pvx = new Float32Array(MAXP), pvy = new Float32Array(MAXP),
       pl = new Float32Array(MAXP), pm = new Float32Array(MAXP), ps = new Float32Array(MAXP), pc = new Uint8Array(MAXP);
 let un = 0, bn = 0, pn = 0;
@@ -216,14 +232,15 @@ const seen = {};
 
 function newGame(demo) {
   S = {
-    demo, mode: 'play', t: 0, speed: 1, auto: demo, silent: false, botHold: 0, botBin: -1, botLag: 0, botT: 0, botOilT: 0,
+    demo, mode: 'play', t: 0, speed: 1, auto: demo, silent: false, botHold: 0, botBin: -1, botLag: 0, botErr: 0, botT: 0, botOilT: 0,
     rot: -Math.PI / 2, rotTarget: -Math.PI / 2, turned: 0,
     level: 0, camR: 1, unitScale: 1, fall: null,
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false })) })),
     mounts: [{ a: 0, type: 'bow', cd: 0, kick: 0, aim: null }],
-    stats: { rate: 1, multi: 1, pierce: 0 },
-    oil: { n: 3, max: 3, t: 0 }, slicks: [], zaps: [], inside: 0, insideH: 0, atWall: 0, garT: 0,
-    wave: 0, rage: 1, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
+    stats: { rate: 1, multi: 3, pierce: 0 },
+    oil: { n: 3, max: 3, t: 0 }, slicks: [], zaps: [], pops: [], inside: 0, insideH: 0, atWall: 0, garT: 0,
+    sortie: { n: 1 }, riders: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0 },
+    wave: 0, rage: 1, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
     kills: 0, heavies: [], gates: [], rgates: [], rocks: [], texts: [], sq: [], liveSq: [],
     banner: null, shake: 0, overT: 0, log: [],
@@ -269,6 +286,8 @@ const SFX = {
   boss:   [.3,  () => { tone(64, .5, 'sine', .35, 30); hiss(.35, .16, 500, 'lowpass'); }],
   breach: [1,   () => { hiss(1.5, .5, 900, 'lowpass', 60); tone(92, 1.3, 'sine', .4, 30); }],
   oil:    [.15, () => { hiss(.7, .3, 5200, 'bandpass', 1400); tone(180, .3, 'sine', .12, 70); }],
+  charge: [.5,  () => { tone(196, .45, 'sawtooth', .09); tone(294, .7, 'sawtooth', .08, 0, .2); hiss(1.3, .2, 180, 'lowpass'); }],
+  burst:  [.05, () => hiss(.05, .035, 900, 'lowpass')],
 };
 function sfx(name) {
   if (muted || !AU.ctx || !S || S.silent || S.demo) return;
@@ -285,14 +304,14 @@ function spawnSquad(type, n, ang) {
   const cx = Math.cos(ang) * cd, cy = Math.sin(ang) * cd;
   for (let k = 0; k < n; k++) {
     const a = rand(TAU), d = Math.sqrt(Math.random()) * blob;
-    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = UT[type].hp; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; un++;
+    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = type ? S.bruteHp : 1; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; un++;
   }
 }
 function spawnHeavy(kind, ang, hp, dist = SPAWN_R + 12) {
   const h = { kind, ...HV[kind], x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, hp, max: hp, flash: 0, cd: 2.5, atWall: false, inside: false, age: 0 };
   S.heavies.push(h); return h;
 }
-function pickReward() {
+function pickReward(spare) {                      // spare: a wave's second crate or a giant's spoils, which never hold masons
   if (S.crates === 0) return 'tower';
   const hurt = S.rings[S.level].segs.reduce((m, s) => Math.min(m, s.hp / s.max), 1), pool = [];   // a breach counts as 0
   if (S.stats.rate < CAP.rate) pool.push('rapid', 'rapid');
@@ -300,14 +319,15 @@ function pickReward() {
   if (S.stats.multi < CAP.multi) pool.push('volley', 'volley');
   if (S.stats.pierce < CAP.pierce) pool.push('pierce');
   if (S.oil.max < CAP.oil) pool.push('cauldron');
-  if (hurt < .75) pool.push('masons', 'masons');
-  if (hurt < .4) pool.push('masons', 'masons');
+  if (S.sortie.n < CAP.riders) pool.push('riders');
+  if (S.sortie.n === 0) pool.push('riders', 'riders');
+  if (!spare && hurt < .75) pool.push('masons', 'masons');
+  if (!spare && hurt < .4) pool.push('masons', 'masons');
   return pool.length ? pool[(Math.random() * pool.length) | 0] : null;
 }
-function spawnCrate(ang) {
-  const reward = pickReward(); if (!reward) return;
-  const hp = Math.round((16 + S.wave * 6) * (reward === 'tower' ? 1.2 : 1));
-  spawnHeavy('crate', ang, hp, 196).reward = reward; S.crates++;
+function spawnCrate(ang, spare) {
+  const reward = pickReward(spare); if (!reward) return;
+  spawnHeavy('crate', ang, 24 + S.wave * 6, 196).reward = reward; S.crates++; S.tally.crates++;
   hint('crate', 'Shoot a crate down to zero to claim what is inside');
 }
 function addGate() {
@@ -316,7 +336,7 @@ function addGate() {
   hint('gate', 'Bolts that pass through a gold gate multiply');
 }
 function addRedGate(ang) {                        // an enemy gate: whatever marches through it is multiplied, until it is shot down
-  const w = S.wave, hp = 20 + w * 5;
+  const w = S.wave, hp = 40 + w * 10;
   S.gateId = S.gateId % 250 + 1;
   S.rgates.push({ id: S.gateId, a: ang, r: 176, hw: .26, mult: w >= 10 && Math.random() < .3 ? 3 : 2, hp, max: hp, age: 0, life: 40, flash: 0, pulse: 0 });
   hint('rgate', 'A red gate doubles whatever marches through it. Shoot it down first', 6);
@@ -324,20 +344,30 @@ function addRedGate(ang) {                        // an enemy gate: whatever mar
 function multiplyUnit(i, g) {
   ugate[i] = g.id; g.pulse = 1;
   for (let k = 1; k < g.mult && un < MAXU; k++, un++) {
-    ux[un] = ux[i] + rand(-2, 2); uy[un] = uy[i] + rand(-2, 2); uhp[un] = UT[ut[i]].hp; ut[un] = ut[i]; usq[un] = usq[i]; uin[un] = 0; ugate[un] = g.id;
+    ux[un] = ux[i] + rand(-2, 2); uy[un] = uy[i] + rand(-2, 2); uhp[un] = ut[i] ? S.bruteHp : 1; ut[un] = ut[i]; usq[un] = usq[i]; uin[un] = 0; ugate[un] = g.id;
   }
 }
 function pourOil(ang) {                           // tip a cauldron over the wall: it clears the foot of that stretch and burns for a moment
   if (S.mode !== 'play') return false;
   const o = S.oil, c = Math.cos(ang), s = Math.sin(ang);
   if (o.n <= 0) { floatText(c * (WALL_OUT + 24), s * (WALL_OUT + 24), 'Oil still heating', C.vellum, 13, .9); return false; }
-  o.n--; S.slicks.push({ a: ang, t: 0 }); S.shake = Math.max(S.shake, 2.5); sfx('oil');
+  o.n--; S.tally.pours++; S.slicks.push({ a: ang, t: 0 }); S.shake = Math.max(S.shake, 2.5); sfx('oil');
   for (let k = 0; k < 24; k++) { const a = ang + rand(-OIL_HW, OIL_HW), d = WALL_OUT + rand(2, OIL_DEPTH); puff(Math.cos(a) * d, Math.sin(a) * d, 1, k & 1 ? 2 : 0, 34, 3.6, .7); }
   for (const h of S.heavies) if (h.kind !== 'crate' && !h.inside && Math.hypot(h.x, h.y) - h.r * S.unitScale < WALL_OUT + OIL_DEPTH && Math.abs(angDiff(Math.atan2(h.y, h.x), ang)) < OIL_HW + .1) { h.hp -= 20; h.flash = 1; }
   return true;
 }
+function sortie() {                               // sound the horn: riders charge out of the wall where the ballista points
+  if (S.demo || S.mode !== 'play') return false;
+  const a = S.rot + S.mounts[0].a, c = Math.cos(a), s = Math.sin(a);
+  if (S.sortie.n <= 0) { floatText(c * (WALL_OUT + 24), s * (WALL_OUT + 24), 'No riders. Break a Riders crate', C.vellum, 13, 1.1); return false; }
+  S.sortie.n--; S.tally.sorties++; S.riders.push({ a, d: WALL_IN, id: ++S.riderId });
+  S.shake = Math.max(S.shake, 4); sfx('charge'); floatText(c * (WALL_OUT + 30), s * (WALL_OUT + 30), 'Sortie!', C.gold, 20, 1.2);
+  return true;
+}
 function grant(key, x, y) {
   const st = S.stats;
+  S.tally.got++;
+  if (key === 'riders' && S.sortie.n >= CAP.riders) key = 'masons';
   if (key === 'tower' && S.mounts.length >= MOUNT_SLOTS.length || key === 'volley' && st.multi >= CAP.multi || key === 'pierce' && st.pierce >= CAP.pierce || key === 'rapid' && st.rate >= CAP.rate || key === 'cauldron' && S.oil.max >= CAP.oil) key = 'masons';
   REWARD[key].fn(); floatText(x, y, REWARD[key].msg, C.gold, 17, 1.8); puff(x, y, 18, 2, 70, 3.2, .6); sfx('reward');
 }
@@ -353,30 +383,35 @@ function planWave(w) {
   const nF = w < 2 ? 1 : w < 4 ? 2 : w < 8 ? 3 : 4, fronts = [];
   for (let g = 0; fronts.length < nF && g < 300; g++) { const a = rand(TAU); if (fronts.every(f => Math.abs(angDiff(a, f)) > .9)) fronts.push(a); }
   const pick = () => fronts[(Math.random() * fronts.length) | 0];
-  const q = [], squads = 2 + Math.floor(w * .7), size = 10 + w * 4 + w * w * .3, dur = Math.min(30, 14 + w * 1.5);
-  for (let i = 0; i < squads; i++) q.push({ t: 1 + i / squads * dur + rand(1.2), kind: 'grunt', n: Math.round(size * rand(.7, 1.3)), a: fronts[i % nF] + rand(-.3, .3) });
-  if (w >= 4) for (let i = 0; i < 1 + Math.floor((w - 4) / 2); i++) q.push({ t: rand(3, dur), kind: 'brute', n: 2 + Math.floor(w / 2), a: pick() + rand(-.3, .3) });
-  if (w >= 3) for (let i = 0; i < 1 + Math.floor((w - 3) / 2); i++) q.push({ t: rand(4, dur), kind: 'ram', hp: 30 + w * 8, a: pick() + rand(-.2, .2) });
-  if (w >= 6) for (let i = 0; i < 1 + Math.floor((w - 6) / 3); i++) q.push({ t: rand(2, dur * .6), kind: 'cat', hp: 25 + w * 5, a: rand(TAU) });
-  for (let i = 0, n = (w % 5 === 0 ? w / 5 : 0) + (w > 12 ? 1 : 0); i < n; i++) q.push({ t: dur * (.3 + .5 * i / n), kind: 'giant', hp: 120 + w * 24, a: fronts[i % nF] });
+  const q = [], squads = 4 + Math.floor(w * .8), size = 22 + w * 9 + w * w * .45, dur = Math.min(30, 14 + w * 1.5);
+  const brutes = clamp((w - 3) * .07, 0, .75);         // the later the wave, the more of its squads are brutes: a third the heads, twice the work
+  for (let i = 0; i < squads; i++) {
+    const brute = w >= 4 && (i === 1 || Math.random() < brutes), n = size * rand(.7, 1.3);
+    q.push({ t: 1 + i / squads * dur + rand(1.2), kind: brute ? 'brute' : 'grunt', n: Math.round(brute ? n / 3 : n), a: fronts[i % nF] + rand(-.3, .3) });
+  }
+  if (w >= 3) for (let i = 0; i < 1 + Math.floor((w - 3) / 2); i++) q.push({ t: rand(4, dur), kind: 'ram', hp: 60 + w * 16 + w * w, a: pick() + rand(-.2, .2) });
+  if (w >= 6) for (let i = 0; i < 1 + Math.floor((w - 6) / 3); i++) q.push({ t: rand(2, dur * .6), kind: 'cat', hp: 50 + w * 10, a: rand(TAU) });
+  for (let i = 0, n = (w % 5 === 0 ? w / 5 : 0) + (w > 12 ? 1 : 0); i < n; i++) q.push({ t: dur * (.3 + .5 * i / n), kind: 'giant', hp: 240 + w * 48 + w * w * 3, a: fronts[i % nF] });
   if (w >= 4) q.push({ t: .3, kind: 'rgate', a: fronts[0] + rand(-.08, .08) });
   if (w >= 9) q.push({ t: .3, kind: 'rgate', a: fronts[1] + rand(-.08, .08) });
   q.push({ t: 2.5, kind: 'crate', a: rand(TAU) });
-  if (w >= 5) q.push({ t: dur * .6, kind: 'crate', a: rand(TAU) });
+  if (w >= 3) q.push({ t: dur * .6, kind: 'crate', a: rand(TAU), spare: true });
   q.sort((a, b) => a.t - b.t);
   return { q, fronts };
 }
 function startWave() {
   const w = ++S.wave, plan = planWave(w);
-  S.rage = Math.pow(1.06, w - 1);                      // every wave hits the stone a little harder
+  S.rage = Math.pow(1.07, w - 1);                      // every wave hits the stone a little harder
+  S.bruteHp = UT[1].hp + Math.max(0, w - 12);           // and late brutes take more killing
   S.queue = plan.q; S.fronts = plan.fronts; S.frontT = 4; S.waveT = 0; S.lastSpawnT = 0; S.calm = 0; S.cleared = false;
   banner('Wave ' + w, NEWS[w] || (w % 5 === 0 ? 'A giant walks' : plan.fronts.length + ' fronts'), 2.4); sfx('horn');
+  if (w === 2) hint('sortie', 'Sound the horn: riders charge out where the ballista points', 6);
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
 function spawn(e) {
   if (e.kind === 'grunt') spawnSquad(0, e.n, e.a);
   else if (e.kind === 'brute') spawnSquad(1, e.n, e.a);
-  else if (e.kind === 'crate') spawnCrate(e.a);
+  else if (e.kind === 'crate') spawnCrate(e.a, e.spare);
   else if (e.kind === 'rgate') addRedGate(e.a);
   else spawnHeavy(e.kind, e.a, e.hp);
 }
@@ -426,7 +461,7 @@ function loseRing() {
   const L = S.level, n = S.rings[L].segs.length;
   S.log.push({ ev: 'fall', ring: L, wave: S.wave, t: Math.round(S.t) });
   for (let k = 0; k < n; k++) { const a = S.rot + (k + .5) * TAU / n; puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 8, 1, 90, 4, 1.1); }
-  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.zaps.length = 0; sfx('breach');
+  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; sfx('breach');
   if (L === RINGS.length - 1) { S.mode = 'over'; S.overT = 0; return; }
   S.mode = 'fall'; S.fall = { p: 0, from: S.camR, to: RINGS[L + 1].rr, ghost: 0, z: 0 };
   const burn = WALL_OUT + 42;                      // the garrison fires the bailey as it falls back: whoever is inside or at the wall burns
@@ -527,7 +562,20 @@ function hurtUnit(j) {
 }
 function sweepUnits() { for (let i = un - 1; i >= 0; i--) if (uhp[i] <= 0) { un--; ux[i] = ux[un]; uy[i] = uy[un]; uhp[i] = uhp[un]; ut[i] = ut[un]; usq[i] = usq[un]; uin[i] = uin[un]; ugate[i] = ugate[un]; } }
 
-function addBolt(x, y, vx, vy, pierce, life = 2) { if (bn >= MAXB) return; bx[bn] = x; by[bn] = y; bvx[bn] = vx; bvy[bn] = vy; bp[bn] = pierce; bl[bn] = life; bn++; }
+function addBolt(x, y, vx, vy, pierce, life = 2, kind = 1) { if (bn >= MAXB) return; bx[bn] = x; by[bn] = y; bvx[bn] = vx; bvy[bn] = vy; bp[bn] = pierce; bl[bn] = life; bk[bn] = kind; bn++; }
+function burst(x, y, R, foot) {                   // a shot bursts where it lands and hits everything small within R
+  const us = S.unitScale, cx = cell(x), cy = cell(y), lim = foot ? 0 : WALL_OUT + FOOT * us;
+  for (let gy = cy > 0 ? cy - 1 : 0; gy <= cy + 1 && gy < GN; gy++) for (let gx = cx > 0 ? cx - 1 : 0; gx <= cx + 1 && gx < GN; gx++) {
+    for (let j = ghead[gy * GN + gx]; j >= 0; j = gnext[j]) {
+      if (uhp[j] <= 0 || uin[j]) continue;
+      const dx = x - ux[j], dy = y - uy[j], rr = R * us + UT[ut[j]].r * us * .5;
+      if (dx * dx + dy * dy > rr * rr || lim && ux[j] * ux[j] + uy[j] * uy[j] < lim * lim) continue;
+      hurtUnit(j);
+    }
+  }
+  if (S.pops.length < 90) S.pops.push({ x, y, r: R * us, t: 0 });
+  sfx('burst');
+}
 function towerTarget(tx, ty) {                    // the nearest attacker within a tower's reach, the foot of the wall included
   const us = S.unitScale, R = TOWER_RANGE; let best = R * R, bj = -1, bh = null;
   for (let gy = cell(ty - R), y1 = cell(ty + R); gy <= y1; gy++) for (let gx = cell(tx - R), x1 = cell(tx + R); gx <= x1; gx++) {
@@ -537,7 +585,7 @@ function towerTarget(tx, ty) {                    // the nearest attacker within
     }
   }
   for (const h of S.heavies) {
-    if (h.kind === 'crate' || h.hp <= 0 || h.inside) continue;
+    if (h.hp <= 0 || h.inside) continue;                                     // crates too, when nothing nearer threatens
     const d = Math.max(0, Math.hypot(h.x - tx, h.y - ty) - h.r * us); if (d * d < best) { best = d * d; bh = h; }
   }
   return bh ? { x: bh.x, y: bh.y, h: bh } : bj >= 0 ? { x: ux[bj], y: uy[bj], j: bj } : null;
@@ -561,9 +609,9 @@ function stepMounts(dt) {
     const dx = tg.x - tx, dy = tg.y - ty, dist = Math.hypot(dx, dy) || 1;
     m.cd += 1 / TOWER_RATE; m.kick = 1; m.aim = Math.atan2(dy, dx);
     if (dist < 12) {                                                         // point blank: no flight worth simulating
-      if (tg.h) { tg.h.hp--; tg.h.flash = 1; } else hurtUnit(tg.j);
+      if (tg.h) { tg.h.hp -= 2; tg.h.flash = 1; } else burst(tg.x, tg.y, TOWER_BURST, true);
       S.zaps.push({ x0: tx, y0: ty, x1: tg.x, y1: tg.y, t: 0 });
-    } else addBolt(tx + dx / dist * 4, ty + dy / dist * 4, dx / dist * BOLT_SPD, dy / dist * BOLT_SPD, 0, (TOWER_RANGE + 12) / BOLT_SPD);
+    } else addBolt(tx + dx / dist * 4, ty + dy / dist * 4, dx / dist * BOLT_SPD, dy / dist * BOLT_SPD, 0, (TOWER_RANGE + 12) / BOLT_SPD, 0);
   }
 }
 function stepBolts(dt) {
@@ -579,7 +627,7 @@ function stepBolts(dt) {
         const sp = Math.hypot(bvx[i], bvy[i]), h = Math.atan2(bvy[i], bvx[i]);
         for (let k = 0; k < g.mult; k++) {
           const hh = h + (k - (g.mult - 1) / 2) * .075 + rand(-.012, .012), vx = Math.cos(hh) * sp, vy = Math.sin(hh) * sp;
-          if (k === 0) { bvx[i] = vx; bvy[i] = vy; } else addBolt(x, y, vx, vy, bp[i], bl[i]);
+          if (k === 0) { bvx[i] = vx; bvy[i] = vy; } else addBolt(x, y, vx, vy, bp[i], bl[i], bk[i]);
         }
         g.pulse = 1; sfx('gate');
       }
@@ -593,8 +641,9 @@ function stepBolts(dt) {
     if (!dead) for (let k = 0; k < hv.length; k++) {                       // rams, giants, crates
       const h = hv[k], dx = x - h.x, dy = y - h.y, rr = h.r * us + 1.5;
       if (h.hp <= 0 || h.inside || dx * dx + dy * dy > rr * rr) continue;
-      h.hp--; h.flash = 1; dead = true; sfx(h.kind === 'crate' ? 'crate' : 'kill');
-      if (Math.random() < .3) puff(x, y, 1, h.kind === 'crate' ? 2 : 0, 40, 2.4, .3);
+      h.hp -= bk[i] ? 1 : 2; h.flash = 1; sfx(h.kind === 'crate' ? 'crate' : 'kill');
+      if (h.kind !== 'crate') burst(x, y, bk[i] ? BURST_R : TOWER_BURST, !bk[i]);
+      if (--bp[i] < 0) dead = true; else { bx[i] += bvx[i] * .07; by[i] += bvy[i] * .07; }           // a piercing bolt carries on out the far side
       break;
     }
     if (!dead) {                                                           // the crowd
@@ -602,14 +651,15 @@ function stepBolts(dt) {
       scan: for (let gy = cy > 0 ? cy - 1 : 0; gy <= cy + 1 && gy < GN; gy++) for (let gx = cx > 0 ? cx - 1 : 0; gx <= cx + 1 && gx < GN; gx++) {
         for (let j = ghead[gy * GN + gx]; j >= 0; j = gnext[j]) {
           if (uhp[j] <= 0 || uin[j]) continue;
-          const dx = x - ux[j], dy = y - uy[j], rr = UT[ut[j]].r * us + 1.3;
+          const dx = x - ux[j], dy = y - uy[j], rr = UT[ut[j]].r * us + 2;
           if (dx * dx + dy * dy > rr * rr) continue;
-          hurtUnit(j); if (--bp[i] < 0) dead = true;
+          hurtUnit(j); burst(x, y, bk[i] ? BURST_R : TOWER_BURST, !bk[i]);
+          if (--bp[i] < 0) dead = true; else { bx[i] += bvx[i] * .03; by[i] += bvy[i] * .03; }           // pierce: on to burst again further in
           break scan;
         }
       }
     }
-    if (dead) { bn--; bx[i] = bx[bn]; by[i] = by[bn]; bvx[i] = bvx[bn]; bvy[i] = bvy[bn]; bp[i] = bp[bn]; bl[i] = bl[bn]; }
+    if (dead) { bn--; bx[i] = bx[bn]; by[i] = by[bn]; bvx[i] = bvx[bn]; bvy[i] = bvy[bn]; bp[i] = bp[bn]; bl[i] = bl[bn]; bk[i] = bk[bn]; }
   }
 }
 function stepHeavies(dt) {
@@ -624,7 +674,7 @@ function stepHeavies(dt) {
       if (d > CAT_R) inward(1);
       else if ((h.cd -= dt) <= 0) { h.cd = 4.2; S.rocks.push({ x0: h.x, y0: h.y, a, t: 0, dur: 1.5 }); }
     } else if (h.kind === 'crate') {
-      inward(1); if (d < WALL_OUT + R + 3) { h.hp = 0; h.lost = true; }
+      if (d > CRATE_PARK) inward(1); else if ((h.wait = (h.wait || 0) + dt) > CRATE_WAIT) { h.hp = 0; h.lost = true; }   // it stops short and waits
     } else if (h.inside) {                                                   // through a breach: on to the next wall
       insideH += h.kind === 'giant' ? 15 : 6;
       if (d > innerR + R) inward(1); else { h.atWall = true; innerDamage(a, h.dps * S.rage * dt); }
@@ -645,8 +695,42 @@ function stepHeavies(dt) {
     if (h.lost) { puff(h.x, h.y, 8, 1, 40, 3, .5); floatText(h.x, h.y, 'Crate lost', C.vellum, 14, 1.2); continue; }
     if (h.kind === 'crate') { grant(h.reward, h.x, h.y); continue; }
     S.kills += h.score; puff(h.x, h.y, h.kind === 'giant' ? 46 : 20, 0, 90, 4.5, .7); S.shake = Math.max(S.shake, h.kind === 'giant' ? 9 : 4); sfx('boss');
-    if (h.kind === 'giant') { const r = pickReward(); if (r) grant(r, h.x, h.y); }
+    if (h.kind === 'giant') { const r = pickReward(true); if (r) grant(r, h.x, h.y); }
   }
+}
+function stepRiders(dt) {                         // each sortie is a wedge of riders running out along one lane, front first
+  const us = S.unitScale;
+  for (let k = S.riders.length - 1; k >= 0; k--) {
+    const q = S.riders[k], c = Math.cos(q.a), s = Math.sin(q.a), d0 = q.d;
+    q.d += RIDER_SPD * dt;
+    if (q.d - RIDER_DEPTH > FOG_R + 12) { S.riders.splice(k, 1); continue; }
+    const lo = Math.max(WALL_OUT - 2, q.d - RIDER_DEPTH), hi = q.d + 3;
+    for (let i = 0; i < un; i++) {
+      if (uhp[i] <= 0 || uin[i]) continue;
+      const al = ux[i] * c + uy[i] * s; if (al < lo || al > hi) continue;
+      if (Math.abs(uy[i] * c - ux[i] * s) > LANE_HW + UT[ut[i]].r * us) continue;
+      uhp[i] = 0; S.kills++; puff(ux[i], uy[i], ut[i] ? 5 : 2, 0, 60, 2.6 * us, .4);
+    }
+    for (const h of S.heavies) {
+      if (h.hp <= 0 || h.inside || h.rid === q.id) continue;
+      const al = h.x * c + h.y * s, R = h.r * us; if (al < lo - R || al > hi + R || Math.abs(h.y * c - h.x * s) > LANE_HW + R) continue;
+      h.rid = q.id; h.flash = 1;
+      if (h.kind === 'crate' || h.kind === 'cat') h.hp = 0;                  // crates are carried home, catapults are wrecked
+      else h.hp -= 80 + S.wave * 16;                                         // rams go under; a giant feels it
+      S.shake = Math.max(S.shake, 5); sfx('boss');
+    }
+    for (const g of S.rgates) if (g.hp > 0 && d0 < g.r && q.d >= g.r && Math.abs(angDiff(g.a, q.a)) < g.hw + LANE_HW / g.r) {
+      g.hp = 0; const gx = Math.cos(g.a) * g.r, gy = Math.sin(g.a) * g.r; puff(gx, gy, 26, 0, 80, 4, .7); floatText(gx, gy, 'Gate ridden down', C.gold, 16, 1.4); sfx('boss');
+    }
+    if (q.d < FOG_R && Math.random() < .7) { const b = q.d - rand(RIDER_DEPTH), o = rand(-LANE_HW, LANE_HW) * .7; puff(c * b - s * o, s * b + c * o, 1, 1, 26, 3, .5); }
+  }
+}
+function laneLoad() {                             // what a sortie launched now would ride over (the bot's test, and nothing else)
+  const a = S.rot + S.mounts[0].a, c = Math.cos(a), s = Math.sin(a), us = S.unitScale; let n = 0;
+  for (let i = 0; i < un; i++) if (!uin[i] && ux[i] * c + uy[i] * s > WALL_OUT && Math.abs(uy[i] * c - ux[i] * s) < LANE_HW) n += ut[i] ? 3 : 1;
+  for (const h of S.heavies) if (!h.inside && h.x * c + h.y * s > WALL_OUT && Math.abs(h.y * c - h.x * s) < LANE_HW + h.r * us) n += h.kind === 'crate' ? 12 : h.kind === 'cat' ? 40 : 20;
+  for (const g of S.rgates) if (Math.abs(angDiff(g.a, a)) < g.hw) n += 25;
+  return n;
 }
 function stepGarrison(dt) {                       // the men on the next wall in shoot down whoever gets through
   if (!S.inside && !S.insideH) { S.garT = 0; return; }
@@ -693,6 +777,7 @@ function stepFx(dt) {
   for (let i = S.gates.length - 1; i >= 0; i--) { const g = S.gates[i]; g.pulse *= .88; if (S.mode === 'play') { g.age += dt; g.a += g.orbit * dt; if ((g.life -= dt) <= 0) S.gates.splice(i, 1); } }
   for (let i = S.rgates.length - 1; i >= 0; i--) { const g = S.rgates[i]; g.pulse *= .88; g.flash *= .8; if (S.mode === 'play') { g.age += dt; g.life -= dt; } if (g.hp <= 0 || g.life <= 0) S.rgates.splice(i, 1); }
   for (let i = S.zaps.length - 1; i >= 0; i--) if ((S.zaps[i].t += dt) > .12) S.zaps.splice(i, 1);
+  for (let i = S.pops.length - 1; i >= 0; i--) if ((S.pops[i].t += dt) > .16) S.pops.splice(i, 1);
 }
 function floatText(x, y, str, color, size, dur) { S.texts.push({ x, y, str, color, size, dur, t: 0 }); }
 function banner(title, sub, dur) { S.banner = { title, sub, dur, t: 0 }; }
@@ -727,6 +812,7 @@ function botAim(dt) {
   for (let i = 0; i < un; i++) { if (uin[i]) continue; const d = Math.hypot(ux[i], uy[i]); if (d < td && d > WALL_OUT + 6 && inSector(ux[i], uy[i])) { td = d; ta = Math.atan2(uy[i], ux[i]); } }
   for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y) - (h.kind === 'crate' ? -200 : 30); if (d < td && inSector(h.x, h.y)) { td = d; ta = Math.atan2(h.y, h.x); } }
   for (const g of S.rgates) if (g.r - 40 < td && inSector(Math.cos(g.a), Math.sin(g.a))) { td = g.r - 40; ta = g.a; }
+  if (S.botErr) ta += S.botErr * (Math.sin(S.t * .9) * .6 + Math.sin(S.t * 2.3 + 1) * .4);   // an unsteady hand, for balance runs
   S.rotTarget = S.rot + angDiff(ta - S.mounts[0].a, S.rot);
 }
 
@@ -735,12 +821,16 @@ function step(dt) {
   S.t += dt;
   if (keyDir) { S.rotTarget += keyDir * 2.8 * dt; S.turned += 2.8 * dt; }
   if (S.botHold > 0) S.botHold -= dt;
-  else if (S.auto && S.mode === 'play') { botAim(dt); if ((S.botOilT -= dt) <= 0) S.botOilT = S.atWall >= 5 && oilWhereThickest(S.oil.n > 1 ? 6 : 10) ? .5 : .2; }
+  else if (S.auto && S.mode === 'play') {
+    botAim(dt);
+    if ((S.botOilT -= dt) <= 0) S.botOilT = S.atWall >= 5 && oilWhereThickest(S.oil.n > 1 ? 6 : 10) ? .5 : .2;
+    if (!S.demo && (S.botHornT -= dt) <= 0) { S.botHornT = .5; if (S.sortie.n > 0 && laneLoad() >= 45) sortie(); }
+  }
   S.rot += clamp((S.rotTarget - S.rot) * 16 * dt, -7 * dt, 7 * dt);
   stepFx(dt);
   if (S.mode === 'fall') { stepFall(dt); return; }
   if (S.mode === 'over') { S.overT += dt; return; }
-  stepWaves(dt); stepOil(dt); stepUnits(dt); stepMounts(dt); stepHeavies(dt); stepGarrison(dt);
+  stepWaves(dt); stepOil(dt); stepUnits(dt); stepMounts(dt); stepRiders(dt); stepHeavies(dt); stepGarrison(dt);
   if (!S.demo && S.inside + S.insideH >= RINGS[S.level].overrun) { loseRing(); return; }
   stepRocks(dt); stepBolts(dt); sweepUnits();
 }
@@ -859,7 +949,8 @@ function drawHeavy(h) {
   const us = S.unitScale, R = h.r * us, fl = h.flash;
   ctx.save(); ctx.translate(h.x, h.y); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4;
   if (h.kind === 'crate') {
-    ctx.globalAlpha = Math.min(1, h.age * 2); ctx.rotate(Math.sin(S.t * 2 + h.max) * .08);
+    const left = CRATE_WAIT - (h.wait || 0);                                // about to be lost: it flickers
+    ctx.globalAlpha = Math.min(1, h.age * 2) * (left < 5 ? .45 + .55 * Math.abs(Math.sin(left * 5)) : 1); ctx.rotate(Math.sin(S.t * 2 + h.max) * .08);
     ctx.fillStyle = '#c99c58'; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.strokeRect(-R, -R, R * 2, R * 2);
     ctx.fillStyle = C.gold; ctx.fillRect(-R, -R, R * 2, R * .34); ctx.fillRect(-R, R * .66, R * 2, R * .34); ctx.lineWidth = .8; ctx.strokeRect(-R, -R + R * .34, R * 2, R * 1.32);
     if (fl > .05) { ctx.globalAlpha = fl * .6; ctx.fillStyle = '#fff'; ctx.fillRect(-R, -R, R * 2, R * 2); }
@@ -884,6 +975,33 @@ function drawHeavy(h) {
     if (fl > .05) { ctx.globalAlpha = fl * .55; ctx.fillStyle = '#fff'; disc(0, 0, R * 1.05); ctx.fill(); }
   }
   ctx.restore(); ctx.globalAlpha = 1;
+}
+function drawRiders(q) {                          // a wedge of white horses, lances forward, point first
+  ctx.save(); ctx.rotate(q.a); ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  const head = Math.min(q.d, FOG_R), tail = Math.max(WALL_OUT, q.d - 150);   // the ground they have just ridden over
+  if (head > tail) { const g = ctx.createLinearGradient(tail, 0, head, 0); g.addColorStop(0, 'rgba(242,182,50,0)'); g.addColorStop(1, 'rgba(242,182,50,.2)'); ctx.fillStyle = g; ctx.fillRect(tail, -LANE_HW, head - tail, LANE_HW * 2); }
+  for (let row = 0, n = 0; row < 4; row++) for (let j = 0; j <= row; j++, n++) {
+    const x = q.d - row * 10.5 + Math.sin(S.t * 22 + n * 1.7) * .9, y = (j - row / 2) * 11;
+    if (x < WALL_OUT - 3 || x > FOG_R + 6) continue;                         // not yet out of the gate, or gone into the fog
+    ctx.globalAlpha = clamp((FOG_R + 6 - x) / 40, 0, 1);
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 1, y + 2.4); ctx.lineTo(x + 12, y + 2.4); ctx.stroke(); ctx.strokeStyle = C.ink;
+    ctx.fillStyle = '#fffaf0'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, 6.2, 2.9, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + 5.6, y, 2.4, 1.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.gold; disc(x - 1, y, 2.3); ctx.fill(); ctx.stroke();
+  }
+  ctx.lineCap = 'butt'; ctx.globalAlpha = 1; ctx.restore();
+}
+const sprites = [{ cv: document.createElement('canvas'), key: '' }, { cv: document.createElement('canvas'), key: '' }];
+function unitSprites(us) {                        // a crowd is drawn by stamping one small picture per head; redraw the stamps when the scale changes
+  const k = dpr * sc, key = k + ':' + us;
+  for (let type = 0; type < UT.length; type++) {
+    const q = sprites[type]; if (q.key === key) continue;
+    const r = UT[type].r * us, lw = type ? 1.5 : 1.1, px = Math.ceil((r + lw / 2) * k) * 2 + 2, g = q.cv.getContext('2d');
+    q.key = key; q.cv.width = q.cv.height = px; q.w = px / k; q.h = q.w / 2;
+    g.setTransform(k, 0, 0, k, px / 2, px / 2);
+    g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = type ? '#a3271a' : C.red; g.fill(); g.strokeStyle = C.ink; g.lineWidth = lw; g.stroke();
+    if (type) { g.beginPath(); g.arc(0, 0, r * .36, 0, TAU); g.fillStyle = C.gold; g.fill(); }
+  }
 }
 function label(wx, wy, str, size, fill, alpha = 1) {
   const x = X + wx * sc, y = Y + wy * sc;
@@ -949,18 +1067,18 @@ function render() {
   ctx.globalAlpha = 1;
   drawCastle(false);
   for (const h of S.heavies) drawHeavy(h);
-  for (let type = 0; type < UT.length; type++) {                              // the horde, one path per kind
-    const r = UT[type].r * us; let any = false;
-    ctx.beginPath();
-    for (let i = 0; i < un; i++) if (ut[i] === type) { any = true; ctx.moveTo(ux[i] + r, uy[i]); ctx.arc(ux[i], uy[i], r, 0, TAU); }
-    if (!any) continue;
-    ctx.strokeStyle = C.ink; ctx.lineWidth = type ? 1.5 : 1.1; ctx.stroke(); ctx.fillStyle = type ? '#a3271a' : C.red; ctx.fill();
-    if (type) { ctx.beginPath(); for (let i = 0; i < un; i++) if (ut[i]) { ctx.moveTo(ux[i] + r * .36, uy[i]); ctx.arc(ux[i], uy[i], r * .36, 0, TAU); } ctx.fillStyle = C.gold; ctx.fill(); }
-  }
+  unitSprites(us);                                                            // the horde: one stamped sprite a head
+  for (let i = 0; i < un; i++) { const q = sprites[ut[i]]; ctx.drawImage(q.cv, ux[i] - q.h, uy[i] - q.h, q.w, q.w); }
   ctx.beginPath();                                                            // bolts
   for (let i = 0; i < bn; i++) { ctx.moveTo(bx[i], by[i]); ctx.lineTo(bx[i] - bvx[i] * .03, by[i] - bvy[i] * .03); }
-  ctx.lineCap = 'round'; ctx.strokeStyle = C.gold; ctx.lineWidth = 1.7; ctx.stroke();
-  ctx.strokeStyle = '#fff3cf'; ctx.lineWidth = .6; ctx.stroke(); ctx.lineCap = 'butt';
+  ctx.lineCap = 'round'; ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = '#fff3cf'; ctx.lineWidth = .7; ctx.stroke(); ctx.lineCap = 'butt';
+  if (S.pops.length) {                                                        // where shots have just burst
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.2;
+    for (const q of S.pops) { const k = q.t / .16; ctx.globalAlpha = (1 - k) * .8; disc(q.x, q.y, q.r * (.35 + .65 * k)); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  for (const q of S.riders) drawRiders(q);
 
   drawCastle(true);
   if (S.zaps.length) {                                                        // point-blank shots from towers and the inner garrison
@@ -1032,7 +1150,7 @@ function render() {
 }
 
 /* ───────── page chrome ───────── */
-const hud = { wave: -1, kills: -1, level: -1, oil: [] }, oilPips = [...document.querySelectorAll('#oil i')];
+const hud = { wave: -1, kills: -1, level: -1, oil: [], horn: -1 }, oilPips = [...document.querySelectorAll('#oil i')];
 function syncHud() {
   if (S.demo) return;
   if (hud.wave !== S.wave) $('wave').textContent = hud.wave = Math.max(1, S.wave);
@@ -1048,6 +1166,7 @@ function syncHud() {
     const v = k >= o.max ? -1 : k < o.n ? 100 : k === o.n ? Math.round(o.t / OIL_CD * 20) * 5 : 0;
     if (hud.oil[k] !== v) { hud.oil[k] = v; oilPips[k].hidden = v < 0; oilPips[k].style.setProperty('--f', v + '%'); }
   }
+  if (hud.horn !== S.sortie.n) { hud.horn = S.sortie.n; $('hornN').textContent = S.sortie.n; $('horn').disabled = S.sortie.n <= 0; }
   if (S.mode === 'over' && S.overT > 1.3 && $('over').hidden) {
     best = Math.max(best, S.wave); try { localStorage.setItem('siege-mentality-best', best); } catch (e) {}
     $('oWave').textContent = Math.max(0, S.wave - 1); $('oSlain').textContent = S.kills.toLocaleString('en-GB'); $('oBest').textContent = Math.max(0, best - 1);
@@ -1062,8 +1181,8 @@ function hint(key, text, secs = 4.5) {
   clearTimeout(hintTimer); hintTimer = setTimeout(() => el.classList.remove('on'), secs * 1000);
 }
 function begin() {
-  audioInit(); newGame(false); hud.wave = hud.kills = hud.level = -1; hud.oil = [];
-  $('title').hidden = true; $('over').hidden = true; $('hud').hidden = false; $('labCorner').hidden = false; $('oil').hidden = false;
+  audioInit(); newGame(false); hud.wave = hud.kills = hud.level = hud.horn = -1; hud.oil = [];
+  $('title').hidden = true; $('over').hidden = true; $('hud').hidden = false; $('labCorner').hidden = false; $('oil').hidden = false; $('horn').hidden = false;
   $('labAuto').textContent = 'Auto-defend off'; $('labSpeed').textContent = 'Speed ×1';
   delete seen.turn; hint('turn', 'Drag anywhere to turn the citadel', 9);
 }
@@ -1080,6 +1199,8 @@ $('labBreach').addEventListener('click', () => {
 $('labLose').addEventListener('click', () => { if (!S.demo && S.mode === 'play') loseRing(); });
 $('labWave').addEventListener('click', () => { if (!S.demo && S.mode === 'play') startWave(); });
 $('labTower').addEventListener('click', () => { if (!S.demo && S.mode === 'play') grant('tower', 0, -WALL_OUT - 20); });
+$('labRiders').addEventListener('click', () => { if (!S.demo && S.mode === 'play') grant('riders', 0, -WALL_OUT - 20); });
+$('horn').addEventListener('click', () => { sortie(); S.botHold = Math.max(S.botHold, .3); $('horn').blur(); });
 $('labAuto').addEventListener('click', () => { if (S.demo) return; S.auto = !S.auto; $('labAuto').textContent = 'Auto-defend ' + (S.auto ? 'on' : 'off'); });
 $('labSpeed').addEventListener('click', () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; $('labSpeed').textContent = 'Speed ×' + S.speed; });
 
@@ -1107,6 +1228,7 @@ const KEYS = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = 
 addEventListener('keydown', e => {
   if (KEYS[e.key]) { held.add(e.key); keyDir = KEYS[e.key]; S.botHold = 1.2; e.preventDefault(); }
   else if (e.key === ' ' && !e.repeat && !S.demo && (e.target === document.body || e.target === cv)) { oilWhereThickest(1); e.preventDefault(); }
+  else if ((e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') && !e.repeat && !S.demo) { sortie(); e.preventDefault(); }
 });
 addEventListener('keyup', e => { if (KEYS[e.key]) { held.delete(e.key); const k = [...held].pop(); keyDir = k ? KEYS[k] : 0; } });
 addEventListener('blur', () => { held.clear(); keyDir = 0; });
@@ -1130,12 +1252,12 @@ function start(data) {
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, step, newGame, openBreach, loseRing, pourOil, startWave, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  get S() { return S; }, step, render, newGame, openBreach, loseRing, pourOil, sortie, grant, startWave, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   sim(o = {}) {
-    newGame(false); S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0;
+    newGame(false); S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0;
     for (let i = 0; i < 60 * 60 * 30 && S.mode !== 'over'; i++) step(DT);
     const r = { wave: S.wave, kills: S.kills, secs: Math.round(S.t), falls: S.log.filter(e => e.ev === 'fall'), breaches: RINGS.map((_, i) => S.log.filter(e => e.ev === 'breach' && e.ring === i).length),
-      firstBreach: S.log.find(e => e.ev === 'breach') || null, mounts: S.mounts.length, stats: S.stats, oilMax: S.oil.max };
+      firstBreach: S.log.find(e => e.ev === 'breach') || null, mounts: S.mounts.length, stats: S.stats, oilMax: S.oil.max, ...S.tally };
     newGame(true); return r;
   },
 };
