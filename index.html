@@ -9,9 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Grenze+Gotisch:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout: one full-bleed battlefield canvas, painted like a manuscript miniature (flat colour on a
-     diapered ultramarine ground). The citadel sits dead centre; HUD and copy live in the fog bands
-     above and below it. Single theme by choice. */
+  /* Layout: one full-bleed battlefield with the citadel dead centre; HUD and copy live in the fog bands
+     above and below it. The field is drawn in 3D from a three-quarter angle (#gl), with numbers and
+     banners on a 2D canvas over it (#c). Without WebGL, #c draws the whole field flat, like a manuscript
+     miniature. Single theme by choice. */
   --ultramarine:#1b2a6b;   /* the field */
   --night:#0a1030;         /* fog, page ground */
   --vellum:#efe3c2;        /* stone, text */
@@ -27,6 +28,8 @@ html,body{height:100%;overflow:hidden;background:var(--night);color:var(--vellum
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
+canvas[hidden]{display:none}
+#gl{pointer-events:none}
 
 .hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;
   padding:12px 16px;pointer-events:none}
@@ -92,10 +95,17 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 .btn{font:inherit;font-size:24px;letter-spacing:.03em;color:var(--ink);background:var(--gold);
   border:2px solid var(--ink);border-radius:3px;padding:11px 28px 13px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+@media (max-height:520px){                       /* a phone on its side: one-line title, short copy, so the button stays on screen */
+  .veil{padding:14px 20px 18px;background:linear-gradient(180deg,rgba(10,16,48,.94) 0%,rgba(10,16,48,.5) 38%,rgba(10,16,48,.5) 58%,rgba(10,16,48,.95) 100%)}
+  h1{font-size:clamp(36px,15vh,60px)} h1 br{display:none}
+  .veil .foot{gap:10px;max-width:64ch} .veil p{font-size:16px} .veil p.small{display:none} .veil dd{font-size:26px}
+  .btn{font-size:20px;padding:8px 22px 10px}
+}
 @media (prefers-reduced-motion:reduce){.hint,.layers circle{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="gl" hidden aria-hidden="true"></canvas>
 <canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil. The Sortie button, or the up arrow, sends riders out."></canvas>
 
 <header class="hud" id="hud" hidden>
@@ -119,6 +129,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 <div class="corner r" id="labCorner" hidden>
   <div class="lab" id="lab" hidden>
     <p>Try a mechanic</p>
+    <button class="chip" id="labView" type="button" hidden>View: tilted</button>
     <button class="chip" id="labBreach" type="button">Breach this wall</button>
     <button class="chip" id="labLose" type="button">Lose this wall</button>
     <button class="chip" id="labWave" type="button">Send next wave</button>
@@ -131,7 +142,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </div>
 
 <section class="veil" id="title">
-  <h1>Siege<br>Mentality</h1>
+  <h1>Siege <br>Mentality</h1>
   <div class="foot">
     <p>They come from every side. Drag to turn the citadel so your ballista faces them.</p>
     <p class="small">Break crates for towers and riders. Tap the wall to pour boiling oil. Sound the horn and your riders charge out where the ballista points.</p>
@@ -140,7 +151,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </section>
 
 <section class="veil" id="over" hidden>
-  <h1>The Keep<br>has fallen</h1>
+  <h1>The Keep <br>has fallen</h1>
   <div class="foot">
     <dl>
       <div><dt>Waves held</dt><dd id="oWave">0</dd></div>
@@ -151,6 +162,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
   </div>
 </section>
 
+<script src="vendor/three.min.js"></script>
 <script>
 (() => {
 'use strict';
@@ -168,7 +180,7 @@ const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), pars
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
 
-const cv = $('c'), ctx = cv.getContext('2d', { alpha: false });
+const cv = $('c'), ctx = cv.getContext('2d');
 const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = { field: tok('--ultramarine'), night: tok('--night'), vellum: tok('--vellum'), ink: tok('--ink'), red: tok('--vermilion'), gold: tok('--gold') };
 const STONE = [hex(C.vellum), hex('#dc9a4c'), hex('#8a2f1f')], WHITE = [255, 255, 255];
@@ -494,7 +506,7 @@ function stepFall(dt) {
   for (const h of S.heavies) { const d = Math.hypot(h.x, h.y), m = h.kind === 'crate' ? 200 : lim; if (d > m) { h.x *= m / d; h.y *= m / d; } }
   S.gates = S.gates.filter(g => g.r < 215); S.rgates = S.rgates.filter(g => g.r < 240);
   S.oil.n = S.oil.max; S.oil.t = 0;              // fresh cauldrons wait on the next wall
-  hint('fall', 'That wall is gone for good. The ruin stays as an outline', 5);
+  hint('fall', 'That wall is gone for good. Only its ruin is left', 5);
 }
 
 /* ───────── simulation ───────── */
@@ -841,6 +853,7 @@ function resize() {
   W = window.innerWidth; H = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   sc = Math.min(W, H) * .225 / WALL_R;
+  if (V3) V3.resize();
 }
 function makeDiaper() {                                                    // the lozenge-and-dot ground of a manuscript miniature
   const t = document.createElement('canvas'), n = 96, g = t.getContext('2d'); t.width = t.height = n;
@@ -1003,25 +1016,406 @@ function unitSprites(us) {                        // a crowd is drawn by stampin
     if (type) { g.beginPath(); g.arc(0, 0, r * .36, 0, TAU); g.fillStyle = C.gold; g.fill(); }
   }
 }
-function label(wx, wy, str, size, fill, alpha = 1) {
-  const x = X + wx * sc, y = Y + wy * sc;
+let view3 = false;                               // which view is drawing: the tilted one, or the flat one
+const spot = [0, 0];
+function toScreen(wx, wy, up = 0) {              // a place on the field, in screen pixels; "up" is height off the ground, which only the tilted view has
+  if (view3) return V3.project(wx, up, wy, spot);
+  spot[0] = X + wx * sc; spot[1] = Y + wy * sc; return spot;
+}
+function label(wx, wy, str, size, fill, alpha = 1, up = 0, dy = 0) {
+  const p = toScreen(wx, wy, up), x = p[0], y = p[1] + dy;
   ctx.globalAlpha = alpha; ctx.font = `${size}px ${FONT_UI}`; ctx.lineWidth = Math.max(3, size * .3);
   ctx.strokeStyle = C.ink; ctx.strokeText(str, x, y); ctx.fillStyle = fill; ctx.fillText(str, x, y); ctx.globalAlpha = 1;
 }
 function marker(a, str, pulse) {                                            // "they are out there": a chevron at the edge of sight
-  const c = Math.cos(a), s = Math.sin(a), m = 16;
-  const tx = c > 1e-6 ? (W - m - X) / c : c < -1e-6 ? (m - X) / c : 1e9, ty = s > 1e-6 ? (H - m - Y) / s : s < -1e-6 ? (m - Y) / s : 1e9;
-  const t = Math.min(tx, ty, FOG_R * sc), x = X + c * t, y = Y + s * t;
+  let c = Math.cos(a), s = Math.sin(a), x, y; const m = 16;
+  if (view3) {                                                              // walk out along that bearing to the edge of the screen, or of the fog
+    let lo = 0, hi = FOG_R;
+    for (let i = 0; i < 11; i++) { const t = (lo + hi) / 2, p = toScreen(c * t, s * t); if (p[0] < m || p[0] > W - m || p[1] < m || p[1] > H - m) hi = t; else lo = t; }
+    const p0 = toScreen(c * (lo - 12), s * (lo - 12)), x0 = p0[0], y0 = p0[1], p = toScreen(c * lo, s * lo); x = p[0]; y = p[1];
+    const l = Math.hypot(x - x0, y - y0) || 1; c = (x - x0) / l; s = (y - y0) / l;
+  } else {
+    const tx = c > 1e-6 ? (W - m - X) / c : c < -1e-6 ? (m - X) / c : 1e9, ty = s > 1e-6 ? (H - m - Y) / s : s < -1e-6 ? (m - Y) / s : 1e9;
+    const t = Math.min(tx, ty, FOG_R * sc); x = X + c * t; y = Y + s * t;
+  }
   ctx.globalAlpha = pulse; ctx.fillStyle = C.red; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(x - c * 9, y - s * 9); ctx.lineTo(x + c * 3 - s * 7, y + s * 3 + c * 7); ctx.lineTo(x + c * 3 + s * 7, y + s * 3 - c * 7); ctx.closePath(); ctx.fill(); ctx.stroke();
   if (str) { ctx.font = `14px ${FONT_UI}`; ctx.lineWidth = 3; ctx.strokeText(str, x - c * 24, y - s * 24); ctx.fillStyle = C.vellum; ctx.fillText(str, x - c * 24, y - s * 24); }
   ctx.globalAlpha = 1;
 }
-const offscreen = (wx, wy) => { const x = X + wx * sc, y = Y + wy * sc; return x < 8 || x > W - 8 || y < 8 || y > H - 8 || wx * wx + wy * wy > (FOG_R + 8) * (FOG_R + 8); };
+const offscreen = (wx, wy) => { const p = toScreen(wx, wy), x = p[0], y = p[1]; return x < 8 || x > W - 8 || y < 8 || y > H - 8 || wx * wx + wy * wy > (FOG_R + 8) * (FOG_R + 8); };
+
+/* ───────── the tilted view ─────────
+   The same simulation drawn in 3D from a three-quarter angle, with three.js. Everything sits in the same view units
+   as the flat view (x stays x, y becomes z, height is new), so the rules know nothing about it. The flat view above
+   stays as the fallback, and the Lab can switch between the two. */
+function makeView3(THREE) {
+  const EL = 54 * Math.PI / 180, FOV = 36, WT = 15, KEEP_TOP = 66;                           // camera elevation and lens; WT: how tall the wall you hold always stands
+  const TOP = [15, 19, 23], GATE_H = 18, RGATE_H = 20, TLIFE = (TOWER_RANGE + 12) / BOLT_SPD;
+  const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, stencil: true, powerPreference: 'high-performance' });
+  renderer.autoClear = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  const MURK = new THREE.Color(C.night); renderer.setClearColor(MURK, 1);
+  // fog by distance from the citadel, not from the camera: the horde walks out of the murk on every side alike
+  THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n\tvec4 fogW = vec4( transformed, 1.0 );\n\t#ifdef USE_INSTANCING\n\t\tfogW = instanceMatrix * fogW;\n\t#endif\n\tfogW = modelMatrix * fogW;\n\tvFogDepth = length( fogW.xz );\n#endif';
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(MURK, FOG_R - 30, SPAWN_R + 3);
+  const sky = new THREE.HemisphereLight(0xc4d2ee, 0x5a4a30, 1.0); scene.add(sky);
+  const sun = new THREE.DirectionalLight(0xffdca6, 3.4); sun.position.set(-300, 430, 250); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -350, right: 350, top: 350, bottom: -350, near: 80, far: 1100 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .5; scene.add(sun);
+  sky.layers.enable(1); sun.layers.enable(1); renderer.shadowMap.autoUpdate = false;   // both passes see the same lights; shadows are drawn once a frame
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 100, 5000), camBase = new THREE.Vector3(), pm = new THREE.Matrix4(), v3 = new THREE.Vector3();
+  let ppu = 1, quality = 2, pinned = false, slow = 0;
+
+  /* materials. The stencil marks what is castle, so that attackers hidden behind a wall can be ghosted in afterwards */
+  const sten = castle => ({ stencilWrite: true, stencilRef: castle ? 1 : 0, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
+  const lam = (color, o) => new THREE.MeshLambertMaterial({ color, ...sten(false), ...o });
+  const stone = (color, o) => new THREE.MeshLambertMaterial({ color, ...sten(true), ...o });
+  const glow = (color, o) => new THREE.MeshBasicMaterial({ color, toneMapped: false, ...o });
+  const ghost = new THREE.MeshBasicMaterial({ color: C.red, transparent: true, opacity: .45, depthFunc: THREE.GreaterDepth, depthWrite: false, toneMapped: false,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, stencilZPass: THREE.IncrementStencilOp });
+
+  /* geometry helpers */
+  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (rt, rb, h, n = 8) => new THREE.CylinderGeometry(rt, rb, h, n),
+        sph = (r, a = 8, b = 6) => new THREE.SphereGeometry(r, a, b), cone = (r, h, n = 8) => new THREE.ConeGeometry(r, h, n), pill = (r, l, n = 6) => new THREE.CapsuleGeometry(r, l, 2, n);
+  const at = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
+  function model(parts) {                                                     // [geometry, colour, where] × n → one geometry with vertex colours, one draw call
+    let n = 0;
+    const list = parts.map(([g, col, m]) => { const q = g.index ? g.toNonIndexed() : g; if (m) q.applyMatrix4(m); n += q.attributes.position.count; return [q, new THREE.Color(col)]; });
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3); let o = 0;
+    for (const [q, c] of list) {
+      const k = q.attributes.position.count; pos.set(q.attributes.position.array, o * 3); nor.set(q.attributes.normal.array, o * 3);
+      for (let i = 0; i < k; i++) { col[(o + i) * 3] = c.r; col[(o + i) * 3 + 1] = c.g; col[(o + i) * 3 + 2] = c.b; }
+      o += k;
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return out;
+  }
+  const flat = g => g.rotateX(-Math.PI / 2);                                  // lay a shape drawn in XY down on the ground, facing up
+  const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  let seed = 7; const rnd = (a = 1, b) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; const r = seed / 0x7fffffff; return b === undefined ? r * a : a + r * (b - a); };
+  const add = (parent, geo, material, cast = true, recv = true) => { const m = new THREE.Mesh(geo, material); m.castShadow = cast; m.receiveShadow = recv; parent.add(m); return m; };
+  const crowd = (geo, material, n, cast) => { const m = new THREE.InstancedMesh(geo, material, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = !!cast; m.count = 0; scene.add(m); return m; };
+  const tint = m => { m.setColorAt(0, new THREE.Color(1, 1, 1)); m.instanceColor.setUsage(THREE.DynamicDrawUsage); return m; };
+  const sent = (a, n, k) => { if (a.addUpdateRange) { a.clearUpdateRanges(); a.addUpdateRange(0, Math.max(1, n) * k); } a.needsUpdate = true; };   // upload only what is in use
+
+  /* ground */
+  const GREP = 5.2, groundTex = tex(512, 512, (g, w) => {
+    g.fillStyle = '#56633a'; g.fillRect(0, 0, w, w);
+    for (let i = 0; i < 900; i++) { g.globalAlpha = rnd(.04, .13); g.fillStyle = ['#3f4f2c', '#6b7443', '#75683f', '#4b5a33', '#857a4d'][i % 5]; g.beginPath(); g.ellipse(rnd(w), rnd(w), rnd(4, 30), rnd(3, 16), rnd(3), 0, TAU); g.fill(); }
+    for (let i = 0; i < 3000; i++) { g.globalAlpha = rnd(.05, .2); g.fillStyle = i & 1 ? '#2f3d22' : '#8b8a55'; g.fillRect(rnd(w), rnd(w), 1.5, rnd(1.5, 3.5)); }
+  }, true);
+  const ground = add(scene, flat(new THREE.CircleGeometry(SPAWN_R + 30, 64)), lam(0xffffff, { map: groundTex }), false, true);
+
+  /* the citadel: three rings and the keep, built once at full size and scaled out as rings are lost */
+  const castle = new THREE.Group(); scene.add(castle);
+  { const dirt = add(castle, flat(new THREE.CircleGeometry(215, 48)), lam(0xffffff, { transparent: true, depthWrite: false, map: tex(256, 256, (g, w) => {
+      const rg = g.createRadialGradient(w / 2, w / 2, w * .14, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(98,80,54,.9)'); rg.addColorStop(.4, 'rgba(98,80,54,.55)'); rg.addColorStop(1, 'rgba(98,80,54,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); }) }), false, true);
+    dirt.position.y = .08; dirt.renderOrder = -2;
+    add(castle, flat(new THREE.CircleGeometry(WALL_IN + .4, 64)), lam('#66563f'), false, true).position.y = .16; }      // the courtyards
+  function arcGeo(ri, ro, a0, a1, h, merlon) {                                // one stretch of curtain wall, with its battlements
+    const P = [], N = [], steps = Math.max(2, Math.ceil((a1 - a0) / .07));
+    const quad = (a, b, c, d, na, nb, nc, nd) => {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      const back = (uy * vz - uz * vy) * na[0] + (uz * vx - ux * vz) * na[1] + (ux * vy - uy * vx) * na[2] < 0;
+      for (const [p, n] of back ? [[a, na], [c, nc], [b, nb], [a, na], [d, nd], [c, nc]] : [[a, na], [b, nb], [c, nc], [a, na], [c, nc], [d, nd]]) { P.push(p[0], p[1], p[2]); N.push(n[0], n[1], n[2]); }
+    };
+    const up = [0, 1, 0];
+    for (let j = 0; j < steps; j++) {
+      const t0 = a0 + (a1 - a0) * j / steps, t1 = a0 + (a1 - a0) * (j + 1) / steps, c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
+      quad([ro * c0, 0, ro * s0], [ro * c1, 0, ro * s1], [ro * c1, h, ro * s1], [ro * c0, h, ro * s0], [c0, 0, s0], [c1, 0, s1], [c1, 0, s1], [c0, 0, s0]);
+      quad([ri * c0, 0, ri * s0], [ri * c1, 0, ri * s1], [ri * c1, h, ri * s1], [ri * c0, h, ri * s0], [-c0, 0, -s0], [-c1, 0, -s1], [-c1, 0, -s1], [-c0, 0, -s0]);
+      quad([ri * c0, h, ri * s0], [ro * c0, h, ro * s0], [ro * c1, h, ro * s1], [ri * c1, h, ri * s1], up, up, up, up);
+    }
+    for (const [t, sg] of [[a0, -1], [a1, 1]]) { const c = Math.cos(t), s = Math.sin(t), n = [-s * sg, 0, c * sg]; quad([ri * c, 0, ri * s], [ro * c, 0, ro * s], [ro * c, h, ro * s], [ri * c, h, ri * s], n, n, n, n); }
+    const pitch = merlon * 2.3 / ro, m = Math.floor((a1 - a0) / pitch);
+    for (let j = 0; j < m; j++) {
+      const a = a0 + (a1 - a0) * (j + .5) / m, b = box(merlon, merlon * 1.15, merlon * 1.25).toNonIndexed(); b.applyMatrix4(at(Math.cos(a) * (ro - merlon * .5), h + merlon * .55, Math.sin(a) * (ro - merlon * .5), 0, -a, 0));
+      P.push(...b.attributes.position.array); N.push(...b.attributes.normal.array);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); return g;
+  }
+  const rubbleMat = stone('#b9a98a'), mountMat = lam('#ffffff', { vertexColors: true });
+  const rings = RINGS.map((ring, i) => {
+    const R = WALL_R * ring.rr, T = WALL_T * ring.rr, ro = R + T / 2, ri = R - T / 2, n = ring.segs, w = TAU / n, h = TOP[i], ghw = GAP_HW * Math.pow(1 / ring.rr, .55), mer = 2.3 * Math.pow(ring.rr, .4);
+    const whole = arcGeo(ri, ro, .004, w - .004, h, mer);
+    const stumps = model([[arcGeo(ri, ro, .004, w / 2 - ghw, h, mer), '#ffffff'], [arcGeo(ri, ro, w / 2 + ghw, w - .004, h, mer), '#ffffff']]);
+    const rub = []; for (let j = 0; j < 18; j++) { const a = w / 2 + rnd(-ghw, ghw) * 1.5, d = rnd(ri - 5 * ring.rr, ro + 8 * ring.rr), s = rnd(1, 3.4) * Math.sqrt(ring.rr) * (Math.abs(a - w / 2) > ghw ? 1.3 : .75); rub.push([box(s, s * rnd(.5, 1), s * rnd(.6, 1.3)), '#ffffff', at(Math.cos(a) * d, s * .3, Math.sin(a) * d, rnd(3), rnd(3), rnd(3))]); }
+    const rubble = model(rub), g = new THREE.Group(), tr = [], segs = []; castle.add(g);
+    for (let k = 0; k < n; k++) {
+      const a = k * w, wall = add(g, whole, stone('#ffffff')), heap = add(g, rubble, rubbleMat); wall.rotation.y = heap.rotation.y = -a; heap.visible = false;
+      segs.push({ wall, heap, gap: false });
+      tr.push([cyl(T * .5, T * .54, h + 3, 10), '#e9dfc4', at(Math.cos(a) * R, (h + 3) / 2, Math.sin(a) * R)], [cyl(T * .59, T * .59, 1.3, 10), '#d6cbac', at(Math.cos(a) * R, h + 3.6, Math.sin(a) * R)]);
+    }
+    return { g, segs, whole, stumps, turrets: add(g, model(tr), stone('#ffffff', { vertexColors: true })) };
+  });
+  { const KR = WALL_IN * RINGS[2].rr * .64, parts = [                           // the keep itself: a broad drum, a tower on it, a gold roof
+      [cyl(KR - .6, KR, 22, 28), '#e6dcc0', at(0, 11, 0)], [cyl(15.5, 16.5, 16, 20), '#ece2c6', at(0, 30, 0)], [cyl(17.4, 17.4, 1.8, 20), '#d3c7a8', at(0, 38.6, 0)],
+      [cone(16.8, 13, 4).rotateY(Math.PI / 4), '#f2b632', at(0, 46, 0)], [cyl(.5, .5, 11, 5), '#3a2a20', at(0, 57.5, 0)], [box(8, 4.5, .3), '#f0442b', at(4.3, 60.5, 0)]];
+    for (let j = 0; j < 26; j++) { const a = j / 26 * TAU; parts.push([box(2.6, 2.8, 3.3), '#e6dcc0', at(Math.cos(a) * (KR - 1.6), 23.4, Math.sin(a) * (KR - 1.6), 0, -a, 0)]); }
+    add(castle, model(parts), stone('#ffffff', { vertexColors: true })); }
+  const STONE_C = STONE.map(c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace)), WHITE_C = new THREE.Color(1, 1, 1), RUIN_C = new THREE.Color('#6f6450'), RUINK_C = new THREE.Color('#8a7f69'), SCORCH_C = new THREE.Color('#6e4b38'), tmpC = new THREE.Color();
+  function updCastle() {
+    const L = S.level, f = S.fall, k = 1 / S.camR, yk = f ? lerp(WT / TOP[L], WT / TOP[L + 1], f.z) : WT / TOP[L];
+    castle.scale.set(k, yk, k); castle.rotation.y = -S.rot;
+    groundTex.repeat.setScalar(GREP * S.camR); groundTex.offset.setScalar(.5 - GREP * S.camR / 2);
+    for (let i = 0; i < rings.length; i++) {
+      const r = rings[i], lost = i < L ? 1 : i > L ? 0 : f ? f.ghost : S.mode === 'over' ? clamp(S.overT / .7, 0, 1) : 0, src = S.rings[i].segs;
+      const down = ease(lost), sy = lerp(1, .08, down);                       // a lost wall comes down to a low ring of rubble
+      r.turrets.scale.y = lerp(1, .2, down); r.turrets.material.color.copy(WHITE_C).lerp(RUINK_C, lost);
+      for (let j = 0; j < src.length; j++) {
+        const s = src[j], q = r.segs[j], hp = clamp(s.hp / s.max, 0, 1);
+        if (q.gap !== s.gap) { q.gap = s.gap; q.wall.geometry = s.gap ? r.stumps : r.whole; }
+        q.wall.scale.y = sy; q.heap.visible = s.gap || lost > .35;
+        if (s.gap) tmpC.copy(SCORCH_C); else if (hp > .5) tmpC.copy(STONE_C[1]).lerp(STONE_C[0], (hp - .5) * 2); else tmpC.copy(STONE_C[2]).lerp(STONE_C[1], hp * 2);
+        if (s.flash > .02) tmpC.lerp(WHITE_C, Math.min(.7, s.flash));
+        q.wall.material.color.copy(tmpC).lerp(RUIN_C, lost);
+      }
+    }
+    return KEEP_TOP * yk;                                                // how high the keep stands just now, for the number that floats over it
+  }
+
+  /* the weapons on the wall you hold: they are not scaled, so they stay the same size on every ring */
+  const rangeTex = tex(128, 128, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(.75, 'rgba(255,255,255,.6)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); });
+  const mounts = MOUNT_SLOTS.map((_, i) => {
+    const g = new THREE.Group(); scene.add(g); g.visible = false;
+    if (i === 0) {
+      add(g, model([[cyl(11, 12, WT + 3.5, 16), '#e9dfc4', at(0, (WT + 3.5) / 2, 0)], [cyl(12.2, 12.2, 1.3, 16), '#d6cbac', at(0, WT + 4.1, 0)]]), mountMat);
+      g.bow = add(g, model([[cyl(1.3, 2.2, 3, 8), '#6b4526', at(0, 1.5, 0)], [box(19, 1.7, 2.3), '#6b4526', at(2, 3.6, 0)],
+        [new THREE.TorusGeometry(10, .8, 5, 14, Math.PI * .72).rotateZ(-Math.PI * .36).rotateX(Math.PI / 2), '#f2b632', at(.5, 4.3, 0)]]), mountMat);
+      g.bow.position.y = WT + 4.7;
+    } else {
+      add(g, model([[cyl(7.4, 8.2, WT + 13, 12), '#e6dcc0', at(0, (WT + 13) / 2, 0)], [cyl(8.7, 8.7, 1.5, 12), '#d6cbac', at(0, WT + 13.6, 0)],
+        [cone(9.5, 12, 12), '#2f4a8e', at(0, WT + 20.4, 0)], [sph(.9), '#f2b632', at(0, WT + 26.8, 0)]]), mountMat);
+      const d = add(g, flat(new THREE.CircleGeometry(TOWER_RANGE, 40)), glow(C.gold, { transparent: true, opacity: .1, depthWrite: false, map: rangeTex }), false, false); d.position.y = .4; d.renderOrder = -1;   // the ground it guards
+    }
+    return g;
+  });
+  const aimLine = add(scene, flat(new THREE.PlaneGeometry(1, 1)), glow(C.gold, { transparent: true, opacity: .55, depthWrite: false, map: tex(16, 2, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 6, 2); }, true) }), false, false);
+  aimLine.material.map.repeat.set((FOG_R - WALL_OUT - 16) / 8, 1); aimLine.scale.set(FOG_R - WALL_OUT - 16, 1, 1.3); aimLine.renderOrder = -1;
+  function updMounts() {
+    const L = S.level, f = S.fall, Rm = f ? lerp(ringR(L), ringR(L + 1), f.z) : WALL_R;
+    for (let i = 0; i < mounts.length; i++) {
+      const g = mounts[i], m = S.mounts[i]; g.visible = !!m; if (!m) continue;
+      const a = S.rot + m.a; g.position.set(Math.cos(a) * Rm, 0, Math.sin(a) * Rm); g.rotation.y = -a;
+      if (g.bow) g.bow.position.x = -m.kick * 2.4;
+    }
+    const a = S.rot + S.mounts[0].a, r = (WALL_OUT + 16 + FOG_R) / 2; aimLine.position.set(Math.cos(a) * r, .5, Math.sin(a) * r); aimLine.rotation.y = -a;
+  }
+
+  /* the horde: one instance a head */
+  const unitMat = lam('#ffffff', { vertexColors: true });
+  const uM = [
+    crowd(model([[cyl(1.2, 1.8, 3.6, 6), '#e23f25', at(0, 1.8, 0)], [sph(1.2, 6, 4), '#2e2422', at(0, 4.5, 0)], [box(.5, 2.2, 2), '#c9b888', at(1.6, 2.2, .4)]]), unitMat, MAXU, true),
+    crowd(model([[cyl(2.2, 3.2, 6.4, 7), '#a3271a', at(0, 3.2, 0)], [sph(2, 7, 5), '#f2b632', at(0, 8, 0)], [box(.7, 4.8, 4.6), '#5b1a12', at(3, 3.6, 0)]]), unitMat, MAXU, true),
+  ];
+  uM[0].layers.enable(1); uM[1].layers.enable(1);
+  function updUnits(t) {
+    const us = S.unitScale, A = [uM[0].instanceMatrix.array, uM[1].instanceMatrix.array]; let n0 = 0, n1 = 0;
+    for (let i = 0; i < un; i++) {
+      const x = ux[i], z = uy[i], d = Math.hypot(x, z) || 1, cx = -x / d * us, cz = -z / d * us, ty = ut[i], a = A[ty], o = (ty ? n1++ : n0++) * 16;
+      a[o] = cx; a[o + 1] = 0; a[o + 2] = cz; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = us; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -cz; a[o + 9] = 0; a[o + 10] = cx; a[o + 11] = 0;
+      a[o + 12] = x; a[o + 13] = Math.abs(Math.sin(t * 9 + i * 1.7)) * .6 * us; a[o + 14] = z; a[o + 15] = 1;
+    }
+    uM[0].count = n0; uM[1].count = n1; sent(uM[0].instanceMatrix, n0, 16); sent(uM[1].instanceMatrix, n1, 16);
+  }
+
+  /* rams, giants, catapults and crates: a few of each, taken from a pool */
+  const HTOP = { ram: 1.7, giant: 2.75, cat: 2.4, crate: 1.75 }, wheels = (x, y, z, r) => [[x, z], [x, -z], [-x, z], [-x, -z]].map(([px, pz]) => [cyl(r, r, .14, 8), '#2f241c', at(px, y, pz, Math.PI / 2)]);
+  const HGEO = {
+    ram: () => model([[box(2.5, .7, 1.3), '#6e2a1c', at(-.1, .6, 0)], [box(2.5, .92, .92), '#8c3322', at(-.1, .98, 0, Math.PI / 4)], [cyl(.17, .17, 1.5, 6), '#d8c79a', at(1.6, .55, 0, 0, 0, Math.PI / 2)], [sph(.3, 6, 4), '#2a2422', at(2.4, .55, 0)], ...wheels(.8, .32, .72, .32)]),
+    giant: () => model([[pill(.5, 1, 9), '#a82b1c', at(0, 1.15, 0)], [sph(.31, 8, 6), '#c23a26', at(.07, 2.25, 0)], [pill(.18, .8), '#a82b1c', at(.15, 1.3, .68, .28, 0, -.5)], [pill(.18, .8), '#a82b1c', at(.15, 1.3, -.68, -.28, 0, -.5)],
+      [pill(.2, .5), '#7d2015', at(-.05, .42, .27)], [pill(.2, .5), '#7d2015', at(-.05, .42, -.27)], [cyl(.08, .18, 1.5, 6), '#5a3a22', at(.62, 1.35, .78, 0, 0, -1)]]),
+    cat: () => model([[box(1.76, .2, 1.18), '#7a4a2a', at(0, .32, 0)], [box(.17, 1.3, .17), '#7a4a2a', at(.12, .95, .47)], [box(.17, 1.3, .17), '#7a4a2a', at(.12, .95, -.47)], [box(.14, .14, 1.1), '#7a4a2a', at(.12, 1.55, 0)], ...wheels(.65, .28, .66, .28)]),
+    crate: () => model([[box(1.5, 1.5, 1.5), '#c99c58', at(0, .78, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, .25, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, 1.32, 0)]]),
+  }, hGeo = {}, hPool = { ram: [], giant: [], cat: [], crate: [] }, hUsed = { ram: 0, giant: 0, cat: 0, crate: 0 };
+  let armGeo = null, beamGeo = null;
+  function heavyMesh(kind, i) {
+    const pool = hPool[kind]; if (pool[i]) return pool[i];
+    const m = add(scene, hGeo[kind] || (hGeo[kind] = HGEO[kind]()), lam('#ffffff', { vertexColors: true }));
+    if (kind === 'ram' || kind === 'giant') m.layers.enable(1);
+    if (kind === 'cat') { m.arm = add(m, armGeo || (armGeo = model([[box(2.1, .14, .16), '#d8c79a', at(-.45, 0, 0)], [sph(.23, 6, 4), '#bcae8a', at(-1.45, .12, 0)]])), m.material); m.arm.position.set(.12, 1.45, 0); }
+    if (kind === 'crate') { m.beam = add(m, beamGeo || (beamGeo = new THREE.CylinderGeometry(.5, 1.05, 9, 12, 1, true).translate(0, 5.2, 0)), glow(C.gold, { transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, fog: false }), false, false); }
+    return pool[i] = m;
+  }
+  function updHeavies(t) {
+    const us = S.unitScale; for (const k in hUsed) hUsed[k] = 0;
+    for (const h of S.heavies) {
+      const m = heavyMesh(h.kind, hUsed[h.kind]++), R = h.r * us; m.visible = true; m.material.emissive.setScalar(h.flash > .05 ? h.flash * .4 : 0);
+      if (h.kind === 'crate') {
+        const left = CRATE_WAIT - (h.wait || 0), a = Math.min(1, h.age * 2);     // about to be lost: it flickers
+        m.visible = left >= 5 || Math.sin(left * 10) > -.2; m.position.set(h.x, 0, h.y); m.scale.setScalar(R * Math.max(.05, a)); m.rotation.y = .5 + Math.sin(t * 2 + h.max) * .08; continue;
+      }
+      const d = Math.hypot(h.x, h.y) || 1, bash = h.atWall ? Math.max(0, Math.sin(t * 9)) * R * .3 : 0;
+      m.position.set(h.x - h.x / d * bash, 0, h.y - h.y / d * bash); m.scale.setScalar(R); m.rotation.y = -Math.atan2(-h.y, -h.x);
+      if (h.kind === 'giant') m.rotation.z = h.atWall ? 0 : Math.sin(t * 3.2 + h.max) * .06;
+      if (m.arm) m.arm.rotation.z = lerp(.5, -2, h.cd < .5 ? 1 - h.cd * 2 : 0);
+    }
+    for (const k in hPool) for (let i = hUsed[k]; i < hPool[k].length; i++) hPool[k][i].visible = false;
+  }
+
+  /* bolts, sparks, stones and the other short-lived things */
+  const boltM = crowd(box(1, 1, 1), glow('#ffd76e'), MAXB), partM = tint(crowd(new THREE.OctahedronGeometry(.62), glow('#ffffff'), MAXP)),
+        popM = tint(crowd(flat(new THREE.RingGeometry(.8, 1, 24)), glow('#ffffff', { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 96)),
+        zapM = crowd(box(1, 1, 1), glow(C.gold, { transparent: true, opacity: .9, depthWrite: false }), 48), rockM = crowd(sph(1, 8, 6), lam('#bcae8a'), 16, true);
+  const PCOL = [C.red, C.vellum, C.gold].map(c => new THREE.Color(c)), GOLD = new THREE.Color(C.gold);
+  function updShots() {
+    const us = S.unitScale, low = 2.6 * us; let a = boltM.instanceMatrix.array;
+    for (let i = 0; i < bn; i++) {
+      const vx = bvx[i], vz = bvy[i], sp = Math.hypot(vx, vz) || 1, dx = vx / sp, dz = vz / sp, k = bk[i], o = i * 16, len = k ? 8 : 5.5, th = k ? 1.15 : .8;
+      const y = Math.max(low, k ? WT + 6 - (2 - bl[i]) * sp * .3 : WT + 15 - (TLIFE - bl[i]) * sp * .85);          // shot down from the wall, then skimming the ground
+      a[o] = dx * len; a[o + 1] = 0; a[o + 2] = dz * len; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = th; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -dz * th; a[o + 9] = 0; a[o + 10] = dx * th; a[o + 11] = 0;
+      a[o + 12] = bx[i] - dx * len / 2; a[o + 13] = y; a[o + 14] = by[i] - dz * len / 2; a[o + 15] = 1;
+    }
+    boltM.count = bn; sent(boltM.instanceMatrix, bn, 16);
+    a = partM.instanceMatrix.array; let c = partM.instanceColor.array;
+    for (let i = 0; i < pn; i++) {
+      const life = pl[i] / pm[i], s = ps[i] * life, o = i * 16, q = PCOL[pc[i]];
+      a.fill(0, o, o + 16); a[o] = a[o + 5] = a[o + 10] = s; a[o + 15] = 1;
+      a[o + 12] = px[i]; a[o + 13] = 1.4 + (ps[i] * 7.31 % 1) * 10 * Math.sin(Math.PI * Math.min(1, (1 - life) * 1.15)); a[o + 14] = py[i];
+      c[i * 3] = q.r; c[i * 3 + 1] = q.g; c[i * 3 + 2] = q.b;
+    }
+    partM.count = pn; sent(partM.instanceMatrix, pn, 16); sent(partM.instanceColor, pn, 3);
+    a = popM.instanceMatrix.array; c = popM.instanceColor.array; let n = Math.min(S.pops.length, 96);
+    for (let i = 0; i < n; i++) {
+      const q = S.pops[i], k = q.t / .16, r = q.r * (.35 + .65 * k), f = (1 - k) * .9, o = i * 16;
+      a.fill(0, o, o + 16); a[o] = a[o + 5] = a[o + 10] = r; a[o + 15] = 1; a[o + 12] = q.x; a[o + 13] = .7; a[o + 14] = q.y;
+      c[i * 3] = GOLD.r * f; c[i * 3 + 1] = GOLD.g * f; c[i * 3 + 2] = GOLD.b * f;
+    }
+    popM.count = n; sent(popM.instanceMatrix, n, 16); sent(popM.instanceColor, n, 3);
+    a = zapM.instanceMatrix.array; n = Math.min(S.zaps.length, 48);
+    for (let i = 0; i < n; i++) {                                               // point-blank shots: a streak from the battlements down to the mark
+      const z = S.zaps[i], y0 = Math.hypot(z.x0, z.y0) > WALL_IN ? WT + 13 : WT + 4, dx = z.x1 - z.x0, dy = 2.5 - y0, dz = z.y1 - z.y0, len = Math.hypot(dx, dy, dz) || 1, o = i * 16;
+      const fx = dx / len, fy = dy / len, fz = dz / len, rl = Math.hypot(fz, fx) || 1, rx = fz / rl, rz = -fx / rl, ux2 = fy * rz, uy2 = fz * rx - fx * rz, uz2 = -fy * rx;
+      a[o] = dx; a[o + 1] = dy; a[o + 2] = dz; a[o + 3] = 0; a[o + 4] = ux2 * .7; a[o + 5] = uy2 * .7; a[o + 6] = uz2 * .7; a[o + 7] = 0; a[o + 8] = rx * .7; a[o + 9] = 0; a[o + 10] = rz * .7; a[o + 11] = 0;
+      a[o + 12] = z.x0 + dx / 2; a[o + 13] = y0 + dy / 2; a[o + 14] = z.y0 + dz / 2; a[o + 15] = 1;
+    }
+    zapM.count = n; sent(zapM.instanceMatrix, n, 16);
+    a = rockM.instanceMatrix.array; n = Math.min(S.rocks.length, 16);
+    for (let i = 0; i < n; i++) {                                               // catapult stones, lobbed
+      const r = S.rocks[i], e = r.t, o = i * 16, s = 3.3 * us;
+      a.fill(0, o, o + 16); a[o] = a[o + 5] = a[o + 10] = s; a[o + 15] = 1;
+      a[o + 12] = lerp(r.x0, Math.cos(r.a) * WALL_OUT, e); a[o + 13] = lerp(14, WT * .6, e) + Math.sin(e * Math.PI) * 46; a[o + 14] = lerp(r.y0, Math.sin(r.a) * WALL_OUT, e);
+    }
+    rockM.count = n; sent(rockM.instanceMatrix, n, 16);
+  }
+
+  /* gates: a curtain hung between two posts */
+  const postMat = lam('#2a211c');
+  function gatePool(color, hw, hgt, op) {
+    const curt = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true, Math.PI / 2 - hw, hw * 2).translate(0, .5, 0), post = cyl(1.1, 1.4, 1, 8).translate(0, .5, 0), knob = sph(1.9, 10, 6), pool = [];
+    return { hw, hgt, op, base: new THREE.Color(color), get(i) {
+      if (pool[i]) return pool[i];
+      const g = new THREE.Group(); scene.add(g);
+      g.veil = add(g, curt, glow(color, { transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false }), false, false);
+      g.rail = add(g, curt, glow(color, { transparent: true, side: THREE.DoubleSide, depthWrite: false }), false, false);
+      g.ends = [-1, 1].map(sg => { const p = add(g, post, postMat), k = add(g, knob, lam(color, { emissive: color, emissiveIntensity: .35 })); return { p, k, sg }; });
+      return pool[i] = g;
+    }, hide(from) { for (let i = from; i < pool.length; i++) pool[i].visible = false; } };
+  }
+  const goldGates = gatePool(C.gold, .21, GATE_H, .26), redGates = gatePool(C.red, .26, RGATE_H, .46);
+  function updGates(list, P) {
+    list.forEach((q, i) => {
+      const g = P.get(i), al = Math.min(1, q.age * 2) * (q.life < 3 ? .45 + .55 * Math.abs(Math.sin(q.life * 7)) : 1), h = P.hgt * (1 + q.pulse * .12);
+      g.visible = true; g.rotation.y = -q.a;
+      g.veil.scale.set(q.r, h, q.r); g.veil.material.opacity = al * (P.op + q.pulse * .3);
+      g.rail.scale.set(q.r, 1.7 + q.pulse * 2, q.r); g.rail.position.y = h - 1; g.rail.material.opacity = al;
+      if (q.flash !== undefined) { tmpC.copy(P.base).lerp(WHITE_C, Math.min(.5, q.flash * .5)); g.veil.material.color.copy(tmpC); g.rail.material.color.copy(tmpC); }
+      for (const e of g.ends) { const x = Math.cos(e.sg * P.hw) * q.r, z = Math.sin(e.sg * P.hw) * q.r; e.p.position.set(x, 0, z); e.p.scale.set(1, h + 2, 1); e.k.position.set(x, h + 3, z); e.p.visible = e.k.visible = al > .5; }
+    });
+    P.hide(list.length);
+  }
+
+  /* boiling oil: a black slick at the foot of the wall, burning */
+  const FL = 44, slickGeo = flat(new THREE.RingGeometry(WALL_OUT, WALL_OUT + OIL_DEPTH, 20, 1, -OIL_HW, OIL_HW * 2)), slicks = [], flameM = tint(crowd(cone(1, 1, 5).translate(0, .5, 0), glow('#ffffff'), FL * 6));
+  const fh = Array.from({ length: FL }, () => [rnd(-1, 1), rnd(), rnd(), rnd()]);
+  { const c = flameM.instanceColor.array, q = new THREE.Color(); for (let i = 0; i < FL * 6; i++) { q.setHSL(rnd(.04, .12), 1, rnd(.48, .62)); c[i * 3] = q.r; c[i * 3 + 1] = q.g; c[i * 3 + 2] = q.b; } flameM.instanceColor.needsUpdate = true; }
+  function updOil(t) {
+    const a = flameM.instanceMatrix.array, n = Math.min(S.slicks.length, 6);
+    for (let i = 0; i < n; i++) {
+      const s = S.slicks[i], k = Math.min(1, (OIL_BURN - s.t) / .6), m = slicks[i] || (slicks[i] = add(scene, slickGeo, glow('#1c0d06', { transparent: true, depthWrite: false }), false, false));
+      m.visible = true; m.position.y = .3; m.rotation.y = -s.a; m.material.opacity = .86 * k;
+      for (let j = 0; j < FL; j++) {
+        const f = fh[j], b = s.a + f[0] * OIL_HW * .95, d = WALL_OUT + 2 + f[1] * (OIL_DEPTH - 3), w = 1 + f[2] * 1.3, h = (3 + 7 * f[3]) * (.62 + .38 * Math.sin(t * 17 + j * 2.1 + i)) * k, o = (i * FL + j) * 16;
+        a.fill(0, o, o + 16); a[o] = a[o + 10] = w; a[o + 5] = h; a[o + 15] = 1; a[o + 12] = Math.cos(b) * d; a[o + 13] = .3; a[o + 14] = Math.sin(b) * d;
+      }
+    }
+    for (let i = n; i < slicks.length; i++) slicks[i].visible = false;
+    flameM.count = n * FL; sent(flameM.instanceMatrix, n * FL, 16);
+  }
+
+  /* the sortie: a wedge of white horses, lances down, and the ground they have ridden over */
+  const riderM = crowd(model([
+    [pill(1.7, 5.4), '#f6f1e4', at(0, 5.2, 0, 0, 0, Math.PI / 2)], [pill(1, 2.6, 5), '#f6f1e4', at(4.2, 7.2, 0, 0, 0, -.7)], [box(2.6, 1.3, 1.2), '#f6f1e4', at(5.9, 8.4, 0, 0, 0, -.3)],
+    ...[[2.9, .9, .45], [2.5, -.9, .15], [-2.3, .9, -.25], [-2.8, -.9, -.55]].map(([x, z, r]) => [cyl(.45, .36, 4.6, 4), '#e6dfcc', at(x + Math.sin(r) * 1.4, 2.5, z, 0, 0, r)]),
+    [pill(1.05, 2.2), '#f2b632', at(-.3, 8.6, 0)], [sph(.9, 6, 4), '#8c8c94', at(-.1, 10.9, 0)], [cyl(.2, .2, 13, 4), '#f2b632', at(5.2, 7.6, 1.5, 0, 0, Math.PI / 2 + .08)], [box(2.4, 1.2, .12), '#f0442b', at(9.8, 8.5, 1.5)],
+  ]), unitMat, 60, true), trails = [], trailGeo = flat(new THREE.PlaneGeometry(1, 1));
+  const trailTex = tex(64, 2, (g, w) => { const lg = g.createLinearGradient(0, 0, w, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = lg; g.fillRect(0, 0, w, 2); });
+  function updRiders(t) {
+    const a = riderM.instanceMatrix.array; let n = 0, idx = 0;
+    S.riders.forEach((q, qi) => {
+      const c = Math.cos(q.a), s = Math.sin(q.a), head = Math.min(q.d, FOG_R), tail = Math.max(WALL_OUT, q.d - 150);
+      const tr = trails[qi] || (trails[qi] = add(scene, trailGeo, glow(C.gold, { transparent: true, opacity: .2, depthWrite: false, map: trailTex }), false, false));
+      tr.visible = head > tail; tr.position.set(c * (head + tail) / 2, .45, s * (head + tail) / 2); tr.rotation.y = -q.a; tr.scale.set(Math.max(1, head - tail), 1, LANE_HW * 2);
+      for (let row = 0; row < 4; row++) for (let j = 0; j <= row; j++, idx++) {
+        const x = q.d - row * 10.5 + Math.sin(t * 22 + idx * 1.7) * .9, y = (j - row / 2) * 11;
+        if (x < WALL_OUT - 3 || x > FOG_R + 6 || n >= 60) continue;             // not yet out of the gate, or gone into the fog
+        const o = n++ * 16; a[o] = c; a[o + 1] = 0; a[o + 2] = s; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = 1; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -s; a[o + 9] = 0; a[o + 10] = c; a[o + 11] = 0;
+        a[o + 12] = c * x - s * y; a[o + 13] = Math.abs(Math.sin(t * 19 + idx * 1.3)) * 1.4; a[o + 14] = s * x + c * y; a[o + 15] = 1;
+      }
+    });
+    for (let i = S.riders.length; i < trails.length; i++) trails[i].visible = false;
+    riderM.count = n; sent(riderM.instanceMatrix, n, 16);
+  }
+
+  /* camera, sizing and quality */
+  const pr = () => Math.min(window.devicePixelRatio || 1, quality ? 2 : 1.25);
+  function resize3() {
+    renderer.setPixelRatio(pr()); renderer.setSize(W, H, false); cam.aspect = W / H;
+    const t = Math.tan(FOV * Math.PI / 360), half = FOV * Math.PI / 360 * .95, R = 228, tilt = Math.PI / 2 - EL; let D = 300;   // far enough back to see what the flat view shows
+    for (; D < 9000; D *= 1.02) { const cy = D * Math.sin(EL), cz = D * Math.cos(EL); if (D * t * cam.aspect >= R && tilt - Math.atan2(cz - R, cy) <= half && Math.atan2(cz + R, cy) - tilt <= half) break; }
+    camBase.set(0, 8 + D * Math.sin(EL), D * Math.cos(EL)); cam.position.copy(camBase); cam.lookAt(0, 8, 0);
+    cam.near = D * .4; cam.far = D * 1.8 + 600; cam.updateProjectionMatrix(); ppu = H / (2 * D * t);
+  }
+  function setQuality(q, pin) { quality = q; if (pin) pinned = true; sun.castShadow = q >= 2; resize3(); }
+  function tick(ms) {                                                         // a device that cannot keep up gives up shadows first, then sharpness
+    if (pinned || quality <= 0) return;
+    if (ms > 40 && ms < 250) slow += ms; else slow = Math.max(0, slow - ms * 2);
+    if (slow > 2500) { slow = 0; setQuality(quality - 1); }
+  }
+  const out2 = [0, 0];
+  function project(x, y, z, out = out2) {                                     // field → screen pixels
+    const e = pm.elements, w = e[3] * x + e[7] * y + e[11] * z + e[15];
+    out[0] = ((e[0] * x + e[4] * y + e[8] * z + e[12]) / w * .5 + .5) * W; out[1] = (.5 - (e[1] * x + e[5] * y + e[9] * z + e[13]) / w * .5) * H; return out;
+  }
+  function pick(px2, py2, out = out2) {                                       // screen pixels → the spot on the ground under them (taken a little above it, at mid-wall)
+    v3.set(px2 / W * 2 - 1, 1 - py2 / H * 2, .5).unproject(cam).sub(cam.position);
+    const k = (6 - cam.position.y) / v3.y; out[0] = cam.position.x + v3.x * k; out[1] = cam.position.z + v3.z * k; return out;
+  }
+  let keepTop = 60;
+  function draw(shake) {
+    const t = S.t;
+    cam.position.set(camBase.x + (Math.random() - .5) * shake / ppu, camBase.y + (Math.random() - .5) * shake / ppu, camBase.z);
+    cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    keepTop = updCastle(); updMounts(); updUnits(t); updHeavies(t); updShots(); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRiders(t);
+    renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+    cam.layers.set(1); scene.overrideMaterial = ghost; renderer.render(scene, cam); scene.overrideMaterial = null;   // whoever is behind a wall shows through it as a shadow
+  }
+  return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, info: () => renderer.info.render };
+}
+const V3 = (() => { if (!window.THREE) return null; try { return makeView3(window.THREE); } catch (e) { console.warn('Tilted view unavailable, using the flat one:', e); return null; } })();   // no WebGL, no library: the flat view carries on alone
+function setView(tilted) {
+  view3 = !!V3 && !!tilted; $('gl').hidden = !view3; $('labView').hidden = !V3; $('labView').textContent = 'View: ' + (view3 ? 'tilted' : 'flat');
+}
 
 function render() {
-  const sh = REDUCED ? 0 : S.shake, us = S.unitScale, play = !S.demo;
-  X = W / 2 + (Math.random() - .5) * sh; Y = H / 2 + (Math.random() - .5) * sh;
+  const sh = REDUCED ? 0 : S.shake;
+  if (view3) { X = W / 2; Y = H / 2; V3.draw(sh); screen(); ctx.clearRect(0, 0, W, H); }
+  else { X = W / 2 + (Math.random() - .5) * sh; Y = H / 2 + (Math.random() - .5) * sh; drawFlat(); }
+  drawOverlay(); syncHud();
+}
+function drawFlat() {                             // the whole field from straight above
+  const us = S.unitScale;
 
   /* ground */
   screen(); ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
@@ -1098,11 +1492,14 @@ function render() {
     ctx.fillStyle = PCOL[c]; ctx.fill();
   }
 
-  /* fog, then everything that is drawn in screen pixels */
+  /* fog */
   screen(); ctx.translate(X, Y);
   const fg = ctx.createRadialGradient(0, 0, R * .78, 0, 0, R);
   fg.addColorStop(0, 'rgba(10,16,48,0)'); fg.addColorStop(1, C.night);
   ctx.fillStyle = fg; ctx.fillRect(-X, -Y, W, H);
+}
+function drawOverlay() {                          // numbers, markers and banners: drawn in screen pixels over either view
+  const us = S.unitScale, play = !S.demo, v = view3, R = SPAWN_R * sc;
   screen(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
 
   for (const id of S.liveSq) { const q = S.sq[id]; q.n = 0; q.cx = 0; q.cy = 0; }
@@ -1111,42 +1508,43 @@ function render() {
   for (const id of S.liveSq) {                                                // a number on every squad
     const q = S.sq[id], x = q.cx / q.n, y = q.cy / q.n;
     if (offscreen(x, y)) { if (play) marker(Math.atan2(y, x), '' + q.n, .9); }
-    else if (q.n >= 3) label(x, y, '' + q.n, clamp(11 + Math.sqrt(q.n) * .9, 13, 24), C.vellum);
+    else if (q.n >= 3) label(x, y, '' + q.n, clamp(11 + Math.sqrt(q.n) * .9, 13, 24), C.vellum, 1, v ? (q.type ? 15 : 9) * us : 0);
   }
   for (const h of S.heavies) {
     if (h.kind === 'crate') {
-      const a = Math.min(1, h.age * 2);
-      label(h.x, h.y, '' + h.hp, 16, '#fff', a);
-      label(h.x, h.y - h.r * us - 9 / sc, REWARD[h.reward].name.toUpperCase(), 12, C.gold, a);
+      const a = Math.min(1, h.age * 2), top = v ? h.r * us * 1.75 + 5 : 0;
+      label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, v ? 3 : 0);
+      label(h.x, h.y - (v ? 0 : h.r * us), REWARD[h.reward].name.toUpperCase(), 12, C.gold, a, top, v ? -13 : -9);
     } else if (offscreen(h.x, h.y)) marker(Math.atan2(h.y, h.x), '' + Math.ceil(h.hp), .9);
-    else label(h.x, h.y - (h.kind === 'giant' ? 0 : h.r * us + 8 / sc), '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum);
+    else if (v) label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 2.75 : h.kind === 'ram' ? 1.7 : 2.4) + 5);
+    else label(h.x, h.y - (h.kind === 'giant' ? 0 : h.r * us), '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, 0, h.kind === 'giant' ? 0 : -8);
   }
   for (const g of S.rgates) {
     const c = Math.cos(g.a), s = Math.sin(g.a), al = Math.min(1, g.age * 2);
-    label(c * (g.r + 17), s * (g.r + 17), '×' + g.mult, 19 + g.pulse * 4, C.red, al); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al);
+    if (v) { label(c * g.r, s * g.r, '×' + g.mult, 19 + g.pulse * 4, C.red, al, 22, -13); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al, 8, 3); }
+    else { label(c * (g.r + 17), s * (g.r + 17), '×' + g.mult, 19 + g.pulse * 4, C.red, al); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al); }
   }
-  for (const g of S.gates) label(Math.cos(g.a) * (g.r + 15), Math.sin(g.a) * (g.r + 15), '×' + g.mult, 19 + g.pulse * 4, C.gold, Math.min(1, g.age * 2));
+  for (const g of S.gates) { const o = v ? 0 : 15; label(Math.cos(g.a) * (g.r + o), Math.sin(g.a) * (g.r + o), '×' + g.mult, 19 + g.pulse * 4, C.gold, Math.min(1, g.age * 2), v ? 20 : 0, v ? -11 : 0); }
   if (play && S.mode !== 'over') {                                            // wall strength, where it is being tested
     const segs = S.rings[S.level].segs, n = segs.length;
     for (let k = 0; k < n; k++) {
       const s = segs[k]; if (s.hp >= s.max * .6 && s.flash < .12 || s.hp <= 0) continue;
-      const a = S.rot + (k + .5) * TAU / n, r = S.level === 2 ? 76 : 83;
-      label(Math.cos(a) * r, Math.sin(a) * r, '' + Math.ceil(s.hp), 12, s.hp < s.max * .3 ? C.red : C.vellum, S.fall ? 1 - S.fall.ghost : 1);
+      const a = S.rot + (k + .5) * TAU / n, r = v ? WALL_R : S.level === 2 ? 76 : 83;
+      label(Math.cos(a) * r, Math.sin(a) * r, '' + Math.ceil(s.hp), 12, s.hp < s.max * .3 ? C.red : C.vellum, S.fall ? 1 - S.fall.ghost : 1, v ? 21 : 0);
     }
   }
   if (play && S.mode === 'play' && S.rings[S.level].segs.some(s => s.gap)) {   // how close the breached wall is to being overrun
     const inN = S.inside + S.insideH, cap = RINGS[S.level].overrun;
-    label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum);
+    label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum, 1, v ? V3.keepTop + 6 : 0);
   }
   if (play && S.frontT > 0) for (const a of S.fronts) marker(a, '', clamp(S.frontT, 0, 1) * (.5 + .5 * Math.abs(Math.sin(S.t * 6))));
-  for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y - k * 26 / sc, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4); }
+  for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, v ? 9 : 0, -k * 26); }
   if (S.banner) {
     const b = S.banner, a = clamp(Math.min(b.t / .25, (b.dur - b.t) / .5), 0, 1), y = Y - Math.min(H * .3, R * .62), size = Math.min(44, W * .088);
     ctx.globalAlpha = a; ctx.font = `800 ${size}px ${FONT_DISPLAY}`; ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.strokeText(b.title, X, y); ctx.fillStyle = C.gold; ctx.fillText(b.title, X, y);
     ctx.font = `17px ${FONT_UI}`; ctx.lineWidth = 4; ctx.strokeText(b.sub, X, y + size * .78); ctx.fillStyle = C.vellum; ctx.fillText(b.sub, X, y + size * .78);
     ctx.globalAlpha = 1;
   }
-  syncHud();
 }
 
 /* ───────── page chrome ───────── */
@@ -1202,11 +1600,13 @@ $('labTower').addEventListener('click', () => { if (!S.demo && S.mode === 'play'
 $('labRiders').addEventListener('click', () => { if (!S.demo && S.mode === 'play') grant('riders', 0, -WALL_OUT - 20); });
 $('horn').addEventListener('click', () => { sortie(); S.botHold = Math.max(S.botHold, .3); $('horn').blur(); });
 $('labAuto').addEventListener('click', () => { if (S.demo) return; S.auto = !S.auto; $('labAuto').textContent = 'Auto-defend ' + (S.auto ? 'on' : 'off'); });
+$('labView').addEventListener('click', () => { setView(!view3); try { localStorage.setItem('siege-mentality-view', view3 ? 'tilted' : 'flat'); } catch (e) {} });
 $('labSpeed').addEventListener('click', () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; $('labSpeed').textContent = 'Speed ×' + S.speed; });
 
 /* turning: grab the field anywhere and the citadel follows your finger round its centre, like a wheel */
 let drag = null;
-const pAng = e => Math.atan2(e.clientY - H / 2, e.clientX - W / 2), pFar = e => Math.hypot(e.clientX - W / 2, e.clientY - H / 2) > 26;
+const pAng = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.atan2(g[1], g[0]); } return Math.atan2(e.clientY - H / 2, e.clientX - W / 2); };   // in the tilted view, where the finger is on the ground
+const pFar = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.hypot(g[0], g[1]) > 26; } return Math.hypot(e.clientX - W / 2, e.clientY - H / 2) > 26; };
 cv.addEventListener('pointerdown', e => {
   if (drag) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   drag = { id: e.pointerId, a: pAng(e), ok: pFar(e), x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0 };
@@ -1240,19 +1640,24 @@ function frame(now) {
   const el = Math.min(.1, (now - last) / 1000 || 0); last = now; acc += el * S.speed;
   let n = 0; while (acc >= DT && n < 8) { step(DT); acc -= DT; n++; }
   if (n === 8) acc = 0;
+  if (view3) V3.tick(el * 1000);
   render(); requestAnimationFrame(frame);
 }
 function start(data) {
   best = data.best || 0; muted = !!data.muted;
   if (!best) try { best = +localStorage.getItem('siege-mentality-best') || 0; } catch (e) {}
   if (muted) $('snd').textContent = 'Sound off';
+  let view = ''; try { view = localStorage.getItem('siege-mentality-view') || ''; } catch (e) {}
+  const qs = new URLSearchParams(location.search); view = qs.get('view') || view;      // ?view=flat or ?view=tilted; ?q=0..2 pins the tilted view's quality
+  if (V3 && qs.get('q')) V3.setQuality(+qs.get('q'), true);
+  setView(view !== 'flat');
   resize(); makeDiaper(); newGame(true);
   for (let i = 0; i < 60 * 9; i++) step(DT);                                  // open on a siege already under way
   requestAnimationFrame(frame);
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, step, render, newGame, openBreach, loseRing, pourOil, sortie, grant, startWave,
+  get S() { return S; }, get view3() { return view3; }, V3, setView, step, render, newGame, openBreach, loseRing, pourOil, sortie, grant, startWave,
   spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.queue.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
