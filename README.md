@@ -33,9 +33,10 @@ copy of three.js in `vendor/`, which draws the tilted view.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
   zero to claim a tower, a ballista upgrade, another cauldron, riders, or masons.
 - **Sortie.** Riders are a stored charge (you start with one, crates give more, three at most).
-  Sound the horn and they charge out along the ballista's line to the edge of the field, trampling
-  everything small in the lane, wrecking catapults and red gates, hurting rams and giants, and
-  carrying home any crate they pass.
+  Sound the horn and a wedge of fifteen charges out along the ballista's line to the edge of the
+  field. The lane lights up as they set off. They ride down everything small in it, slowing where
+  they bite into a crowd, and a running count over the wedge shows how many. They also wreck
+  catapults and red gates, hurt rams and giants, and carry home any crate they pass.
 - **Gold gates** multiply your bolts. **Red gates** multiply any squad that marches through them, and
   soak up bolts until their number is shot down to zero.
 - **Breach, swarm, overrun.** A stretch that runs out of hit points becomes a breach. Attackers near

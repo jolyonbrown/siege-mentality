@@ -196,7 +196,8 @@ const SPAWN_R = 340, FOG_R = 300, CAT_R = 205, BOLT_SPD = 260;
 const BURST_R = 6.5, FOOT = 5;                             // a ballista bolt bursts where it lands; nothing it does reaches the foot of the wall
 const TOWER_RANGE = 90, TOWER_RATE = 5, TOWER_BURST = 3.4; // archer towers aim for themselves and guard the ground near them
 const CRATE_PARK = 150, CRATE_WAIT = 18;                   // crates drift in, stop short of the wall and wait this long to be claimed
-const RIDER_SPD = 170, LANE_HW = 20, RIDER_DEPTH = 34;     // a sortie: riders charge out along a lane this wide and trample what is in it
+const RIDER_SPD = 108, RIDER_BITE = .5, LANE_HW = 20;      // a sortie: riders charge out along a lane this wide, slow where they bite into a crowd, and trample what is in it
+const RIDER_ROWS = 5, RIDER_ROW = 12, RIDER_GAP = 9.5, RIDER_DEPTH = 58;   // the wedge: one rider at the point, one more in each row behind
 const OIL_HW = .42, OIL_DEPTH = 26, OIL_BURN = 2.6, OIL_CD = 7;   // boiling oil: half-arc, reach from the wall, burn time, refill time
 const GAP_PULL = .55, GAP_HW = .075;                       // how far along the wall a breach draws attackers, and its half-width
 const RINGS = [                                            // overrun: attackers inside at once before the ring is given up; garrison: kills a second inside
@@ -251,7 +252,7 @@ function newGame(demo) {
     mounts: [{ a: 0, type: 'bow', cd: 0, kick: 0, aim: null }],
     stats: { rate: 1, multi: 3, pierce: 0 },
     oil: { n: 3, max: 3, t: 0 }, slicks: [], zaps: [], pops: [], inside: 0, insideH: 0, atWall: 0, garT: 0,
-    sortie: { n: 1 }, riders: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0 },
+    sortie: { n: 1 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0 },
     wave: 0, rage: 1, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
     kills: 0, heavies: [], gates: [], rgates: [], rocks: [], texts: [], sq: [], liveSq: [],
@@ -300,6 +301,8 @@ const SFX = {
   oil:    [.15, () => { hiss(.7, .3, 5200, 'bandpass', 1400); tone(180, .3, 'sine', .12, 70); }],
   charge: [.5,  () => { tone(196, .45, 'sawtooth', .09); tone(294, .7, 'sawtooth', .08, 0, .2); hiss(1.3, .2, 180, 'lowpass'); }],
   burst:  [.05, () => hiss(.05, .035, 900, 'lowpass')],
+  hoof:   [.09, () => { tone(rand(68, 92), .08, 'sine', .2, 42); hiss(.05, .04, 260, 'lowpass'); }],
+  clash:  [.14, () => { hiss(.2, .16, 3400, 'bandpass', 1500); tone(rand(520, 700), .1, 'square', .04, 280); tone(110, .16, 'sine', .2, 50); }],
 };
 function sfx(name) {
   if (muted || !AU.ctx || !S || S.silent || S.demo) return;
@@ -372,8 +375,8 @@ function sortie() {                               // sound the horn: riders char
   if (S.demo || S.mode !== 'play') return false;
   const a = S.rot + S.mounts[0].a, c = Math.cos(a), s = Math.sin(a);
   if (S.sortie.n <= 0) { floatText(c * (WALL_OUT + 24), s * (WALL_OUT + 24), 'No riders. Break a Riders crate', C.vellum, 13, 1.1); return false; }
-  S.sortie.n--; S.tally.sorties++; S.riders.push({ a, d: WALL_IN, id: ++S.riderId });
-  S.shake = Math.max(S.shake, 4); sfx('charge'); floatText(c * (WALL_OUT + 30), s * (WALL_OUT + 30), 'Sortie!', C.gold, 20, 1.2);
+  S.sortie.n--; S.tally.sorties++; S.riders.push({ a, d: WALL_IN, id: ++S.riderId, age: 0, kills: 0, bite: 0, hoofT: 0 });
+  S.shake = Math.max(S.shake, 4); sfx('charge'); floatText(c * (WALL_R - 34), s * (WALL_R - 34), 'Sortie!', C.gold, 20, 1.2);   // called from inside the wall, clear of the lane
   return true;
 }
 function grant(key, x, y) {
@@ -473,7 +476,7 @@ function loseRing() {
   const L = S.level, n = S.rings[L].segs.length;
   S.log.push({ ev: 'fall', ring: L, wave: S.wave, t: Math.round(S.t) });
   for (let k = 0; k < n; k++) { const a = S.rot + (k + .5) * TAU / n; puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 8, 1, 90, 4, 1.1); }
-  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; sfx('breach');
+  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; S.flung.length = 0; sfx('breach');
   if (L === RINGS.length - 1) { S.mode = 'over'; S.overT = 0; return; }
   S.mode = 'fall'; S.fall = { p: 0, from: S.camR, to: RINGS[L + 1].rr, ghost: 0, z: 0 };
   const burn = WALL_OUT + 42;                      // the garrison fires the bailey as it falls back: whoever is inside or at the wall burns
@@ -710,31 +713,46 @@ function stepHeavies(dt) {
     if (h.kind === 'giant') { const r = pickReward(true); if (r) grant(r, h.x, h.y); }
   }
 }
-function stepRiders(dt) {                         // each sortie is a wedge of riders running out along one lane, front first
-  const us = S.unitScale;
+function fling(x, y, type, c, s, off) {           // someone the riders have ridden down, thrown clear of the lane
+  puff(x, y, type ? 3 : 1, 0, 60, 2.6 * S.unitScale, .4);
+  if (S.flung.length >= 160) return;
+  const side = (off >= 0 ? 1 : -1) * rand(18, 70), fwd = rand(30, 100);
+  S.flung.push({ x, y, vx: c * fwd - s * side, vy: s * fwd + c * side, t: 0, life: rand(.5, .95), h: rand(9, 24) * (type ? .7 : 1), type, spin: rand(7, 15) * (Math.random() < .5 ? -1 : 1) });
+}
+function stepRiders(dt) {                         // each sortie is a wedge of riders running out along one lane, point first
+  const us = S.unitScale, back = (RIDER_ROWS - 1) * RIDER_ROW;
+  for (let i = S.flung.length - 1; i >= 0; i--) {
+    const f = S.flung[i]; f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt;
+    if (f.t >= f.life) { puff(f.x, f.y, 1, 1, 18, 2.4, .35); S.flung.splice(i, 1); }
+  }
   for (let k = S.riders.length - 1; k >= 0; k--) {
     const q = S.riders[k], c = Math.cos(q.a), s = Math.sin(q.a), d0 = q.d;
-    q.d += RIDER_SPD * dt;
+    q.age += dt; q.bite = Math.max(0, q.bite - dt * 3.5);
+    q.d += RIDER_SPD * (1 - (1 - RIDER_BITE) * Math.min(1, q.bite)) * dt;
+    if (q.d >= FOG_R - 8 && !q.told) { q.told = true; if (q.kills) floatText(c * (WALL_OUT + 36), s * (WALL_OUT + 36), q.kills + ' ridden down', C.gold, 17, 2); }   // as they pass out of sight
     if (q.d - RIDER_DEPTH > FOG_R + 12) { S.riders.splice(k, 1); continue; }
-    const lo = Math.max(WALL_OUT - 2, q.d - RIDER_DEPTH), hi = q.d + 3;
+    const lo = Math.max(WALL_OUT - 2, q.d - RIDER_DEPTH), hi = q.d + 4; let hit = 0;
     for (let i = 0; i < un; i++) {
       if (uhp[i] <= 0 || uin[i]) continue;
       const al = ux[i] * c + uy[i] * s; if (al < lo || al > hi) continue;
-      if (Math.abs(uy[i] * c - ux[i] * s) > LANE_HW + UT[ut[i]].r * us) continue;
-      uhp[i] = 0; S.kills++; puff(ux[i], uy[i], ut[i] ? 5 : 2, 0, 60, 2.6 * us, .4);
+      const off = uy[i] * c - ux[i] * s, w = LANE_HW + UT[ut[i]].r * us; if (Math.abs(off) > w) continue;
+      if (al > hi - Math.abs(off) / w * back) continue;                       // the wedge is a V: its flanks arrive after its point
+      uhp[i] = 0; S.kills++; q.kills++; hit++; fling(ux[i], uy[i], ut[i], c, s, off);
     }
     for (const h of S.heavies) {
       if (h.hp <= 0 || h.inside || h.rid === q.id) continue;
       const al = h.x * c + h.y * s, R = h.r * us; if (al < lo - R || al > hi + R || Math.abs(h.y * c - h.x * s) > LANE_HW + R) continue;
-      h.rid = q.id; h.flash = 1;
+      h.rid = q.id; h.flash = 1; hit++;
       if (h.kind === 'crate' || h.kind === 'cat') h.hp = 0;                  // crates are carried home, catapults are wrecked
       else h.hp -= 80 + S.wave * 16;                                         // rams go under; a giant feels it
       S.shake = Math.max(S.shake, 5); sfx('boss');
     }
     for (const g of S.rgates) if (g.hp > 0 && d0 < g.r && q.d >= g.r && Math.abs(angDiff(g.a, q.a)) < g.hw + LANE_HW / g.r) {
-      g.hp = 0; const gx = Math.cos(g.a) * g.r, gy = Math.sin(g.a) * g.r; puff(gx, gy, 26, 0, 80, 4, .7); floatText(gx, gy, 'Gate ridden down', C.gold, 16, 1.4); sfx('boss');
+      g.hp = 0; hit++; const gx = Math.cos(g.a) * g.r, gy = Math.sin(g.a) * g.r; puff(gx, gy, 26, 0, 80, 4, .7); floatText(gx, gy, 'Gate ridden down', C.gold, 16, 1.4); sfx('boss');
     }
-    if (q.d < FOG_R && Math.random() < .7) { const b = q.d - rand(RIDER_DEPTH), o = rand(-LANE_HW, LANE_HW) * .7; puff(c * b - s * o, s * b + c * o, 1, 1, 26, 3, .5); }
+    if (hit) { if (q.bite < .35) { S.shake = Math.max(S.shake, 5); sfx('clash'); } q.bite = 1; }   // the shock of meeting a fresh crowd
+    if ((q.hoofT -= dt) <= 0 && q.d < FOG_R) { q.hoofT = .1; sfx('hoof'); }
+    if (q.d < FOG_R) for (let n = 0; n < 2; n++) if (Math.random() < .6) { const b = q.d - rand(RIDER_DEPTH), o = rand(-LANE_HW, LANE_HW) * .8; if (b > WALL_OUT) puff(c * b - s * o, s * b + c * o, 1, 1, 26, 3.2, .5); }
   }
 }
 function laneLoad() {                             // what a sortie launched now would ride over (the bot's test, and nothing else)
@@ -992,17 +1010,28 @@ function drawHeavy(h) {
 function drawRiders(q) {                          // a wedge of white horses, lances forward, point first
   ctx.save(); ctx.rotate(q.a); ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
   const head = Math.min(q.d, FOG_R), tail = Math.max(WALL_OUT, q.d - 150);   // the ground they have just ridden over
-  if (head > tail) { const g = ctx.createLinearGradient(tail, 0, head, 0); g.addColorStop(0, 'rgba(242,182,50,0)'); g.addColorStop(1, 'rgba(242,182,50,.2)'); ctx.fillStyle = g; ctx.fillRect(tail, -LANE_HW, head - tail, LANE_HW * 2); }
-  for (let row = 0, n = 0; row < 4; row++) for (let j = 0; j <= row; j++, n++) {
-    const x = q.d - row * 10.5 + Math.sin(S.t * 22 + n * 1.7) * .9, y = (j - row / 2) * 11;
+  if (q.age < .5) { ctx.fillStyle = `rgba(242,182,50,${(.3 * (1 - q.age / .5)).toFixed(3)})`; ctx.fillRect(WALL_OUT, -LANE_HW, FOG_R - WALL_OUT, LANE_HW * 2); }   // the lane they are about to take
+  if (head > tail) { const g = ctx.createLinearGradient(tail, 0, head, 0); g.addColorStop(0, 'rgba(242,182,50,0)'); g.addColorStop(1, 'rgba(242,182,50,.3)'); ctx.fillStyle = g; ctx.fillRect(tail, -LANE_HW, head - tail, LANE_HW * 2); }
+  for (let row = 0, n = 0; row < RIDER_ROWS; row++) for (let j = 0; j <= row; j++, n++) {
+    const x = q.d - row * RIDER_ROW + Math.sin(S.t * 22 + n * 1.7) * 1.1, y = (j - row / 2) * RIDER_GAP;
     if (x < WALL_OUT - 3 || x > FOG_R + 6) continue;                         // not yet out of the gate, or gone into the fog
     ctx.globalAlpha = clamp((FOG_R + 6 - x) / 40, 0, 1);
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 1, y + 2.4); ctx.lineTo(x + 12, y + 2.4); ctx.stroke(); ctx.strokeStyle = C.ink;
-    ctx.fillStyle = '#fffaf0'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, 6.2, 2.9, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(x + 5.6, y, 2.4, 1.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.gold; disc(x - 1, y, 2.3); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x + 1, y + 2.8); ctx.lineTo(x + 14, y + 2.8); ctx.stroke(); ctx.strokeStyle = C.ink;
+    ctx.fillStyle = '#fffaf0'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, 7.4, 3.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + 6.7, y, 2.9, 1.8, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.gold; disc(x - 1.2, y, 2.7); ctx.fill(); ctx.stroke();
   }
   ctx.lineCap = 'butt'; ctx.globalAlpha = 1; ctx.restore();
+}
+function drawFlung() {                            // the ridden-down, in the air: they grow as they rise, over a shadow left on the ground
+  const us = S.unitScale;
+  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath();
+  for (const f of S.flung) { const r = UT[f.type].r * us * .8; ctx.moveTo(f.x + r, f.y); ctx.arc(f.x, f.y, r, 0, TAU); }
+  ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = .8;
+  for (const f of S.flung) {
+    const k = f.t / f.life, h = 4 * f.h * k * (1 - k), r = UT[f.type].r * us * (1 + h / 30);
+    ctx.fillStyle = f.type ? '#a3271a' : C.red; disc(f.x, f.y - h * .55, r); ctx.fill(); ctx.stroke();
+  }
 }
 const sprites = [{ cv: document.createElement('canvas'), key: '' }, { cv: document.createElement('canvas'), key: '' }];
 function unitSprites(us) {                        // a crowd is drawn by stamping one small picture per head; redraw the stamps when the scale changes
@@ -1217,6 +1246,12 @@ function makeView3(THREE) {
       a[o] = cx; a[o + 1] = 0; a[o + 2] = cz; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = us; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -cz; a[o + 9] = 0; a[o + 10] = cx; a[o + 11] = 0;
       a[o + 12] = x; a[o + 13] = Math.abs(Math.sin(t * 9 + i * 1.7)) * .6 * us; a[o + 14] = z; a[o + 15] = 1;
     }
+    for (const f of S.flung) {                                                // the ridden-down, tumbling through the air
+      const ty = f.type, a = A[ty]; if ((ty ? n1 : n0) >= MAXU) continue;
+      const k = f.t / f.life, th = f.spin * f.t, co = Math.cos(th) * us, si = Math.sin(th) * us, sp = Math.hypot(f.vx, f.vy) || 1, fx = f.vx / sp, fz = f.vy / sp, o = (ty ? n1++ : n0++) * 16;
+      a[o] = fx * co; a[o + 1] = si; a[o + 2] = fz * co; a[o + 3] = 0; a[o + 4] = -fx * si; a[o + 5] = co; a[o + 6] = -fz * si; a[o + 7] = 0; a[o + 8] = -fz * us; a[o + 9] = 0; a[o + 10] = fx * us; a[o + 11] = 0;
+      a[o + 12] = f.x; a[o + 13] = 4 * f.h * k * (1 - k) + 2 * us; a[o + 14] = f.y; a[o + 15] = 1;
+    }
     uM[0].count = n0; uM[1].count = n1; sent(uM[0].instanceMatrix, n0, 16); sent(uM[1].instanceMatrix, n1, 16);
   }
 
@@ -1351,20 +1386,25 @@ function makeView3(THREE) {
     [pill(1.05, 2.2), '#f2b632', at(-.3, 8.6, 0)], [sph(.9, 6, 4), '#8c8c94', at(-.1, 10.9, 0)], [cyl(.2, .2, 13, 4), '#f2b632', at(5.2, 7.6, 1.5, 0, 0, Math.PI / 2 + .08)], [box(2.4, 1.2, .12), '#f0442b', at(9.8, 8.5, 1.5)],
   ]), unitMat, 60, true), trails = [], trailGeo = flat(new THREE.PlaneGeometry(1, 1));
   const trailTex = tex(64, 2, (g, w) => { const lg = g.createLinearGradient(0, 0, w, 0); lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = lg; g.fillRect(0, 0, w, 2); });
+  const RK = 1.5, lanes = [];                                                 // riders are drawn half as big again as they are modelled
   function updRiders(t) {
     const a = riderM.instanceMatrix.array; let n = 0, idx = 0;
     S.riders.forEach((q, qi) => {
       const c = Math.cos(q.a), s = Math.sin(q.a), head = Math.min(q.d, FOG_R), tail = Math.max(WALL_OUT, q.d - 150);
-      const tr = trails[qi] || (trails[qi] = add(scene, trailGeo, glow(C.gold, { transparent: true, opacity: .2, depthWrite: false, map: trailTex }), false, false));
+      const tr = trails[qi] || (trails[qi] = add(scene, trailGeo, glow(C.gold, { transparent: true, opacity: .32, depthWrite: false, map: trailTex }), false, false));
       tr.visible = head > tail; tr.position.set(c * (head + tail) / 2, .45, s * (head + tail) / 2); tr.rotation.y = -q.a; tr.scale.set(Math.max(1, head - tail), 1, LANE_HW * 2);
-      for (let row = 0; row < 4; row++) for (let j = 0; j <= row; j++, idx++) {
-        const x = q.d - row * 10.5 + Math.sin(t * 22 + idx * 1.7) * .9, y = (j - row / 2) * 11;
+      const ln = lanes[qi] || (lanes[qi] = add(scene, trailGeo, glow(C.gold, { transparent: true, opacity: 0, depthWrite: false }), false, false));   // the lane they are about to take
+      ln.visible = q.age < .5; ln.material.opacity = .34 * (1 - q.age / .5); ln.position.set(c * (WALL_OUT + FOG_R) / 2, .4, s * (WALL_OUT + FOG_R) / 2); ln.rotation.y = -q.a; ln.scale.set(FOG_R - WALL_OUT, 1, LANE_HW * 2);
+      for (let row = 0; row < RIDER_ROWS; row++) for (let j = 0; j <= row; j++, idx++) {
+        const x = q.d - row * RIDER_ROW + Math.sin(t * 22 + idx * 1.7) * 1.1, y = (j - row / 2) * RIDER_GAP;
         if (x < WALL_OUT - 3 || x > FOG_R + 6 || n >= 60) continue;             // not yet out of the gate, or gone into the fog
-        const o = n++ * 16; a[o] = c; a[o + 1] = 0; a[o + 2] = s; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = 1; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -s; a[o + 9] = 0; a[o + 10] = c; a[o + 11] = 0;
-        a[o + 12] = c * x - s * y; a[o + 13] = Math.abs(Math.sin(t * 19 + idx * 1.3)) * 1.4; a[o + 14] = s * x + c * y; a[o + 15] = 1;
+        const ph = t * 17 + idx * 1.3, pit = Math.sin(ph) * .16, cp = Math.cos(pit) * RK, sp = Math.sin(pit) * RK, o = n++ * 16;   // rocking at the gallop
+        a[o] = c * cp; a[o + 1] = sp; a[o + 2] = s * cp; a[o + 3] = 0; a[o + 4] = -c * sp; a[o + 5] = cp; a[o + 6] = -s * sp; a[o + 7] = 0; a[o + 8] = -s * RK; a[o + 9] = 0; a[o + 10] = c * RK; a[o + 11] = 0;
+        a[o + 12] = c * x - s * y; a[o + 13] = Math.abs(Math.cos(ph)) * 2.2; a[o + 14] = s * x + c * y; a[o + 15] = 1;
       }
     });
     for (let i = S.riders.length; i < trails.length; i++) trails[i].visible = false;
+    for (let i = S.riders.length; i < lanes.length; i++) lanes[i].visible = false;
     riderM.count = n; sent(riderM.instanceMatrix, n, 16);
   }
 
@@ -1473,6 +1513,7 @@ function drawFlat() {                             // the whole field from straig
     ctx.globalAlpha = 1;
   }
   for (const q of S.riders) drawRiders(q);
+  if (S.flung.length) drawFlung();
 
   drawCastle(true);
   if (S.zaps.length) {                                                        // point-blank shots from towers and the inner garrison
@@ -1538,6 +1579,7 @@ function drawOverlay() {                          // numbers, markers and banner
     label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum, 1, v ? V3.keepTop + 6 : 0);
   }
   if (play && S.frontT > 0) for (const a of S.fronts) marker(a, '', clamp(S.frontT, 0, 1) * (.5 + .5 * Math.abs(Math.sin(S.t * 6))));
+  for (const q of S.riders) if (q.kills && q.d < FOG_R) label(Math.cos(q.a) * q.d, Math.sin(q.a) * q.d, '' + q.kills, clamp(14 + Math.sqrt(q.kills) * .9, 16, 26), C.gold, clamp((FOG_R - q.d) / 30, 0, 1), v ? 30 : 0, v ? 0 : -16);
   for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, v ? 9 : 0, -k * 26); }
   if (S.banner) {
     const b = S.banner, a = clamp(Math.min(b.t / .25, (b.dur - b.t) / .5), 0, 1), y = Y - Math.min(H * .3, R * .62), size = Math.min(44, W * .088);
