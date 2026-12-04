@@ -297,10 +297,10 @@ function sfx(name) {
 }
 
 /* ───────── spawning ───────── */
-function spawnSquad(type, n, ang) {
+function spawnSquad(type, n, ang, dist) {
   n = Math.min(n, MAXU - un); if (n <= 0) return;
   const id = S.sq.length; S.sq.push({ n: 0, cx: 0, cy: 0, type }); S.liveSq.push(id);
-  const blob = UT[type].r * S.unitScale * Math.sqrt(n) * 1.35, cd = SPAWN_R + blob + 4;
+  const blob = UT[type].r * S.unitScale * Math.sqrt(n) * 1.35, cd = dist || SPAWN_R + blob + 4;
   const cx = Math.cos(ang) * cd, cy = Math.sin(ang) * cd;
   for (let k = 0; k < n; k++) {
     const a = rand(TAU), d = Math.sqrt(Math.random()) * blob;
@@ -1252,7 +1252,15 @@ function start(data) {
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, step, render, newGame, openBreach, loseRing, pourOil, sortie, grant, startWave, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  get S() { return S; }, step, render, newGame, openBreach, loseRing, pourOil, sortie, grant, startWave,
+  spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.queue.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  dump() {                                        // the whole field as plain data, for mock-ups of other views
+    const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
+    return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
+      mounts: S.mounts.map(m => ({ a: m.a, type: m.type, aim: m.aim })), units: U, bolts: B, heavies: S.heavies.map(h => ({ kind: h.kind, x: h.x, y: h.y, hp: h.hp, r: h.r, reward: h.reward, inside: h.inside })),
+      gates: S.gates.map(g => ({ a: g.a, r: g.r, hw: g.hw, mult: g.mult })), rgates: S.rgates.map(g => ({ a: g.a, r: g.r, hw: g.hw, mult: g.mult, hp: g.hp })), slicks: S.slicks.map(q => q.a), riders: S.riders.map(q => ({ a: q.a, d: q.d })),
+      slickHw: OIL_HW, slickDepth: OIL_DEPTH, towerRange: TOWER_RANGE, overrun: RINGS[S.level].overrun };
+  },
   sim(o = {}) {
     newGame(false); S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0;
     for (let i = 0; i < 60 * 60 * 30 && S.mode !== 'over'; i++) step(DT);

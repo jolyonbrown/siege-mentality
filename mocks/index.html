@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege Mentality: view mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Grenze+Gotisch:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0a1030;--vellum:#efe3c2;--ink:#1a1310;--vermilion:#f0442b;--gold:#f2b632;
+  --font-ui:"Germania One",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--vellum);font-family:var(--font-ui)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#labels{pointer-events:none}
+.shade{position:fixed;left:0;right:0;pointer-events:none}
+.shade.t{top:0;height:130px;background:linear-gradient(180deg,rgba(10,16,48,.82),rgba(10,16,48,0))}
+.shade.b{bottom:0;height:190px;background:linear-gradient(0deg,rgba(10,16,48,.88),rgba(10,16,48,0))}
+.hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 16px}
+.stat{display:flex;flex-direction:column;gap:2px;line-height:1;min-width:84px}
+.stat span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.stat b{font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.stat.r{align-items:flex-end;text-align:right}
+.layers{display:flex;flex-direction:column;align-items:center;gap:3px}
+.layers svg{width:40px;height:40px;display:block}
+.layers circle{fill:none;stroke:var(--vellum);stroke-width:3}
+.layers circle.held{stroke:var(--gold)}
+.layers span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--vermilion)}
+.horn{position:fixed;display:flex;align-items:center;gap:9px;font:inherit;font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);border:2px solid var(--ink);border-radius:3px;padding:7px 14px 8px;min-height:44px;box-shadow:0 4px 0 var(--ink)}
+.horn b{font-weight:400;font-size:20px;min-width:1.5em;padding:0 5px;background:var(--ink);color:var(--gold);border-radius:2px;text-align:center}
+.oil{position:fixed;display:flex;align-items:center;gap:6px}
+.oil span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-right:2px}
+.oil i{width:15px;height:17px;border:1.5px solid var(--vellum);border-radius:3px 3px 8px 8px;background:linear-gradient(0deg,var(--gold) var(--f,0%),transparent var(--f,0%))}
+.chip{position:fixed;bottom:12px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--vellum);
+  background:rgba(10,16,48,.72);border:1px solid rgba(239,227,194,.4);border-radius:3px;padding:8px 12px}
+/* tilted view: same chrome as the game today */
+body.tilt .horn{left:50%;bottom:44px;transform:translateX(-50%)}
+body.tilt .oil{left:50%;bottom:16px;transform:translateX(-50%)}
+body.tilt #radar{display:none}
+/* behind view: the old top-down view becomes a radar */
+body.behind .horn{right:16px;bottom:48px}
+body.behind .oil{right:16px;bottom:18px}
+body.behind .chip{display:none}
+.views{position:fixed;top:150px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.views span{color:var(--vellum);opacity:.8;margin-right:4px}
+.views a{color:var(--vellum);text-decoration:none;background:rgba(10,16,48,.72);border:1px solid rgba(239,227,194,.4);border-radius:3px;padding:7px 10px}
+.views a.on{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+body.shot .views{display:none}
+#radar{position:fixed;inset:auto auto 14px 14px;width:150px;height:150px;border-radius:50%;border:2px solid var(--gold);
+  box-shadow:0 0 0 2px var(--ink),0 6px 18px rgba(0,0,0,.5)}
+body.wide #radar{width:132px;height:132px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="labels"></canvas>
+<div class="shade t"></div><div class="shade b"></div>
+<header class="hud">
+  <div class="stat"><span>Wave</span><b id="wave">7</b></div>
+  <div class="layers">
+    <svg viewBox="0 0 48 48"><circle class="held" cx="24" cy="24" r="21"></circle><circle cx="24" cy="24" r="14"></circle><circle cx="24" cy="24" r="7"></circle></svg>
+    <span>Breached</span>
+  </div>
+  <div class="stat r"><span>Slain</span><b id="slain">0</b></div>
+</header>
+<nav class="views"><span>Static mock</span><a href="?view=tilt" id="vTilt">Tilted</a><a href="?view=behind" id="vBehind">Behind</a><a href="../">Play</a></nav>
+<canvas id="radar" width="300" height="300"></canvas>
+<button class="horn">Sortie <b>1</b></button>
+<div class="oil"><span>Oil</span><i style="--f:100%"></i><i style="--f:100%"></i><i style="--f:55%"></i><i></i></div>
+<div class="chip" style="left:16px">Sound on</div><div class="chip" style="right:16px">Lab</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="state.js"></script>
+<script>
+(async () => {
+const Q = new URLSearchParams(location.search), VIEW = Q.get('view') || 'tilt', num = (k, d) => Q.has(k) ? +Q.get(k) : d;
+const W = innerWidth, H = innerHeight, wide = W > H;
+document.body.classList.add(VIEW); if (wide) document.body.classList.add('wide'); if (Q.has('shot')) document.body.classList.add('shot');
+document.getElementById(VIEW === 'tilt' ? 'vTilt' : 'vBehind').classList.add('on');
+addEventListener('resize', () => { if (innerWidth !== W) location.reload(); });
+const ST = window.STATE, TAU = Math.PI * 2;
+document.getElementById('slain').textContent = ST.kills.toLocaleString('en-GB');
+let seed = 12345; const rnd = (a = 1, b) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; const r = seed / 0x7fffffff; return b === undefined ? r * a : a + r * (b - a); };
+const angDiff = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; else if (d < -Math.PI) d += TAU; return d; };
+
+/* ───────── renderer, light, air ───────── */
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const HAZE = 0x93a2b4;
+const TD = num('d', wide ? 760 : 1500);
+scene.fog = VIEW === 'tilt' ? new THREE.Fog(HAZE, TD - 60, TD + 900) : new THREE.Fog(HAZE, num('fn', 380), num('ff', 1150));
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#7c93b8'); gr.addColorStop(.3, '#93a2b4'); gr.addColorStop(1, '#93a2b4');
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+scene.add(new THREE.HemisphereLight(0xc4d2ee, 0x5a4a30, 1.0));
+const sun = new THREE.DirectionalLight(0xffdca6, 3.5);
+sun.position.set(-260, 250, 170); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -340, right: 340, top: 340, bottom: -340, near: 50, far: 900 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .6;
+scene.add(sun);
+
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .92, metalness: 0, ...o });
+const add = (geo, m, x = 0, y = 0, z = 0, cast = true, recv = true) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = cast; me.receiveShadow = recv; scene.add(me); return me; };
+const flat = g => { g.rotateX(Math.PI / 2); return g; };                      // XY shape → lying on the ground, game y → world z
+
+/* ───────── ground ───────── */
+{ const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
+  g.fillStyle = '#56633a'; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 2600; i++) { const x = rnd(1024), y = rnd(1024), r = rnd(6, 46); g.globalAlpha = rnd(.04, .13); g.fillStyle = ['#3f4f2c', '#6b7443', '#75683f', '#4b5a33', '#857a4d'][i % 5]; g.beginPath(); g.ellipse(x, y, r, r * rnd(.4, 1), rnd(3), 0, TAU); g.fill(); }
+  for (let i = 0; i < 9000; i++) { g.globalAlpha = rnd(.05, .2); g.fillStyle = i & 1 ? '#2f3d22' : '#8b8a55'; g.fillRect(rnd(1024), rnd(1024), 2, rnd(2, 5)); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(32, 32); t.anisotropy = 8;
+  const gr = add(new THREE.CircleGeometry(7000, 72), mat(0xffffff, { map: t, roughness: 1 }), 0, 0, 0, false, true); gr.rotation.x = -Math.PI / 2;
+  // trodden earth round the walls, and the murk the enemy walks out of
+  const ring = (r0, r1, stops) => { const c2 = document.createElement('canvas'); c2.width = c2.height = 512; const g2 = c2.getContext('2d'), rg = g2.createRadialGradient(256, 256, 256 * r0 / r1, 256, 256, 256);
+    for (const [k, col] of stops) rg.addColorStop(k, col); g2.fillStyle = rg; g2.fillRect(0, 0, 512, 512); const tx = new THREE.CanvasTexture(c2); tx.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(r1, 96), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, fog: true })); m.rotation.x = -Math.PI / 2; return m; };
+  const dirt = ring(60, 215, [[0, 'rgba(94,78,52,.85)'], [.35, 'rgba(94,78,52,.5)'], [1, 'rgba(94,78,52,0)']]); dirt.position.y = .08; scene.add(dirt);
+}
+
+/* ───────── the citadel ───────── */
+const RR = [1, .7, .45], BASE = [0, 6, 13], TOP = [17, 27, 40], STONE = new THREE.Color(0xe6d6ac), SCORCH = new THREE.Color(0x8c4a30), DARK = new THREE.Color(0x5b241a);
+const stoneFor = k => k > .5 ? SCORCH.clone().lerp(STONE, (k - .5) * 2) : DARK.clone().lerp(SCORCH, k * 2);
+const arcPrism = (ri, ro, a0, a1, h, y0) => { const s = new THREE.Shape(); s.absarc(0, 0, ro, a0, a1, false); s.absarc(0, 0, ri, a1, a0, true); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 14 }); g.rotateX(Math.PI / 2); g.translate(0, y0 + h, 0); return g; };
+const merlons = [], GAPHW = .075;
+for (let i = 0; i < 3; i++) {
+  const R = 100 * RR[i], T = 14 * RR[i], ro = R + T / 2, ri = R - T / 2, segs = ST.rings[i], n = segs.length, w = TAU / n;
+  if (BASE[i]) add(new THREE.CylinderGeometry(ro - .5, ro - .5, BASE[i], 72), mat(0x77664a), 0, BASE[i] / 2, 0, false, true);   // each ward stands a little higher than the last
+  for (let k = 0; k < n; k++) {
+    const q = segs[k], hp = i === ST.level ? q.hp / q.max : 1, a0 = ST.rot + k * w, a1 = a0 + w, m = mat(stoneFor(q.gap ? .12 : hp));
+    const spans = q.gap ? [[a0, a0 + w / 2 - GAPHW * 1.5], [a0 + w / 2 + GAPHW * 1.5, a1]] : [[a0, a1]];
+    for (const [b0, b1] of spans) {
+      add(arcPrism(ri, ro, b0, b1, TOP[i], 0), m);
+      for (let a = b0 + .012, st = 5.2 / ro; a < b1 - st * .6; a += st) merlons.push([Math.cos(a + st * .3) * (ro - 1), TOP[i] + 1.4, Math.sin(a + st * .3) * (ro - 1), -(a + st * .3), i]);
+    }
+    if (q.gap) {                                                              // the breach: tumbled stone spilling both ways
+      const ga = a0 + w / 2, rub = mat(0xb9ab8c);
+      for (let j = 0; j < 46; j++) { const a = ga + rnd(-GAPHW * 2.3, GAPHW * 2.3), d = rnd(ri - 9, ro + 13), s = rnd(1.2, 4.2) * (Math.abs(a - ga) > GAPHW ? 1.25 : .7);
+        const b = add(new THREE.BoxGeometry(s, s * rnd(.5, 1), s * rnd(.6, 1.3)), rub, Math.cos(a) * d, s * .3 + (Math.abs(a - ga) > GAPHW ? rnd(0, 5) : 0), Math.sin(a) * d); b.rotation.set(rnd(3), rnd(3), rnd(3)); }
+    }
+    const tr = T * .56, tx = Math.cos(a0) * R, tz = Math.sin(a0) * R;         // a turret where two stretches meet
+    add(new THREE.CylinderGeometry(tr, tr * 1.08, TOP[i] + 4, 14), mat(0xdfd4b8), tx, (TOP[i] + 4) / 2, tz);
+    add(new THREE.CylinderGeometry(tr * 1.12, tr * 1.12, 1.6, 14), mat(0xcfc3a4), tx, TOP[i] + 4.6, tz);
+  }
+}
+{ const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.8, 2.9), mat(0xd8ccae), merlons.length), d = new THREE.Object3D();
+  merlons.forEach((m, j) => { const k = RR[m[4]] * .5 + .5; d.position.set(m[0], m[1], m[2]); d.rotation.set(0, m[3], 0); d.scale.set(k, k, k); d.updateMatrix(); im.setMatrixAt(j, d.matrix); });
+  im.castShadow = true; im.receiveShadow = true; scene.add(im); }
+add(flat(new THREE.RingGeometry(74.9, 93, 72)), mat(0x6b5a42, { side: THREE.DoubleSide }), 0, .12, 0, false, true);     // the outer bailey floor
+// the keep: a round donjon under a gilded roof
+add(new THREE.CylinderGeometry(17, 18.5, 46, 28), mat(0xe2d7ba), 0, BASE[2] + 23, 0);
+add(new THREE.CylinderGeometry(19.5, 19.5, 3, 28), mat(0xd3c7a8), 0, BASE[2] + 47, 0);
+{ const roof = add(new THREE.ConeGeometry(19, 20, 4), mat(0xe9ad2e, { roughness: .45, metalness: .35 }), 0, BASE[2] + 58.5, 0); roof.rotation.y = ST.rot;
+  add(new THREE.CylinderGeometry(.35, .35, 14, 6), mat(0x3a2a20), 0, BASE[2] + 75, 0);
+  const fl = add(new THREE.PlaneGeometry(9, 5), mat(0xf0442b, { side: THREE.DoubleSide }), 4.8, BASE[2] + 79, 0); fl.rotation.y = .5; }
+
+/* weapons on the wall */
+const AIM = ST.rot + ST.mounts[0].a, AC = Math.cos(AIM), AS = Math.sin(AIM);
+for (const m of ST.mounts) {
+  const a = ST.rot + m.a, x = Math.cos(a) * 100, z = Math.sin(a) * 100;
+  if (m.type === 'bow') {
+    add(new THREE.CylinderGeometry(10.5, 11.5, TOP[0] + 5, 20), mat(0xe6dcc0), x, (TOP[0] + 5) / 2, z);
+    add(new THREE.CylinderGeometry(11.6, 11.6, 1.4, 20), mat(0xd3c7a8), x, TOP[0] + 5.6, z);
+    const g = new THREE.Group(); g.position.set(x, TOP[0] + 8.4, z); g.rotation.y = -a; scene.add(g);
+    const gold = mat(0xf2b632, { roughness: .4, metalness: .5 }), wood = mat(0x6b4526);
+    const stock = new THREE.Mesh(new THREE.BoxGeometry(19, 1.7, 2.3), wood); stock.position.x = 2; g.add(stock);
+    const bow = new THREE.Mesh(new THREE.TorusGeometry(10, .75, 8, 20, Math.PI * .72), gold); bow.rotation.set(Math.PI / 2, 0, -Math.PI * .36); bow.position.set(.5, .6, 0); g.add(bow);
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 2.2, 3, 8), wood); stand.position.y = -1.6; g.add(stand);
+    g.traverse(o => { o.castShadow = true; });
+  } else {
+    add(new THREE.CylinderGeometry(7.4, 8.2, TOP[0] + 13, 18), mat(0xe2d7ba), x, (TOP[0] + 13) / 2, z);
+    add(new THREE.CylinderGeometry(8.6, 8.6, 1.6, 18), mat(0xd3c7a8), x, TOP[0] + 13.4, z);
+    add(new THREE.ConeGeometry(9.4, 12, 18), mat(0x2f4a8e, { roughness: .6 }), x, TOP[0] + 20.2, z);
+    add(new THREE.SphereGeometry(.9, 8, 6), mat(0xf2b632, { metalness: .5, roughness: .4 }), x, TOP[0] + 26.6, z);
+  }
+}
+for (let d = 126; d < 300; d += 13) { const s = add(new THREE.BoxGeometry(6, .06, .8), new THREE.MeshBasicMaterial({ color: 0xf2b632, transparent: true, opacity: .5 }), AC * d, .2, AS * d, false, false); s.rotation.y = -AIM; }
+
+/* ───────── the horde ───────── */
+const U = ST.units, NU = U.length / 5, dummy = new THREE.Object3D();
+const crowd = (pick, geo, m, place) => { const idx = []; for (let i = 0; i < NU; i++) if (pick(i)) idx.push(i); if (!idx.length) return;
+  const im = new THREE.InstancedMesh(geo, m, idx.length); idx.forEach((i, j) => { place(i, dummy); dummy.updateMatrix(); im.setMatrixAt(j, dummy.matrix); }); im.castShadow = true; im.receiveShadow = true; scene.add(im); };
+const face = (i, d) => { d.rotation.set(0, -Math.atan2(-U[i * 5 + 1], -U[i * 5]), 0); };
+crowd(i => U[i * 5 + 2] === 0, new THREE.CapsuleGeometry(1.25, 2.5, 3, 8), mat(0xd9391f, { roughness: .8 }), (i, d) => { d.position.set(U[i * 5], 2.5, U[i * 5 + 1]); face(i, d); d.scale.set(1, 1, 1); });
+crowd(i => U[i * 5 + 2] === 0, new THREE.SphereGeometry(.95, 8, 6), mat(0x3b2d28, { roughness: .5, metalness: .4 }), (i, d) => { d.position.set(U[i * 5], 5.4, U[i * 5 + 1]); d.rotation.set(0, 0, 0); });
+crowd(i => U[i * 5 + 2] === 0 && i % 2 === 0, new THREE.CylinderGeometry(.11, .11, 8, 4), mat(0xd9c9a0), (i, d) => { const a = Math.atan2(-U[i * 5 + 1], -U[i * 5]); d.position.set(U[i * 5] + Math.cos(a) * 1.4 + Math.sin(a) * 1.1, 4.6, U[i * 5 + 1] + Math.sin(a) * 1.4 - Math.cos(a) * 1.1); d.rotation.set(0, -a, -1.15, 'YXZ'); });
+crowd(i => U[i * 5 + 2] === 1, new THREE.CapsuleGeometry(2.4, 4.4, 3, 10), mat(0x8f2417, { roughness: .8 }), (i, d) => { d.position.set(U[i * 5], 4.6, U[i * 5 + 1]); face(i, d); });
+crowd(i => U[i * 5 + 2] === 1, new THREE.SphereGeometry(1.7, 10, 8), mat(0xd3a53a, { roughness: .4, metalness: .6 }), (i, d) => { d.position.set(U[i * 5], 10, U[i * 5 + 1]); d.rotation.set(0, 0, 0); });
+crowd(i => U[i * 5 + 2] === 1, new THREE.BoxGeometry(.6, 5.2, 4.2), mat(0x5b1a12), (i, d) => { const a = Math.atan2(-U[i * 5 + 1], -U[i * 5]); d.position.set(U[i * 5] + Math.cos(a) * 2.6, 5, U[i * 5 + 1] + Math.sin(a) * 2.6); d.rotation.set(0, -a, 0); });
+
+const labels = [];                                                            // [x, y, z, text, size, colour]
+for (const h of ST.heavies) {
+  const a = Math.atan2(-h.y, -h.x), g = new THREE.Group(); g.position.set(h.x, 0, h.y); g.rotation.y = -a; scene.add(g);
+  const part = (geo, m, x, y, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
+  if (h.kind === 'giant') {
+    const skin = mat(0xa82b1c, { roughness: .75 });
+    part(new THREE.CapsuleGeometry(7.5, 15, 4, 14), skin, 0, 16, 0); part(new THREE.SphereGeometry(4.6, 14, 10), mat(0xc23a26), 1, 33.5, 0);
+    for (const sgn of [-1, 1]) { const arm = part(new THREE.CapsuleGeometry(2.7, 12, 3, 8), skin, 2, 19, sgn * 10); arm.rotation.set(sgn * .28, 0, -.5); part(new THREE.CapsuleGeometry(2.9, 8, 3, 8), mat(0x7d2015), -1, 5, sgn * 4); }
+    const club = part(new THREE.CylinderGeometry(1.2, 2.6, 22, 8), mat(0x5a3a22), 9, 20, 11.5); club.rotation.z = -1.0;
+    labels.push([h.x, 44, h.y, '' + Math.ceil(h.hp), 24, '#efe3c2']);
+  } else if (h.kind === 'ram') {
+    const wood = mat(0x6e2a1c);
+    part(new THREE.BoxGeometry(19, 6, 9), wood, 0, 4.4, 0); const roof = part(new THREE.CylinderGeometry(6.2, 6.2, 19, 3), mat(0x8c3322), 0, 9.5, 0); roof.rotation.set(0, 0, Math.PI / 2); roof.scale.set(.62, 1, 1);
+    const log = part(new THREE.CylinderGeometry(1.5, 1.5, 24, 10), mat(0xd8c79a), 5, 4.6, 0); log.rotation.z = Math.PI / 2; part(new THREE.SphereGeometry(2.2, 10, 8), mat(0x2a2422, { metalness: .6, roughness: .5 }), 17.5, 4.6, 0);
+    for (const sx of [-6, 6]) for (const sz of [-5.2, 5.2]) { const wh = part(new THREE.CylinderGeometry(2.4, 2.4, 1, 12), mat(0x2f241c), sx, 2.4, sz); wh.rotation.x = Math.PI / 2; }
+    labels.push([h.x, 19, h.y, '' + Math.ceil(h.hp), 17, '#efe3c2']);
+  } else if (h.kind === 'cat') {
+    const wood = mat(0x7a4a2a);
+    part(new THREE.BoxGeometry(15, 1.6, 10), wood, 0, 2.6, 0); for (const sz of [-4, 4]) part(new THREE.BoxGeometry(1.4, 11, 1.4), wood, 1, 8, sz);
+    const arm = part(new THREE.BoxGeometry(19, 1.2, 1.4), mat(0xd8c79a), -2.5, 12, 0); arm.rotation.z = -.75; part(new THREE.SphereGeometry(2, 10, 8), mat(0xbcae8a), -9.5, 19, 0);
+    for (const sx of [-5.5, 5.5]) for (const sz of [-5.6, 5.6]) { const wh = part(new THREE.CylinderGeometry(2.3, 2.3, 1, 12), mat(0x2f241c), sx, 2.3, sz); wh.rotation.x = Math.PI / 2; }
+    labels.push([h.x, 25, h.y, '' + Math.ceil(h.hp), 17, '#efe3c2']);
+  } else {
+    g.rotation.y = .5; part(new THREE.BoxGeometry(13, 13, 13), mat(0xc99c58), 0, 6.6, 0);
+    for (const y of [2, 11.2]) part(new THREE.BoxGeometry(13.5, 2.2, 13.5), mat(0xf2b632, { metalness: .4, roughness: .45 }), 0, y, 0);
+    const beam = part(new THREE.CylinderGeometry(5, 9, 70, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xf2b632, transparent: true, opacity: .13, side: THREE.DoubleSide, depthWrite: false }), 0, 46, 0); beam.castShadow = false;
+    labels.push([h.x, 27, h.y, { riders: 'RIDERS', tower: 'TOWER', masons: 'MASONS', rapid: 'RAPID', volley: 'VOLLEY', pierce: 'PIERCE', cauldron: 'CAULDRON' }[h.reward], 13, '#f2b632'], [h.x, 27, h.y, '' + Math.ceil(h.hp), 16, '#ffffff', 16]);
+  }
+}
+
+/* gates: curtains hung between two posts */
+const curtain = (g, color, op, hgt, label, lcol) => {
+  const a0 = g.a - g.hw, a1 = g.a + g.hw;
+  const cu = add(new THREE.CylinderGeometry(g.r, g.r, hgt, 40, 1, true, Math.PI / 2 - a1, a1 - a0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false }), 0, hgt / 2 + 1, 0, false, false);
+  const rail = add(flat(new THREE.TorusGeometry(g.r, .7, 8, 40, a1 - a0)), mat(color, { emissive: color, emissiveIntensity: .35, roughness: .5 }), 0, hgt + 1, 0); rail.rotation.y = -a0;
+  for (const a of [a0, a1]) { add(new THREE.CylinderGeometry(1.1, 1.4, hgt + 2, 10), mat(0x2a211c), Math.cos(a) * g.r, (hgt + 2) / 2, Math.sin(a) * g.r); add(new THREE.SphereGeometry(1.9, 12, 8), mat(color, { emissive: color, emissiveIntensity: .3 }), Math.cos(a) * g.r, hgt + 3, Math.sin(a) * g.r); }
+  labels.push([Math.cos(g.a) * g.r, hgt + 9, Math.sin(g.a) * g.r, label, 22, lcol]);
+  return cu;
+};
+for (const g of ST.gates) curtain(g, 0xf2b632, .3, 20, '×' + g.mult, '#f2b632');
+for (const g of ST.rgates) { curtain(g, 0xf0442b, .5, 22, '×' + g.mult, '#f0442b'); labels.push([Math.cos(g.a) * g.r, 31, Math.sin(g.a) * g.r, '' + g.hp, 15, '#efe3c2', 20]); }
+
+/* bolts in flight, and where they have just burst */
+{ const B = ST.bolts, n = B.length / 4, im = new THREE.InstancedMesh(new THREE.CylinderGeometry(.34, .34, 8, 5), new THREE.MeshBasicMaterial({ color: 0xffd36a }), n);
+  for (let i = 0; i < n; i++) { const x = B[i * 4], z = B[i * 4 + 1], d = Math.hypot(x, z), a = Math.atan2(B[i * 4 + 3], B[i * 4 + 2]); dummy.position.set(x, Math.max(3.5, 24 - (d - 100) * .11), z); dummy.rotation.set(0, -a, Math.PI / 2 - .1, 'YXZ'); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); }
+  scene.add(im); }
+
+/* burning oil at the foot of the wall */
+for (const a of ST.slicks) {
+  const hw = ST.slickHw, sl = add(flat(new THREE.RingGeometry(107, 107 + ST.slickDepth, 30, 1, 0, hw * 2)), new THREE.MeshBasicMaterial({ color: 0x160b05, transparent: true, opacity: .88, side: THREE.DoubleSide }), 0, .22, 0, false, false); sl.rotation.y = -(a - hw);
+  const n = 120, im = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), n), col = new THREE.Color();
+  for (let i = 0; i < n; i++) { const b = a + rnd(-hw, hw) * .96, d = 108 + rnd(ST.slickDepth - 1), hgt = rnd(3, 9.5), w = rnd(.9, 2); dummy.position.set(Math.cos(b) * d, hgt / 2, Math.sin(b) * d); dummy.rotation.set(0, rnd(3), 0); dummy.scale.set(w, hgt, w); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix);
+    im.setColorAt(i, col.setHSL(rnd(.04, .12), 1, rnd(.48, .6))); }
+  scene.add(im);
+  const pl = new THREE.PointLight(0xff8a2a, 900, 90, 1.6); pl.position.set(Math.cos(a) * 120, 9, Math.sin(a) * 120); scene.add(pl);
+  for (let i = 0; i < 16; i++) { const b = a + rnd(-hw, hw) * .9, d = 110 + rnd(22), s = rnd(5, 11); add(new THREE.SphereGeometry(s, 10, 8), new THREE.MeshBasicMaterial({ color: 0x241a16, transparent: true, opacity: rnd(.1, .22), depthWrite: false }), Math.cos(b) * d, rnd(13, 34), Math.sin(b) * d, false, false); }
+}
+
+/* the sortie: a wedge of white horses, lances down */
+for (const q of ST.riders) {
+  const c = Math.cos(q.a), s = Math.sin(q.a), white = mat(0xf6f1e4, { roughness: .7 }), gold = mat(0xf2b632, { metalness: .5, roughness: .4 });
+  const lane = add(new THREE.PlaneGeometry(Math.min(q.d, 300) - 107, 40), new THREE.MeshBasicMaterial({ color: 0xf2b632, transparent: true, opacity: .1, depthWrite: false }), c * (107 + Math.min(q.d, 300)) / 2, .16, s * (107 + Math.min(q.d, 300)) / 2, false, false); lane.rotation.set(-Math.PI / 2, 0, -q.a, 'YXZ'); lane.rotation.order = 'YXZ'; lane.rotation.set(-Math.PI / 2, -q.a, 0);
+  for (let row = 0; row < 4; row++) for (let j = 0; j <= row; j++) {
+    const al = q.d - row * 10.5 + rnd(-1, 1), pe = (j - row / 2) * 11; if (al < 106) continue;
+    const g = new THREE.Group(); g.position.set(c * al - s * pe, 0, s * al + c * pe); g.rotation.y = -q.a; scene.add(g);
+    const P = (geo, m, x, y, z, rz = 0) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.rotation.z = rz; me.castShadow = true; g.add(me); return me; };
+    P(new THREE.CapsuleGeometry(1.7, 5.4, 3, 8), white, 0, 5.2, 0, Math.PI / 2); P(new THREE.CapsuleGeometry(1, 2.6, 3, 6), white, 4.2, 7.2, 0, -.7); P(new THREE.BoxGeometry(2.6, 1.3, 1.2), white, 5.9, 8.4, 0, -.3);
+    for (const [lx, lz, rz] of [[2.6, .9, .5], [2.6, -.9, .2], [-2.6, .9, -.3], [-2.6, -.9, -.6]]) P(new THREE.CylinderGeometry(.42, .34, 4.6, 5), white, lx + Math.sin(rz) * 1.6, 2.6, lz, rz);
+    P(new THREE.CapsuleGeometry(1.05, 2.2, 3, 8), gold, -.3, 8.6, 0); P(new THREE.SphereGeometry(.85, 8, 6), mat(0x8c8c94, { metalness: .7, roughness: .35 }), -.1, 10.9, 0);
+    P(new THREE.CylinderGeometry(.16, .16, 13, 5), gold, 5.2, 7.6, 1.5, Math.PI / 2 + .08);
+    const pen = P(new THREE.PlaneGeometry(2.6, 1.3), mat(0xf0442b, { side: THREE.DoubleSide }), 9.8, 8.6, 1.5); pen.castShadow = false;
+    for (let k = 0; k < 3; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(rnd(2, 4.4), 8, 6), new THREE.MeshBasicMaterial({ color: 0xc9b58f, transparent: true, opacity: rnd(.12, .26), depthWrite: false })); d.position.set(-6 - rnd(9), rnd(1.5, 4.5), rnd(-2.5, 2.5)); g.add(d); }
+  }
+}
+
+/* numbers: squads, wall strength, how full the breach is */
+{ const sq = new Map(); for (let i = 0; i < NU; i++) { if (U[i * 5 + 3]) continue; const id = U[i * 5 + 4], e = sq.get(id) || sq.set(id, { n: 0, x: 0, y: 0, t: U[i * 5 + 2] }).get(id); e.n++; e.x += U[i * 5]; e.y += U[i * 5 + 1]; }
+  for (const e of sq.values()) if (e.n >= 3) labels.push([e.x / e.n, e.t ? 17 : 12, e.y / e.n, '' + e.n, Math.min(24, Math.max(14, 11 + Math.sqrt(e.n) * .9)), '#efe3c2']);
+  const segs = ST.rings[ST.level], n = segs.length, w = TAU / n;
+  segs.forEach((q, k) => { if (q.gap || q.hp >= q.max * .75) return; const a = ST.rot + (k + .5) * w; labels.push([Math.cos(a) * 100, TOP[0] + 6, Math.sin(a) * 100, '' + Math.ceil(q.hp), 13, q.hp < q.max * .4 ? '#f0442b' : '#efe3c2']); });
+  const inTxt = Math.min(ST.inside, ST.overrun) + '/' + ST.overrun;
+  if (VIEW === 'tilt') labels.push([0, BASE[2] + 86, 0, inTxt, 21, ST.inside > ST.overrun * .6 ? '#f0442b' : '#efe3c2']);
+  else document.querySelector('.layers span').textContent = 'Breached ' + inTxt;
+}
+
+/* ───────── the two cameras ───────── */
+const cam = new THREE.PerspectiveCamera(30, W / H, 5, 9000);
+if (VIEW === 'tilt') {                                                         // the citadel stays centred and turns under a fixed camera, as now
+  const el = num('el', 52) * Math.PI / 180, D = TD, ty = num('ty', 10), tz = num('tz', 10);
+  cam.fov = num('fov', 36); cam.position.set(0, ty + Math.sin(el) * D, tz + Math.cos(el) * D); cam.lookAt(0, ty, tz);
+} else {                                                                       // the camera rides above the keep and looks out over the ballista
+  const back = num('back', wide ? 120 : 125), up = num('up', 195), ahead = num('ahead', wide ? 190 : 200);
+  cam.fov = num('fov', wide ? 48 : 60); cam.position.set(-AC * back, up, -AS * back); cam.lookAt(AC * ahead, num('ly', 0), AS * ahead);
+}
+cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+await document.fonts.ready; await Promise.all([document.fonts.load('20px "Germania One"'), document.fonts.load('800 20px "Grenze Gotisch"')]);
+renderer.render(scene, cam);
+
+{ const cv = document.getElementById('labels'), dpr = devicePixelRatio; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const v = new THREE.Vector3();
+  const pts = labels.map(l => { v.set(l[0], l[1], l[2]); const dist = v.distanceTo(cam.position); v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, z: v.z, dist, l }; }).filter(p => p.z < 1 && p.x > -20 && p.x < W + 20 && p.y > 0 && p.y < H).sort((a, b) => b.dist - a.dist);
+  const ref = VIEW === 'tilt' ? cam.position.length() : 300;
+  for (const p of pts) { const k = VIEW === 'tilt' ? 1 : Math.min(1.35, Math.max(.62, ref / p.dist)), size = p.l[4] * k, fogK = VIEW === 'tilt' ? 1 : Math.min(1, Math.max(.35, 1.5 - p.dist / 700));
+    g.globalAlpha = fogK; g.font = `${size}px "Germania One",Impact,sans-serif`; g.lineWidth = Math.max(3, size * .3); g.strokeStyle = '#1a1310'; const y = p.y + (p.l[6] || 0) * k; g.strokeText(p.l[3], p.x, y); g.fillStyle = p.l[5]; g.fillText(p.l[3], p.x, y); }
+}
+
+/* ───────── the radar: today's top-down view, heading up ───────── */
+if (VIEW === 'behind') {
+  const cv = document.getElementById('radar'), g = cv.getContext('2d'), S = 300, R = 322, k = S / 2 / R;
+  g.fillStyle = '#0d1436'; g.fillRect(0, 0, S, S);
+  const rg = g.createRadialGradient(S / 2, S / 2, 20, S / 2, S / 2, S / 2); rg.addColorStop(0, '#2b40a0'); rg.addColorStop(.6, '#1b2a6b'); rg.addColorStop(1, '#0a1030'); g.fillStyle = rg; g.fillRect(0, 0, S, S);
+  g.translate(S / 2, S / 2); g.scale(k, k); g.rotate(-Math.PI / 2 - AIM);     // the ballista's bearing points up
+  const hf = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect);       // what the main view can see
+  g.fillStyle = 'rgba(239,227,194,.2)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 330, AIM - hf, AIM + hf); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(239,227,194,.75)'; g.lineWidth = 3; g.beginPath(); g.moveTo(Math.cos(AIM - hf) * 330, Math.sin(AIM - hf) * 330); g.lineTo(0, 0); g.lineTo(Math.cos(AIM + hf) * 330, Math.sin(AIM + hf) * 330); g.stroke();
+  for (const a of ST.slicks) { g.fillStyle = '#ff9a2a'; g.beginPath(); g.arc(0, 0, 135, a - ST.slickHw, a + ST.slickHw); g.arc(0, 0, 107, a + ST.slickHw, a - ST.slickHw, true); g.fill(); }
+  for (const q of ST.gates) { g.strokeStyle = '#f2b632'; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, q.r, q.a - q.hw, q.a + q.hw); g.stroke(); }
+  for (const q of ST.rgates) { g.strokeStyle = '#f0442b'; g.lineWidth = 11; g.beginPath(); g.arc(0, 0, q.r, q.a - q.hw, q.a + q.hw); g.stroke(); }
+  g.fillStyle = '#f0442b'; for (let i = 0; i < NU; i++) { g.beginPath(); g.arc(U[i * 5], U[i * 5 + 1], U[i * 5 + 2] ? 6.5 : 4.2, 0, TAU); g.fill(); }
+  for (const h of ST.heavies) { if (h.kind === 'crate') { g.fillStyle = '#f2b632'; g.fillRect(h.x - 11, h.y - 11, 22, 22); } else { g.fillStyle = '#8c2a1c'; g.strokeStyle = '#efe3c2'; g.lineWidth = 3; g.beginPath(); g.arc(h.x, h.y, h.kind === 'giant' ? 19 : 12, 0, TAU); g.fill(); g.stroke(); } }
+  for (const q of ST.riders) { g.strokeStyle = '#fffaf0'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(Math.cos(q.a) * (q.d - 30), Math.sin(q.a) * (q.d - 30)); g.lineTo(Math.cos(q.a) * q.d, Math.sin(q.a) * q.d); g.stroke(); g.lineCap = 'butt'; }
+  for (let i = 0; i < 3; i++) { const segs = ST.rings[i], n = segs.length, w = TAU / n, Rr = 100 * RR[i];
+    segs.forEach((q, j) => { const a0 = ST.rot + j * w + .03, a1 = a0 + w - .06, hp = i === ST.level ? q.hp / q.max : 1; g.lineWidth = 14 * RR[i] + 4; g.strokeStyle = q.gap ? '#8a2f1f' : hp > .75 ? '#efe3c2' : hp > .4 ? '#dc9a4c' : '#c4562c';
+      if (q.gap) { g.beginPath(); g.arc(0, 0, Rr, a0, a0 + w / 2 - .13); g.stroke(); g.beginPath(); g.arc(0, 0, Rr, a0 + w / 2 + .1, a1); g.stroke(); } else { g.beginPath(); g.arc(0, 0, Rr, a0, a1); g.stroke(); } }); }
+  g.fillStyle = '#f2b632'; g.beginPath(); g.arc(0, 0, 17, 0, TAU); g.fill();
+  for (const m of ST.mounts) { const a = ST.rot + m.a; g.fillStyle = m.type === 'bow' ? '#f2b632' : '#efe3c2'; g.strokeStyle = '#1a1310'; g.lineWidth = 3; g.beginPath(); g.arc(Math.cos(a) * 100, Math.sin(a) * 100, m.type === 'bow' ? 15 : 10, 0, TAU); g.fill(); g.stroke(); }
+}
+document.title = 'ready';
+})();
+</script>
+</body>
+</html>

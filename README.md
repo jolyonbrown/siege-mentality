@@ -57,3 +57,17 @@ balance read, run `__siege.sim()` in the browser console: it plays one full run 
 auto-defender and returns the wave reached, how often each ring was breached, and when each fell.
 `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim, which
 reads closer to a person than a perfect shot does.
+
+## View mocks
+
+`mocks/` holds static pictures of one posed battle seen three ways, to weigh up a change of camera
+before building one. They are not playable.
+
+- `view-now-top-down.jpg`: the game as it is.
+- `view-tilted.jpg`: the same layout from a three-quarter angle.
+- `view-behind.jpg` and `view-behind-landscape.jpg`: up and behind the keep, looking out along the
+  ballista, with the top-down view shrunk to a radar.
+
+`mocks/index.html` draws the 3D views in the browser (`?view=tilt` or `?view=behind`) from
+`mocks/state.js`, which is a dump of real game state from `__siege.dump()`. `mocks/pose.js` stages
+that battle and writes the dump; it needs Playwright.
