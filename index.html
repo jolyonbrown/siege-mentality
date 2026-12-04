@@ -194,7 +194,9 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WALL_R = 100, WALL_T = 14, WALL_OUT = WALL_R + WALL_T / 2, WALL_IN = WALL_R - WALL_T / 2;
 const SPAWN_R = 340, FOG_R = 300, CAT_R = 205, BOLT_SPD = 260;
 const BURST_R = 6.5, FOOT = 5;                             // a ballista bolt bursts where it lands; nothing it does reaches the foot of the wall
-const TOWER_RANGE = 90, TOWER_RATE = 5, TOWER_BURST = 3.4; // archer towers aim for themselves and guard the ground near them
+const TOWER_REACH = [0, 150, 165, 180], TOWER_RATE = 4, TOWER_BURST = 5, TOWER_TOP = 3;   // archer towers aim for themselves: reach by level, volleys a second (level + 2 arrows each), and the highest level
+const TOWER_FLY = (TOWER_REACH[TOWER_TOP] + 12) / BOLT_SPD;  // how long an arrow stays in the air
+const TOWER_HP = .8, TOWER_HW = .1, ROCK_ARC = .6;           // a tower's hit points as a share of its wall's; the half-arc of wall it stands on; how far round a catapult looks for one to shell
 const CRATE_PARK = 150, CRATE_WAIT = 18;                   // crates drift in, stop short of the wall and wait this long to be claimed
 const RIDER_SPD = 108, RIDER_BITE = .5, LANE_HW = 20;      // a sortie: riders charge out along a lane this wide, slow where they bite into a crowd, and trample what is in it
 const RIDER_ROWS = 5, RIDER_ROW = 12, RIDER_GAP = 9.5, RIDER_DEPTH = 58;   // the wedge: one rider at the point, one more in each row behind
@@ -217,7 +219,7 @@ const HV = {                                   // big things with a number on th
   crate: { r: 8.5, spd: 5,   dps: 0,  score: 0 },
 };
 const REWARD = {
-  tower:  { name: 'Tower',  msg: 'Archer tower raised', fn() { S.mounts.push({ a: MOUNT_SLOTS[S.mounts.length], type: 'archer', cd: rand(.3), kick: 0, aim: null }); hint('tower', 'Towers aim for themselves and guard the ground near them, right up to the wall', 6); } },
+  tower:  { name: 'Tower',  msg: 'Archer tower raised', fn() { this.msg = raiseTower(); hint('tower', 'Towers aim for themselves and guard the ground near them, right up to the wall', 6); } },
   rapid:  { name: 'Rapid',  msg: 'Faster reload',       fn() { S.stats.rate += .25; } },
   volley: { name: 'Volley', msg: 'Ballista +1 bolt',    fn() { S.stats.multi++; } },
   pierce: { name: 'Pierce', msg: 'Bolts pierce +1',     fn() { S.stats.pierce++; } },
@@ -226,13 +228,14 @@ const REWARD = {
   riders: { name: 'Riders', msg: 'Riders at the gate',  fn() { S.sortie.n++; hint('sortie', 'Sound the horn: riders charge out where the ballista points', 6); } },
 };
 const CAP = { rate: 2, multi: 5, pierce: 2, oil: 5, riders: 3 };   // how far crates can take the ballista, the cauldrons and the stables
-const NEWS = { 1: 'Turn the citadel to face them', 2: 'Two fronts. Your riders are ready', 3: 'Battering rams', 4: 'A red gate doubles what marches through', 5: 'A giant walks', 6: 'Catapults' };
+const NEWS = { 1: 'Turn the citadel to face them', 2: 'Two fronts. Your riders are ready', 3: 'Battering rams', 4: 'A red gate doubles what marches through', 5: 'A giant walks', 6: 'Catapults. They aim for your towers' };
 
 /* ───────── storage: struct-of-arrays for the crowds ───────── */
 const MAXU = 1800, MAXB = 1400, MAXP = 900;
 const ux = new Float32Array(MAXU), uy = new Float32Array(MAXU), uhp = new Int16Array(MAXU), ut = new Uint8Array(MAXU), usq = new Uint16Array(MAXU),
       uin = new Uint8Array(MAXU), ugate = new Uint8Array(MAXU);   // uin: through a breach and inside the wall; ugate: last red gate crossed
-const bx = new Float32Array(MAXB), by = new Float32Array(MAXB), bvx = new Float32Array(MAXB), bvy = new Float32Array(MAXB), bp = new Int8Array(MAXB), bl = new Float32Array(MAXB), bk = new Uint8Array(MAXB);   // bk: 1 a ballista bolt, 0 a tower's arrow
+const bx = new Float32Array(MAXB), by = new Float32Array(MAXB), bvx = new Float32Array(MAXB), bvy = new Float32Array(MAXB), bp = new Int8Array(MAXB), bl = new Float32Array(MAXB), bk = new Uint8Array(MAXB), bz = new Float32Array(MAXB);   // bk: 1 a ballista bolt, 0 a tower's arrow; bz: how long an arrow's flight to its mark is
+const STK = 220, kx = new Float32Array(STK), ky = new Float32Array(STK), ka = new Float32Array(STK), kt = new Float32Array(STK).fill(-99); let kn = 0;   // spent shots left standing in the ground, for show
 const px = new Float32Array(MAXP), py = new Float32Array(MAXP), pvx = new Float32Array(MAXP), pvy = new Float32Array(MAXP),
       pl = new Float32Array(MAXP), pm = new Float32Array(MAXP), ps = new Float32Array(MAXP), pc = new Uint8Array(MAXP);
 let un = 0, bn = 0, pn = 0;
@@ -249,16 +252,16 @@ function newGame(demo) {
     rot: -Math.PI / 2, rotTarget: -Math.PI / 2, turned: 0,
     level: 0, camR: 1, unitScale: 1, fall: null,
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false })) })),
-    mounts: [{ a: 0, type: 'bow', cd: 0, kick: 0, aim: null }],
+    mounts: [{ slot: 0, a: 0, type: 'bow', cd: 0, kick: 0, aim: null }], wrecks: [0, 0, 0, 0, 0],
     stats: { rate: 1, multi: 3, pierce: 0 },
     oil: { n: 3, max: 3, t: 0 }, slicks: [], zaps: [], pops: [], inside: 0, insideH: 0, atWall: 0, garT: 0,
-    sortie: { n: 1 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0 },
+    sortie: { n: 1 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, by: [0, 0, 0] },
     wave: 0, rage: 1, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
     kills: 0, heavies: [], gates: [], rgates: [], rocks: [], texts: [], sq: [], liveSq: [],
     banner: null, shake: 0, overT: 0, log: [],
   };
-  un = bn = pn = 0;
+  un = bn = pn = 0; kt.fill(-99);
 }
 
 /* ───────── sound: a few synthesised blips, nothing loaded ───────── */
@@ -301,6 +304,8 @@ const SFX = {
   oil:    [.15, () => { hiss(.7, .3, 5200, 'bandpass', 1400); tone(180, .3, 'sine', .12, 70); }],
   charge: [.5,  () => { tone(196, .45, 'sawtooth', .09); tone(294, .7, 'sawtooth', .08, 0, .2); hiss(1.3, .2, 180, 'lowpass'); }],
   burst:  [.05, () => hiss(.05, .035, 900, 'lowpass')],
+  arrows: [.12, () => hiss(.06, .028, 4200, 'bandpass', 2600)],
+  fall:   [.6,  () => { hiss(1.1, .4, 700, 'lowpass', 90); tone(70, .9, 'sine', .34, 28); }],
   hoof:   [.09, () => { tone(rand(68, 92), .08, 'sine', .2, 42); hiss(.05, .04, 260, 'lowpass'); }],
   clash:  [.14, () => { hiss(.2, .16, 3400, 'bandpass', 1500); tone(rand(520, 700), .1, 'square', .04, 280); tone(110, .16, 'sine', .2, 50); }],
 };
@@ -330,7 +335,7 @@ function pickReward(spare) {                      // spare: a wave's second crat
   if (S.crates === 0) return 'tower';
   const hurt = S.rings[S.level].segs.reduce((m, s) => Math.min(m, s.hp / s.max), 1), pool = [];   // a breach counts as 0
   if (S.stats.rate < CAP.rate) pool.push('rapid', 'rapid');
-  if (S.mounts.length < MOUNT_SLOTS.length) pool.push('tower', 'tower', 'tower');
+  if (freeSlot()) pool.push('tower', 'tower', 'tower', 'tower', 'tower'); else if (towerWanted()) pool.push('tower', 'tower');
   if (S.stats.multi < CAP.multi) pool.push('volley', 'volley');
   if (S.stats.pierce < CAP.pierce) pool.push('pierce');
   if (S.oil.max < CAP.oil) pool.push('cauldron');
@@ -383,22 +388,47 @@ function grant(key, x, y) {
   const st = S.stats;
   S.tally.got++;
   if (key === 'riders' && S.sortie.n >= CAP.riders) key = 'masons';
-  if (key === 'tower' && S.mounts.length >= MOUNT_SLOTS.length || key === 'volley' && st.multi >= CAP.multi || key === 'pierce' && st.pierce >= CAP.pierce || key === 'rapid' && st.rate >= CAP.rate || key === 'cauldron' && S.oil.max >= CAP.oil) key = 'masons';
+  if (key === 'tower' && !towerWanted() || key === 'volley' && st.multi >= CAP.multi || key === 'pierce' && st.pierce >= CAP.pierce || key === 'rapid' && st.rate >= CAP.rate || key === 'cauldron' && S.oil.max >= CAP.oil) key = 'masons';
   REWARD[key].fn(); floatText(x, y, REWARD[key].msg, C.gold, 17, 1.8); puff(x, y, 18, 2, 70, 3.2, .6); sfx('reward');
 }
-function masons(frac, wallUp) {                   // repairs to what still stands; only a Masons crate can wall a breach up again
+const towerMax = lvl => Math.round(RINGS[S.level].hp * TOWER_HP * (1 + .25 * (lvl - 1)));
+function freeSlot() { for (let k = 1; k < MOUNT_SLOTS.length; k++) if (!S.mounts.some(m => m.slot === k)) return k; return 0; }
+const towerWanted = () => freeSlot() > 0 || S.mounts.some(m => m.type !== 'bow' && m.lvl < TOWER_TOP);
+function raiseTower() {                           // a new tower where there is room for one; otherwise the lowest one gains a storey
+  const slot = freeSlot();
+  if (slot) { const max = towerMax(1); S.mounts.push({ slot, a: MOUNT_SLOTS[slot], type: 'archer', lvl: 1, hp: max, max, cd: rand(.3), kick: 0, aim: null, flash: 1 }); S.wrecks[slot] = 0; return 'Archer tower raised'; }
+  let m = null; for (const q of S.mounts) if (q.type !== 'bow' && q.lvl < TOWER_TOP && (!m || q.lvl < m.lvl || q.lvl === m.lvl && q.hp < m.hp)) m = q;
+  if (!m) return 'Walls repaired';
+  m.lvl++; m.max = towerMax(m.lvl); m.hp = m.max; m.flash = 1; return 'Tower strengthened';
+}
+function hurtTower(m, dmg, why = 'battered') {
+  if (S.demo || S.mode !== 'play') return;
+  m.hp -= dmg; m.flash = Math.min(1, m.flash + dmg * .1 + .03);
+  if (m.hp <= 0) loseTower(m, why);
+  else if (m.hp < m.max * .6) hint('towerhit', 'Towers can be knocked down. Rams and catapult stones are the worst for them: shoot those first, or turn the tower out of the way', 7);
+}
+function loseTower(m, why) {
+  const i = S.mounts.indexOf(m); if (i < 1) return;
+  S.mounts.splice(i, 1); S.wrecks[m.slot] = S.t || .01; S.tally.towersLost++;
+  const a = S.rot + m.a, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R;
+  puff(x, y, 30, 1, 95, 4.4, 1); S.shake = Math.max(S.shake, 9); sfx('fall'); floatText(x, y, 'Tower lost', C.red, 18, 1.8);
+  S.log.push({ ev: 'tower', why, lvl: m.lvl, wave: S.wave, t: Math.round(S.t) });
+  hint('towerlost', 'A tower comes down with the wall under it. A Tower crate raises a new one', 7);
+}
+function masons(frac, wallUp) {                   // repairs to what still stands, towers included; only a Masons crate can wall a breach up again
   const segs = S.rings[S.level].segs, g = wallUp ? segs.find(s => s.gap) : null;
   if (g) { g.gap = false; g.hp = g.max * .5; g.flash = 1; }
   for (const s of segs) if (!s.gap && s !== g) s.hp = Math.min(s.max, s.hp + s.max * frac);
+  for (const m of S.mounts) if (m.type !== 'bow') m.hp = Math.min(m.max, m.hp + m.max * frac);
   return !!g;
 }
 
 /* ───────── waves ───────── */
 function planWave(w) {
-  const nF = w < 2 ? 1 : w < 4 ? 2 : w < 8 ? 3 : 4, fronts = [];
+  const nF = w < 2 ? 1 : w < 3 ? 2 : w < 6 ? 3 : 4, fronts = [];
   for (let g = 0; fronts.length < nF && g < 300; g++) { const a = rand(TAU); if (fronts.every(f => Math.abs(angDiff(a, f)) > .9)) fronts.push(a); }
   const pick = () => fronts[(Math.random() * fronts.length) | 0];
-  const q = [], squads = 4 + Math.floor(w * .8), size = 22 + w * 9 + w * w * .45, dur = Math.min(30, 14 + w * 1.5);
+  const q = [], squads = 5 + Math.floor(w * .9), size = 22 + w * 9 + w * w * .45, dur = Math.min(30, 14 + w * 1.5);
   const brutes = clamp((w - 3) * .07, 0, .75);         // the later the wave, the more of its squads are brutes: a third the heads, twice the work
   for (let i = 0; i < squads; i++) {
     const brute = w >= 4 && (i === 1 || Math.random() < brutes), n = size * rand(.7, 1.3);
@@ -416,6 +446,7 @@ function planWave(w) {
 }
 function startWave() {
   const w = ++S.wave, plan = planWave(w);
+  if (w === 10) S.tally.early = S.tally.by.slice();   // for balance runs: who did the killing in the first nine waves
   S.rage = Math.pow(1.07, w - 1);                      // every wave hits the stone a little harder
   S.bruteHp = UT[1].hp + Math.max(0, w - 12);           // and late brutes take more killing
   S.queue = plan.q; S.fronts = plan.fronts; S.frontT = 4; S.waveT = 0; S.lastSpawnT = 0; S.calm = 0; S.cleared = false;
@@ -451,6 +482,7 @@ const segAt = (worldAng, L = S.level) => { const n = S.rings[L].segs.length; ret
 const innerEdge = () => S.level + 1 < RINGS.length ? ringR(S.level + 1) + ringT(S.level + 1) / 2 : WALL_IN * .64;
 function wallDamage(worldAng, dmg) {
   if (S.demo || S.mode !== 'play') return;
+  for (let k = 1; k < S.mounts.length; k++) if (Math.abs(angDiff(worldAng, S.rot + S.mounts[k].a)) < TOWER_HW) { hurtTower(S.mounts[k], dmg); break; }   // the tower standing on this spot feels it too
   const i = segAt(worldAng), s = S.rings[S.level].segs[i];
   if (s.gap) return;
   s.hp -= dmg; s.flash = Math.min(1, s.flash + dmg * .12 + .03);
@@ -466,6 +498,7 @@ function innerDamage(worldAng, dmg) {             // from the bailey they can we
 function openBreach(idx) {
   const L = S.level, segs = S.rings[L].segs, s = segs[idx]; if (s.gap) return;
   s.hp = 0; s.gap = true;
+  for (const m of S.mounts.slice(1)) if (segAt(S.rot + m.a) === idx) loseTower(m, 'breach');   // a tower comes down with the wall under it
   const a = S.rot + (idx + .5) * TAU / segs.length;
   puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 30, 1, 90, 4, 1); S.shake = Math.max(S.shake, 9); sfx('breach');
   S.log.push({ ev: 'breach', ring: L, wave: S.wave, t: Math.round(S.t) });
@@ -489,6 +522,7 @@ function loseRing() {
 function scaleWorld(k) {
   for (let i = 0; i < un; i++) { ux[i] *= k; uy[i] *= k; }
   for (let i = 0; i < bn; i++) { bx[i] *= k; by[i] *= k; }
+  for (let i = 0; i < STK; i++) { kx[i] *= k; ky[i] *= k; }
   for (let i = 0; i < pn; i++) { px[i] *= k; py[i] *= k; }
   for (const h of S.heavies) { h.x *= k; h.y *= k; }
   for (const g of S.gates) g.r *= k;
@@ -503,7 +537,8 @@ function stepFall(dt) {
   if (k !== 1) scaleWorld(k);
   S.camR = cam; S.unitScale = Math.pow(1 / cam, .55);
   if (p < 1) return;
-  S.level++; S.mode = 'play'; S.fall = null;
+  S.level++; S.mode = 'play'; S.fall = null; S.wrecks.fill(0);
+  for (const m of S.mounts) if (m.type !== 'bow') { const k = Math.max(.5, m.hp / m.max); m.max = towerMax(m.lvl); m.hp = m.max * k; }   // the towers fall back too, patched up on the way
   const lim = SPAWN_R + 6;                       // the camera move pushed the far field out of sight: gather it at the fog line
   for (let i = 0; i < un; i++) { const d = Math.hypot(ux[i], uy[i]); if (d > lim) { const k2 = (lim + rand(22)) / d; ux[i] *= k2; uy[i] *= k2; } }
   for (const h of S.heavies) { const d = Math.hypot(h.x, h.y), m = h.kind === 'crate' ? 200 : lim; if (d > m) { h.x *= m / d; h.y *= m / d; } }
@@ -571,13 +606,18 @@ function stepUnits(dt) {
   }
   S.inside = inside; S.atWall = atWall;
 }
-function hurtUnit(j) {
+let killSrc = 2;                                  // who is doing the killing just now: 0 the ballista, 1 the towers, 2 anything else
+function hurtUnit(j, ox, oy) {
   if (--uhp[j] > 0) return;
-  S.kills++; puff(ux[j], uy[j], ut[j] ? 5 : 2, 0, 34, 2.4 * S.unitScale, .32); sfx('kill');
+  S.kills++; S.tally.by[killSrc]++; puff(ux[j], uy[j], ut[j] ? 4 : 1, 0, 34, 2.4 * S.unitScale, .32); sfx('kill');
+  if (ox === undefined || S.flung.length >= 200 || Math.random() > .7) return;
+  let dx = ux[j] - ox, dy = uy[j] - oy; const d = Math.hypot(dx, dy), v = rand(14, 46);   // thrown clear of whatever burst beside them
+  if (d < .5) { const a = rand(TAU); dx = Math.cos(a); dy = Math.sin(a); } else { dx /= d; dy /= d; }
+  S.flung.push({ x: ux[j], y: uy[j], vx: dx * v, vy: dy * v, t: 0, life: rand(.32, .6), h: rand(4, 11) * (ut[j] ? .6 : 1), type: ut[j], spin: rand(8, 16) * (Math.random() < .5 ? -1 : 1) });
 }
 function sweepUnits() { for (let i = un - 1; i >= 0; i--) if (uhp[i] <= 0) { un--; ux[i] = ux[un]; uy[i] = uy[un]; uhp[i] = uhp[un]; ut[i] = ut[un]; usq[i] = usq[un]; uin[i] = uin[un]; ugate[i] = ugate[un]; } }
 
-function addBolt(x, y, vx, vy, pierce, life = 2, kind = 1) { if (bn >= MAXB) return; bx[bn] = x; by[bn] = y; bvx[bn] = vx; bvy[bn] = vy; bp[bn] = pierce; bl[bn] = life; bk[bn] = kind; bn++; }
+function addBolt(x, y, vx, vy, pierce, life = 2, kind = 1, fly = 0) { if (bn >= MAXB) return; bx[bn] = x; by[bn] = y; bvx[bn] = vx; bvy[bn] = vy; bp[bn] = pierce; bl[bn] = life; bk[bn] = kind; bz[bn] = fly; bn++; }
 function burst(x, y, R, foot) {                   // a shot bursts where it lands and hits everything small within R
   const us = S.unitScale, cx = cell(x), cy = cell(y), lim = foot ? 0 : WALL_OUT + FOOT * us;
   for (let gy = cy > 0 ? cy - 1 : 0; gy <= cy + 1 && gy < GN; gy++) for (let gx = cx > 0 ? cx - 1 : 0; gx <= cx + 1 && gx < GN; gx++) {
@@ -585,30 +625,40 @@ function burst(x, y, R, foot) {                   // a shot bursts where it land
       if (uhp[j] <= 0 || uin[j]) continue;
       const dx = x - ux[j], dy = y - uy[j], rr = R * us + UT[ut[j]].r * us * .5;
       if (dx * dx + dy * dy > rr * rr || lim && ux[j] * ux[j] + uy[j] * uy[j] < lim * lim) continue;
-      hurtUnit(j);
+      hurtUnit(j, x, y);
     }
   }
   if (S.pops.length < 90) S.pops.push({ x, y, r: R * us, t: 0 });
+  if (Math.random() < .55) { kx[kn] = x + rand(-2, 2); ky[kn] = y + rand(-2, 2); ka[kn] = Math.atan2(y, x) + rand(-.5, .5); kt[kn] = S.t; kn = (kn + 1) % STK; }
   sfx('burst');
 }
-function towerTarget(tx, ty) {                    // the nearest attacker within a tower's reach, the foot of the wall included
-  const us = S.unitScale, R = TOWER_RANGE; let best = R * R, bj = -1, bh = null;
+const TT = Array.from({ length: 6 }, () => ({ x: 0, y: 0, h: null }));
+function towerTargets(tx, ty, R, K) {             // what a volley is loosed at: the nearest attacker in reach (the foot of the wall included), then others at random so it spreads
+  const us = S.unitScale, R2 = R * R; let best = R2, bj = -1, bh = null, seen = 0, n = 1;
   for (let gy = cell(ty - R), y1 = cell(ty + R); gy <= y1; gy++) for (let gx = cell(tx - R), x1 = cell(tx + R); gx <= x1; gx++) {
     for (let j = ghead[gy * GN + gx]; j >= 0; j = gnext[j]) {
       if (uhp[j] <= 0 || uin[j]) continue;
-      const dx = ux[j] - tx, dy = uy[j] - ty, d2 = dx * dx + dy * dy; if (d2 < best) { best = d2; bj = j; }
+      const dx = ux[j] - tx, dy = uy[j] - ty, d2 = dx * dx + dy * dy; if (d2 >= R2) continue;
+      if (d2 < best) { best = d2; bj = j; }
+      const k = ++seen < K ? seen : Math.random() * seen < K - 1 ? 1 + (Math.random() * (K - 1) | 0) : 0;   // keep a fair sample of the rest
+      if (k) { TT[k].x = ux[j]; TT[k].y = uy[j]; TT[k].h = null; if (k >= n) n = k + 1; }
     }
   }
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside) continue;                                     // crates too, when nothing nearer threatens
     const d = Math.max(0, Math.hypot(h.x - tx, h.y - ty) - h.r * us); if (d * d < best) { best = d * d; bh = h; }
   }
-  return bh ? { x: bh.x, y: bh.y, h: bh } : bj >= 0 ? { x: ux[bj], y: uy[bj], j: bj } : null;
+  if (!bh && bj < 0) return 0;
+  const t = TT[0]; if (bh) { t.x = bh.x; t.y = bh.y; t.h = bh; } else { t.x = ux[bj]; t.y = uy[bj]; t.h = null; }
+  for (let k = n; k < K; k++) { TT[k].x = t.x; TT[k].y = t.y; TT[k].h = t.h; }   // too few in reach: the spare arrows go the same way
+  return K;
 }
 function stepMounts(dt) {
   const st = S.stats;
-  for (const m of S.mounts) {
+  for (let q = S.mounts.length - 1; q >= 0; q--) {
+    const m = S.mounts[q];
     m.kick *= .86; m.cd -= dt * (m.type === 'bow' ? st.rate : 1);
+    if (m.type !== 'bow') { m.flash *= .9; if (m.hp < m.max * .5 && Math.random() < .25) { const a = S.rot + m.a; puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 1, 1, 16, 3, .7); } }
     if (m.cd > 0) continue;
     const a = S.rot + m.a, c = Math.cos(a), s = Math.sin(a);
     if (m.type === 'bow') {                                                  // the ballista: long reach, fires where the citadel points
@@ -619,14 +669,16 @@ function stepMounts(dt) {
       }
       sfx('shot'); continue;
     }
-    const tx = c * WALL_R, ty = s * WALL_R, tg = towerTarget(tx, ty);        // a tower: short reach, picks its own target
-    if (!tg) { m.cd = 0; continue; }
-    const dx = tg.x - tx, dy = tg.y - ty, dist = Math.hypot(dx, dy) || 1;
-    m.cd += 1 / TOWER_RATE; m.kick = 1; m.aim = Math.atan2(dy, dx);
-    if (dist < 12) {                                                         // point blank: no flight worth simulating
-      if (tg.h) { tg.h.hp -= 2; tg.h.flash = 1; } else burst(tg.x, tg.y, TOWER_BURST, true);
-      S.zaps.push({ x0: tx, y0: ty, x1: tg.x, y1: tg.y, t: 0 });
-    } else addBolt(tx + dx / dist * 4, ty + dy / dist * 4, dx / dist * BOLT_SPD, dy / dist * BOLT_SPD, 0, (TOWER_RANGE + 12) / BOLT_SPD, 0);
+    const tx = c * WALL_R, ty = s * WALL_R, n = towerTargets(tx, ty, TOWER_REACH[m.lvl], m.lvl + 2);   // a tower: short reach, picks its own targets
+    if (!n) { m.cd = 0; continue; }
+    m.cd += 1 / TOWER_RATE; m.kick = 1; m.aim = Math.atan2(TT[0].y - ty, TT[0].x - tx); sfx('arrows');
+    for (let k = 0; k < n; k++) {
+      const tg = TT[k], dx = tg.x - tx, dy = tg.y - ty, dist = Math.hypot(dx, dy) || 1;
+      if (dist < 12) {                                                       // point blank: no flight worth simulating
+        killSrc = 1; if (tg.h) { tg.h.hp -= 2; tg.h.flash = 1; } else burst(tg.x, tg.y, TOWER_BURST, true); killSrc = 2;
+        if (S.zaps.length < 60) S.zaps.push({ x0: tx, y0: ty, x1: tg.x, y1: tg.y, t: 0 });
+      } else { const h = Math.atan2(dy, dx) + (k ? rand(-.035, .035) : 0); addBolt(tx + dx / dist * 4, ty + dy / dist * 4, Math.cos(h) * BOLT_SPD, Math.sin(h) * BOLT_SPD, 0, TOWER_FLY, 0, dist / BOLT_SPD); }
+    }
   }
 }
 function stepBolts(dt) {
@@ -634,7 +686,7 @@ function stepBolts(dt) {
   for (let i = bn - 1; i >= 0; i--) {
     const x0 = bx[i], y0 = by[i], x = x0 + bvx[i] * dt, y = y0 + bvy[i] * dt, r2 = x * x + y * y;
     let dead = r2 > kill2 || (bl[i] -= dt) <= 0;
-    bx[i] = x; by[i] = y;
+    bx[i] = x; by[i] = y; killSrc = bk[i] ? 0 : 1;
     if (!dead && anyGate) {
       const r0 = Math.hypot(x0, y0), r1 = Math.sqrt(r2);
       for (const g of gates) {                                               // gold gates multiply the bolt
@@ -642,7 +694,7 @@ function stepBolts(dt) {
         const sp = Math.hypot(bvx[i], bvy[i]), h = Math.atan2(bvy[i], bvx[i]);
         for (let k = 0; k < g.mult; k++) {
           const hh = h + (k - (g.mult - 1) / 2) * .075 + rand(-.012, .012), vx = Math.cos(hh) * sp, vy = Math.sin(hh) * sp;
-          if (k === 0) { bvx[i] = vx; bvy[i] = vy; } else addBolt(x, y, vx, vy, bp[i], bl[i], bk[i]);
+          if (k === 0) { bvx[i] = vx; bvy[i] = vy; } else addBolt(x, y, vx, vy, bp[i], bl[i], bk[i], bz[i]);
         }
         g.pulse = 1; sfx('gate');
       }
@@ -668,14 +720,15 @@ function stepBolts(dt) {
           if (uhp[j] <= 0 || uin[j]) continue;
           const dx = x - ux[j], dy = y - uy[j], rr = UT[ut[j]].r * us + 2;
           if (dx * dx + dy * dy > rr * rr) continue;
-          hurtUnit(j); burst(x, y, bk[i] ? BURST_R : TOWER_BURST, !bk[i]);
+          hurtUnit(j, x0, y0); burst(x, y, bk[i] ? BURST_R : TOWER_BURST, !bk[i]);
           if (--bp[i] < 0) dead = true; else { bx[i] += bvx[i] * .03; by[i] += bvy[i] * .03; }           // pierce: on to burst again further in
           break scan;
         }
       }
     }
-    if (dead) { bn--; bx[i] = bx[bn]; by[i] = by[bn]; bvx[i] = bvx[bn]; bvy[i] = bvy[bn]; bp[i] = bp[bn]; bl[i] = bl[bn]; bk[i] = bk[bn]; }
+    if (dead) { bn--; bx[i] = bx[bn]; by[i] = by[bn]; bvx[i] = bvx[bn]; bvy[i] = bvy[bn]; bp[i] = bp[bn]; bl[i] = bl[bn]; bk[i] = bk[bn]; bz[i] = bz[bn]; }
   }
+  killSrc = 2;
 }
 function stepHeavies(dt) {
   const us = S.unitScale, segs = S.rings[S.level].segs, n = segs.length, w = TAU / n, innerR = innerEdge(), slicks = S.slicks;
@@ -687,7 +740,11 @@ function stepHeavies(dt) {
     const inward = k => { h.x -= h.x / d * mv * k; h.y -= h.y / d * mv * k; };
     if (h.kind === 'cat') {
       if (d > CAT_R) inward(1);
-      else if ((h.cd -= dt) <= 0) { h.cd = 4.2; S.rocks.push({ x0: h.x, y0: h.y, a, t: 0, dur: 1.5 }); }
+      else if ((h.cd -= dt) <= 0) {                                          // it shells the nearest tower it can see, else the wall in front of it
+        let ta = a, near = ROCK_ARC, tw = false;
+        for (const m of S.mounts) if (m.type !== 'bow') { const da = Math.abs(angDiff(S.rot + m.a, a)); if (da < near) { near = da; ta = S.rot + m.a; tw = true; } }
+        h.cd = 4.2; S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: 1.5, tw });
+      }
     } else if (h.kind === 'crate') {
       if (d > CRATE_PARK) inward(1); else if ((h.wait = (h.wait || 0) + dt) > CRATE_WAIT) { h.hp = 0; h.lost = true; }   // it stops short and waits
     } else if (h.inside) {                                                   // through a breach: on to the next wall
@@ -715,7 +772,7 @@ function stepHeavies(dt) {
 }
 function fling(x, y, type, c, s, off) {           // someone the riders have ridden down, thrown clear of the lane
   puff(x, y, type ? 3 : 1, 0, 60, 2.6 * S.unitScale, .4);
-  if (S.flung.length >= 160) return;
+  if (S.flung.length >= 200) return;
   const side = (off >= 0 ? 1 : -1) * rand(18, 70), fwd = rand(30, 100);
   S.flung.push({ x, y, vx: c * fwd - s * side, vy: s * fwd + c * side, t: 0, life: rand(.5, .95), h: rand(9, 24) * (type ? .7 : 1), type, spin: rand(7, 15) * (Math.random() < .5 ? -1 : 1) });
 }
@@ -786,7 +843,8 @@ function stepRocks(dt) {
   for (let i = S.rocks.length - 1; i >= 0; i--) {
     const r = S.rocks[i]; r.t += dt / r.dur; if (r.t < 1) continue;
     S.rocks.splice(i, 1); puff(Math.cos(r.a) * WALL_OUT, Math.sin(r.a) * WALL_OUT, 12, 1, 70, 3.4, .5); S.shake = Math.max(S.shake, 4);
-    wallDamage(r.a, 16 * S.rage);
+    let m = null; for (const q of S.mounts) if (q.type !== 'bow' && Math.abs(angDiff(S.rot + q.a, r.a)) < TOWER_HW * 1.4) m = q;   // the citadel may have turned the tower out of the way
+    if (m) { hurtTower(m, RINGS[S.level].hp * .2, 'stone'); sfx('thud'); } else wallDamage(r.a, 16 * S.rage);
   }
 }
 function puff(x, y, n, c, spd, size, life) {
@@ -958,11 +1016,16 @@ function drawCastle(top) {                        // in two passes, so whoever i
   ctx.beginPath(); ctx.moveTo(-q, -q); ctx.lineTo(q, q); ctx.moveTo(q, -q); ctx.lineTo(-q, q); ctx.lineWidth = .8; ctx.stroke();
   ctx.restore();
   const Rm = f ? lerp(ringR(L), ringR(L + 1), f.z) : WALL_R;                // the garrison and its weapons
+  for (let k = 1; k < MOUNT_SLOTS.length; k++) if (S.wrecks[k] && !S.mounts.some(m => m.slot === k)) {   // where a tower has come down
+    ctx.save(); ctx.rotate(MOUNT_SLOTS[k]); ctx.translate(Rm, 0); ctx.fillStyle = '#6b5f4c'; ctx.strokeStyle = C.ink; ctx.lineWidth = 1;
+    for (let j = 0; j < 6; j++) { ctx.beginPath(); ctx.rect(Math.cos(j * 2.4) * 5 - 2, Math.sin(j * 2.4) * 5 - 1.6, 3.6 + (j % 3), 3 + (j % 2)); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  }
   for (const m of S.mounts) {
-    const main = m.type === 'bow', r = main ? 11.5 : 8, k = m.kick;
+    const main = m.type === 'bow', r = main ? 11.5 : 7.5 + m.lvl * .9, k = m.kick, hurt = main ? 0 : clamp(1 - m.hp / m.max, 0, 1);
     ctx.save(); ctx.rotate(m.a); ctx.translate(Rm, 0);
-    ctx.fillStyle = C.vellum; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; disc(0, 0, r); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = main ? C.gold : '#c9b888'; ctx.lineWidth = 1; disc(0, 0, r * .62); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = main ? C.vellum : rgb(mix(mix(STONE[0], STONE[2], hurt * .8), WHITE, Math.min(.6, m.flash))); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; disc(0, 0, r); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = main ? C.gold : m.lvl === 3 ? C.gold : m.lvl === 2 ? '#7f9be0' : '#c9b888'; ctx.lineWidth = 1; disc(0, 0, r * .62); ctx.fill(); ctx.stroke();
     ctx.lineCap = 'round';
     if (main) {
       ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-4 - k * 2, 0); ctx.lineTo(15 - k * 3, 0); ctx.stroke();
@@ -1080,16 +1143,16 @@ const offscreen = (wx, wy) => { const p = toScreen(wx, wy), x = p[0], y = p[1]; 
    stays as the fallback, and the Lab can switch between the two. */
 function makeView3(THREE) {
   const EL = 54 * Math.PI / 180, FOV = 36, WT = 15, KEEP_TOP = 66;                           // camera elevation and lens; WT: how tall the wall you hold always stands
-  const TOP = [15, 19, 23], GATE_H = 18, RGATE_H = 20, TLIFE = (TOWER_RANGE + 12) / BOLT_SPD;
+  const TOP = [15, 19, 23], GATE_H = 18, RGATE_H = 20, TLIFE = TOWER_FLY;
   const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, stencil: true, powerPreference: 'high-performance' });
-  renderer.autoClear = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.autoClear = false; renderer.info.autoReset = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const MURK = new THREE.Color(C.night); renderer.setClearColor(MURK, 1);
   // fog by distance from the citadel, not from the camera: the horde walks out of the murk on every side alike
   THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n\tvec4 fogW = vec4( transformed, 1.0 );\n\t#ifdef USE_INSTANCING\n\t\tfogW = instanceMatrix * fogW;\n\t#endif\n\tfogW = modelMatrix * fogW;\n\tvFogDepth = length( fogW.xz );\n#endif';
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(MURK, FOG_R - 30, SPAWN_R + 3);
-  const sky = new THREE.HemisphereLight(0xc4d2ee, 0x5a4a30, 1.0); scene.add(sky);
-  const sun = new THREE.DirectionalLight(0xffdca6, 3.4); sun.position.set(-300, 430, 250); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  const sky = new THREE.HemisphereLight(0xbccdf0, 0x5a4a30, 1.05); scene.add(sky);
+  const sun = new THREE.DirectionalLight(0xffd9a0, 3.5); sun.position.set(-350, 370, 240); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -350, right: 350, top: 350, bottom: -350, near: 80, far: 1100 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .5; scene.add(sun);
   sky.layers.enable(1); sun.layers.enable(1); renderer.shadowMap.autoUpdate = false;   // both passes see the same lights; shadows are drawn once a frame
   const cam = new THREE.PerspectiveCamera(FOV, 1, 100, 5000), camBase = new THREE.Vector3(), pm = new THREE.Matrix4(), v3 = new THREE.Vector3();
@@ -1107,17 +1170,18 @@ function makeView3(THREE) {
   const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (rt, rb, h, n = 8) => new THREE.CylinderGeometry(rt, rb, h, n),
         sph = (r, a = 8, b = 6) => new THREE.SphereGeometry(r, a, b), cone = (r, h, n = 8) => new THREE.ConeGeometry(r, h, n), pill = (r, l, n = 6) => new THREE.CapsuleGeometry(r, l, 2, n);
   const at = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
-  function model(parts) {                                                     // [geometry, colour, where] × n → one geometry with vertex colours, one draw call
+  function model(parts) {                                                     // [geometry, colour, where] × n → one geometry with vertex colours, one draw call. A null colour keeps the part's own
     let n = 0;
-    const list = parts.map(([g, col, m]) => { const q = g.index ? g.toNonIndexed() : g; if (m) q.applyMatrix4(m); n += q.attributes.position.count; return [q, new THREE.Color(col)]; });
-    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3); let o = 0;
+    const list = parts.map(([g, col, m]) => { const q = g.index ? g.toNonIndexed() : g; if (m) q.applyMatrix4(m); n += q.attributes.position.count; return [q, col === null ? null : new THREE.Color(col)]; });
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), uv = new Float32Array(n * 2); let o = 0;
     for (const [q, c] of list) {
       const k = q.attributes.position.count; pos.set(q.attributes.position.array, o * 3); nor.set(q.attributes.normal.array, o * 3);
-      for (let i = 0; i < k; i++) { col[(o + i) * 3] = c.r; col[(o + i) * 3 + 1] = c.g; col[(o + i) * 3 + 2] = c.b; }
+      if (q.attributes.uv) uv.set(q.attributes.uv.array, o * 2);
+      if (c) for (let i = 0; i < k; i++) { col[(o + i) * 3] = c.r; col[(o + i) * 3 + 1] = c.g; col[(o + i) * 3 + 2] = c.b; } else col.set(q.attributes.color.array, o * 3);
       o += k;
     }
     const out = new THREE.BufferGeometry();
-    out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3)); out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     return out;
   }
   const flat = g => g.rotateX(-Math.PI / 2);                                  // lay a shape drawn in XY down on the ground, facing up
@@ -1128,6 +1192,23 @@ function makeView3(THREE) {
   const tint = m => { m.setColorAt(0, new THREE.Color(1, 1, 1)); m.instanceColor.setUsage(THREE.DynamicDrawUsage); return m; };
   const sent = (a, n, k) => { if (a.addUpdateRange) { a.clearUpdateRanges(); a.addUpdateRange(0, Math.max(1, n) * k); } a.needsUpdate = true; };   // upload only what is in use
 
+  /* stonework: one small tiling picture of coursed blocks, laid to scale on everything built of stone */
+  const TILE = 26, stoneTex = tex(256, 256, (g, w) => {
+    g.fillStyle = '#b3a78c'; g.fillRect(0, 0, w, w);
+    for (let row = 0; row < 8; row++) for (let k = 0; k < 5; k++) {
+      const x = k * 64 - (row & 1 ? 32 : 0) + rnd(-3, 3), y = row * 32, v = rnd(232, 255) | 0;
+      g.fillStyle = `rgb(${v},${v - rnd(2, 7) | 0},${v - rnd(8, 18) | 0})`; g.fillRect(x + 1.5, y + 1.5, 61, 29);
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 1.5, y + 1.5, 61, 2); g.fillStyle = 'rgba(90,70,40,.16)'; g.fillRect(x + 1.5, y + 27, 61, 3.5);
+      if (rnd() < .3) { g.strokeStyle = 'rgba(90,75,50,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + rnd(8, 54), y + 3); g.lineTo(x + rnd(8, 54), y + rnd(12, 28)); g.stroke(); }
+    }
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${i & 1 ? '70,60,40' : '255,255,255'},${rnd(.05, .14).toFixed(2)})`; g.fillRect(rnd(w), rnd(w), rnd(1, 3), rnd(1, 3)); }
+  }, true);
+  stoneTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const uvs = (g, su, sv = su) => { const a = g.attributes.uv; for (let i = 0; i < a.count; i++) a.setXY(i, a.getX(i) * su, a.getY(i) * sv); return g; };
+  const scyl = (rt, rb, h, n = 12) => uvs(cyl(rt, rb, h, n), Math.max(1, Math.round(TAU * Math.max(rt, rb) / TILE * 2)) / 2, h / TILE);   // cylinders and blocks of masonry
+  const sbox = (w, h, d) => uvs(box(w, h, d), Math.max(w, d) / TILE, h / TILE);
+  const masonry = o => stone('#ffffff', { vertexColors: true, map: stoneTex, ...o });
+
   /* ground */
   const GREP = 5.2, groundTex = tex(512, 512, (g, w) => {
     g.fillStyle = '#56633a'; g.fillRect(0, 0, w, w);
@@ -1135,67 +1216,126 @@ function makeView3(THREE) {
     for (let i = 0; i < 3000; i++) { g.globalAlpha = rnd(.05, .2); g.fillStyle = i & 1 ? '#2f3d22' : '#8b8a55'; g.fillRect(rnd(w), rnd(w), 1.5, rnd(1.5, 3.5)); }
   }, true);
   const ground = add(scene, flat(new THREE.CircleGeometry(SPAWN_R + 30, 64)), lam(0xffffff, { map: groundTex }), false, true);
+  const ats = (x, y, z, ry, sx, sy, sz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sx, sy, sz));
+
+  /* scenery: rocks, scrub, a few trees and the besiegers' camp out at the edge of sight. It belongs to the land, so it is scaled out with it as rings are lost */
+  const land = new THREE.Group(); scene.add(land);
+  { const scatter = (geo, material, n, r0, r1, size, cast, squash = 1) => {
+      const m = new THREE.InstancedMesh(geo, material, n); m.frustumCulled = false; m.castShadow = cast; m.receiveShadow = true; const c = new THREE.Color();
+      for (let i = 0; i < n; i++) { const a = rnd(TAU), d = Math.sqrt(rnd(r0 * r0, r1 * r1)), k = rnd(size[0], size[1]); m.setMatrixAt(i, ats(Math.cos(a) * d, 0, Math.sin(a) * d, rnd(TAU), k, k * squash * rnd(.8, 1.2), k)); const v = rnd(.78, 1.12); m.setColorAt(i, c.setRGB(v, v, v * rnd(.9, 1))); }
+      land.add(m); return m; };
+    scatter(new THREE.DodecahedronGeometry(1, 0).translate(0, .45, 0), lam('#9a927c'), 80, 122, 335, [1.3, 4.2], true, .62);
+    scatter(new THREE.IcosahedronGeometry(1, 0).translate(0, .6, 0), lam('#45602f'), 120, 128, 335, [1.8, 4.4], true, .72);
+    scatter(cone(1, 1.9, 4).translate(0, .95, 0), lam('#7a9244'), 320, 120, 335, [.8, 1.7], false);
+    scatter(model([[cyl(.45, .7, 4, 5), '#5a3f28', at(0, 2, 0)], [cone(3.3, 6.4, 7), '#3c5a2a', at(0, 6.4, 0)], [cone(2.4, 5.2, 7), '#4a6c33', at(0, 10.2, 0)]]), lam('#ffffff', { vertexColors: true }), 64, 232, 338, [1.1, 1.9], true);
+    const tents = [], fires = [];
+    for (let c = 0; c < 7; c++) { const ca = c / 7 * TAU + rnd(-.25, .25), cr = rnd(272, 312);                    // the camp: tents in clumps round a fire
+      for (let j = 0; j < 4; j++) { const a = ca + rnd(-.09, .09), d = cr + rnd(-14, 14), x = Math.cos(a) * d, z = Math.sin(a) * d, k = rnd(.9, 1.3);
+        tents.push([cone(5 * k, 6 * k, 6), j & 1 ? '#b89a6a' : '#a3875c', at(x, 3 * k, z, 0, rnd(3), 0)], [cyl(.16, .16, 3.4, 4), '#3a2a20', at(x, 7.4 * k, z)], [box(2.6, 1.4, .2), '#c8473a', at(x + 1.4, 8.4 * k, z)]); }
+      const fx = Math.cos(ca) * (cr - 4), fz = Math.sin(ca) * (cr - 4); fires.push([cone(1.6, 4, 5), '#ff9a2e', at(fx, 2, fz)], [cone(.9, 2.6, 5), '#ffd76e', at(fx, 1.6, fz)]); tents.push([cyl(2.4, 2.6, .7, 7), '#3a3028', at(fx, .35, fz)]); }
+    add(land, model(tents), lam('#ffffff', { vertexColors: true }), true, true); add(land, model(fires), glow('#ffffff', { vertexColors: true }), false, false); }
 
   /* the citadel: three rings and the keep, built once at full size and scaled out as rings are lost */
   const castle = new THREE.Group(); scene.add(castle);
-  { const dirt = add(castle, flat(new THREE.CircleGeometry(215, 48)), lam(0xffffff, { transparent: true, depthWrite: false, map: tex(256, 256, (g, w) => {
-      const rg = g.createRadialGradient(w / 2, w / 2, w * .14, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(98,80,54,.9)'); rg.addColorStop(.4, 'rgba(98,80,54,.55)'); rg.addColorStop(1, 'rgba(98,80,54,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); }) }), false, true);
+  { const dirt = add(castle, flat(new THREE.CircleGeometry(215, 64)), lam(0xffffff, { transparent: true, depthWrite: false, map: tex(1024, 1024, (g, w) => {   // the ground the siege has worn: bare earth by the wall, a dry ditch, the tracks armies have trodden
+      const u = w / 430, c = w / 2, ring = (r0, r1, col) => { const rg = g.createRadialGradient(c, c, r0 * u, c, c, r1 * u); col.forEach(([t, v]) => rg.addColorStop(t, v)); g.fillStyle = rg; g.fillRect(0, 0, w, w); };
+      ring(30, 215, [[0, 'rgba(98,80,54,.92)'], [.42, 'rgba(98,80,54,.6)'], [1, 'rgba(98,80,54,0)']]);
+      g.lineCap = 'round';
+      for (let k = 0; k < 9; k++) { const a = rnd(TAU); g.strokeStyle = `rgba(88,70,46,${rnd(.16, .3).toFixed(2)})`; g.lineWidth = rnd(9, 20) * u; g.beginPath();
+        for (let d = 118; d <= 215; d += 8) { const b = a + Math.sin(d * .05 + k) * .06; g.lineTo(c + Math.cos(b) * d * u, c + Math.sin(b) * d * u); } g.stroke(); }
+      for (let i = 0; i < 260; i++) { const a = rnd(TAU), d = rnd(105, 205); g.fillStyle = i % 3 ? `rgba(60,48,30,${rnd(.05, .14).toFixed(2)})` : `rgba(140,128,90,${rnd(.05, .12).toFixed(2)})`; g.beginPath(); g.ellipse(c + Math.cos(a) * d * u, c + Math.sin(a) * d * u, rnd(2, 9) * u, rnd(1.5, 5) * u, rnd(3), 0, TAU); g.fill(); }
+      ring(110, 125, [[0, 'rgba(40,30,18,0)'], [.3, 'rgba(40,30,18,.5)'], [.62, 'rgba(40,30,18,.55)'], [.72, 'rgba(150,128,88,.35)'], [1, 'rgba(150,128,88,0)']]);
+      for (let i = 0; i < 900; i++) { const a = rnd(TAU), d = rnd(104, 200); g.fillStyle = `rgba(${i & 1 ? '205,190,150' : '50,40,26'},${rnd(.1, .3).toFixed(2)})`; g.fillRect(c + Math.cos(a) * d * u, c + Math.sin(a) * d * u, rnd(1, 2.6), rnd(1, 2.6)); }
+    }) }), false, true);
     dirt.position.y = .08; dirt.renderOrder = -2;
-    add(castle, flat(new THREE.CircleGeometry(WALL_IN + .4, 64)), lam('#66563f'), false, true).position.y = .16; }      // the courtyards
-  function arcGeo(ri, ro, a0, a1, h, merlon) {                                // one stretch of curtain wall, with its battlements
-    const P = [], N = [], steps = Math.max(2, Math.ceil((a1 - a0) / .07));
-    const quad = (a, b, c, d, na, nb, nc, nd) => {
+    const cobble = tex(256, 256, (g, w) => { g.fillStyle = '#6a5a42'; g.fillRect(0, 0, w, w);
+      for (let i = 0; i < 520; i++) { const v = rnd(.75, 1.2); g.fillStyle = `rgb(${118 * v | 0},${102 * v | 0},${78 * v | 0})`; g.beginPath(); g.ellipse(rnd(w), rnd(w), rnd(4, 9), rnd(3, 6), rnd(3), 0, TAU); g.fill(); }
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(40,32,22,.22)'; g.beginPath(); g.ellipse(rnd(w), rnd(w), rnd(10, 30), rnd(6, 16), rnd(3), 0, TAU); g.fill(); } }, true);
+    cobble.repeat.set(9, 9);
+    add(castle, flat(new THREE.CircleGeometry(WALL_IN + .4, 64)), lam('#ffffff', { map: cobble }), false, true).position.y = .16; }      // the courtyards
+  function arcGeo(ri, ro, a0, a1, h, merlon) {                                // one stretch of curtain wall: coursed faces darkening to the foot, a wall-walk, battlements outside and a low parapet inside
+    const P = [], N = [], U = [], K = [], steps = Math.max(2, Math.ceil((a1 - a0) / .07)), pw = merlon * .55, ph = merlon * .6;
+    const quad = (a, b, c, d) => {                                             // each corner: x, y, z, normal, u, v, shade
       const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-      const back = (uy * vz - uz * vy) * na[0] + (uz * vx - ux * vz) * na[1] + (ux * vy - uy * vx) * na[2] < 0;
-      for (const [p, n] of back ? [[a, na], [c, nc], [b, nb], [a, na], [d, nd], [c, nc]] : [[a, na], [b, nb], [c, nc], [a, na], [c, nc], [d, nd]]) { P.push(p[0], p[1], p[2]); N.push(n[0], n[1], n[2]); }
+      const back = (uy * vz - uz * vy) * a[3] + (uz * vx - ux * vz) * a[4] + (ux * vy - uy * vx) * a[5] < 0;
+      for (const q of back ? [a, c, b, a, d, c] : [a, b, c, a, c, d]) { P.push(q[0], q[1], q[2]); N.push(q[3], q[4], q[5]); U.push(q[6], q[7]); K.push(q[8], q[8] * .985, q[8] * .95); }
     };
-    const up = [0, 1, 0];
     for (let j = 0; j < steps; j++) {
-      const t0 = a0 + (a1 - a0) * j / steps, t1 = a0 + (a1 - a0) * (j + 1) / steps, c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
-      quad([ro * c0, 0, ro * s0], [ro * c1, 0, ro * s1], [ro * c1, h, ro * s1], [ro * c0, h, ro * s0], [c0, 0, s0], [c1, 0, s1], [c1, 0, s1], [c0, 0, s0]);
-      quad([ri * c0, 0, ri * s0], [ri * c1, 0, ri * s1], [ri * c1, h, ri * s1], [ri * c0, h, ri * s0], [-c0, 0, -s0], [-c1, 0, -s1], [-c1, 0, -s1], [-c0, 0, -s0]);
-      quad([ri * c0, h, ri * s0], [ro * c0, h, ro * s0], [ro * c1, h, ro * s1], [ri * c1, h, ri * s1], up, up, up, up);
+      const t0 = a0 + (a1 - a0) * j / steps, t1 = a0 + (a1 - a0) * (j + 1) / steps, c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1), u0 = ro * t0 / TILE, u1 = ro * t1 / TILE, vh = h / TILE, rp = ri + pw;
+      quad([ro * c0, 0, ro * s0, c0, 0, s0, u0, 0, .6], [ro * c1, 0, ro * s1, c1, 0, s1, u1, 0, .6], [ro * c1, h, ro * s1, c1, 0, s1, u1, vh, 1], [ro * c0, h, ro * s0, c0, 0, s0, u0, vh, 1]);
+      quad([ri * c0, 0, ri * s0, -c0, 0, -s0, u0, 0, .5], [ri * c1, 0, ri * s1, -c1, 0, -s1, u1, 0, .5], [ri * c1, h + ph, ri * s1, -c1, 0, -s1, u1, vh, .92], [ri * c0, h + ph, ri * s0, -c0, 0, -s0, u0, vh, .92]);
+      quad([rp * c0, h, rp * s0, 0, 1, 0, u0, .02, .74], [ro * c0, h, ro * s0, 0, 1, 0, u0, .1, .74], [ro * c1, h, ro * s1, 0, 1, 0, u1, .1, .74], [rp * c1, h, rp * s1, 0, 1, 0, u1, .02, .74]);
+      quad([ri * c0, h + ph, ri * s0, 0, 1, 0, u0, .5, 1], [rp * c0, h + ph, rp * s0, 0, 1, 0, u0, .52, 1], [rp * c1, h + ph, rp * s1, 0, 1, 0, u1, .52, 1], [ri * c1, h + ph, ri * s1, 0, 1, 0, u1, .5, 1]);
+      quad([rp * c0, h, rp * s0, c0, 0, s0, u0, .5, .8], [rp * c1, h, rp * s1, c1, 0, s1, u1, .5, .8], [rp * c1, h + ph, rp * s1, c1, 0, s1, u1, .53, .9], [rp * c0, h + ph, rp * s0, c0, 0, s0, u0, .53, .9]);
     }
-    for (const [t, sg] of [[a0, -1], [a1, 1]]) { const c = Math.cos(t), s = Math.sin(t), n = [-s * sg, 0, c * sg]; quad([ri * c, 0, ri * s], [ro * c, 0, ro * s], [ro * c, h, ro * s], [ri * c, h, ri * s], n, n, n, n); }
+    for (const [t, sg] of [[a0, -1], [a1, 1]]) { const c = Math.cos(t), s = Math.sin(t), nx = -s * sg, nz = c * sg, ur = (ro - ri) / TILE, vh = h / TILE; quad([ri * c, 0, ri * s, nx, 0, nz, 0, 0, .55], [ro * c, 0, ro * s, nx, 0, nz, ur, 0, .55], [ro * c, h, ro * s, nx, 0, nz, ur, vh, .85], [ri * c, h, ri * s, nx, 0, nz, 0, vh, .85]); }
     const pitch = merlon * 2.3 / ro, m = Math.floor((a1 - a0) / pitch);
     for (let j = 0; j < m; j++) {
-      const a = a0 + (a1 - a0) * (j + .5) / m, b = box(merlon, merlon * 1.15, merlon * 1.25).toNonIndexed(); b.applyMatrix4(at(Math.cos(a) * (ro - merlon * .5), h + merlon * .55, Math.sin(a) * (ro - merlon * .5), 0, -a, 0));
-      P.push(...b.attributes.position.array); N.push(...b.attributes.normal.array);
+      const a = a0 + (a1 - a0) * (j + .5) / m, b = uvs(box(merlon, merlon * 1.15, merlon * 1.25), merlon / TILE * 1.6, .09).toNonIndexed(); b.applyMatrix4(at(Math.cos(a) * (ro - merlon * .5), h + merlon * .55, Math.sin(a) * (ro - merlon * .5), 0, -a, 0));
+      P.push(...b.attributes.position.array); N.push(...b.attributes.normal.array); U.push(...b.attributes.uv.array); for (let k = 0; k < b.attributes.position.count; k++) K.push(1.04, 1.03, 1);
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); return g;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); return g;
   }
-  const rubbleMat = stone('#b9a98a'), mountMat = lam('#ffffff', { vertexColors: true });
+  const rubbleMat = stone('#b9a98a'), mountMat = lam('#ffffff', { vertexColors: true }), trimMat = stone('#ffffff', { vertexColors: true });
+  const figure = (P, x, y, z, k, tunic, a = 0) => { P.push([pill(.95 * k, 1.7 * k, 5), tunic, at(x, y + 1.9 * k, z)], [sph(.85 * k, 6, 5), '#e8c9a0', at(x, y + 4.1 * k, z)], [cyl(.12 * k, .12 * k, 5.6 * k, 4), '#3a2a20', at(x + Math.cos(a) * 1.2 * k, y + 3 * k, z + Math.sin(a) * 1.2 * k)]); };   // a small man with a spear
+  const ROOFS = ['#8a4a32', '#6b5a3c', '#55627a', '#7a3f2c'], WALLS = ['#d9c9a3', '#cdb98f', '#8a6a45', '#bfae88'], PENNANT = ['#f0442b', '#2f4a8e', '#f2b632'];
   const rings = RINGS.map((ring, i) => {
-    const R = WALL_R * ring.rr, T = WALL_T * ring.rr, ro = R + T / 2, ri = R - T / 2, n = ring.segs, w = TAU / n, h = TOP[i], ghw = GAP_HW * Math.pow(1 / ring.rr, .55), mer = 2.3 * Math.pow(ring.rr, .4);
+    const R = WALL_R * ring.rr, T = WALL_T * ring.rr, ro = R + T / 2, ri = R - T / 2, n = ring.segs, w = TAU / n, h = TOP[i], ghw = GAP_HW * Math.pow(1 / ring.rr, .55), mer = 2.3 * Math.pow(ring.rr, .4), q = Math.pow(ring.rr, .5);
     const whole = arcGeo(ri, ro, .004, w - .004, h, mer);
-    const stumps = model([[arcGeo(ri, ro, .004, w / 2 - ghw, h, mer), '#ffffff'], [arcGeo(ri, ro, w / 2 + ghw, w - .004, h, mer), '#ffffff']]);
+    const stumps = model([[arcGeo(ri, ro, .004, w / 2 - ghw, h, mer), null], [arcGeo(ri, ro, w / 2 + ghw, w - .004, h, mer), null]]);
     const rub = []; for (let j = 0; j < 18; j++) { const a = w / 2 + rnd(-ghw, ghw) * 1.5, d = rnd(ri - 5 * ring.rr, ro + 8 * ring.rr), s = rnd(1, 3.4) * Math.sqrt(ring.rr) * (Math.abs(a - w / 2) > ghw ? 1.3 : .75); rub.push([box(s, s * rnd(.5, 1), s * rnd(.6, 1.3)), '#ffffff', at(Math.cos(a) * d, s * .3, Math.sin(a) * d, rnd(3), rnd(3), rnd(3))]); }
-    const rubble = model(rub), g = new THREE.Group(), tr = [], segs = []; castle.add(g);
+    const rubble = model(rub), g = new THREE.Group(), tr = [], dec = [], hs = [], segs = []; castle.add(g);
     for (let k = 0; k < n; k++) {
-      const a = k * w, wall = add(g, whole, stone('#ffffff')), heap = add(g, rubble, rubbleMat); wall.rotation.y = heap.rotation.y = -a; heap.visible = false;
+      const a = k * w, cx = Math.cos(a), sx = Math.sin(a), wall = add(g, whole, masonry()), heap = add(g, rubble, rubbleMat); wall.rotation.y = heap.rotation.y = -a; heap.visible = false;
       segs.push({ wall, heap, gap: false });
-      tr.push([cyl(T * .5, T * .54, h + 3, 10), '#e9dfc4', at(Math.cos(a) * R, (h + 3) / 2, Math.sin(a) * R)], [cyl(T * .59, T * .59, 1.3, 10), '#d6cbac', at(Math.cos(a) * R, h + 3.6, Math.sin(a) * R)]);
+      tr.push([scyl(T * .52, T * .58, h + 3.4, 10), '#f2ead2', at(cx * R, (h + 3.4) / 2, sx * R)], [scyl(T * .68, T * .5, 1.7, 10), '#ddd2b4', at(cx * R, h + 2.9, sx * R)], [cyl(T * .68, T * .68, .7, 10), '#a8997a', at(cx * R, h + 4.1, sx * R)]);
+      for (let j = 0; j < 6; j++) { const b = j / 6 * TAU + a; tr.push([uvs(box(mer * .7, mer * 1.05, mer * .95), .1, .09), '#f6eed8', at(cx * R + Math.cos(b) * T * .58, h + 4.4 + mer * .5, sx * R + Math.sin(b) * T * .58, 0, -b, 0)]); }
+      figure(dec, cx * R, h + 4.4, sx * R, q, i === 2 ? '#f2b632' : '#2f4a8e', a);                                 // a sentry on every turret
+      if (k % 3 === 0) dec.push([cyl(.22 * q, .22 * q, 9 * q, 5), '#3a2a20', at(cx * R - cx * 1.6 * q, h + 8.8 * q, sx * R - sx * 1.6 * q)], [box(4.6 * q, 2.5 * q, .25), PENNANT[i], at(cx * R - cx * 1.6 * q + 2.5 * q, h + 12 * q, sx * R - sx * 1.6 * q)]);
     }
-    return { g, segs, whole, stumps, turrets: add(g, model(tr), stone('#ffffff', { vertexColors: true })) };
+    if (i < 2) {                                                              // the bailey behind this wall: lean-to houses against it, barrels and hay between them
+      const d = 6.2 * q, rc = ri - d / 2 - .4, m = Math.floor(TAU * rc / (11 * q));
+      for (let j = 0; j < m; j++) {
+        const a = (j + .5 + rnd(-.15, .15)) / m * TAU, cx = Math.cos(a), sx = Math.sin(a), wd = rnd(6.5, 9.5) * q, hh = rnd(3.6, 5.2) * q;
+        if (rnd() < .26) { if (rnd() < .6) { hs.push([cyl(1.1 * q, 1.1 * q, 2 * q, 7), '#6b4526', at(cx * rc, q, sx * rc)], [cyl(1.1 * q, 1.1 * q, 2 * q, 7), '#7a5230', at(cx * rc - sx * 2.6 * q, q, sx * rc + cx * 2.6 * q)]); } else hs.push([sph(2.4 * q, 7, 5), '#c9a94e', ats(cx * rc, 1.2 * q, sx * rc, 0, 1, .7, 1)]); continue; }
+        hs.push([box(d, hh, wd), WALLS[(rnd() * 4) | 0], at(cx * rc, hh / 2, sx * rc, 0, -a, 0)], [cone(1, 1, 4).rotateY(Math.PI / 4), ROOFS[(rnd() * 4) | 0], ats(cx * rc, hh + 1.5 * q, sx * rc, -a, d * .78, 3 * q, wd * .78)],
+          [box(.4, 2.3 * q, 1.5 * q), '#3a2a20', at(cx * (rc - d / 2), 1.15 * q, sx * (rc - d / 2), 0, -a, 0)], [box(.3, 1 * q, 1 * q), '#ffd76e', at(cx * (rc - d / 2) - sx * wd * .28, hh * .62, sx * (rc - d / 2) + cx * wd * .28, 0, -a, 0)]);
+      }
+    } else for (let j = 0; j < 7; j++) {                                      // round the keep: the last tents and stores
+      const a = (j + .3) / 7 * TAU, rc = (ri + WALL_IN * ring.rr * .64) / 2 + .5, cx = Math.cos(a), sx = Math.sin(a);
+      if (j % 2) hs.push([cone(2.9, 3.8, 6), j % 4 === 1 ? '#e8dcc0' : '#4a66a8', at(cx * rc, 1.9, sx * rc)], [cyl(.12, .12, 1.6, 4), '#3a2a20', at(cx * rc, 4.4, sx * rc)]);
+      else hs.push([box(2.2, 1.8, 2.2), '#8a6a45', at(cx * rc, .9, sx * rc, 0, rnd(3), 0)], [box(1.6, 1.4, 1.6), '#a07a4c', at(cx * rc + 2, .7, sx * rc + 1.2, 0, rnd(3), 0)]);
+    }
+    return { g, segs, whole, stumps, turrets: add(g, model(tr), masonry()), trim: add(g, model(dec), trimMat), houses: add(g, model(hs), stone('#ffffff', { vertexColors: true })) };
   });
-  { const KR = WALL_IN * RINGS[2].rr * .64, parts = [                           // the keep itself: a broad drum, a tower on it, a gold roof
-      [cyl(KR - .6, KR, 22, 28), '#e6dcc0', at(0, 11, 0)], [cyl(15.5, 16.5, 16, 20), '#ece2c6', at(0, 30, 0)], [cyl(17.4, 17.4, 1.8, 20), '#d3c7a8', at(0, 38.6, 0)],
-      [cone(16.8, 13, 4).rotateY(Math.PI / 4), '#f2b632', at(0, 46, 0)], [cyl(.5, .5, 11, 5), '#3a2a20', at(0, 57.5, 0)], [box(8, 4.5, .3), '#f0442b', at(4.3, 60.5, 0)]];
-    for (let j = 0; j < 26; j++) { const a = j / 26 * TAU; parts.push([box(2.6, 2.8, 3.3), '#e6dcc0', at(Math.cos(a) * (KR - 1.6), 23.4, Math.sin(a) * (KR - 1.6), 0, -a, 0)]); }
-    add(castle, model(parts), stone('#ffffff', { vertexColors: true })); }
-  const STONE_C = STONE.map(c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace)), WHITE_C = new THREE.Color(1, 1, 1), RUIN_C = new THREE.Color('#6f6450'), RUINK_C = new THREE.Color('#8a7f69'), SCORCH_C = new THREE.Color('#6e4b38'), tmpC = new THREE.Color();
-  function updCastle() {
+  let keepFlag;
+  { const KR = WALL_IN * RINGS[2].rr * .64, st = [                               // the keep itself: a broad drum on a plinth, a tower on it with four bartizans, a gold roof
+      [scyl(KR + .2, KR + 2.6, 5, 28), '#d9cdae', at(0, 2.5, 0)], [scyl(KR - .6, KR, 22, 28), '#efe6cc', at(0, 11, 0)], [scyl(KR + 1.3, KR - .4, 1.8, 28), '#ddd2b4', at(0, 21.3, 0)],
+      [scyl(15.5, 16.5, 17, 20), '#f2ead2', at(0, 30.5, 0)], [scyl(17.8, 15.6, 2.2, 20), '#ddd2b4', at(0, 38.6, 0)], [cyl(17.8, 17.8, .8, 20), '#a8997a', at(0, 40.1, 0)]],
+      tr = [[cone(17.4, 14, 4).rotateY(Math.PI / 4), '#f2b632', at(0, 47.5, 0)], [sph(1.5, 8, 6), '#ffd76e', at(0, 54.8, 0)], [cyl(.5, .5, 12, 5), '#3a2a20', at(0, 60, 0)], [box(1.2, 7.5, 5.4), '#4a3320', at(KR + .1, 3.75, 0)]];
+    for (let j = 0; j < 26; j++) { const a = j / 26 * TAU; st.push([uvs(box(2.6, 2.8, 3.3), .12, .09), '#f6eed8', at(Math.cos(a) * (KR - .5), 23.6, Math.sin(a) * (KR - .5), 0, -a, 0)]); }
+    for (let j = 0; j < 16; j++) { const a = (j + .5) / 16 * TAU; st.push([uvs(box(2.2, 2.6, 3), .12, .09), '#f6eed8', at(Math.cos(a) * 16.9, 41.8, Math.sin(a) * 16.9, 0, -a, 0)]); }
+    for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + Math.PI / 4, x = Math.cos(a) * 16, z = Math.sin(a) * 16; st.push([scyl(3.6, 3.2, 13, 9), '#f2ead2', at(x, 34.5, z)]); tr.push([cone(4.3, 6.5, 9), '#2f4a8e', at(x, 44.2, z)], [sph(.6, 6, 4), '#f2b632', at(x, 47.7, z)]); }
+    for (let j = 0; j < 8; j++) { const a = j / 8 * TAU + .39; tr.push([box(.8, 3.8, 1.5), j % 3 ? '#2c2118' : '#ffd76e', at(Math.cos(a) * 16.05, 31, Math.sin(a) * 16.05, 0, -a, 0)]); }
+    for (let j = 0; j < 12; j++) { const a = j / 12 * TAU + .26; tr.push([box(.8, 3.2, 1.3), j % 4 ? '#2c2118' : '#ffd76e', at(Math.cos(a) * (KR - .25), 13 + (j & 1) * 3, Math.sin(a) * (KR - .25), 0, -a, 0)]); }
+    for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + .5; figure(tr, Math.cos(a) * 21.5, 22.2, Math.sin(a) * 21.5, .95, '#f2b632', a); }
+    add(castle, model(st), masonry()); add(castle, model(tr), trimMat);
+    keepFlag = add(castle, model([[box(10, 5.6, .3), '#f0442b', at(5.4, 0, 0)], [box(10.2, 1.2, .34), '#f2b632', at(5.4, 0, 0)]]), trimMat); keepFlag.position.y = 62.6; }
+  const STONE_C = STONE.map(c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace)), WHITE_C = new THREE.Color(1, 1, 1), GOLD_C = new THREE.Color(C.gold), RUIN_C = new THREE.Color('#93876f'), RUINK_C = new THREE.Color('#a1967e'), CHAR_C = new THREE.Color('#6a5a4e'), ASH_C = new THREE.Color('#4f463f'), SCORCH_C = new THREE.Color('#6e4b38'), tmpC = new THREE.Color();
+  function updCastle(t) {
     const L = S.level, f = S.fall, k = 1 / S.camR, yk = f ? lerp(WT / TOP[L], WT / TOP[L + 1], f.z) : WT / TOP[L];
-    castle.scale.set(k, yk, k); castle.rotation.y = -S.rot;
+    castle.scale.set(k, yk, k); castle.rotation.y = -S.rot; land.scale.setScalar(k); keepFlag.rotation.y = S.rot + .5 + Math.sin(t * 2.3) * .22 + Math.sin(t * 5.1) * .08;   // the banner streams the same way whichever way the citadel faces
     groundTex.repeat.setScalar(GREP * S.camR); groundTex.offset.setScalar(.5 - GREP * S.camR / 2);
     for (let i = 0; i < rings.length; i++) {
       const r = rings[i], lost = i < L ? 1 : i > L ? 0 : f ? f.ghost : S.mode === 'over' ? clamp(S.overT / .7, 0, 1) : 0, src = S.rings[i].segs;
-      const down = ease(lost), sy = lerp(1, .08, down);                       // a lost wall comes down to a low ring of rubble
-      r.turrets.scale.y = lerp(1, .2, down); r.turrets.material.color.copy(WHITE_C).lerp(RUINK_C, lost);
+      const down = ease(lost);                                                // a lost wall comes down to a low, ragged ring of rubble
+      r.turrets.scale.y = r.trim.scale.y = lerp(1, .13, down); r.turrets.material.color.copy(WHITE_C).lerp(RUINK_C, lost); r.trim.visible = lost < .5;
+      r.houses.scale.y = lerp(1, .16, down); r.houses.material.color.copy(WHITE_C).lerp(CHAR_C, lost); r.houses.material.emissive.copy(ASH_C).multiplyScalar(lost);              // the bailey burns as it is given up
       for (let j = 0; j < src.length; j++) {
         const s = src[j], q = r.segs[j], hp = clamp(s.hp / s.max, 0, 1);
         if (q.gap !== s.gap) { q.gap = s.gap; q.wall.geometry = s.gap ? r.stumps : r.whole; }
-        q.wall.scale.y = sy; q.heap.visible = s.gap || lost > .35;
+        q.wall.scale.y = lerp(1, .05 + (j * 7 + i * 3) % 5 * .028, down); q.heap.visible = s.gap || lost > .35;
         if (s.gap) tmpC.copy(SCORCH_C); else if (hp > .5) tmpC.copy(STONE_C[1]).lerp(STONE_C[0], (hp - .5) * 2); else tmpC.copy(STONE_C[2]).lerp(STONE_C[1], hp * 2);
         if (s.flash > .02) tmpC.lerp(WHITE_C, Math.min(.7, s.flash));
         q.wall.material.color.copy(tmpC).lerp(RUIN_C, lost);
@@ -1205,54 +1345,101 @@ function makeView3(THREE) {
   }
 
   /* the weapons on the wall you hold: they are not scaled, so they stay the same size on every ring */
-  const rangeTex = tex(128, 128, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(.75, 'rgba(255,255,255,.6)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); });
+  const TOW_H = [0, WT + 12, WT + 17, WT + 22], HURT_C = new THREE.Color('#a8664a'), flameGeo = cone(1, 2.4, 6).translate(0, 1.2, 0), mountStone = lam('#ffffff', { vertexColors: true, map: stoneTex }), wreckMat = lam('#b8937c', { vertexColors: true, map: stoneTex });
+  function towerGeo(lvl) {                                                    // an archer tower: a storey taller, and better roofed, with each level. Stone and trim are separate, since only stone is coursed
+    const H = TOW_H[lvl], r = 7 + lvl * .5, P = [
+      [scyl(r, r + 1.1, H, 14), '#f2ead2', at(0, H / 2, 0)], [scyl(r + 1.9, r + .5, 2.4, 14), '#ddd2b4', at(0, H - .6, 0)], [cyl(r + 1.9, r + 1.9, .9, 14), '#a8997a', at(0, H + 1, 0)],
+      [scyl(r + 1.25, r + 1.45, 1.6, 14), '#d2c6a6', at(0, 4.5, 0)]], Q = [];
+    for (let j = 0; j < 10; j++) { const a = (j + .5) / 10 * TAU; P.push([uvs(box(1.5, 2.7, 2.5), .1, .09), '#f6eed8', at(Math.cos(a) * (r + 1.2), H + 2.8, Math.sin(a) * (r + 1.2), 0, -a, 0)]); }
+    for (let k = 0; k < lvl; k++) for (const a of [-.75, 0, .75, Math.PI]) { const rr = r + .62 - (WT + 5 + k * 5.6) / H * 1.1 + .55; Q.push([box(.7, 3.6, 1), '#2c2118', at(Math.cos(a) * rr, WT + 5 + k * 5.6, Math.sin(a) * rr, 0, -a, 0)]); }   // arrow slits
+    if (lvl >= 2) Q.push([cyl(r + 2.5, r + 2.5, 1.7, 14), '#7a5230', at(0, H - 2.9, 0)]);                         // a timber hoarding
+    for (let j = 0; j < lvl + 2; j++) { const a = j / (lvl + 2) * TAU + .4; figure(Q, Math.cos(a) * (r - 1.6), H + 1.4, Math.sin(a) * (r - 1.6), 1, '#2f4a8e', a); }   // the archers
+    if (lvl === 1) Q.push([cyl(.28, .28, 8, 5), '#3a2a20', at(0, H + 5.4, 0)], [box(4.4, 2.4, .25), '#2f4a8e', at(2.4, H + 8, 0)]);
+    else {
+      const rh = lvl === 2 ? 8 : 10.5;
+      for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + .78; Q.push([cyl(.4, .4, 6.4, 5), '#6b4526', at(Math.cos(a) * (r - .4), H + 4.6, Math.sin(a) * (r - .4))]); }
+      Q.push([cone(r + 2.3, rh, 14), '#2f4a8e', at(0, H + 7.8 + rh / 2, 0)], [cyl(r + 2.4, r + 2.4, .7, 14), lvl === 3 ? '#f2b632' : '#263c78', at(0, H + 7.9, 0)],
+        [cyl(.25, .25, 5, 5), '#3a2a20', at(0, H + 9.6 + rh, 0)], [box(lvl === 3 ? 5.4 : 4.2, lvl === 3 ? 3 : 2.3, .25), lvl === 3 ? '#f2b632' : '#f0442b', at(lvl === 3 ? 2.9 : 2.3, H + 10.6 + rh, 0)]);
+      if (lvl === 3) { Q.push([sph(1.1, 8, 6), '#f2b632', at(0, H + 7.9 + rh, 0)]); P.push([scyl(r + 1.7, r + 2, 1.4, 14), '#ddd2b4', at(0, WT + 9, 0)]); }
+    }
+    return [model(P), model(Q)];
+  }
+  const wreckGeo = (() => { const P = [[scyl(6.6, 8.3, WT + 2.5, 10), '#b3a688', at(0, (WT + 2.5) / 2, 0)], [scyl(5.2, 6.4, 3.4, 7), '#9c8f74', at(1.2, WT + 3.6, -.6, .12, 0, .2)]];
+    for (let j = 0; j < 12; j++) { const a = rnd(TAU), d = rnd(4, 15), q = rnd(1.6, 3.6); P.push([uvs(box(q, q * rnd(.5, .9), q * rnd(.7, 1.2)), .12), j % 3 ? '#c2b598' : '#8f8168', at(Math.cos(a) * d, d < 8 ? WT + 3.2 + q * .3 : Math.abs(Math.sin(a) * d) < 7 ? WT + q * .3 : q * .3, Math.sin(a) * d, rnd(3), rnd(3), rnd(3))]); }
+    P.push([box(1.1, 9, 1.1), '#4a3320', at(-2, WT + 5.5, 1.5, .5, 0, .35)]); return model(P); })();
+  const towerLvlGeo = [null, towerGeo(1), towerGeo(2), towerGeo(3)];
   const mounts = MOUNT_SLOTS.map((_, i) => {
     const g = new THREE.Group(); scene.add(g); g.visible = false;
-    if (i === 0) {
-      add(g, model([[cyl(11, 12, WT + 3.5, 16), '#e9dfc4', at(0, (WT + 3.5) / 2, 0)], [cyl(12.2, 12.2, 1.3, 16), '#d6cbac', at(0, WT + 4.1, 0)]]), mountMat);
-      g.bow = add(g, model([[cyl(1.3, 2.2, 3, 8), '#6b4526', at(0, 1.5, 0)], [box(19, 1.7, 2.3), '#6b4526', at(2, 3.6, 0)],
-        [new THREE.TorusGeometry(10, .8, 5, 14, Math.PI * .72).rotateZ(-Math.PI * .36).rotateX(Math.PI / 2), '#f2b632', at(.5, 4.3, 0)]]), mountMat);
-      g.bow.position.y = WT + 4.7;
+    if (i === 0) {                                                            // the ballista on its platform, with a crew of two
+      const P = [[scyl(11, 12.2, WT + 3.5, 18), '#f2ead2', at(0, (WT + 3.5) / 2, 0)], [scyl(13, 11.6, 2.2, 18), '#ddd2b4', at(0, WT + 3, 0)], [cyl(13, 13, .9, 18), '#a8997a', at(0, WT + 4.4, 0)], [scyl(12.3, 12.5, 1.6, 18), '#d2c6a6', at(0, 4.5, 0)]], Q = [];
+      for (let j = 0; j < 12; j++) { const a = (j + .5) / 12 * TAU; if (Math.abs(angDiff(a, 0)) < .5) continue; P.push([uvs(box(1.6, 2.5, 2.8), .1, .09), '#f6eed8', at(Math.cos(a) * 12.2, WT + 6, Math.sin(a) * 12.2, 0, -a, 0)]); }
+      for (const z of [-6.5, 6.5]) Q.push([pill(1, 1.8, 5), '#f2b632', at(-5, WT + 6.7, z)], [sph(.9, 6, 5), '#e8c9a0', at(-5, WT + 9, z)], [sph(.98, 6, 4, 0, TAU, 0, 1.5), '#8c8c94', at(-5, WT + 9.2, z)]);
+      add(g, model(P), mountStone); add(g, model(Q), mountMat);
+      g.bow = add(g, model([[cyl(1.5, 2.6, 3, 8), '#5a3a22', at(-1, 1.5, 0)], [box(21, 1.6, 2.2), '#6b4526', at(2, 3.7, 0)], [box(5, 2.6, 3.4), '#5a3a22', at(-6.5, 3.6, 0)], [cyl(.9, .9, 4.6, 8), '#3a2a20', at(-8.5, 4.2, 0, Math.PI / 2)],
+        [new THREE.TorusGeometry(10.5, .85, 5, 16, Math.PI * .72).rotateZ(-Math.PI * .36).rotateX(Math.PI / 2), '#f2b632', at(.5, 4.4, 0)],
+        [box(.35, .35, 9.4), '#e8dcc0', at(6.6, 4.4, -4.9, 0, .52, 0)], [box(.35, .35, 9.4), '#e8dcc0', at(6.6, 4.4, 4.9, 0, -.52, 0)], [box(12, .7, .7), '#d8c79a', at(8, 4.9, 0)], [cone(1.1, 3, 6).rotateZ(-Math.PI / 2), '#8c8c94', at(15, 4.9, 0)]]), mountMat);
+      g.bow.position.y = WT + 4.9;
     } else {
-      add(g, model([[cyl(7.4, 8.2, WT + 13, 12), '#e6dcc0', at(0, (WT + 13) / 2, 0)], [cyl(8.7, 8.7, 1.5, 12), '#d6cbac', at(0, WT + 13.6, 0)],
-        [cone(9.5, 12, 12), '#2f4a8e', at(0, WT + 20.4, 0)], [sph(.9), '#f2b632', at(0, WT + 26.8, 0)]]), mountMat);
-      const d = add(g, flat(new THREE.CircleGeometry(TOWER_RANGE, 40)), glow(C.gold, { transparent: true, opacity: .1, depthWrite: false, map: rangeTex }), false, false); d.position.y = .4; d.renderOrder = -1;   // the ground it guards
+      g.mat = lam('#ffffff', { vertexColors: true, map: stoneTex });
+      g.lv = [null, 1, 2, 3].map(l => { if (!l) return null; const q = new THREE.Group(); g.add(q); add(q, towerLvlGeo[l][0], g.mat); add(q, towerLvlGeo[l][1], mountMat); q.visible = false; return q; });
+      g.wreck = add(g, wreckGeo, wreckMat); g.wreck.visible = false;
+      g.fire = [0, 1, 2, 3].map(k => { const f = add(g, flameGeo, glow(k & 1 ? '#ffb640' : '#ff7a2a', { transparent: true, opacity: .92, depthWrite: false }), false, false); f.position.set(Math.cos(k * 1.7) * 5, 0, Math.sin(k * 1.7) * 5); return f; });
+      g.lvl = 0; g.pop = 0; g.fell = 0;
     }
     return g;
   });
   const aimLine = add(scene, flat(new THREE.PlaneGeometry(1, 1)), glow(C.gold, { transparent: true, opacity: .55, depthWrite: false, map: tex(16, 2, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 6, 2); }, true) }), false, false);
   aimLine.material.map.repeat.set((FOG_R - WALL_OUT - 16) / 8, 1); aimLine.scale.set(FOG_R - WALL_OUT - 16, 1, 1.3); aimLine.renderOrder = -1;
-  function updMounts() {
-    const L = S.level, f = S.fall, Rm = f ? lerp(ringR(L), ringR(L + 1), f.z) : WALL_R;
+  const bySlot = [];
+  function updMounts(t) {
+    const L = S.level, f = S.fall, Rm = f ? lerp(ringR(L), ringR(L + 1), f.z) : WALL_R, end = S.mode === 'over' ? 1 - .85 * ease(clamp(S.overT / .7, 0, 1)) : 1;
+    bySlot.fill(null); for (const m of S.mounts) bySlot[m.slot] = m;
     for (let i = 0; i < mounts.length; i++) {
-      const g = mounts[i], m = S.mounts[i]; g.visible = !!m; if (!m) continue;
-      const a = S.rot + m.a; g.position.set(Math.cos(a) * Rm, 0, Math.sin(a) * Rm); g.rotation.y = -a;
-      if (g.bow) g.bow.position.x = -m.kick * 2.4;
+      const g = mounts[i], m = bySlot[i], a = S.rot + MOUNT_SLOTS[i];
+      g.position.set(Math.cos(a) * Rm, 0, Math.sin(a) * Rm); g.rotation.y = -a; g.scale.y = end;   // when the keep falls, so does everything on its wall
+      if (i === 0) { g.visible = true; g.bow.position.x = -m.kick * 2.4; continue; }
+      const lvl = m ? m.lvl : 0, lost = S.wrecks[i] ? t - S.wrecks[i] : 9;
+      if (lvl !== g.lvl) { if (lvl) g.pop = 1; else g.fell = g.lvl; g.lvl = lvl; }
+      g.pop *= .9; g.visible = !!m || S.wrecks[i] > 0;
+      const down = !m && lost < .5 ? lost / .5 : 1;                             // a lost tower sinks into its own rubble
+      for (let l = 1; l <= 3; l++) { const q = g.lv[l]; q.visible = m ? l === lvl : l === g.fell && down < 1; if (q.visible) { const k = m ? 1 + g.pop * .22 : 1; q.scale.set(k, m ? 1 + g.pop * .3 : 1 - down * .8, k); q.rotation.z = m ? 0 : down * .22; } }
+      g.wreck.visible = !m && S.wrecks[i] > 0; g.wreck.scale.y = .35 + .65 * down;
+      const hp = m ? m.hp / m.max : 1, burning = !!m && hp < .5;
+      if (m) { tmpC.copy(WHITE_C).lerp(HURT_C, clamp(1 - hp, 0, 1) * .85); if (m.flash > .02) tmpC.lerp(m.flash > .9 && g.pop > .3 ? GOLD_C : WHITE_C, Math.min(.6, m.flash)); g.mat.color.copy(tmpC); }
+      for (let k = 0; k < 4; k++) { const fl = g.fire[k]; fl.visible = burning; if (burning) { const s = (1.7 + (1 - hp * 2) * 2) * (.75 + .35 * Math.sin(t * 13 + k * 2 + i)); fl.scale.set(s, s * (1.3 + .5 * Math.sin(t * 17 + k)), s); const up = lvl > 1 ? (lvl === 2 ? 11.4 : 12.5) : 2.5, rr = lvl > 1 ? 3.6 : 4.6; fl.position.set(Math.cos(k * 1.7) * rr, TOW_H[lvl] + up, Math.sin(k * 1.7) * rr); } }   // a tower on its last legs burns
     }
     const a = S.rot + S.mounts[0].a, r = (WALL_OUT + 16 + FOG_R) / 2; aimLine.position.set(Math.cos(a) * r, .5, Math.sin(a) * r); aimLine.rotation.y = -a;
   }
 
   /* the horde: one instance a head */
   const unitMat = lam('#ffffff', { vertexColors: true });
-  const uM = [
-    crowd(model([[cyl(1.2, 1.8, 3.6, 6), '#e23f25', at(0, 1.8, 0)], [sph(1.2, 6, 4), '#2e2422', at(0, 4.5, 0)], [box(.5, 2.2, 2), '#c9b888', at(1.6, 2.2, .4)]]), unitMat, MAXU, true),
-    crowd(model([[cyl(2.2, 3.2, 6.4, 7), '#a3271a', at(0, 3.2, 0)], [sph(2, 7, 5), '#f2b632', at(0, 8, 0)], [box(.7, 4.8, 4.6), '#5b1a12', at(3, 3.6, 0)]]), unitMat, MAXU, true),
+  const uM = [                                                                  // kept lean: a late wave is a thousand of these, drawn three times over (shadow, field, silhouette)
+    tint(crowd(model([                                                          // a spearman: tabard, helmet, round shield, spear
+      [cyl(1.1, 1.55, 3.2, 6), '#e23f25', at(0, 1.6, 0)], [sph(.95, 5, 3), '#e0b890', at(0, 3.9, 0)], [sph(1.03, 6, 2, 0, TAU, 0, 1.45), '#4f4a48', at(0, 4.1, 0)],
+      [cone(1.35, .55, 7).rotateZ(-Math.PI / 2), '#c9a25a', at(1.35, 2.5, .9)],
+      [cyl(.12, .12, 6.4, 3), '#d8c79a', at(.5, 3.4, -1.25, 0, 0, -.2)], [cone(.3, .9, 3), '#cfd2da', at(1.22, 6.85, -1.25, 0, 0, -.2)]]), unitMat, MAXU, true)),
+    tint(crowd(model([                                                          // a brute: horned helm, tower shield, mace
+      [cyl(2, 3, 5.6, 7), '#a3271a', at(0, 2.8, 0)], [sph(2.3, 5, 3), '#5b1a12', ats(0, 5.6, 0, 0, 1.25, .55, 1.25)],
+      [sph(1.6, 6, 3), '#e0b890', at(0, 7.2, 0)], [sph(1.75, 6, 2, 0, TAU, 0, 1.4), '#f2b632', at(0, 7.5, 0)], [cone(.5, 2.2, 3), '#efe3c2', at(0, 8.6, 1.5, .6, 0, 0)], [cone(.5, 2.2, 3), '#efe3c2', at(0, 8.6, -1.5, -.6, 0, 0)],
+      [box(.6, 5.2, 4.2), '#5b1a12', at(2.9, 3.4, .6)], [box(.7, 1, 4.3), '#f2b632', at(2.95, 4.2, .6)], [cyl(.3, .3, 6, 4), '#3a3a40', at(.4, 5, -3, 0, 0, -.5)], [sph(1.1, 5, 3), '#2c2c32', at(1.9, 7.6, -3)]]), unitMat, MAXU, true)),
   ];
   uM[0].layers.enable(1); uM[1].layers.enable(1);
   function updUnits(t) {
-    const us = S.unitScale, A = [uM[0].instanceMatrix.array, uM[1].instanceMatrix.array]; let n0 = 0, n1 = 0;
+    const us = S.unitScale, A = [uM[0].instanceMatrix.array, uM[1].instanceMatrix.array], K = [uM[0].instanceColor.array, uM[1].instanceColor.array]; let n0 = 0, n1 = 0;
     for (let i = 0; i < un; i++) {
-      const x = ux[i], z = uy[i], d = Math.hypot(x, z) || 1, cx = -x / d * us, cz = -z / d * us, ty = ut[i], a = A[ty], o = (ty ? n1++ : n0++) * 16;
-      a[o] = cx; a[o + 1] = 0; a[o + 2] = cz; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = us; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -cz; a[o + 9] = 0; a[o + 10] = cx; a[o + 11] = 0;
-      a[o + 12] = x; a[o + 13] = Math.abs(Math.sin(t * 9 + i * 1.7)) * .6 * us; a[o + 14] = z; a[o + 15] = 1;
+      const x = ux[i], z = uy[i], d = Math.hypot(x, z) || 1, cx = -x / d * us, cz = -z / d * us, ty = ut[i], a = A[ty], q = ty ? n1++ : n0++, o = q * 16, ph = t * 9 + i * 1.7, lean = Math.sin(ph) * .11;
+      a[o] = cx; a[o + 1] = 0; a[o + 2] = cz; a[o + 3] = 0; a[o + 4] = -cz * lean; a[o + 5] = us; a[o + 6] = cx * lean; a[o + 7] = 0; a[o + 8] = -cz; a[o + 9] = 0; a[o + 10] = cx; a[o + 11] = 0;   // marching: a bob and a sway
+      a[o + 12] = x; a[o + 13] = Math.abs(Math.sin(ph)) * .6 * us; a[o + 14] = z; a[o + 15] = 1;
+      const f = .8 + (usq[i] * 53 % 17) / 17 * .34, k = K[ty]; k[q * 3] = f; k[q * 3 + 1] = f; k[q * 3 + 2] = f;        // each squad its own shade
     }
-    for (const f of S.flung) {                                                // the ridden-down, tumbling through the air
+    for (const f of S.flung) {                                                // the ridden-down and the blown-about, tumbling through the air
       const ty = f.type, a = A[ty]; if ((ty ? n1 : n0) >= MAXU) continue;
-      const k = f.t / f.life, th = f.spin * f.t, co = Math.cos(th) * us, si = Math.sin(th) * us, sp = Math.hypot(f.vx, f.vy) || 1, fx = f.vx / sp, fz = f.vy / sp, o = (ty ? n1++ : n0++) * 16;
+      const k = f.t / f.life, th = f.spin * f.t, co = Math.cos(th) * us, si = Math.sin(th) * us, sp = Math.hypot(f.vx, f.vy) || 1, fx = f.vx / sp, fz = f.vy / sp, q = ty ? n1++ : n0++, o = q * 16;
       a[o] = fx * co; a[o + 1] = si; a[o + 2] = fz * co; a[o + 3] = 0; a[o + 4] = -fx * si; a[o + 5] = co; a[o + 6] = -fz * si; a[o + 7] = 0; a[o + 8] = -fz * us; a[o + 9] = 0; a[o + 10] = fx * us; a[o + 11] = 0;
       a[o + 12] = f.x; a[o + 13] = 4 * f.h * k * (1 - k) + 2 * us; a[o + 14] = f.y; a[o + 15] = 1;
+      const c = K[ty]; c[q * 3] = c[q * 3 + 1] = c[q * 3 + 2] = 1;
     }
-    uM[0].count = n0; uM[1].count = n1; sent(uM[0].instanceMatrix, n0, 16); sent(uM[1].instanceMatrix, n1, 16);
+    uM[0].count = n0; uM[1].count = n1; sent(uM[0].instanceMatrix, n0, 16); sent(uM[1].instanceMatrix, n1, 16); sent(uM[0].instanceColor, n0, 3); sent(uM[1].instanceColor, n1, 3);
   }
 
   /* rams, giants, catapults and crates: a few of each, taken from a pool */
@@ -1290,20 +1477,35 @@ function makeView3(THREE) {
   }
 
   /* bolts, sparks, stones and the other short-lived things */
-  const boltM = crowd(box(1, 1, 1), glow('#ffd76e'), MAXB), partM = tint(crowd(new THREE.OctahedronGeometry(.62), glow('#ffffff'), MAXP)),
+  const boltM = tint(crowd(box(1, 1, 1), glow('#ffffff'), MAXB)), BOLT_C = new THREE.Color('#ffd76e'), ARROW_C = new THREE.Color('#fff4d6'),
+        stuckM = crowd(model([[box(.28, 4.2, .28), '#d8c79a', at(0, 2.1, 0)], [box(.9, 1.1, .12), '#efe3c2', at(0, 3.9, 0)], [box(.12, 1.1, .9), '#c8473a', at(0, 3.9, 0)]]), lam('#ffffff', { vertexColors: true }), STK), partM = tint(crowd(new THREE.OctahedronGeometry(.62), glow('#ffffff'), MAXP)),
         popM = tint(crowd(flat(new THREE.RingGeometry(.8, 1, 24)), glow('#ffffff', { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 96)),
         zapM = crowd(box(1, 1, 1), glow(C.gold, { transparent: true, opacity: .9, depthWrite: false }), 48), rockM = crowd(sph(1, 8, 6), lam('#bcae8a'), 16, true);
   const PCOL = [C.red, C.vellum, C.gold].map(c => new THREE.Color(c)), GOLD = new THREE.Color(C.gold);
-  function updShots() {
-    const us = S.unitScale, low = 2.6 * us; let a = boltM.instanceMatrix.array;
+  function updShots(t) {
+    const us = S.unitScale, low = 2.6 * us; let a = boltM.instanceMatrix.array, c = boltM.instanceColor.array;
     for (let i = 0; i < bn; i++) {
-      const vx = bvx[i], vz = bvy[i], sp = Math.hypot(vx, vz) || 1, dx = vx / sp, dz = vz / sp, k = bk[i], o = i * 16, len = k ? 8 : 5.5, th = k ? 1.15 : .8;
-      const y = Math.max(low, k ? WT + 6 - (2 - bl[i]) * sp * .3 : WT + 15 - (TLIFE - bl[i]) * sp * .85);          // shot down from the wall, then skimming the ground
-      a[o] = dx * len; a[o + 1] = 0; a[o + 2] = dz * len; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = th; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -dz * th; a[o + 9] = 0; a[o + 10] = dx * th; a[o + 11] = 0;
-      a[o + 12] = bx[i] - dx * len / 2; a[o + 13] = y; a[o + 14] = by[i] - dz * len / 2; a[o + 15] = 1;
+      const vx = bvx[i], vz = bvy[i], sp = Math.hypot(vx, vz) || 1, k = bk[i], o = i * 16, len = k ? 8.5 : 6.5, th = k ? 1.15 : .6; let dx = vx / sp, dz = vz / sp, y, sl = 0;
+      if (k) y = Math.max(low, WT + 6 - (2 - bl[i]) * sp * .3);                 // a bolt: shot down from the wall, then skimming the ground
+      else {                                                                  // an arrow: lobbed from the tower top to its mark
+        const fly = bz[i] || .3, e = (TLIFE - bl[i]) / fly, top = WT + 17;
+        if (e < 1) { const arc = 5 + fly * 36; y = top + (low - top) * e + Math.sin(Math.PI * e) * arc; sl = (low - top + Math.PI * Math.cos(Math.PI * e) * arc) / (fly * sp); } else y = low;
+      }
+      const q = 1 / Math.hypot(1, sl); dx *= q; dz *= q; sl *= q;
+      a[o] = dx * len; a[o + 1] = sl * len; a[o + 2] = dz * len; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = th; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -vz / sp * th; a[o + 9] = 0; a[o + 10] = vx / sp * th; a[o + 11] = 0;
+      a[o + 12] = bx[i] - dx * len / 2; a[o + 13] = y - sl * len / 2; a[o + 14] = by[i] - dz * len / 2; a[o + 15] = 1;
+      const col = k ? BOLT_C : ARROW_C; c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b;
     }
+    sent(boltM.instanceColor, bn, 3);
+    { const m = stuckM.instanceMatrix.array; let n = 0;                         // what has been shot stays standing where it fell, for a while
+      for (let i = 0; i < STK; i++) {
+        const age = t - kt[i]; if (age < 0 || age > 7) continue;
+        const o = n++ * 16, ca = Math.cos(ka[i]), sa = Math.sin(ka[i]), up = age > 6 ? 7 - age : 1, tl = .5;
+        m[o] = ca; m[o + 1] = 0; m[o + 2] = sa; m[o + 3] = 0; m[o + 4] = ca * tl * up; m[o + 5] = up; m[o + 6] = sa * tl * up; m[o + 7] = 0; m[o + 8] = -sa; m[o + 9] = 0; m[o + 10] = ca; m[o + 11] = 0; m[o + 12] = kx[i]; m[o + 13] = 0; m[o + 14] = ky[i]; m[o + 15] = 1;
+      }
+      stuckM.count = n; sent(stuckM.instanceMatrix, n, 16); }
     boltM.count = bn; sent(boltM.instanceMatrix, bn, 16);
-    a = partM.instanceMatrix.array; let c = partM.instanceColor.array;
+    a = partM.instanceMatrix.array; c = partM.instanceColor.array;
     for (let i = 0; i < pn; i++) {
       const life = pl[i] / pm[i], s = ps[i] * life, o = i * 16, q = PCOL[pc[i]];
       a.fill(0, o, o + 16); a[o] = a[o + 5] = a[o + 10] = s; a[o + 15] = 1;
@@ -1437,11 +1639,11 @@ function makeView3(THREE) {
     const t = S.t;
     cam.position.set(camBase.x + (Math.random() - .5) * shake / ppu, camBase.y + (Math.random() - .5) * shake / ppu, camBase.z);
     cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    keepTop = updCastle(); updMounts(); updUnits(t); updHeavies(t); updShots(); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRiders(t);
-    renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+    keepTop = updCastle(t); updMounts(t); updUnits(t); updHeavies(t); updShots(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRiders(t);
+    renderer.info.reset(); renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
     cam.layers.set(1); scene.overrideMaterial = ghost; renderer.render(scene, cam); scene.overrideMaterial = null;   // whoever is behind a wall shows through it as a shadow
   }
-  return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, info: () => renderer.info.render };
+  return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, towerTop: lvl => TOW_H[lvl] + (lvl > 1 ? 22 : 12), info: () => renderer.info.render, scene };
 }
 const V3 = (() => { if (!window.THREE) return null; try { return makeView3(window.THREE); } catch (e) { console.warn('Tilted view unavailable, using the flat one:', e); return null; } })();   // no WebGL, no library: the flat view carries on alone
 function setView(tilted) {
@@ -1469,8 +1671,6 @@ function drawFlat() {                             // the whole field from straig
 
   /* field */
   world(); ctx.lineCap = 'butt';
-  ctx.fillStyle = C.gold; ctx.globalAlpha = .055;                             // the ground each tower guards
-  for (const m of S.mounts) if (m.type !== 'bow') { const a = S.rot + m.a; disc(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, TOWER_RANGE); ctx.fill(); }
   { const a = S.rot + S.mounts[0].a, c = Math.cos(a), s = Math.sin(a);          // where the ballista is pointing
     ctx.strokeStyle = C.gold; ctx.setLineDash([3, 5]); ctx.globalAlpha = .34; ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.moveTo(c * (WALL_OUT + 16), s * (WALL_OUT + 16)); ctx.lineTo(c * FOG_R, s * FOG_R); ctx.stroke(); ctx.setLineDash([]); }
@@ -1579,6 +1779,10 @@ function drawOverlay() {                          // numbers, markers and banner
     label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum, 1, v ? V3.keepTop + 6 : 0);
   }
   if (play && S.frontT > 0) for (const a of S.fronts) marker(a, '', clamp(S.frontT, 0, 1) * (.5 + .5 * Math.abs(Math.sin(S.t * 6))));
+  for (const m of S.mounts) if (m.type !== 'bow' && m.hp < m.max - .5) {       // a hurt tower shows how much it has left
+    const a = S.rot + m.a, p = toScreen(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, v ? V3.towerTop(m.lvl) : 0), k = clamp(m.hp / m.max, 0, 1), w = 30, x = p[0] - w / 2, y = p[1] - (v ? 4 : 20);
+    ctx.fillStyle = C.ink; ctx.fillRect(x - 1.5, y - 1.5, w + 3, 7); ctx.fillStyle = k > .5 ? C.gold : C.red; ctx.fillRect(x, y, w * k, 4);
+  }
   for (const q of S.riders) if (q.kills && q.d < FOG_R) label(Math.cos(q.a) * q.d, Math.sin(q.a) * q.d, '' + q.kills, clamp(14 + Math.sqrt(q.kills) * .9, 16, 26), C.gold, clamp((FOG_R - q.d) / 30, 0, 1), v ? 30 : 0, v ? 0 : -16);
   for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, v ? 9 : 0, -k * 26); }
   if (S.banner) {
@@ -1704,15 +1908,15 @@ window.__siege = {
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
-      mounts: S.mounts.map(m => ({ a: m.a, type: m.type, aim: m.aim })), units: U, bolts: B, heavies: S.heavies.map(h => ({ kind: h.kind, x: h.x, y: h.y, hp: h.hp, r: h.r, reward: h.reward, inside: h.inside })),
+      mounts: S.mounts.map(m => ({ a: m.a, type: m.type, aim: m.aim, lvl: m.lvl, hp: m.hp, max: m.max })), units: U, bolts: B, heavies: S.heavies.map(h => ({ kind: h.kind, x: h.x, y: h.y, hp: h.hp, r: h.r, reward: h.reward, inside: h.inside })),
       gates: S.gates.map(g => ({ a: g.a, r: g.r, hw: g.hw, mult: g.mult })), rgates: S.rgates.map(g => ({ a: g.a, r: g.r, hw: g.hw, mult: g.mult, hp: g.hp })), slicks: S.slicks.map(q => q.a), riders: S.riders.map(q => ({ a: q.a, d: q.d })),
-      slickHw: OIL_HW, slickDepth: OIL_DEPTH, towerRange: TOWER_RANGE, overrun: RINGS[S.level].overrun };
+      slickHw: OIL_HW, slickDepth: OIL_DEPTH, towerRange: TOWER_REACH[1], overrun: RINGS[S.level].overrun };
   },
   sim(o = {}) {
     newGame(false); S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0;
     for (let i = 0; i < 60 * 60 * 30 && S.mode !== 'over'; i++) step(DT);
     const r = { wave: S.wave, kills: S.kills, secs: Math.round(S.t), falls: S.log.filter(e => e.ev === 'fall'), breaches: RINGS.map((_, i) => S.log.filter(e => e.ev === 'breach' && e.ring === i).length),
-      firstBreach: S.log.find(e => e.ev === 'breach') || null, mounts: S.mounts.length, stats: S.stats, oilMax: S.oil.max, ...S.tally };
+      firstBreach: S.log.find(e => e.ev === 'breach') || null, towerLog: S.log.filter(e => e.ev === 'tower').map(e => 'w' + e.wave + ' ' + e.why + ' L' + e.lvl).join(', '), mounts: S.mounts.length, stats: S.stats, oilMax: S.oil.max, ...S.tally };
     newGame(true); return r;
   },
 };

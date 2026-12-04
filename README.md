@@ -24,14 +24,24 @@ copy of three.js in `vendor/`, which draws the tilted view.
   touches the foot of the wall.
 - **Turn to shield.** Each stretch of wall has its own hit points. Attackers stay where they are when
   you turn, so you can swing a fresh stretch round to take the blows.
-- **Towers aim for themselves.** Up to four towers, spaced evenly round the wall. Each picks the
-  nearest attacker within its reach (the faint gold disc) and shoots it, right up to the wall, and
-  works on a crate when nothing nearer threatens. Ballista upgrades do not apply to towers.
+- **Towers aim for themselves.** Up to four archer towers, spaced evenly round the wall. Each looses
+  a volley four times a second at whatever is within its reach, right up to the wall: the nearest
+  attacker first, the rest of the arrows spread over the crowd. It works on a crate when nothing
+  nearer threatens. Ballista upgrades do not apply to towers.
+- **Towers grow.** A Tower crate raises a tower while there is an empty place for one. After that it
+  adds a storey to the lowest tower, up to three: each storey is one more arrow in the volley, more
+  reach and more hit points, and the tower is mended in full.
+- **Towers fall.** A tower has hit points of its own (a bar shows over it once it is hurt, and it
+  burns when it is under half). Anything battering the wall beside a tower batters the tower as
+  well, catapults aim their stones at the nearest tower, and a breach opened under a tower brings it
+  down. Towers turn with the citadel, so you can swing one out of harm's way. Masons mend towers as
+  they mend the wall. A fallen tower leaves a heap of rubble, and the next Tower crate builds there
+  again.
 - **Boiling oil.** Cauldrons clear everything small at the foot of one stretch of wall and burn for a
   couple of seconds. They refill one at a time.
 - **Numbers on everything.** Squads show their head-count, rams and giants show hit points.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
-  zero to claim a tower, a ballista upgrade, another cauldron, riders, or masons.
+  zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, or masons.
 - **Sortie.** Riders are a stored charge (you start with one, crates give more, three at most).
   Sound the horn and a wedge of fifteen charges out along the ballista's line to the edge of the
   field. The lane lights up as they set off. They ride down everything small in it, slowing where
@@ -67,6 +77,10 @@ same as before and still run in flat field coordinates. Only the drawing changed
 - The old top-down drawing is still there as the flat view. The game uses it when WebGL is not
   available, and **View** in the Lab swaps between the two and remembers the choice.
   `?view=flat` or `?view=tilted` in the address picks one for that visit.
+- Walls, towers and the keep are coursed stone with sentries on the turrets and houses in the
+  baileys, which burn down with the ring when it is given up. The field has trees, rocks and the
+  besiegers' camp round its edge. Tower arrows fly in an arc, and spent shots stay stuck in the
+  ground for a few seconds.
 - If frames run slow for a few seconds the tilted view drops shadows, then sharpness. `?q=0`, `?q=1`
   or `?q=2` pins the quality (2 is everything on).
 
@@ -74,7 +88,9 @@ same as before and still run in flat field coordinates. Only the drawing changed
 
 All rules and numbers are in the constants at the top of the script in `index.html`. For a quick
 balance read, run `__siege.sim()` in the browser console: it plays one full run headlessly with the
-auto-defender and returns the wave reached, how often each ring was breached, and when each fell.
+auto-defender and returns the wave reached, how often each ring was breached, when each fell, which
+towers were lost and to what (`towerLog`), and who made the kills (`by`: ballista, towers, everything
+else; `early` is the same split at the start of wave 10).
 `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim, which
 reads closer to a person than a perfect shot does.
 
