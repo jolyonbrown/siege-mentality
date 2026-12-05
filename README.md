@@ -133,7 +133,9 @@ falling stone and the chimes.
   the screen locks or you switch apps. So every tap, click and key press checks that sound is
   flowing and wakes it if not. The **Sound** button mutes it.
 
-**Sound check** in the Lab plays each sound on its own, so any one of them can be judged.
+**Sound check** in the Lab plays each sound on its own, so any one of them can be judged. Pause
+first: the Lab is in reach on the pause screen, and there the battle is stopped and silent, so the
+sound you ask for is the only one playing.
 
 ### The recordings
 
@@ -162,7 +164,8 @@ synthesised sound for it, or goes without.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, fill the rally, charge the wizard, send a relief
 column, switch on an auto-defender, speed up time, run the sound check, or swap between the tilted
-and flat views.
+and flat views. It stays in reach on the pause screen; what it changes there shows once the game
+is running again.
 
 ## The view
 

@@ -108,6 +108,7 @@ canvas[hidden]{display:none}
 .veil[hidden]{display:none}
 .veil > *{pointer-events:auto}
 #paused{pointer-events:auto;justify-content:center;gap:clamp(20px,6vh,44px);background:rgba(10,16,48,.78)}   /* it covers the field: nothing under it can be touched */
+body.paused #labCorner{z-index:1} #how{z-index:2}   /* except the Lab, which stays in reach so that the sound check can be run with the battle stopped */
 h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112px);line-height:.8;
   letter-spacing:.005em;color:var(--gold);text-shadow:0 3px 0 var(--ink)}
 .veil .foot{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:36ch}
@@ -399,7 +400,7 @@ function newGame(demo) {
 }
 
 /* ───────── sound: recordings for the horns, the steel, the voices and the thunder (they live in sounds/); everything else is made here as it is needed ───────── */
-const AU = { ctx: null, last: {}, stale: false, buf: {}, verb: null, bed: null, bedV: 0 };
+const AU = { ctx: null, last: {}, stale: false, buf: {}, verb: null, bed: null, bedV: 0, aud: false };
 const CLIPS = { horn: 1, crowd: 1, chant: 1, thunder: 1, clash: 8, wood: 3, thud: 4, grunt: 6, roar: 4 };   // what is in sounds/, and how many takes of each (clash1.mp3 to clash8.mp3)
 /* The recordings are fetched and decoded as the page loads, so that they are ready by the first tap. Decoding needs no sound output, so an offline context
    does it and the buffers are played on the real one later. Any that do not arrive (a file missing, the page opened straight off a disk) are simply not
@@ -420,13 +421,13 @@ function blip() { try { const s = AU.ctx.createBufferSource(); s.buffer = AU.ctx
    audio away: screen locked, app switched, a phone call); and 'running' but mute, which iOS sometimes is after a spell in the background, until it is stopped
    and started again from inside a tap. */
 function wake() {
-  const c = AU.ctx; if (paused) return;
+  const c = AU.ctx; if (paused && !AU.aud) return;
   if (c.state !== 'running') { quiet(c.resume()); blip(); }
   else if (AU.stale && IS_IOS) { quiet(c.suspend()); quiet(c.resume()); blip(); }
   AU.stale = false;
 }
 function audioGraph(c) {                          // the chain every sound goes through
-  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.connect(c.destination);   // a battle is many sounds at once: keep the sum from clipping
+  const comp = AU.comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.connect(c.destination);   // a battle is many sounds at once: keep the sum from clipping
   AU.ctx = c; AU.master = c.createGain(); AU.master.gain.value = .5; AU.master.connect(comp);
   const n = c.sampleRate, buf = c.createBuffer(1, n, n), d = buf.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -440,6 +441,18 @@ function audioGraph(c) {                          // the chain every sound goes 
 function audioInit() {
   if (AU.ctx) { wake(); return; }
   try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; audioGraph(new A()); wake(); } catch (e) { AU.ctx = null; }
+}
+function hush() {                                 // cut off whatever is still sounding: the chain it is playing through is unplugged and a fresh one put in its place
+  const c = AU.ctx; if (!c) return;
+  try { AU.comp.disconnect(); if (AU.bedSrc) AU.bedSrc.stop(); } catch (e) {}
+  AU.bedSrc = null; audioGraph(c);
+}
+/* The sound check can be run from the pause screen, where the field is still and the output asleep. While its panel is open there the output is woken for
+   it alone: what was left of the battle's sounds is cut off first, and what is left of the check's is cut off before the output goes back to sleep. */
+function audition(on) {
+  on = !!on && paused; if (on === AU.aud) return;
+  AU.aud = on; if (!AU.ctx) return;
+  hush(); if (on) wake(); else if (paused) quiet(AU.ctx.suspend());
 }
 function audioHidden(hidden) {                    // the page went to the background, or came back
   if (!AU.ctx) return;
@@ -507,9 +520,9 @@ function bedSync() {
     const s = c.createBufferSource(), f = c.createBiquadFilter(), g = AU.bed = c.createGain();
     s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = 8.3; s.playbackRate.value = .8; f.type = 'lowpass'; f.frequency.value = 2400; g.gain.value = AU.bedV = 0;   // slowed a little: deeper voices, further off
     s.connect(f); f.connect(g); g.connect(AU.master); if (AU.verb) { const w = c.createGain(); w.gain.value = .3; g.connect(w); w.connect(AU.verb); }
-    s.start(0, rand(.3, 8));
+    s.start(0, rand(.3, 8)); AU.bedSrc = s;
   }
-  const v = audible() && S.mode !== 'over' ? Math.max(AMB.bed, performance.now() < AMB.hold ? .32 : 0) : 0;
+  const v = audible() && S.mode !== 'over' ? Math.max(paused ? 0 : AMB.bed, performance.now() < AMB.hold ? .32 : 0) : 0;   // under the pause the battle is not heard, only what the sound check asks for
   if (Math.abs(v - AU.bedV) > .008) { AU.bedV = v; AU.bed.gain.setTargetAtTime(v, c.currentTime, v ? .8 : .3); }
 }
 function cry(vol = 1, pitch = 1) {                           // a host shouting as it comes on: a handful of rough voices sliding up and falling away, through two bands that make an open "aah" of them
@@ -2710,12 +2723,12 @@ function hint(key, text, secs = 4.5) {
 }
 function setPause(on) {                           // the field stops, the sound sleeps, and nothing under the veil can be touched
   on = !!on && !S.demo && S.mode !== 'over'; if (on === paused) return;
-  paused = on; $('paused').hidden = !on; held.clear(); keyDir = 0; drag = null;
-  if (on) { if (AU.ctx) quiet(AU.ctx.suspend()); setLab(false); $('resume').focus(); } else { audioInit(); $('resume').blur(); }
+  paused = on; $('paused').hidden = !on; document.body.classList.toggle('paused', on); held.clear(); keyDir = 0; drag = null;
+  if (on) { if (AU.ctx) quiet(AU.ctx.suspend()); setLab(false); $('resume').focus(); } else { AU.aud = false; audioInit(); $('resume').blur(); }
 }
 function begin() {
-  paused = false; $('paused').hidden = true; $('pause').hidden = false;
-  audioInit(); newGame(false); hud.wave = hud.kills = hud.level = hud.horn = hud.wiz = -1; hud.rally = -2; hud.oil = [];
+  paused = false; $('paused').hidden = true; document.body.classList.remove('paused'); $('pause').hidden = false;
+  AU.aud = false; audioInit(); newGame(false); hud.wave = hud.kills = hud.level = hud.horn = hud.wiz = -1; hud.rally = -2; hud.oil = [];
   $('title').hidden = true; $('over').hidden = true; $('hud').hidden = false; $('labCorner').hidden = false; $('oil').hidden = false; $('horn').hidden = false; $('wiz').hidden = false;
   $('labAuto').textContent = 'Auto-defend off'; $('labSpeed').textContent = 'Speed ×1';
   delete seen.turn; hint('turn', 'Drag anywhere to turn the citadel', 9);
@@ -2727,18 +2740,18 @@ $('resume').addEventListener('click', () => setPause(false));
 let howFrom = '';                                 // how to play opens over the title or the pause screen, and goes back to whichever it was
 function showHow(on) {
   const h = $('how'); if (on === !h.hidden) return;
-  if (on) { howFrom = !$('paused').hidden ? 'paused' : !$('title').hidden ? 'title' : ''; if (!howFrom) return; $(howFrom).hidden = true; h.hidden = false; $('howSheet').scrollTop = 0; $('howSheet').focus(); }
+  if (on) { howFrom = !$('paused').hidden ? 'paused' : !$('title').hidden ? 'title' : ''; if (!howFrom) return; setLab(false); $(howFrom).hidden = true; h.hidden = false; $('howSheet').scrollTop = 0; $('howSheet').focus(); }
   else { h.hidden = true; if (howFrom) { $(howFrom).hidden = false; $(howFrom === 'paused' ? 'howP' : 'howT').focus(); } howFrom = ''; }
 }
 $('howT').addEventListener('click', () => showHow(true));
 $('howP').addEventListener('click', () => showHow(true));
 $('howBack').addEventListener('click', () => showHow(false));
 $('snd').addEventListener('click', () => { muted = !muted; $('snd').textContent = muted ? 'Sound off' : 'Sound on'; if (!muted) audioInit(); });
-function setLab(open) { $('lab').hidden = !open; $('snds').hidden = true; $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
+function setLab(open) { $('lab').hidden = !open; $('snds').hidden = true; audition(false); $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
 $('labBtn').addEventListener('click', () => setLab($('lab').hidden && $('snds').hidden));
-/* the sound check: every sound on its own, on demand, so that any one of them can be judged */
-$('labSnd').addEventListener('click', () => { $('lab').hidden = true; $('snds').hidden = false; });
-$('sndBack').addEventListener('click', () => { $('snds').hidden = true; $('lab').hidden = false; });
+/* the sound check: every sound on its own, on demand, so that any one of them can be judged. Best run from the pause screen, where nothing else is sounding */
+$('labSnd').addEventListener('click', () => { $('lab').hidden = true; $('snds').hidden = false; audition(true); });
+$('sndBack').addEventListener('click', () => { $('snds').hidden = true; $('lab').hidden = false; audition(false); });
 $('snds').addEventListener('click', e => {
   const k = e.target && e.target.dataset && e.target.dataset.s; if (!k) return;
   audioInit(); if (!audible()) return;
@@ -2851,7 +2864,7 @@ function start(data) {
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, setPause, showHow, audio: AU, sounds: { SFX, drum, CLIPS, AMB, play, graph: audioGraph, bedSync }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
+  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, setPause, showHow, audio: AU, sounds: { SFX, drum, CLIPS, AMB, play, graph: audioGraph, bedSync, hush }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
   spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
