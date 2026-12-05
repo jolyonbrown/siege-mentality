@@ -17,6 +17,8 @@ copy of three.js in `vendor/`, which draws the tilted view.
 - The **Sortie** button (or the up arrow / W) sends your riders out where the ballista is pointing.
 - The **Rally** button appears once you have lost a wall. It fills as you kill, and when it is full
   it reads **Retake the wall** (or press R).
+- The **Pause** button (or P, or Escape) stops the siege until you come back to it. The game also
+  pauses itself when the page is put in the background.
 
 ## Mechanics in this prototype
 
@@ -74,6 +76,19 @@ copy of three.js in `vendor/`, which draws the tilted view.
   lost wall stands again at most of its strength with its breaches closed.
 
 Later waves swap more and more of their squads for brutes: a third the heads, several hits each.
+
+## Sound
+
+Every sound is made in the browser as it is needed. There are no sound files.
+
+- Drums beat while squads are still marching in, louder the more of them there are, and big squads
+  come on shouting.
+- Steel rings once they are at the wall or inside it. Rams and giants land their blows in time with
+  what you see. A giant roars as it arrives, now and then on the way in, and once more as it falls.
+- A fire pot goes up with a whoomp and the ground crackles while it burns.
+- Phones are fussy about sound: they only allow it from inside a tap, and they take it away when
+  the screen locks or you switch apps. So every tap, click and key press checks that sound is
+  flowing and wakes it if not. The **Sound** button mutes it.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, fill the rally, switch on an auto-defender,

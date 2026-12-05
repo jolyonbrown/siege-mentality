@@ -91,6 +91,7 @@ canvas[hidden]{display:none}
     rgba(10,16,48,0) 61%,rgba(10,16,48,.9) 70%,rgba(10,16,48,.97) 100%)}
 .veil[hidden]{display:none}
 .veil > *{pointer-events:auto}
+#paused{pointer-events:auto;justify-content:center;gap:clamp(20px,6vh,44px);background:rgba(10,16,48,.78)}   /* it covers the field: nothing under it can be touched */
 h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112px);line-height:.8;
   letter-spacing:.005em;color:var(--gold);text-shadow:0 3px 0 var(--ink)}
 .veil .foot{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:36ch}
@@ -113,7 +114,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </head>
 <body>
 <canvas id="gl" hidden aria-hidden="true"></canvas>
-<canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil. The Sortie button, or the up arrow, sends riders out. After a wall is lost, the Rally button, or R, retakes it once it has filled."></canvas>
+<canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil. The Sortie button, or the up arrow, sends riders out. P or Escape pauses. After a wall is lost, the Rally button, or R, retakes it once it has filled."></canvas>
 
 <header class="hud" id="hud" hidden>
   <div class="stat"><span>Wave</span><b id="wave">1</b></div>
@@ -135,7 +136,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 </div>
 <div class="oil" id="oil" hidden><span>Oil</span><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="corner l"><button class="chip" id="snd" type="button">Sound on</button></div>
+<div class="corner l"><button class="chip" id="pause" type="button" hidden>Pause</button><button class="chip" id="snd" type="button">Sound on</button></div>
 <div class="corner r" id="labCorner" hidden>
   <div class="lab" id="lab" hidden>
     <p>Try a mechanic</p>
@@ -170,6 +171,14 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
       <div><dt>Best</dt><dd id="oBest">0</dd></div>
     </dl>
     <button class="btn" id="again" type="button">Defend again</button>
+  </div>
+</section>
+
+<section class="veil" id="paused" hidden>
+  <h1>Paused</h1>
+  <div class="foot">
+    <p>The siege waits for you.</p>
+    <button class="btn" id="resume" type="button">Back to the walls</button>
   </div>
 </section>
 
@@ -262,7 +271,7 @@ const GC = 12, GN = 72, GH = GN / 2;
 const ghead = new Int16Array(GN * GN), gnext = new Int16Array(MAXU), cellW = new Float32Array(GN * GN);
 const cell = v => clamp((v / GC + GH) | 0, 0, GN - 1);
 
-let S, best = 0, muted = false;
+let S, best = 0, muted = false, paused = false;
 const seen = {};
 
 function newGame(demo) {
@@ -283,32 +292,79 @@ function newGame(demo) {
   un = bn = pn = 0; kt.fill(-99); cpt.fill(-99);
 }
 
-/* ───────── sound: a few synthesised blips, nothing loaded ───────── */
-const AU = { ctx: null, last: {} };
+/* ───────── sound: all of it synthesised, nothing loaded ───────── */
+const AU = { ctx: null, last: {}, stale: false };
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   // an iPad can call itself a Mac, hence the touch check
+const quiet = p => { if (p && p.catch) p.catch(() => {}); };
+function blip() { try { const s = AU.ctx.createBufferSource(); s.buffer = AU.ctx.createBuffer(1, 1, 22050); s.connect(AU.ctx.destination); s.start(0); } catch (e) {} }   // one silent sample: some versions of iOS only open the output once something plays
+/* Get sound flowing. A browser only allows that from inside a tap, a click or a key press, so every one of those calls this; when all is well it does nothing.
+   There are three ways to be silent: 'suspended' (never started, or put to sleep while the page was hidden or the game paused); 'interrupted' (iOS took the
+   audio away: screen locked, app switched, a phone call); and 'running' but mute, which iOS sometimes is after a spell in the background, until it is stopped
+   and started again from inside a tap. */
+function wake() {
+  const c = AU.ctx; if (paused) return;
+  if (c.state !== 'running') { quiet(c.resume()); blip(); }
+  else if (AU.stale && IS_IOS) { quiet(c.suspend()); quiet(c.resume()); blip(); }
+  AU.stale = false;
+}
 function audioInit() {
-  if (AU.ctx) { AU.ctx.resume && AU.ctx.resume(); return; }
+  if (AU.ctx) { wake(); return; }
   try {
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    AU.ctx = new A(); AU.master = AU.ctx.createGain(); AU.master.gain.value = .5; AU.master.connect(AU.ctx.destination);
-    const n = AU.ctx.sampleRate, buf = AU.ctx.createBuffer(1, n, n), d = buf.getChannelData(0);
+    const c = AU.ctx = new A(), comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.connect(c.destination);   // a battle is many sounds at once: keep the sum from clipping
+    AU.master = c.createGain(); AU.master.gain.value = .5; AU.master.connect(comp);
+    const n = c.sampleRate, buf = c.createBuffer(1, n, n), d = buf.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    AU.noise = buf;
+    AU.noise = buf; wake();
   } catch (e) { AU.ctx = null; }
 }
-function env(t0, dur, vol) {
+function audioHidden(hidden) {                    // the page went to the background, or came back
+  if (!AU.ctx) return;
+  if (hidden) { quiet(AU.ctx.suspend()); return; }
+  AU.stale = true; if (!paused) quiet(AU.ctx.resume());   // a desktop browser resumes at once; iOS waits for the next tap (see wake)
+}
+const audible = () => !muted && AU.ctx && S && !S.silent && !S.demo && AU.ctx.state === 'running';   // nothing is queued while the output sleeps, or it would all play at once on waking
+function env(t0, dur, vol, att = .008) {
   const g = AU.ctx.createGain();
-  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + att); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
   g.connect(AU.master); return g;
 }
-function tone(f, dur, type, vol, f2, delay = 0) {
+function tone(f, dur, type, vol, f2, delay = 0, att) {
   const t0 = AU.ctx.currentTime + delay, o = AU.ctx.createOscillator();
   o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
-  o.connect(env(t0, dur, vol)); o.start(t0); o.stop(t0 + dur + .03);
+  o.connect(env(t0, dur, vol, att)); o.start(t0); o.stop(t0 + dur + .03);
 }
-function hiss(dur, vol, freq, type = 'bandpass', f2) {
-  const t0 = AU.ctx.currentTime, s = AU.ctx.createBufferSource(), f = AU.ctx.createBiquadFilter();
-  s.buffer = AU.noise; f.type = type; f.frequency.setValueAtTime(freq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
-  s.connect(f); f.connect(env(t0, dur, vol)); s.start(t0, Math.random() * .5); s.stop(t0 + dur + .03);
+function hiss(dur, vol, freq, type = 'bandpass', f2, delay = 0, att) {
+  const t0 = AU.ctx.currentTime + delay, s = AU.ctx.createBufferSource(), f = AU.ctx.createBiquadFilter();
+  s.buffer = AU.noise; s.loop = true; f.type = type; f.frequency.setValueAtTime(freq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  s.connect(f); f.connect(env(t0, dur, vol, att)); s.start(t0, Math.random() * .5); s.stop(t0 + dur + .03);
+}
+function band(t0, dur, vol, att, type, freq, q, f2) {   // a filter with its own envelope, for several voices to share
+  const f = AU.ctx.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(freq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  f.connect(env(t0, dur, vol, att)); return f;
+}
+function cry(vol = 1) {                           // a host shouting as it comes on: a handful of rough voices sliding up and falling away, through two bands that make an open "aah" of them
+  const c = AU.ctx, t0 = c.currentTime + .05, dur = 1.5, lo = band(t0, dur, .15 * vol, .2, 'bandpass', 640, 1.1, 780), hi = band(t0, dur, .06 * vol, .25, 'bandpass', 1150, 1.6, 1000);
+  for (let i = 0; i < 7; i++) {
+    const o = c.createOscillator(), b = rand(105, 190), s = t0 + rand(.16); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(b, s); o.frequency.linearRampToValueAtTime(b * rand(1.2, 1.42), s + .34); o.frequency.linearRampToValueAtTime(b * rand(.82, .96), t0 + dur);
+    o.connect(lo); o.connect(hi); o.start(s); o.stop(t0 + dur + .05);
+  }
+  hiss(dur, .045 * vol, 1400, 'bandpass', 900, .05, .3);
+}
+function roar(vol = 1, deep = 1) {                // a giant: three low reeds shaken by a slow tremor, swelling and sinking
+  const c = AU.ctx, t0 = c.currentTime, dur = 1.5 * deep, out = band(t0, dur, .29 * vol, .14, 'lowpass', 950, 2.5, 380);
+  const trem = c.createGain(), lfo = c.createOscillator(), depth = c.createGain(); trem.gain.value = .62; depth.gain.value = .38;
+  lfo.frequency.setValueAtTime(29, t0); lfo.frequency.linearRampToValueAtTime(16, t0 + dur); lfo.connect(depth); depth.connect(trem.gain); trem.connect(out); lfo.start(t0); lfo.stop(t0 + dur + .05);
+  for (const [b, ty] of [[66, 'sawtooth'], [99.5, 'sawtooth'], [133, 'square']]) {
+    const o = c.createOscillator(), f = b / deep; o.type = ty;
+    o.frequency.setValueAtTime(f * .8, t0); o.frequency.linearRampToValueAtTime(f * 1.28, t0 + .32 * deep); o.frequency.exponentialRampToValueAtTime(f * .6, t0 + dur);
+    o.connect(trem); o.start(t0); o.stop(t0 + dur + .05);
+  }
+  hiss(dur * .9, .08 * vol, 520, 'bandpass', 280, 0, .16);
+}
+function drum(vol, low) {                         // a war drum. The triangle carries on a phone's small speaker, where a pure low thump would be lost
+  tone(low ? 122 : 172, low ? .24 : .12, 'triangle', .3 * vol, low ? 60 : 102); hiss(low ? .11 : .06, .09 * vol, low ? 250 : 430, 'lowpass');
 }
 const SFX = {
   shot:   [.1,  () => hiss(.035, .03, 2600)],
@@ -329,16 +385,36 @@ const SFX = {
   sling:  [.2,  () => { hiss(.24, .12, 500, 'bandpass', 1500); tone(120, .12, 'triangle', .1, 60); }],
   pot:    [.2,  () => hiss(.3, .09, 1800, 'bandpass', 600)],
   crash:  [.12, () => { tone(58, .22, 'sine', .3, 30); hiss(.16, .14, 420, 'lowpass'); }],
-  flames: [.25, () => hiss(.6, .15, 3800, 'bandpass', 900)],
+  flames: [.2,  () => { tone(160, .42, 'triangle', .24, 44); hiss(.55, .24, 1700, 'lowpass', 240); hiss(.8, .09, 3800, 'bandpass', 1100, .07); }],   // a fire pot bursting: the whoomp, then the blaze
+  crackle: [.035, () => hiss(rand(.015, .045), rand(.025, .06), rand(2400, 6200), 'highpass')],                                                        // ground burning
   wood:   [.3,  () => { tone(220, .06, 'square', .05, 150); tone(180, .06, 'square', .05, 120, .1); tone(240, .06, 'square', .05, 160, .2); }],
   rally:  [1,   () => { tone(196, .3, 'sawtooth', .09); tone(262, .3, 'sawtooth', .09, 0, .16); tone(330, .3, 'sawtooth', .09, 0, .32); tone(392, .8, 'sawtooth', .1, 0, .48); hiss(1.2, .2, 200, 'lowpass'); }],
   clash:  [.14, () => { hiss(.2, .16, 3400, 'bandpass', 1500); tone(rand(520, 700), .1, 'square', .04, 280); tone(110, .16, 'sine', .2, 50); }],
+  steel:  [.055, () => { const f = rand(1800, 3500), v = rand(.5, 1); tone(f, rand(.07, .16), 'triangle', .085 * v, f * .97); tone(f * 1.51, .06, 'square', .02 * v); hiss(.025, .06 * v, 6200, 'highpass'); }],   // blade on blade, blade on shield
+  cry:    [3.5, cry],
+  roar:   [1.6, roar],
+  groan:  [1,   () => roar(.9, 1.5)],                                                                                                                  // a giant going down
+  ram:    [.3,  () => { tone(138, .22, 'triangle', .24, 52); hiss(.11, .12, 360, 'lowpass'); tone(rand(300, 380), .05, 'square', .02, 190); }],        // the log against the stone
+  smash:  [.4,  () => { tone(104, .36, 'triangle', .32, 38); hiss(.32, .22, 760, 'lowpass', 170); hiss(.12, .06, 2500, 'bandpass'); }],               // a giant's club coming down
 };
-function sfx(name) {
-  if (muted || !AU.ctx || !S || S.silent || S.demo) return;
+function sfx(name, a) {
+  if (!audible()) return;
   const now = AU.ctx.currentTime, e = SFX[name];
   if (now - (AU.last[name] || -9) < e[0]) return;
-  AU.last[name] = now; try { e[1](); } catch (err) {}
+  AU.last[name] = now; try { e[1](a); } catch (err) {}
+}
+/* the sound of the field itself, following what is on it: drums while they march in, steel once they are at the wall, fire crackling where the ground burns */
+const AMB = { scan: 0, far: 0, next: 0, beat: 0 }, DRUM = [1, 0, .55, .55, 1, 0, .6, 0];   // one bar: boom, rest, tap tap, boom, rest, tap, rest
+function stepSound(dt) {
+  if (!audible()) return;
+  if ((AMB.scan -= dt) <= 0) { AMB.scan = .3; let far = 0; const lim = (WALL_OUT + 55) * (WALL_OUT + 55); for (let i = 0; i < un; i++) if (ux[i] * ux[i] + uy[i] * uy[i] > lim) far++; AMB.far = far; }   // how many are still on the march
+  if ((AMB.next -= dt) <= 0) {
+    AMB.next = Math.max(.12, AMB.next + .25 - Math.min(.05, S.wave * .003)); const k = DRUM[AMB.beat++ & 7], v = clamp(AMB.far / 200, 0, 1);
+    if (k && v > .06) { drum(Math.sqrt(v) * k, k === 1); AU.last.drum = AU.ctx.currentTime; }
+  }
+  const fight = S.atWall + S.inside * 2;
+  if (fight > 4 && Math.random() < dt * Math.min(7, .8 + fight * .05)) sfx('steel');
+  if (S.fires.length && Math.random() < dt * 11) sfx('crackle');
 }
 
 /* ───────── spawning ───────── */
@@ -487,11 +563,10 @@ function startWave() {
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
 function spawn(e) {
-  if (e.kind === 'grunt') spawnSquad(0, e.n, e.a);
-  else if (e.kind === 'brute') spawnSquad(1, e.n, e.a);
+  if (e.kind === 'grunt' || e.kind === 'brute') { spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a); if (e.n >= (e.kind === 'brute' ? 8 : 28)) sfx('cry', clamp(e.n / (e.kind === 'brute' ? 26 : 85), .4, 1.05)); }   // a host worth the name comes on shouting
   else if (e.kind === 'crate') spawnCrate(e.a, e.spare);
   else if (e.kind === 'rgate') addRedGate(e.a);
-  else spawnHeavy(e.kind, e.a, e.hp);
+  else { spawnHeavy(e.kind, e.a, e.hp); if (e.kind === 'giant') sfx('roar'); }
 }
 function stepWaves(dt) {
   S.gateT -= dt;
@@ -884,6 +959,11 @@ function stepHeavies(dt) {
     h.flash *= .85; h.age += dt;
     if (h.hp <= 0) continue;
     const d = Math.hypot(h.x, h.y) || 1, R = h.r * us, mv = h.spd * dt, a = Math.atan2(h.y, h.x);
+    if (h.kind === 'ram' || h.kind === 'giant') {                            // heard as they are seen: the log and the club land on the same beat the tilted view draws them on
+      const k = Math.floor(h.kind === 'ram' ? S.t * 1.15 + h.max * .37 : S.t * .8 + h.max * .37 + .3);
+      if (k !== h.beat) { h.beat = k; if (h.atWall) sfx(h.kind === 'ram' ? 'ram' : 'smash'); }
+      if (h.kind === 'giant' && (h.roarT = (h.roarT || rand(6, 10)) - dt) <= 0) { h.roarT = rand(7, 12); sfx('roar', .8); }
+    }
     if (h.kind !== 'crate' && !h.inside) for (const f of S.fires) if (Math.hypot(h.x - f.x, h.y - f.y) < f.r + R) { h.hp -= (h.kind === 'cat' ? 16 : 10) * dt; if (h.flash < .4) h.flash = .4; break; }
     const inward = k => { h.x -= h.x / d * mv * k; h.y -= h.y / d * mv * k; };
     if (h.kind === 'cat') {
@@ -916,7 +996,7 @@ function stepHeavies(dt) {
     if (h.lost) { puff(h.x, h.y, 8, 1, 40, 3, .5); floatText(h.x, h.y, 'Crate lost', C.vellum, 14, 1.2); continue; }
     if (h.kind === 'crate') { grant(h.reward, h.x, h.y); continue; }
     S.kills += h.score; puff(h.x, h.y, h.kind === 'giant' ? 46 : 20, 0, 90, 4.5, .7); S.shake = Math.max(S.shake, h.kind === 'giant' ? 9 : 4); sfx('boss');
-    if (h.kind === 'giant') { const r = pickReward(true); if (r) grant(r, h.x, h.y); }
+    if (h.kind === 'giant') { sfx('groan'); const r = pickReward(true); if (r) grant(r, h.x, h.y); }
   }
 }
 function fling(x, y, type, c, s, off) {           // someone the riders have ridden down, thrown clear of the lane
@@ -1072,7 +1152,7 @@ function step(dt) {
   if (S.mode === 'over') { S.overT += dt; return; }
   stepWaves(dt); stepOil(dt); stepUnits(dt); stepMounts(dt); stepRiders(dt); stepHeavies(dt); stepGarrison(dt);
   if (!S.demo && S.inside + S.insideH >= RINGS[S.level].overrun) { loseRing(); return; }
-  stepRocks(dt); stepShells(dt); stepBolts(dt); stepBarricades(); sweepUnits();
+  stepRocks(dt); stepShells(dt); stepBolts(dt); stepBarricades(); sweepUnits(); stepSound(dt);
 }
 
 /* ───────── view ───────── */
@@ -2149,7 +2229,7 @@ function syncHud() {
   if (S.mode === 'over' && S.overT > 1.3 && $('over').hidden) {
     best = Math.max(best, S.wave); try { localStorage.setItem('siege-mentality-best', best); } catch (e) {}
     $('oWave').textContent = Math.max(0, S.wave - 1); $('oSlain').textContent = S.kills.toLocaleString('en-GB'); $('oBest').textContent = Math.max(0, best - 1);
-    setLab(false); $('hint').classList.remove('on'); $('over').hidden = false; $('again').focus();
+    setLab(false); $('hint').classList.remove('on'); $('pause').hidden = true; $('over').hidden = false; $('again').focus();
   }
   if (S.turned > 1.2 && seen.turn === 1) { seen.turn = 2; if (hintKey === 'turn') $('hint').classList.remove('on'); }
 }
@@ -2159,7 +2239,13 @@ function hint(key, text, secs = 4.5) {
   seen[key] = 1; hintKey = key; const el = $('hint'); el.textContent = text; if ($('lab').hidden) el.classList.add('on');
   clearTimeout(hintTimer); hintTimer = setTimeout(() => el.classList.remove('on'), secs * 1000);
 }
+function setPause(on) {                           // the field stops, the sound sleeps, and nothing under the veil can be touched
+  on = !!on && !S.demo && S.mode !== 'over'; if (on === paused) return;
+  paused = on; $('paused').hidden = !on; held.clear(); keyDir = 0; drag = null;
+  if (on) { if (AU.ctx) quiet(AU.ctx.suspend()); setLab(false); $('resume').focus(); } else { audioInit(); $('resume').blur(); }
+}
 function begin() {
+  paused = false; $('paused').hidden = true; $('pause').hidden = false;
   audioInit(); newGame(false); hud.wave = hud.kills = hud.level = hud.horn = -1; hud.rally = -2; hud.oil = [];
   $('title').hidden = true; $('over').hidden = true; $('hud').hidden = false; $('labCorner').hidden = false; $('oil').hidden = false; $('horn').hidden = false;
   $('labAuto').textContent = 'Auto-defend off'; $('labSpeed').textContent = 'Speed ×1';
@@ -2167,6 +2253,8 @@ function begin() {
 }
 $('start').addEventListener('click', begin);
 $('again').addEventListener('click', begin);
+$('pause').addEventListener('click', () => setPause(true));
+$('resume').addEventListener('click', () => setPause(false));
 $('snd').addEventListener('click', () => { muted = !muted; $('snd').textContent = muted ? 'Sound off' : 'Sound on'; if (!muted) audioInit(); });
 function setLab(open) { $('lab').hidden = !open; $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
 $('labBtn').addEventListener('click', () => setLab($('lab').hidden));
@@ -2191,7 +2279,7 @@ let drag = null;
 const pAng = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.atan2(g[1], g[0]); } return Math.atan2(e.clientY - H / 2, e.clientX - W / 2); };   // in the tilted view, where the finger is on the ground
 const pFar = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.hypot(g[0], g[1]) > 26; } return Math.hypot(e.clientX - W / 2, e.clientY - H / 2) > 26; };
 cv.addEventListener('pointerdown', e => {
-  if (drag) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (drag || paused) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   drag = { id: e.pointerId, a: pAng(e), ok: pFar(e), x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0 };
 });
 cv.addEventListener('pointermove', e => {
@@ -2209,6 +2297,8 @@ cv.addEventListener('pointerup', e => {                                       //
 cv.addEventListener('pointercancel', drop);
 const KEYS = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = new Set();
 addEventListener('keydown', e => {
+  if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && !e.repeat && !S.demo) { setPause(!paused); e.preventDefault(); return; }
+  if (paused) return;
   if (KEYS[e.key]) { held.add(e.key); keyDir = KEYS[e.key]; S.botHold = 1.2; e.preventDefault(); }
   else if (e.key === ' ' && !e.repeat && !S.demo && (e.target === document.body || e.target === cv)) { oilWhereThickest(1); e.preventDefault(); }
   else if ((e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') && !e.repeat && !S.demo) { sortie(); e.preventDefault(); }
@@ -2217,11 +2307,17 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (KEYS[e.key]) { held.delete(e.key); const k = [...held].pop(); keyDir = k ? KEYS[k] : 0; } });
 addEventListener('blur', () => { held.clear(); keyDir = 0; });
 addEventListener('resize', resize);
+/* Sound can only be started from inside a tap, a click or a key press, and a phone can take it away again at any moment, so every one of those wakes it.
+   To iOS a finger going down is not yet a tap but the finger lifting is, hence pointerup and touchend as well as pointerdown. */
+for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, () => audioInit(), { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); audioHidden(document.hidden); });   // put away mid-siege: it is waiting, paused, when you come back
+addEventListener('pageshow', () => audioHidden(false));                      // back from the app switcher or a restored page: not every route fires visibilitychange
+addEventListener('focus', () => audioHidden(false));
 
 /* ───────── loop ───────── */
 let last = 0, acc = 0;
 function frame(now) {
-  const el = Math.min(.1, (now - last) / 1000 || 0); last = now; acc += el * S.speed;
+  const el = Math.min(.1, (now - last) / 1000 || 0); last = now; if (paused) acc = 0; else acc += el * S.speed;
   let n = 0; while (acc >= DT && n < 8) { step(DT); acc -= DT; n++; }
   if (n === 8) acc = 0;
   if (view3) V3.tick(el * 1000);
@@ -2241,7 +2337,7 @@ function start(data) {
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, get view3() { return view3; }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, grant, startWave,
+  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, setPause, audio: AU, sounds: { SFX, drum }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, grant, startWave,
   spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
