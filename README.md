@@ -8,6 +8,9 @@ Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from t
 To run it locally, open `index.html` in a browser. There is no build step. The one dependency is the
 copy of three.js in `vendor/`, which draws the tilted view.
 
+`icons/` holds the icon a phone shows when the game is added to the Home Screen, and the browser
+tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 pixels.
+
 ## Controls
 
 - Drag anywhere (touch or mouse): the citadel follows your finger round its centre, like a wheel.
