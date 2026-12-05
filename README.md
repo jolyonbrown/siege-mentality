@@ -1,7 +1,8 @@
 # Siege Mentality
 
 A casual horde-defence prototype. You hold a round citadel in the middle of the field and the enemy
-comes from every bearing at once. You turn the citadel, pour oil, and send out the riders.
+comes from every bearing at once. You turn the citadel, pour oil, call down lightning, and send out
+the riders.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
 
@@ -17,11 +18,20 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
 - Left / right arrows, or A / D.
 - Tap or click near the wall to pour boiling oil over that side. Space pours where the crowd at the
   wall is thickest.
+- Tap or click out in the field, or straight onto a ram or a giant, and the wizard strikes there.
+  The **Lightning** button (or L) strikes wherever the horde is worst. With a mouse, a dashed ring
+  shows where a click would strike once the wizard is ready. A tap just outside the wall while the
+  wizard is still charging pours oil, since that is what it was most likely meant for.
 - The **Sortie** button (or the up arrow / W) sends your riders out where the ballista is pointing.
 - The **Rally** button appears once you have lost a wall. It fills as you kill, and when it is full
   it reads **Retake the wall** (or press R).
 - The **Pause** button (or P, or Escape) stops the siege until you come back to it. The game also
   pauses itself when the page is put in the background.
+- **How to play**, on the title screen and the pause screen, lists all of this in the game. It shows
+  the keys only where there is a mouse or trackpad, and says "click" there instead of "tap".
+
+Everything works with a mouse and keyboard as well as by touch: drag with the mouse to turn, click
+for oil and lightning, and every button has a key.
 
 ## Mechanics in this prototype
 
@@ -78,6 +88,20 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
   walls is cut down, catapults there are wrecked, rams and giants are driven back hurt, and the
   lost wall stands again at most of its strength with its breaches closed.
 
+- **The wizard.** He stands on the keep with an orb that takes fourteen seconds to charge. A strike
+  kills everything small where it lands, then forks three ways and jumps from soldier to soldier
+  through the squad. It takes about a third off a ram or a giant, wrecks a catapult, and hurts a
+  red gate or a crate. It cannot fall closer to the wall than the oil reaches, and it leaves a
+  scorch mark for a few seconds.
+- **Relief column.** Every fourth wave three wagons come in from the edge of the field, beside one
+  of the horde's roads, carrying masons, riders and oil. Three parties of raiders run out from the
+  fog to stop the lead wagon, first on one flank and then the other, and any squad that passes
+  close turns on the wagons too. A wagon with the enemy on it halts, and the column halts with it,
+  so the wagons only move while you keep the raiders off them. Each wagon's guards cut down a few.
+  A wagon that reaches the wall delivers: masons mend the walls or close a breach, riders add a
+  sortie, oil adds a cauldron and fills them all. A wagon that runs out of hit points is lost. The
+  column does not retake a wall; that is still the rally's job.
+
 Later waves swap more and more of their squads for brutes: a third the heads, several hits each.
 
 ## Sound
@@ -89,13 +113,16 @@ Every sound is made in the browser as it is needed. There are no sound files.
 - Steel rings once they are at the wall or inside it. Rams and giants land their blows in time with
   what you see. A giant roars as it arrives, now and then on the way in, and once more as it falls.
 - A fire pot goes up with a whoomp and the ground crackles while it burns.
+- Lightning cracks and rumbles, the orb chimes when it is full again, and a tap before then fizzles.
+- A horn call announces the relief column, a wagon breaks up with a crunch, and the garrison cheers
+  when the column gets in.
 - Phones are fussy about sound: they only allow it from inside a tap, and they take it away when
   the screen locks or you switch apps. So every tap, click and key press checks that sound is
   flowing and wakes it if not. The **Sound** button mutes it.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
-send the next wave, raise a tower, hand out riders, fill the rally, switch on an auto-defender,
-speed up time, or swap between the tilted and flat views.
+send the next wave, raise a tower, hand out riders, fill the rally, charge the wizard, send a relief
+column, switch on an auto-defender, speed up time, or swap between the tilted and flat views.
 
 ## The view
 
@@ -131,8 +158,10 @@ All rules and numbers are in the constants at the top of the script in `index.ht
 balance read, run `__siege.sim()` in the browser console: it plays one full run headlessly with the
 auto-defender and returns the wave reached, how often each ring was breached, when each fell, which
 towers were lost and to what (`towerLog`), which walls were retaken (`retaken`), how many breaches
-were barricaded (`barricades`), and who made the kills (`by`: ballista, archers, everything else,
-mangonels, fire pots; `early` is the same split at the start of wave 10).
+were barricaded (`barricades`), how many times the wizard struck (`strikes`), how the relief columns
+fared (`relief`: columns sent, wagons in, wagons lost), and who made the kills (`by`: ballista,
+archers, everything else, mangonels, fire pots, lightning; `early` is the same split at the start of
+wave 10). The auto-defender uses the wizard and turns to shoot raiders off the relief column.
 `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim, which
 reads closer to a person than a perfect shot does.
 
