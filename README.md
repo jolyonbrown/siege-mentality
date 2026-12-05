@@ -15,6 +15,8 @@ copy of three.js in `vendor/`, which draws the tilted view.
 - Tap or click near the wall to pour boiling oil over that side. Space pours where the crowd at the
   wall is thickest.
 - The **Sortie** button (or the up arrow / W) sends your riders out where the ballista is pointing.
+- The **Rally** button appears once you have lost a wall. It fills as you kill, and when it is full
+  it reads **Retake the wall** (or press R).
 
 ## Mechanics in this prototype
 
@@ -24,13 +26,20 @@ copy of three.js in `vendor/`, which draws the tilted view.
   touches the foot of the wall.
 - **Turn to shield.** Each stretch of wall has its own hit points. Attackers stay where they are when
   you turn, so you can swing a fresh stretch round to take the blows.
-- **Towers aim for themselves.** Up to four archer towers, spaced evenly round the wall. Each looses
-  a volley four times a second at whatever is within its reach, right up to the wall: the nearest
-  attacker first, the rest of the arrows spread over the crowd. It works on a crate when nothing
-  nearer threatens. Ballista upgrades do not apply to towers.
-- **Towers grow.** A Tower crate raises a tower while there is an empty place for one. After that it
-  adds a storey to the lowest tower, up to three: each storey is one more arrow in the volley, more
-  reach and more hit points, and the tower is mended in full.
+- **Towers aim for themselves.** Up to four towers, spaced evenly round the wall, of three kinds.
+  Ballista upgrades do not apply to them.
+  - **Archer towers** loose a volley four times a second at whatever is within reach, right up to
+    the wall: the nearest attacker first, the rest of the arrows spread over the crowd. They work on
+    a crate when nothing nearer threatens.
+  - **Mangonels** lob a stone every second or two at long range. It flattens everything small where
+    it lands and staves in rams, giants and catapults. A mangonel picks a catapult first if one is in reach,
+    then the thickest part of the horde. It cannot hit anything close under the wall.
+  - **Fire towers** throw fire pots. The ground burns for four or five seconds where one breaks:
+    spearmen who walk into it die, brutes and siege engines are worn down as they cross.
+- **Towers grow.** A Tower crate raises a tower while there is an empty place for one, of whichever
+  kind you have fewest (archers first, then a mangonel, then fire). After that it adds a storey to
+  the lowest tower, up to three: more reach and more hit points, a bigger volley, heavier stones or
+  a wider fire, and the tower is mended in full.
 - **Towers fall.** A tower has hit points of its own (a bar shows over it once it is hurt, and it
   burns when it is under half). Anything battering the wall beside a tower batters the tower as
   well, catapults aim their stones at the nearest tower, and a breach opened under a tower brings it
@@ -52,16 +61,23 @@ copy of three.js in `vendor/`, which draws the tilted view.
 - **Breach, swarm, overrun.** A stretch that runs out of hit points becomes a breach. Attackers near
   it pour through into the bailey, where they batter the next wall in and its garrison picks them
   off. The ring is only given up when too many are inside at once (the count shows on the keep).
-  A breach turns with the citadel, so you can swing it away from the horde. Only a Masons crate
-  walls one up again.
+  A breach turns with the citadel, so you can swing it away from the horde.
+- **Barricades.** A breach that nobody is making for is closed with timber after six seconds, at
+  about a third of the wall's strength. A bar over the breach shows how close that is. A Masons
+  crate walls a breach up in stone and turns timber back into stone.
 - **Onion walls.** When a ring is overrun it is left as a ruin, the camera closes in, and the next
   ring fills the same space on screen. Lose the keep and the run ends.
+- **Rally and retake.** Falling back is not final. From the wall you fell back to, every kill fills
+  the Rally gauge (about a quarter of a wave's heads fills it, more each time you have used it).
+  When it is full, **Retake the wall**: the garrison goes out, everything small between the two
+  walls is cut down, catapults there are wrecked, rams and giants are driven back hurt, and the
+  lost wall stands again at most of its strength with its breaches closed.
 
 Later waves swap more and more of their squads for brutes: a third the heads, several hits each.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
-send the next wave, raise a tower, hand out riders, switch on an auto-defender, speed up time, or
-swap between the tilted and flat views.
+send the next wave, raise a tower, hand out riders, fill the rally, switch on an auto-defender,
+speed up time, or swap between the tilted and flat views.
 
 ## The view
 
@@ -81,6 +97,13 @@ same as before and still run in flat field coordinates. Only the drawing changed
   baileys, which burn down with the ring when it is given up. The field has trees, rocks and the
   besiegers' camp round its edge. Tower arrows fly in an arc, and spent shots stay stuck in the
   ground for a few seconds.
+- Each tower kind shows what it is: archers under a roof, a mangonel or a brazier and its crew on an
+  open top, turning to face what they last threw at. Stones and fire pots fly in an arc, a stone
+  stays where it lands, and burning ground is drawn as a scorched patch under flames.
+- The horde marches in step (two poses a soldier), lunges at the wall instead of marching once it
+  gets there, and leaves its dead on the field for a few seconds. Each squad has its own shade and,
+  from eight heads up, a banner under its number. Rams swing their log, giants walk and bring the
+  club down on the wall, and catapults have a crew.
 - If frames run slow for a few seconds the tilted view drops shadows, then sharpness. `?q=0`, `?q=1`
   or `?q=2` pins the quality (2 is everything on).
 
@@ -89,8 +112,9 @@ same as before and still run in flat field coordinates. Only the drawing changed
 All rules and numbers are in the constants at the top of the script in `index.html`. For a quick
 balance read, run `__siege.sim()` in the browser console: it plays one full run headlessly with the
 auto-defender and returns the wave reached, how often each ring was breached, when each fell, which
-towers were lost and to what (`towerLog`), and who made the kills (`by`: ballista, towers, everything
-else; `early` is the same split at the start of wave 10).
+towers were lost and to what (`towerLog`), which walls were retaken (`retaken`), how many breaches
+were barricaded (`barricades`), and who made the kills (`by`: ballista, archers, everything else,
+mangonels, fire pots; `early` is the same split at the start of wave 10).
 `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim, which
 reads closer to a person than a perfect shot does.
 
