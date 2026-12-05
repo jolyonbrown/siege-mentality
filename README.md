@@ -7,7 +7,9 @@ the riders.
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
 
 To run it locally, open `index.html` in a browser. There is no build step. The one dependency is the
-copy of three.js in `vendor/`, which draws the tilted view.
+copy of three.js in `vendor/`, which draws the tilted view. Opened straight off a disk the game
+cannot fetch its recordings (see Sound), so to hear those serve the folder instead, for example
+with `python3 -m http.server`.
 
 `icons/` holds the icon a phone shows when the game is added to the Home Screen, and the browser
 tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 pixels.
@@ -106,23 +108,61 @@ Later waves swap more and more of their squads for brutes: a third the heads, se
 
 ## Sound
 
-Every sound is made in the browser as it is needed. There are no sound files.
+The horns, the steel, the voices and the thunder are recordings, in `sounds/`. Everything else is
+made in the browser as it is needed: drums, the bolt of lightning itself, fire, oil, hooves, arrows,
+falling stone and the chimes.
 
-- Drums beat while squads are still marching in, louder the more of them there are, and big squads
-  come on shouting.
-- Steel rings once they are at the wall or inside it. Rams and giants land their blows in time with
-  what you see. A giant roars as it arrives, now and then on the way in, and once more as it falls.
-- A fire pot goes up with a whoomp and the ground crackles while it burns.
-- Lightning cracks and rumbles, the orb chimes when it is full again, and a tap before then fizzles.
-- A horn call announces the relief column, a wagon breaks up with a crunch, and the garrison cheers
-  when the column gets in.
+- **Horns.** One long low blast as each wave comes on, and a second, lower one when a giant walks
+  with it. Your own horns are the same recording played higher: two notes for a sortie, three
+  rising for a wall retaken, and a far-off call for the relief column.
+- **The host.** A crowd shouting runs under the whole battle and swells with the numbers on the
+  field and at the wall. Big squads come on with a war cry. Drums beat while they march in, and they
+  beat their shields in time.
+- **The press at the wall.** Blade on blade, blows on shields, spear hafts knocking and men
+  grunting, thicker the more of them are at the wall or inside it. The same when riders cut into a
+  crowd or raiders reach a wagon. Now and then one of the fallen cries out.
+- **Giants and rams.** A giant roars as it arrives, now and then on the way in, and once more,
+  lower, as it falls. Rams and clubs land in time with what you see.
+- **The wizard.** He mutters his incantation for the last few seconds before the orb is full, and
+  it chimes when it is. Lightning is a crackling zap and then thunder. Ask before he is ready and he
+  grumbles.
+- **The rest.** A fire pot goes up with a whoomp and the ground crackles while it burns. A wagon
+  breaks up with a crunch, and the garrison cheers when the column gets in.
+- Sounds go through a short echo, so the field sounds like open ground with walls round it.
 - Phones are fussy about sound: they only allow it from inside a tap, and they take it away when
   the screen locks or you switch apps. So every tap, click and key press checks that sound is
   flowing and wakes it if not. The **Sound** button mutes it.
 
+**Sound check** in the Lab plays each sound on its own, so any one of them can be judged.
+
+### The recordings
+
+All of them are CC0 (public domain) and come from [OpenGameArt](https://opengameart.org). They were
+cut, levelled and saved as small mono MP3s, about 340 KB in all.
+
+| Files | What | From | By |
+| --- | --- | --- | --- |
+| `horn.mp3` | every horn | [Their Coming (generic horn sound)](https://opengameart.org/content/their-coming-generic-horn-sound) | StumpyStrust |
+| `clash1` to `clash8`, `wood1` to `wood3` | blade on blade, haft on haft | [Medieval sound effects - Weapon impacts](https://opengameart.org/content/medieval-sound-effects-weapon-impacts) | Ben Jaszczak and Brian Nelson, Still North Media |
+| `thud1` to `thud4` | blows on a shield | [10 Impact/Shield Blocks](https://opengameart.org/content/10-impactshield-blocks) | StarNinjas |
+| `grunt1` to `grunt6` | men in the press | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup |
+| `roar1` to `roar4` | giants | [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) | artisticdude |
+| `crowd.mp3` | the host, war cries, cheers | [Crowd Shouting/Speaking Ambience](https://opengameart.org/content/crowd-shoutingspeaking-ambience) | StarNinjas |
+| `chant.mp3` | the wizard | [Creepy Incoherent Chanting](https://opengameart.org/content/creepy-incoherent-chanting) | OwlishMedia |
+| `thunder.mp3` | thunder | [Rain + Long Thunder](https://opengameart.org/content/rain-long-thunder) | WuxiaScrub |
+
+To change a sound, replace its file with another MP3 of the same name. Each is played from its
+start, so trim any silence off the front. Where one name has several takes (`clash1` to `clash8`),
+one is picked at random each time; the number of takes is in `CLIPS` at the top of the sound code in
+`index.html`. How loud, how fast (and so how high) and with how much echo each is played is in the
+`SFX` table just below that. `crowd.mp3` is a loop: 0.3 seconds of lead-in, 8 seconds that join up
+with themselves, 0.3 seconds of lead-out. If a recording is missing, the game falls back on a
+synthesised sound for it, or goes without.
+
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, fill the rally, charge the wizard, send a relief
-column, switch on an auto-defender, speed up time, or swap between the tilted and flat views.
+column, switch on an auto-defender, speed up time, run the sound check, or swap between the tilted
+and flat views.
 
 ## The view
 

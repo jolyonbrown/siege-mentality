@@ -96,6 +96,9 @@ canvas[hidden]{display:none}
 .lab{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .lab[hidden]{display:none}
 .lab p{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lab.snds{display:grid;grid-template-columns:1fr 1fr;justify-items:stretch;padding:10px;background:rgba(9,13,44,.92);border:1px solid rgba(239,227,194,.28)}   /* the sound check: a panel of its own, over the field */
+.lab.snds[hidden]{display:none} .lab.snds p,.lab.snds #sndBack{grid-column:1/-1} .lab.snds .chip{font-size:12px;padding:9px 10px;text-align:center}
+@media (max-height:560px){.lab.snds{grid-template-columns:repeat(4,1fr)} .lab.snds .chip{padding:7px 9px}}
 @media (max-height:560px){.lab{display:grid;grid-template-columns:auto auto;justify-items:end} .lab p{grid-column:1/-1}}   /* a phone on its side: two columns, so the list fits */
 
 .veil{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
@@ -189,6 +192,27 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" id="labRelief" type="button">Send relief</button>
     <button class="chip" id="labAuto" type="button">Auto-defend off</button>
     <button class="chip" id="labSpeed" type="button">Speed ×1</button>
+    <button class="chip" id="labSnd" type="button">Sound check</button>
+  </div>
+  <div class="lab snds" id="snds" hidden>
+    <p>Sound check</p>
+    <button class="chip" type="button" data-s="horn">Wave horn</button>
+    <button class="chip" type="button" data-s="horn2">Giant's horn</button>
+    <button class="chip" type="button" data-s="charge">Sortie horn</button>
+    <button class="chip" type="button" data-s="rally">Rally horns</button>
+    <button class="chip" type="button" data-s="relief">Relief horn</button>
+    <button class="chip" type="button" data-s="cry">War cry</button>
+    <button class="chip" type="button" data-s="cheer">Cheer</button>
+    <button class="chip" type="button" data-s="crowd">The host</button>
+    <button class="chip" type="button" data-s="melee">Melee</button>
+    <button class="chip" type="button" data-s="clash">Riders strike</button>
+    <button class="chip" type="button" data-s="ram">Ram</button>
+    <button class="chip" type="button" data-s="roar">Giant roars</button>
+    <button class="chip" type="button" data-s="groan">Giant falls</button>
+    <button class="chip" type="button" data-s="thunder">Lightning</button>
+    <button class="chip" type="button" data-s="chant">Wizard chants</button>
+    <button class="chip" type="button" data-s="drums">Drums</button>
+    <button class="chip" id="sndBack" type="button">Back</button>
   </div>
   <button class="chip" id="labBtn" type="button" aria-expanded="false" aria-controls="lab">Lab</button>
 </div>
@@ -374,8 +398,20 @@ function newGame(demo) {
   un = bn = pn = 0; kt.fill(-99); cpt.fill(-99);
 }
 
-/* ───────── sound: all of it synthesised, nothing loaded ───────── */
-const AU = { ctx: null, last: {}, stale: false };
+/* ───────── sound: recordings for the horns, the steel, the voices and the thunder (they live in sounds/); everything else is made here as it is needed ───────── */
+const AU = { ctx: null, last: {}, stale: false, buf: {}, verb: null, bed: null, bedV: 0 };
+const CLIPS = { horn: 1, crowd: 1, chant: 1, thunder: 1, clash: 8, wood: 3, thud: 4, grunt: 6, roar: 4 };   // what is in sounds/, and how many takes of each (clash1.mp3 to clash8.mp3)
+/* The recordings are fetched and decoded as the page loads, so that they are ready by the first tap. Decoding needs no sound output, so an offline context
+   does it and the buffers are played on the real one later. Any that do not arrive (a file missing, the page opened straight off a disk) are simply not
+   there, and whatever would have played them falls back on a sound made in the browser. */
+function loadClips() {
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!O || !window.fetch || location.protocol === 'file:') return;
+  let dec; try { dec = new O(1, 1, 44100); } catch (e) { return; }
+  for (const k in CLIPS) for (let i = 1; i <= CLIPS[k]; i++) {
+    const name = CLIPS[k] > 1 ? k + i : k;
+    fetch('sounds/' + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => new Promise((ok, no) => dec.decodeAudioData(a, ok, no))).then(b => { AU.buf[name] = b; }).catch(() => {});
+  }
+}
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   // an iPad can call itself a Mac, hence the touch check
 const quiet = p => { if (p && p.catch) p.catch(() => {}); };
 function blip() { try { const s = AU.ctx.createBufferSource(); s.buffer = AU.ctx.createBuffer(1, 1, 22050); s.connect(AU.ctx.destination); s.start(0); } catch (e) {} }   // one silent sample: some versions of iOS only open the output once something plays
@@ -389,16 +425,21 @@ function wake() {
   else if (AU.stale && IS_IOS) { quiet(c.suspend()); quiet(c.resume()); blip(); }
   AU.stale = false;
 }
+function audioGraph(c) {                          // the chain every sound goes through
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.connect(c.destination);   // a battle is many sounds at once: keep the sum from clipping
+  AU.ctx = c; AU.master = c.createGain(); AU.master.gain.value = .5; AU.master.connect(comp);
+  const n = c.sampleRate, buf = c.createBuffer(1, n, n), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  AU.noise = buf; AU.bed = null; AU.verb = null;
+  try {                                           // the echo off the walls and the hills round the field: a second and a half of noise dying away, duller as it goes
+    const m = c.sampleRate * 1.5 | 0, ir = c.createBuffer(2, m, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const e = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < m; i++) { const t = i / m; lp += (Math.random() * 2 - 1 - lp) * (.6 - .45 * t); e[i] = lp * Math.pow(1 - t, 2.6); } }
+    const v = c.createConvolver(), g = c.createGain(); v.buffer = ir; g.gain.value = .6; v.connect(g); g.connect(AU.master); AU.verb = v;
+  } catch (e) {}
+}
 function audioInit() {
   if (AU.ctx) { wake(); return; }
-  try {
-    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-    const c = AU.ctx = new A(), comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; comp.connect(c.destination);   // a battle is many sounds at once: keep the sum from clipping
-    AU.master = c.createGain(); AU.master.gain.value = .5; AU.master.connect(comp);
-    const n = c.sampleRate, buf = c.createBuffer(1, n, n), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    AU.noise = buf; wake();
-  } catch (e) { AU.ctx = null; }
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; audioGraph(new A()); wake(); } catch (e) { AU.ctx = null; }
 }
 function audioHidden(hidden) {                    // the page went to the background, or came back
   if (!AU.ctx) return;
@@ -424,6 +465,52 @@ function hiss(dur, vol, freq, type = 'bandpass', f2, delay = 0, att) {
 function band(t0, dur, vol, att, type, freq, q, f2) {   // a filter with its own envelope, for several voices to share
   const f = AU.ctx.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(freq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
   f.connect(env(t0, dur, vol, att)); return f;
+}
+/* Play a recording. o.vol; o.rate (speed, and with it pitch); o.delay, seconds from now; o.off, seconds into the clip; o.dur, seconds of sound, after which
+   it is faded out; o.att and o.rel, the fades in and out; o.wet, how much goes to the echo; o.pan, -1 left to 1 right; o.lp, a low-pass in Hz, for
+   something far off. The name is a clip, or a set of takes ('clash'), from which one is picked. False if it is not loaded: the caller makes do. */
+const take = k => CLIPS[k] > 1 ? k + (1 + (Math.random() * CLIPS[k] | 0)) : k;
+function play(name, o = {}) {
+  const b = AU.buf[take(name)]; if (!b) return false;
+  const c = AU.ctx, t0 = c.currentTime + (o.delay || 0), rate = o.rate || 1, off = o.off || 0, vol = o.vol == null ? 1 : o.vol;
+  const len = Math.min(o.dur || 99, (b.duration - off) / rate), rel = Math.min(o.rel || .03, len * .5), att = Math.min(o.att || 0, len - rel), s = c.createBufferSource(), g = c.createGain();
+  s.buffer = b; s.playbackRate.value = rate;
+  if (att) { g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + att); } else g.gain.setValueAtTime(vol, t0);
+  g.gain.setValueAtTime(vol, t0 + len - rel); g.gain.linearRampToValueAtTime(0, t0 + len);
+  let out = g; s.connect(g);
+  if (o.lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; out.connect(f); out = f; }
+  if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = o.pan; out.connect(p); out = p; }
+  out.connect(AU.master); if (o.wet && AU.verb) { const w = c.createGain(); w.gain.value = o.wet; out.connect(w); w.connect(AU.verb); }
+  s.start(t0, off); s.stop(t0 + len + .02); return true;
+}
+function shout(vol = 1, pitch = 1, len = 1.9, delay = 0) {   // a host giving voice: a swell cut out of the crowd, and a few men nearer the front
+  if (!play('crowd', { off: rand(.4, 6), rate: .98 * pitch, dur: len, att: .2, rel: len * .55, vol: 1.15 * vol, wet: .5, delay })) { cry(vol, pitch); return; }
+  for (let i = 0; i < 3; i++) play('grunt', { rate: rand(.7, .9) * pitch, vol: rand(.3, .55) * vol, delay: delay + rand(.05, .5), pan: rand(-.7, .7), wet: .4 });
+}
+function bellow(vol = 1, deep = 1) {              // a giant's voice: the recording slowed right down, with the reeds under it for the chest
+  if (play('roar', { rate: rand(.6, .72) / deep, vol, wet: .5 })) roar(vol * .35, deep); else roar(vol, deep);
+}
+function zap() {                                  // the bolt itself: a hard crack, a rasping buzz tearing downwards, and the air spitting after it
+  const c = AU.ctx, t0 = c.currentTime, o = c.createOscillator(), m = c.createOscillator(), mg = c.createGain(), f = band(t0, .36, .2, .004, 'highpass', 1500, .7);
+  hiss(.06, .5, 5200, 'highpass'); tone(2400, .2, 'sawtooth', .08, 170);
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(210, t0); o.frequency.exponentialRampToValueAtTime(80, t0 + .36);
+  m.type = 'square'; m.frequency.value = 57; mg.gain.value = 420; m.connect(mg); mg.connect(o.frequency);   // shaken by a second, slower wave, which is what makes it rasp
+  o.connect(f); o.start(t0); m.start(t0); o.stop(t0 + .4); m.stop(t0 + .4);
+  for (let i = 0; i < 8; i++) hiss(rand(.012, .03), rand(.1, .3), rand(3000, 7000), 'highpass', 0, .05 + i * .04 + rand(.03));
+}
+/* The host itself: one long recording of a crowd shouting, going round and round, turned up and down with the size of the fight. Called every frame,
+   playing or not, because the crowd has to fall silent on the title screen, at the end, and when the sound is switched off. */
+function bedSync() {
+  const c = AU.ctx; if (!c || c.state !== 'running') return;
+  if (!AU.bed) {
+    const b = AU.buf.crowd; if (!b) return;
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = AU.bed = c.createGain();
+    s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = 8.3; s.playbackRate.value = .8; f.type = 'lowpass'; f.frequency.value = 2400; g.gain.value = AU.bedV = 0;   // slowed a little: deeper voices, further off
+    s.connect(f); f.connect(g); g.connect(AU.master); if (AU.verb) { const w = c.createGain(); w.gain.value = .3; g.connect(w); w.connect(AU.verb); }
+    s.start(0, rand(.3, 8));
+  }
+  const v = audible() && S.mode !== 'over' ? Math.max(AMB.bed, performance.now() < AMB.hold ? .32 : 0) : 0;
+  if (Math.abs(v - AU.bedV) > .008) { AU.bedV = v; AU.bed.gain.setTargetAtTime(v, c.currentTime, v ? .8 : .3); }
 }
 function cry(vol = 1, pitch = 1) {                           // a host shouting as it comes on: a handful of rough voices sliding up and falling away, through two bands that make an open "aah" of them
   const c = AU.ctx, t0 = c.currentTime + .05, dur = 1.5, lo = band(t0, dur, .15 * vol, .2, 'bandpass', 640, 1.1, 780), hi = band(t0, dur, .06 * vol, .25, 'bandpass', 1150, 1.6, 1000);
@@ -451,39 +538,59 @@ function drum(vol, low) {                         // a war drum. The triangle ca
 const SFX = {
   shot:   [.1,  () => hiss(.035, .03, 2600)],
   kill:   [.06, () => tone(rand(170, 240), .05, 'triangle', .06, 90)],
-  thud:   [.2,  () => { tone(72, .13, 'sine', .22, 40); hiss(.07, .05, 320); }],
+  thud:   [.2,  () => { tone(72, .13, 'sine', .22, 40); hiss(.07, .05, 320); play('thud', { rate: rand(.5, .66), vol: .4, wet: .2 }); }],
   crate:  [.07, () => tone(330, .03, 'square', .025)],
   gate:   [.09, () => tone(880, .07, 'square', .025, 1320)],
   reward: [.3,  () => { tone(523, .14, 'triangle', .16); tone(659, .14, 'triangle', .16, 0, .09); tone(784, .26, 'triangle', .16, 0, .18); }],
-  horn:   [1,   () => { tone(147, .8, 'sawtooth', .07); tone(220, .7, 'sawtooth', .05, 0, .08); }],
+  horn:   [1,   big => {                                                                                                                       // their horns: one long low blast as a wave comes on, and a second, lower, when a giant walks with it
+            if (!play('horn', { rate: rand(1.17, 1.23), vol: .8, wet: .4 })) { tone(147, .8, 'sawtooth', .07); tone(220, .7, 'sawtooth', .05, 0, .08); return; }
+            if (big) play('horn', { rate: .95, vol: .8, wet: .4, delay: 1.9 }); }],
   boss:   [.3,  () => { tone(64, .5, 'sine', .35, 30); hiss(.35, .16, 500, 'lowpass'); }],
-  breach: [1,   () => { hiss(1.5, .5, 900, 'lowpass', 60); tone(92, 1.3, 'sine', .4, 30); }],
+  breach: [1,   () => { hiss(1.5, .5, 900, 'lowpass', 60); tone(92, 1.3, 'sine', .4, 30); if (play('thud', { rate: .4, vol: .8, wet: .3 })) shout(.7, .9, 2.4, .35); }],   // the stone going, and the host's shout as it sees the gap
   oil:    [.15, () => { hiss(.7, .3, 5200, 'bandpass', 1400); tone(180, .3, 'sine', .12, 70); }],
-  charge: [.5,  () => { tone(196, .45, 'sawtooth', .09); tone(294, .7, 'sawtooth', .08, 0, .2); hiss(1.3, .2, 180, 'lowpass'); }],
+  charge: [.5,  () => {                                                                                                                        // the sortie: two notes on a horn of our own, the riders' shout, the hooves
+            if (play('horn', { rate: 2, dur: .3, rel: .07, vol: .5, wet: .35 })) { play('horn', { rate: 2.67, vol: .6, wet: .4, delay: .27 }); shout(.5, 1.12, 1.3, .25); }
+            else { tone(196, .45, 'sawtooth', .09); tone(294, .7, 'sawtooth', .08, 0, .2); }
+            hiss(1.3, .2, 180, 'lowpass'); }],
   burst:  [.05, () => hiss(.05, .035, 900, 'lowpass')],
   arrows: [.12, () => hiss(.06, .028, 4200, 'bandpass', 2600)],
-  fall:   [.6,  () => { hiss(1.1, .4, 700, 'lowpass', 90); tone(70, .9, 'sine', .34, 28); }],
+  fall:   [.6,  () => { hiss(1.1, .4, 700, 'lowpass', 90); tone(70, .9, 'sine', .34, 28); play('thud', { rate: .36, vol: .8, wet: .35 }); }],
   hoof:   [.09, () => { tone(rand(68, 92), .08, 'sine', .2, 42); hiss(.05, .04, 260, 'lowpass'); }],
   sling:  [.2,  () => { hiss(.24, .12, 500, 'bandpass', 1500); tone(120, .12, 'triangle', .1, 60); }],
   pot:    [.2,  () => hiss(.3, .09, 1800, 'bandpass', 600)],
   crash:  [.12, () => { tone(58, .22, 'sine', .3, 30); hiss(.16, .14, 420, 'lowpass'); }],
   flames: [.2,  () => { tone(160, .42, 'triangle', .24, 44); hiss(.55, .24, 1700, 'lowpass', 240); hiss(.8, .09, 3800, 'bandpass', 1100, .07); }],   // a fire pot bursting: the whoomp, then the blaze
   crackle: [.035, () => hiss(rand(.015, .045), rand(.025, .06), rand(2400, 6200), 'highpass')],                                                        // ground burning
-  wood:   [.3,  () => { tone(220, .06, 'square', .05, 150); tone(180, .06, 'square', .05, 120, .1); tone(240, .06, 'square', .05, 160, .2); }],
-  rally:  [1,   () => { tone(196, .3, 'sawtooth', .09); tone(262, .3, 'sawtooth', .09, 0, .16); tone(330, .3, 'sawtooth', .09, 0, .32); tone(392, .8, 'sawtooth', .1, 0, .48); hiss(1.2, .2, 200, 'lowpass'); }],
-  clash:  [.14, () => { hiss(.2, .16, 3400, 'bandpass', 1500); tone(rand(520, 700), .1, 'square', .04, 280); tone(110, .16, 'sine', .2, 50); }],
-  steel:  [.055, () => { const f = rand(1800, 3500), v = rand(.5, 1); tone(f, rand(.07, .16), 'triangle', .085 * v, f * .97); tone(f * 1.51, .06, 'square', .02 * v); hiss(.025, .06 * v, 6200, 'highpass'); }],   // blade on blade, blade on shield
-  cry:    [3.5, cry],
-  roar:   [1.6, roar],
-  groan:  [1,   () => roar(.9, 1.5)],                                                                                                                  // a giant going down
-  ram:    [.3,  () => { tone(138, .22, 'triangle', .24, 52); hiss(.11, .12, 360, 'lowpass'); tone(rand(300, 380), .05, 'square', .02, 190); }],        // the log against the stone
-  thunder: [.3, () => { hiss(.07, .5, 5200, 'highpass'); tone(1900, .16, 'sawtooth', .07, 240); hiss(1.2, .36, 1500, 'lowpass', 90, .02); tone(74, 1, 'sine', .3, 30, .02); hiss(.5, .12, 700, 'bandpass', 220, .35); }],   // the crack, then the roll of it
-  fizz:   [.25, () => tone(230, .14, 'triangle', .06, 150)],                                                                                           // asked for before it is ready
+  wood:   [.3,  () => {                                                                                                                        // timber knocked into a breach
+            if (play('wood', { rate: rand(.9, 1.05), vol: .5 })) { play('wood', { rate: rand(.8, .95), vol: .5, delay: .1 }); play('wood', { rate: rand(.95, 1.1), vol: .5, delay: .2 }); }
+            else { tone(220, .06, 'square', .05, 150); tone(180, .06, 'square', .05, 120, .1); tone(240, .06, 'square', .05, 160, .2); } }],
+  rally:  [1,   () => {                                                                                                                        // the wall retaken: three rising notes, and the garrison roaring
+            if (play('horn', { rate: 2, dur: .24, rel: .06, vol: .5, wet: .35 })) { play('horn', { rate: 2.52, dur: .24, rel: .06, vol: .5, wet: .35, delay: .21 }); play('horn', { rate: 3, vol: .56, wet: .45, delay: .42 }); shout(.8, 1.2, 2.4, .4); }
+            else { tone(196, .3, 'sawtooth', .09); tone(262, .3, 'sawtooth', .09, 0, .16); tone(330, .3, 'sawtooth', .09, 0, .32); tone(392, .8, 'sawtooth', .1, 0, .48); }
+            hiss(1.2, .2, 200, 'lowpass'); }],
+  clash:  [.14, () => {                                                                                                                        // riders going into a crowd
+            if (play('clash', { rate: rand(.75, .9), vol: .6, wet: .25 })) { play('clash', { rate: rand(1, 1.2), vol: .45, delay: .05, pan: -.5 }); play('thud', { rate: .7, vol: .7, delay: .02 }); play('grunt', { rate: rand(.8, 1), vol: .45, delay: .08, pan: .4, wet: .3 }); }
+            else { hiss(.2, .16, 3400, 'bandpass', 1500); tone(rand(520, 700), .1, 'square', .04, 280); }
+            tone(110, .16, 'sine', .2, 50); }],
+  steel:  [.07, () => {                                                                                                                        // the press at the wall: blade on blade, a blow on a shield, hafts knocking, and now and then a man's voice
+            const v = .12 + .5 * Math.random() ** 2, r = Math.random();
+            if (!play(r < .6 ? 'clash' : r < .82 ? 'thud' : 'wood', { rate: rand(.82, 1.2), vol: v, pan: rand(-.8, .8), wet: .2 })) { const f = rand(1800, 3500), u = rand(.5, 1); tone(f, rand(.07, .16), 'triangle', .085 * u, f * .97); tone(f * 1.51, .06, 'square', .02 * u); hiss(.025, .06 * u, 6200, 'highpass'); return; }
+            if (Math.random() < .2) play('grunt', { rate: rand(.74, 1.04), vol: .1 + v * .6, pan: rand(-.8, .8), delay: rand(.02, .14), wet: .25 }); }],
+  die:    [.5,  () => play('grunt', { rate: rand(.7, 1.02), vol: rand(.15, .34), pan: rand(-.7, .7), wet: .3 })],                                     // one of them going down, heard over the rest
+  cry:    [3.5, shout],
+  roar:   [1.6, bellow],
+  groan:  [1,   () => bellow(.9, 1.5)],                                                                                                                // a giant going down
+  ram:    [.3,  () => { tone(138, .22, 'triangle', .24, 52); hiss(.11, .12, 360, 'lowpass'); if (!play('wood', { rate: rand(.44, .56), vol: .7, wet: .3 })) tone(rand(300, 380), .05, 'square', .02, 190); }],   // the log against the stone
+  thunder: [.3, () => { zap(); if (!play('thunder', { off: .8, att: .03, rate: rand(.92, 1.08), vol: .9, wet: .3, delay: .04 })) { hiss(1.2, .36, 1500, 'lowpass', 90, .02); tone(74, 1, 'sine', .3, 30, .02); hiss(.5, .12, 700, 'bandpass', 220, .35); } }],   // the bolt, then the crack and the roll of it (the recording's first rumble is skipped, so the crack comes a quarter of a second behind the flash)
+  fizz:   [.25, () => { tone(230, .14, 'triangle', .06, 150); play('chant', { off: .05, dur: .8, rate: 1.06, vol: .3, att: .03, rel: .2, wet: .4 }); }],   // asked for before it is ready: he grumbles
+  chant:  [3,   () => play('chant', { off: CHANT.off, rate: CHANT.rate, vol: .42, att: .35, rel: .5, wet: .6 })],                                       // the wizard at his incantation, as the orb fills
   charged: [2,  () => { tone(990, .16, 'sine', .045, 1320); tone(1480, .3, 'sine', .04, 0, .11); }],                                                    // the orb is full again
-  relief: [2,  () => { tone(294, .2, 'sawtooth', .07); tone(392, .2, 'sawtooth', .07, 0, .18); tone(494, .2, 'sawtooth', .07, 0, .36); tone(587, .7, 'sawtooth', .08, 0, .54); tone(294, .7, 'sawtooth', .04, 0, .54); }],   // a friendly horn, out beyond their lines
-  wreck:  [.3,  () => { tone(150, .3, 'square', .07, 60); hiss(.4, .2, 900, 'lowpass', 200); tone(90, .3, 'sine', .2, 40, .03); }],                    // a wagon broken up
-  cheer:  [2,   () => cry(.9, 1.45)],                                                                                                                  // the garrison, as the wagons roll in
-  smash:  [.4,  () => { tone(104, .36, 'triangle', .32, 38); hiss(.32, .22, 760, 'lowpass', 170); hiss(.12, .06, 2500, 'bandpass'); }],               // a giant's club coming down
+  relief: [2,   () => {                                                                                                                        // a friendly horn, out beyond their lines
+            if (play('horn', { rate: 1.78, dur: .5, rel: .12, vol: .42, wet: .8, lp: 1500 })) play('horn', { rate: 2.37, vol: .46, wet: .8, lp: 1500, delay: .46 });
+            else { tone(294, .2, 'sawtooth', .07); tone(392, .2, 'sawtooth', .07, 0, .18); tone(494, .2, 'sawtooth', .07, 0, .36); tone(587, .7, 'sawtooth', .08, 0, .54); tone(294, .7, 'sawtooth', .04, 0, .54); } }],
+  wreck:  [.3,  () => { tone(150, .3, 'square', .07, 60); hiss(.4, .2, 900, 'lowpass', 200); tone(90, .3, 'sine', .2, 40, .03); if (play('wood', { rate: .6, vol: .7, wet: .2 })) play('wood', { rate: .82, vol: .5, delay: .08 }); }],   // a wagon broken up
+  cheer:  [2,   () => shout(.9, 1.25, 2.6)],                                                                                                           // the garrison, as the wagons roll in
+  smash:  [.4,  () => { tone(104, .36, 'triangle', .32, 38); hiss(.32, .22, 760, 'lowpass', 170); hiss(.12, .06, 2500, 'bandpass'); play('thud', { rate: .42, vol: .8, wet: .3 }); }],   // a giant's club coming down
 };
 function sfx(name, a) {
   if (!audible()) return;
@@ -491,17 +598,22 @@ function sfx(name, a) {
   if (now - (AU.last[name] || -9) < e[0]) return;
   AU.last[name] = now; try { e[1](a); } catch (err) {}
 }
-/* the sound of the field itself, following what is on it: drums while they march in, steel once they are at the wall, fire crackling where the ground burns */
-const AMB = { scan: 0, far: 0, next: 0, beat: 0 }, DRUM = [1, 0, .55, .55, 1, 0, .6, 0];   // one bar: boom, rest, tap tap, boom, rest, tap, rest
+/* the sound of the field itself, following what is on it: drums while they march in, the host's voice growing with its numbers, steel and shields once they are at the wall, fire crackling where the ground burns */
+const CHANT = { off: 1.6, rate: .94, lead: 4.6 };  // the incantation: where in the clip it starts, how fast it is said, and so how long before the orb is full it has to begin
+const AMB = { scan: 0, far: 0, next: 0, beat: 0, bed: 0, hold: 0 }, DRUM = [1, 0, .55, .55, 1, 0, .6, 0];   // one bar: boom, rest, tap tap, boom, rest, tap, rest
 function stepSound(dt) {
   if (!audible()) return;
   if ((AMB.scan -= dt) <= 0) { AMB.scan = .3; let far = 0; const lim = (WALL_OUT + 55) * (WALL_OUT + 55); for (let i = 0; i < un; i++) if (ux[i] * ux[i] + uy[i] * uy[i] > lim) far++; AMB.far = far; }   // how many are still on the march
   if ((AMB.next -= dt) <= 0) {
     AMB.next = Math.max(.12, AMB.next + .25 - Math.min(.05, S.wave * .003)); const k = DRUM[AMB.beat++ & 7], v = clamp(AMB.far / 200, 0, 1);
-    if (k && v > .06) { drum(Math.sqrt(v) * k, k === 1); AU.last.drum = AU.ctx.currentTime; }
+    if (k && v > .06) {
+      drum(Math.sqrt(v) * k, k === 1); AU.last.drum = AU.ctx.currentTime;
+      if (k === 1 && AMB.far > 40) for (let i = 0; i < 2; i++) play(i ? 'wood' : 'thud', { rate: rand(.85, 1.1), vol: (.08 + .16 * v) * rand(.7, 1), delay: rand(.05), pan: rand(-.6, .6), wet: .5, lp: 2400 });   // and the host beating its shields in time with them
+    }
   }
   const fight = S.atWall + S.inside * 2;
-  if (fight > 4 && Math.random() < dt * Math.min(7, .8 + fight * .05)) sfx('steel');
+  if (fight > 4 && Math.random() < dt * Math.min(5.5, .8 + fight * .045)) sfx('steel');
+  AMB.bed = un ? .05 + .27 * (1 - Math.exp(-(fight + AMB.far * .25) / 90)) : 0;
   if (S.fires.length && Math.random() < dt * 11) sfx('crackle');
 }
 
@@ -635,7 +747,7 @@ function strikeWorst() {                          // the Lightning button and th
 }
 function stepWiz(dt) {
   const q = S.wiz;
-  if (q.t < WIZ.cd && (q.t += dt) >= WIZ.cd) sfx('charged');
+  if (q.t < WIZ.cd) { const was = q.t, at = WIZ.cd - CHANT.lead; q.t += dt; if (was < at && q.t >= at) sfx('chant'); if (q.t >= WIZ.cd) sfx('charged'); }
   if (S.wave === 1 && S.waveT > 12 && un > 12 || S.wave > 1) hint('wiz', TAP + ' out in the field and the wizard calls lightning down on that spot', 7);
 }
 /* The relief column: three wagons from a friendly town, come to run the siege lines. Whoever of the horde is near turns on them. Each wagon that reaches
@@ -775,7 +887,7 @@ function startWave() {
   S.rage = Math.pow(1.07, w - 1);                      // every wave hits the stone a little harder
   S.bruteHp = UT[1].hp + Math.max(0, w - 12);           // and late brutes take more killing
   S.queue = plan.q; S.fronts = plan.fronts; S.frontT = 4; S.waveT = 0; S.lastSpawnT = 0; S.calm = 0; S.cleared = false;
-  banner('Wave ' + w, NEWS[w] || (w % 5 === 0 ? 'A giant walks' : plan.fronts.length + ' fronts'), 2.4); sfx('horn');
+  banner('Wave ' + w, NEWS[w] || (w % 5 === 0 ? 'A giant walks' : plan.fronts.length + ' fronts'), 2.4); sfx('horn', w % 5 === 0);
   if (w === 2) hint('sortie', 'Sound the horn: riders charge out where the ballista points', 6);
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
@@ -951,7 +1063,7 @@ function stepUnits(dt) {
       else for (let k = 0; k < rw.length; k++) { const dx = rw[k].x - x, dy = rw[k].y - y, d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; tw = rw[k]; } }
       if (tw) {
         const dd = Math.sqrt(bd) || 1, reach = r + wagR;
-        if (dd < reach + 1.5) { tw.hp -= T.dps * S.rage * dt; tw.hitT = .4; if (tw.flash < .5) tw.flash = .5; step = 0; if (dd < reach) { x -= (tw.x - x) / dd * (reach - dd); y -= (tw.y - y) / dd * (reach - dd); } }
+        if (dd < reach + 1.5) { tw.hp -= T.dps * S.rage * dt; tw.hitT = .4; if (tw.flash < .5) tw.flash = .5; step = 0; if (Math.random() < dt * .7) sfx('steel'); if (dd < reach) { x -= (tw.x - x) / dd * (reach - dd); y -= (tw.y - y) / dd * (reach - dd); } }
         else { hx = (tw.x - x) / dd; hy = (tw.y - y) / dd; if (raid) step *= RELIEF.run; }
       }
     }
@@ -988,7 +1100,7 @@ function stepUnits(dt) {
 let killSrc = 2;                                  // who is doing the killing just now: 0 the ballista, 1 archers, 2 anything else, 3 mangonels, 4 fire pots
 function hurtUnit(j, ox, oy) {
   if (--uhp[j] > 0) return;
-  S.kills++; S.tally.by[killSrc]++; puff(ux[j], uy[j], ut[j] ? 4 : 1, 0, 34, 2.4 * S.unitScale, .32); sfx('kill');
+  S.kills++; S.tally.by[killSrc]++; puff(ux[j], uy[j], ut[j] ? 4 : 1, 0, 34, 2.4 * S.unitScale, .32); sfx('kill'); if (Math.random() < .05) sfx('die');
   if (ox === undefined || S.flung.length >= 200 || Math.random() > .7) { corpse(ux[j], uy[j], ut[j], 0); return; }
   let dx = ux[j] - ox, dy = uy[j] - oy; const d = Math.hypot(dx, dy), v = rand(14, 46);   // thrown clear of whatever burst beside them
   if (d < .5) { const a = rand(TAU); dx = Math.cos(a); dy = Math.sin(a); } else { dx /= d; dy /= d; }
@@ -1269,7 +1381,7 @@ function stepRiders(dt) {                         // each sortie is a wedge of r
     for (const g of S.rgates) if (g.hp > 0 && d0 < g.r && q.d >= g.r && Math.abs(angDiff(g.a, q.a)) < g.hw + LANE_HW / g.r) {
       g.hp = 0; hit++; const gx = Math.cos(g.a) * g.r, gy = Math.sin(g.a) * g.r; puff(gx, gy, 26, 0, 80, 4, .7); floatText(gx, gy, 'Gate ridden down', C.gold, 16, 1.4); sfx('boss');
     }
-    if (hit) { if (q.bite < .35) { S.shake = Math.max(S.shake, 5); sfx('clash'); } q.bite = 1; }   // the shock of meeting a fresh crowd
+    if (hit) { if (q.bite < .35) { S.shake = Math.max(S.shake, 5); sfx('clash'); } else if (Math.random() < dt * 5) sfx('steel'); q.bite = 1; }   // the shock of meeting a fresh crowd, then the work of cutting through it
     if ((q.hoofT -= dt) <= 0 && q.d < FOG_R) { q.hoofT = .1; sfx('hoof'); }
     if (q.d < FOG_R) for (let n = 0; n < 2; n++) if (Math.random() < .6) { const b = q.d - rand(RIDER_DEPTH), o = rand(-LANE_HW, LANE_HW) * .8; if (b > WALL_OUT) puff(c * b - s * o, s * b + c * o, 1, 1, 26, 3.2, .5); }
   }
@@ -2622,8 +2734,21 @@ $('howT').addEventListener('click', () => showHow(true));
 $('howP').addEventListener('click', () => showHow(true));
 $('howBack').addEventListener('click', () => showHow(false));
 $('snd').addEventListener('click', () => { muted = !muted; $('snd').textContent = muted ? 'Sound off' : 'Sound on'; if (!muted) audioInit(); });
-function setLab(open) { $('lab').hidden = !open; $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
-$('labBtn').addEventListener('click', () => setLab($('lab').hidden));
+function setLab(open) { $('lab').hidden = !open; $('snds').hidden = true; $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
+$('labBtn').addEventListener('click', () => setLab($('lab').hidden && $('snds').hidden));
+/* the sound check: every sound on its own, on demand, so that any one of them can be judged */
+$('labSnd').addEventListener('click', () => { $('lab').hidden = true; $('snds').hidden = false; });
+$('sndBack').addEventListener('click', () => { $('snds').hidden = true; $('lab').hidden = false; });
+$('snds').addEventListener('click', e => {
+  const k = e.target && e.target.dataset && e.target.dataset.s; if (!k) return;
+  audioInit(); if (!audible()) return;
+  const now = n => { delete AU.last[n]; sfx(n, k === 'horn2' || undefined); };
+  if (k === 'horn2') now('horn');
+  else if (k === 'crowd') AMB.hold = performance.now() + 5000;
+  else if (k === 'melee') for (let i = 0; i < 14; i++) setTimeout(() => now('steel'), i * 170 + Math.random() * 90);
+  else if (k === 'drums') for (let i = 0; i < 16; i++) setTimeout(() => { const v = DRUM[i & 7]; if (v && audible()) drum(v, v === 1); }, i * 240);
+  else now(k);
+});
 $('labBreach').addEventListener('click', () => {
   if (S.demo || S.mode !== 'play') return;
   const segs = S.rings[S.level].segs, top = segAt(-Math.PI / 2);
@@ -2710,7 +2835,7 @@ function frame(now) {
   let n = 0; while (acc >= DT && n < 8) { step(DT); acc -= DT; n++; }
   if (n === 8) acc = 0;
   if (view3) V3.tick(el * 1000);
-  render(); requestAnimationFrame(frame);
+  bedSync(); render(); requestAnimationFrame(frame);
 }
 function start(data) {
   best = data.best || 0; muted = !!data.muted;
@@ -2720,13 +2845,13 @@ function start(data) {
   const qs = new URLSearchParams(location.search); view = qs.get('view') || view;      // ?view=flat or ?view=tilted; ?q=0..2 pins the tilted view's quality
   if (V3 && qs.get('q')) V3.setQuality(+qs.get('q'), true);
   setView(view !== 'flat');
-  resize(); makeDiaper(); newGame(true);
+  resize(); makeDiaper(); newGame(true); loadClips();
   for (let i = 0; i < 60 * 9; i++) step(DT);                                  // open on a siege already under way
   requestAnimationFrame(frame);
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, setPause, showHow, audio: AU, sounds: { SFX, drum }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
+  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, setPause, showHow, audio: AU, sounds: { SFX, drum, CLIPS, AMB, play, graph: audioGraph, bedSync }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
   spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
