@@ -1,13 +1,23 @@
 # Siege Mentality
 
+![Siege Mentality: a round citadel of three walls with towers on the outer one, relief wagons coming in on one side and the horde closing in on the others. A hundred waves. One citadel.](docs/banner.jpg)
+
 A casual horde-defence game. You hold a round citadel in the middle of the field through a hundred
 waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
 lightning, and send out the riders, while your towers, your Mages' College and your archer
 companies grow into an army of their own. The horde has named captains with spells of their own,
 and on the hundredth wave the Warlord comes himself.
 
-Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch). It is
-also set up to go out on itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
+Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch), or on
+itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
+
+<p>
+<img src="itch/screenshot-1.jpg" width="32%" alt="Wave 60: Old Thrum and Mother Marrow lead the horde at the outer wall while relief wagons come in from the east">
+<img src="itch/screenshot-2.jpg" width="32%" alt="Wave 90: the outer walls are ruins, and the wizard's lightning arcs from the keep into a crowd around Eirwen">
+<img src="itch/screenshot-3.jpg" width="32%" alt="Wave 100: Hargast the Warlord and two captains at the last wall, with the horde on every side">
+</p>
+
+The pictures are from a siege played by the Lab's auto-defender.
 
 To run it locally, open `index.html` in a browser. There is no build step. The one dependency is the
 copy of three.js in `vendor/`, which draws the field. Opened straight off a disk the game
@@ -25,6 +35,7 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
 | `tools/package.py` | Builds the zip that itch.io is given |
 | `itch/` | The itch.io page: cover, screenshots, description and settings |
 | `.github/workflows/itch.yml` | Sends each new version to itch.io |
+| `docs/` | The pictures in this README |
 | `mocks/` | Mock-ups of camera angles that were tried (see View mocks) |
 
 ## Controls
@@ -47,8 +58,8 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
 - **How to play**, on the title screen and the pause screen, lists all of this in the game. It shows
   the keys only where there is a mouse or trackpad, and says "click" there instead of "tap".
 - **About**, beside it on both screens, says who made the game and links to the blog
-  (jolyonbrown.com), this repository, X and Ko-fi, with a line of credits for the sounds, three.js
-  and the lettering. The links open in a new tab, so a siege in progress is left where it was.
+  (jolyonbrown.com), this repository, the game's itch.io page, X and Ko-fi, with a line of credits
+  for the sounds, three.js and the lettering. The links open in a new tab, so a siege in progress is left where it was.
   Back or Escape closes it.
 
 Everything works with a mouse and keyboard as well as by touch: drag with the mouse to turn, click
@@ -191,6 +202,9 @@ and more hits the later the wave.
   twelfth. Brutes toughen slowly to wave 70 and quickly from there, so the last three chapters are
   the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
   fourteen seconds after the last of them has marched.
+
+![The five captains and the Warlord, each seen from the front and from behind: Old Thrum, an ogre with a kettledrum; Mother Marrow, robed, with antlers and a staff of bones; Eirwen, riding a white stag; Father Tallow, in a red bell of a robe crowned with candles; Corvin, on stilts in a beaked mask; and Hargast, in black plate with a sword as long as he is.](docs/captains.jpg)
+
 - **Captains.** Every tenth wave is led by one of the Warlord's captains, guarded by brutes. No
   two look alike (see below). He comes to within sight of the wall, stops there for about forty
   seconds working his craft, and then advances on the wall like a giant. Kill him and
@@ -245,7 +259,8 @@ and more hits the later the wave.
 
 ## itch.io
 
-The game is packed for itch.io the same way as its siblings. `python3 tools/package.py` writes
+The game is on itch.io at https://jolyonbrown.itch.io/siege-mentality, packed and sent there the
+same way as its siblings. `python3 tools/package.py` writes
 `dist/siege-mentality-html5.zip`: `index.html` at the top level with `vendor/three.min.js`,
 `icons/` and `sounds/`, and nothing else (60 files, about 960 KB). The same sources always give
 byte-for-byte the same zip.
