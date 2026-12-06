@@ -2,8 +2,9 @@
 
 A casual horde-defence game. You hold a round citadel in the middle of the field through a hundred
 waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
-lightning, and send out the riders, while your towers, your college of wizards and your archer
-companies grow into an army of their own.
+lightning, and send out the riders, while your towers, your Mages' College and your archer
+companies grow into an army of their own. The horde has named captains with spells of their own,
+and on the hundredth wave the Warlord comes himself.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
 
@@ -21,9 +22,11 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
 - Left / right arrows, or A / D.
 - Tap or click near the wall to pour boiling oil over that side. Space pours where the crowd at the
   wall is thickest.
-- Tap or click out in the field, or straight onto a ram or a giant, and the wizard strikes there.
-  The **Lightning** button (or L) strikes wherever the horde is worst. With a mouse, a dashed ring
-  shows where a click would strike once the wizard is ready. A tap just outside the wall while the
+- Tap or click out in the field, or straight onto a ram, a giant or a captain, and the wizard
+  strikes there. The **Lightning** button (or L) strikes wherever the horde is worst. Leave a full
+  orb alone for a couple of seconds and he strikes there by himself, so lightning never has to be
+  asked for: a tap is for when you want to choose the spot. With a mouse, a dashed ring shows
+  where a click would strike once the wizard is ready. A tap just outside the wall while the
   wizard is still charging pours oil, since that is what it was most likely meant for.
 - The **Sortie** button (or the up arrow / W) sends your riders out where the ballista is pointing.
 - The **Rally** button appears once you have lost a wall. It fills as you kill, and when it is full
@@ -109,13 +112,17 @@ for oil and lightning, and every button has a key.
   kills everything small where it lands, then forks three ways and jumps from soldier to soldier
   through the squad. It takes about a third off a ram or a giant, wrecks a catapult, and hurts a
   red gate or a crate. It cannot fall closer to the wall than the oil reaches, and it leaves a
-  scorch mark for a few seconds.
-- **The college.** The keep holds a college, and it studies for the whole siege: one lesson after
-  another, eighteen in all, each longer than the last (about an hour of study from first to last).
-  The line under the wall's name says what is being learned and how long is left, and a Tome crate
-  is worth forty seconds of study.
-  - **Lightning** is the spell you aim. Each of its six further lessons shortens the charge (down
-    to seven and a half seconds), widens the strike and adds forks and jumps.
+  scorch mark for a few seconds. When the orb has been full for a little over two seconds
+  (`WIZ.own`) and there is a crowd or an engine worth it, he strikes by himself where the horde is
+  worst. A tap, the button or L before then puts the stroke where you want it.
+- **The Mages' College.** The keep holds a college of mages, and it studies for the whole siege:
+  one lesson after another, thirty-three in all (about an hour of study from first to last). Eight spells, each
+  met by the twelfth lesson and deepened by the lessons after. The line under the wall's name says
+  what is being learned and how long is left, and a Tome crate is worth forty seconds of study.
+  Apart from lightning the mages cast everything by themselves, and a small light for each spell
+  they know circles the top of the keep.
+  - **Lightning** is the spell you can aim. Each of its six further lessons shortens the charge
+    (down to seven and a half seconds), widens the strike and adds forks and jumps.
   - **Magic missiles** come first, about a minute in. The college casts them by itself: a salvo
     of violet bolts every second or so that curve out over the wall and home on the horde, mostly
     on whoever is nearest the wall and wherever the ballista is not pointing. Each bursts on a few.
@@ -124,6 +131,23 @@ for oil and lightning, and every button has a key.
     in the path of the thickest crowd, and whoever walks through it sickens: spearmen drop, brutes
     are worn down, and rams and giants lose a little every second they stand in it. One cloud at
     first, three at a time by the fifth lesson.
+  - **Hoarfrost** comes second. A patch of ground near the wall freezes under the thickest crowd
+    there, for five to seven seconds: the men in it stand where they are and do the wall no harm,
+    and a ram or a giant in it moves and strikes at a third of its pace.
+  - **Fireball.** A great ball of fire thrown from the keep into the thick of them. Everything
+    small where it lands dies, the ground burns for four seconds, and a ram or a giant loses about
+    a tenth of its strength (a captain half that). It is not thrown at a handful.
+  - **Dread.** A dark pall laid on a crowd still out in the field. Whoever is in it turns and runs
+    back the way he came until it lifts, which buys the wall five to seven seconds and bunches
+    them up for everything else.
+  - **Risen dead.** Where the enemy's dead lie near the living, eight to sixteen of them get up,
+    pale, and fall on their old comrades. Each strikes five to nine blows and then lies down
+    again.
+  - **Thrall.** The strongest giant in sight is turned, the one at the wall before any other. For
+    fourteen to twenty seconds it is yours: it goes for the nearest ram, catapult, giant or
+    captain, or else for the nearest crowd, and lays about it with its club. When the spell wears
+    off it falls, and leaves a giant's spoils. A giant nearly dead is not worth turning, and no
+    more than two are held at once.
 - **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
   bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
   Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
@@ -152,7 +176,34 @@ and more hits the later the wave.
   twelfth. Brutes toughen slowly to wave 70 and quickly from there, so the last three chapters are
   the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
   fourteen seconds after the last of them has marched.
-- **Hold wave 100 and the siege is broken.** A whole campaign takes a little over an hour.
+- **Captains.** Every tenth wave is led by one of the Warlord's captains, carried on a litter
+  under a standard and guarded by brutes. He comes to within sight of the wall, stops there for
+  about forty seconds working his craft, and then advances on the wall like a giant. Kill him and
+  his craft stops at once, and he leaves spoils. Each comes back in a later wave beside another,
+  and the Warlord brings two with him. The first two times a captain is beaten he is only driven
+  off; the third time he is slain, and the screen says so.
+  - **Old Thrum, Drummer of the Host** (waves 10, 60, 80): while he lives the whole horde marches
+    three tenths faster, and the march is beaten quicker.
+  - **Mother Marrow, the Bone-caller** (20, 60, 90): every nine seconds a squad of their dead gets
+    up, green, near where men have just fallen.
+  - **Eirwen Whitebreath, the Rime-witch** (30, 70, 90): every nine seconds she freezes the tower
+    nearest her for five and a half seconds. A frozen tower turns white and does not shoot.
+    Turning the citadel takes a tower out of her reach.
+  - **Father Tallow, the Ember-priest** (40, 70, 100): throws fire at the nearest tower, or at the
+    wall if no tower is in reach.
+  - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): while he lives the wizard's orb and
+    all the mages' spells go at less than half speed. A violet thread runs from him to the keep.
+- **Hargast, Lord of the Long Siege.** The Warlord leads wave 100, with Father Tallow and Corvin
+  at his side. He has several times a captain's strength, he sends brutes on ahead, and the horde
+  hits the walls a fifth harder while he lives. He stays back until both his captains are dead
+  and then comes on himself. **Kill him and the siege is broken**: the whole horde turns and runs
+  for the edge of the field, and the garrison cuts down whoever is still inside the walls.
+- **A name and a bar.** While a captain is on the field his name and title are at the top of the
+  screen, with his strength as a bar under them and a line saying what he is doing to you. His
+  short name is over his head with his hit points, and on the marker at the edge of the screen
+  when he is out of sight. The names, titles and lines are in the `LORD` table (`who`, `name`,
+  `title`, `does`), so they are easy to change.
+- A whole campaign takes a little over an hour.
 - **The ending.** When the last of them falls the buttons and numbers clear away. The college sends
   thirty lights up from the keep to burst over the citadel, a gold standard is run up on every
   tower, and the view drifts slowly round the walls. From seven seconds in, the murk the horde came
@@ -197,10 +248,15 @@ fire, oil, hooves, falling stone and the chimes.
 - **The wizard.** He whispers his incantation for the last few seconds before the orb is full, and
   the spell seals with a ringing sound when it is. Lightning is a crackling zap and then thunder.
   Ask before he is ready and he hisses at you.
-- **The college and the companies.** These go off all the time, so they are kept small and spaced
+- **The mages and the companies.** These go off all the time, so they are kept small and spaced
   out: a thin glassy note for a salvo of missiles (one every second and a half at most) and a soft
   pop where one bursts, a low hiss for a poison cloud, a brush of arrows for a company's volley.
-  Three rising notes when a lesson is learned.
+  Three rising notes when a lesson is learned. The newer spells are quiet too: a glassy note a
+  long way off for frost (theirs or yours), something low under the ground for dread, a breath
+  out of the earth when the dead rise (theirs or yours). A fireball lands like a fire pot and a stone together, and a giant roars when it is
+  turned.
+- **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
+  quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
   college's lights bursts with a soft thump, a long way up.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
@@ -265,8 +321,9 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 `audioGraph`. If a recording is missing, the game falls back on a synthesised sound for it, or goes without.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
-send the next wave, raise a tower, hand out riders, muster a company of archers, teach the college
-its next lesson, skip ten waves, go straight to the ending (**Break the siege**: it is not recorded
+send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
+their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
+last), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
@@ -299,36 +356,48 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
   gets there, and leaves its dead on the field for a few seconds. Each squad has its own shade and,
   from eight heads up, a banner under its number. Rams swing their log, giants walk and bring the
   club down on the wall, and catapults have a crew.
+- A captain rides a litter carried by four bearers, under a standard in his own colour, with the
+  light of his craft at the tip of his staff. The dead he raises are green, a tower he freezes is
+  white. The college's hoarfrost is a pale patch with shards of ice standing in it, its dread a
+  dark disc with rings closing on the middle, its risen dead are pale blue, and a giant it has
+  turned goes violet and has **Turned** and the seconds left over its head.
 - If frames run slow for a few seconds the drawing drops shadows, then sharpness. `?q=0`, `?q=1`
   or `?q=2` pins the quality (2 is everything on).
 
 ## Tuning
 
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
-curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`
-and `LESSONS`, the companies in `COMP`, and the towers in `TOWER_*`, `MANG` and `FIRE`.
+curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
+`FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the captains in
+`LORD` (and which wave each leads in `LORDS`), the companies in `COMP`, and the towers in
+`TOWER_*`, `MANG` and `FIRE`.
 
 For a balance read, run `__siege.sim()` in the browser console: it plays one whole campaign
 headlessly with the auto-defender (about a minute and a half of real time) and returns the wave
 reached and whether it was won (`won`), how often each ring was breached, when each fell
 (`falls`), which walls were retaken (`retaken`), which towers were lost and to what (`towerLog`),
-what the college learned and when (`learned`), which wall was held as each wave began (`ring`, one
-digit a wave), how the relief columns fared (`relief`), and who made the kills (`by`: ballista,
-tower archers, everything else, mangonels, fire pots, lightning, magic missiles, poison cloud,
-archer companies; `at` is how things stood at the end of each chapter). The auto-defender uses the
+what the college learned and when (`learned`), which captains were killed and in which wave
+(`lords`), which wall was held as each wave began (`ring`, one digit a wave), how the relief
+columns fared (`relief`), and who made the kills (`by`: ballista, tower archers, everything else,
+mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
+dead, turned giants; `at` is how things stood at the end of each chapter). The auto-defender uses the
 wizard, pours oil, sounds the horn, retakes walls and turns to shoot raiders off the relief
 column.
 
 - `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim,
   which reads closer to a person than a perfect shot does.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
-  run without changing the file.
+  run without changing the file. `lord` and `war` do the same for the captains and the Warlord
+  (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables
+  (`{ set: { FROST: { cd: [0, 30, 27, 24] } } }`).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.
 
-How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes toughen after wave
-`CAMP.late`) and `RALLY.share`.
+How hard the end is comes down mostly to `CAMP.rage` (how much harder each wave hits the stone
+than the one before), then `CAMP.bruteLate` (how fast brutes toughen after wave `CAMP.late`) and
+`RALLY.share`. How long a captain's craft lasts is his strength: `LORD.hp`, and `LORD.war.hp` for
+the Warlord.
 
 ## View mocks
 
