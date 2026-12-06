@@ -70,7 +70,9 @@ for oil and lightning, and every button has a key.
   than two storeys from wave 11, or three from wave 21. From wave 11, while two or more places
   stand empty, every crate is a Tower crate.
 - **Boiling oil.** Cauldrons clear everything small at the foot of one stretch of wall and burn for a
-  couple of seconds. They refill one at a time.
+  couple of seconds. A ram or a giant standing there loses about 6% of its strength: half as the
+  oil lands and half while it stands in the fire (`OIL_SCALD`, `OIL_SEAR`). They refill one at a
+  time.
 - **Numbers on everything.** Squads show their head-count, rams and giants show hit points.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
   zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, masons,
@@ -151,6 +153,18 @@ and more hits the later the wave.
   the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
   fourteen seconds after the last of them has marched.
 - **Hold wave 100 and the siege is broken.** A whole campaign takes a little over an hour.
+- **The ending.** When the last of them falls the buttons and numbers clear away. The college sends
+  thirty lights up from the keep to burst over the citadel, a gold standard is run up on every
+  tower, and the view drifts slowly round the walls. From seven seconds in, the murk the horde came
+  out of lifts into morning: the sun drops low and turns gold, shadows run long across the field,
+  and the country beyond the edge of the field shows for the first time. The last screen comes up
+  over this. It gives the siege a name (*The Unbreached* if no wall was given up, *Warden of the
+  Walls* for three or fewer, *Lord of the Last Keep* if it was won from the keep, *The Unyielding*
+  for fifteen or more, otherwise *Breaker of the Siege*), says which arm did most of the killing,
+  and counts up the slain, the walls lost and the time. The timings are in `FETE`. With reduced
+  motion set, the view stays still and nothing flashes.
+- **A siege broken is remembered.** The title screen says so from then on, with the quickest time
+  (kept on this device, in the browser).
 - **Your place is kept.** The game saves as each wave begins (on this device, in the browser), so
   the title screen offers **Continue** next time. A wave taken up again starts with a clear field.
 - **Try again from the chapter.** If the keep falls, **Try again from wave N** goes back to the
@@ -187,7 +201,8 @@ fire, oil, hooves, falling stone and the chimes.
   out: a thin glassy note for a salvo of missiles (one every second and a half at most) and a soft
   pop where one bursts, a low hiss for a poison cloud, a brush of arrows for a company's volley.
   Three rising notes when a lesson is learned.
-- **Victory.** Your horn's whole signal and the band, when the hundredth wave is held.
+- **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
+  college's lights bursts with a soft thump, a long way up.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
   a shout from the wall when the wagons get in. A wagon breaks up with a crunch.
 - Sounds go through a short echo, so the field sounds like open ground with walls round it.
@@ -251,7 +266,8 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the college
-its next lesson, skip ten waves, fill the rally, charge the wizard, send a relief column, switch on
+its next lesson, skip ten waves, go straight to the ending (**Break the siege**: it is not recorded
+as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
 is running again.
@@ -270,6 +286,8 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 - This is the only view. The top-down drawing the game began with has been taken out, so the game
   needs WebGL: where a browser does not offer it, the title screen says so and the game does not
   start.
+- Oil is drawn as streams running down the face of the wall, then a wall of fire at its foot with
+  firelight on the stone above. The ground it burnt stays black for a few seconds.
 - Walls, towers and the keep are coursed stone with sentries on the turrets and houses in the
   baileys, which burn down with the ring when it is given up. The field has trees, rocks and the
   besiegers' camp round its edge. Tower arrows fly in an arc, and spent shots stay stuck in the
