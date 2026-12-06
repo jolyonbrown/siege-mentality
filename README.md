@@ -108,23 +108,22 @@ Later waves swap more and more of their squads for brutes: a third the heads, se
 
 ## Sound
 
-The horns, the steel, the voices, the engines, the feet and the thunder are recordings, in
-`sounds/`. Everything else is made in the browser as it is needed: drums, the bolt of lightning
-itself, fire, oil, hooves, falling stone and the chimes.
+The horns, the drums, the steel, the voices, the engines, the feet and the thunder are recordings,
+in `sounds/`. Everything else is made in the browser as it is needed: the bolt of lightning itself,
+fire, oil, hooves, falling stone and the chimes.
 
-- **Their horns.** One long deep blast as each wave comes on, and a second, lower still, when a
-  giant walks with it. A blare of brass when a whole wall is lost.
+- **Their horn.** One long deep blast as each wave comes on, and the same blast again, lower and
+  longer, when a giant walks with it. A blare of brass when a whole wall is lost.
 - **Your horn.** A hunting-horn signal: its first call for a sortie, the whole of it for a wall
-  retaken. Swords are drawn with both.
-- **The host.** A crowd shouting runs under the whole battle and swells with the numbers on the
-  field and at the wall. Big squads come on with a war cry, sometimes a shout all together. Drums
-  beat while they march in, with the tramp of mailed feet and shields beaten in time.
+  retaken. Swords are drawn with both, and the men shout once.
+- **The march.** A bass drum beats while they come in, four slow beats and then a rest, with the
+  tramp of mailed feet and shields beaten in time. Louder the more of them are still on the way.
 - **The press at the wall.** A sword fight runs under it, louder the more of them are at the wall or
   inside it, with single blows nearer at hand: blade on blade, blows on shields, spear hafts
   knocking and men grunting. The same single blows when riders cut into a crowd or raiders reach a
   wagon. Now and then one of the fallen cries out.
-- **The engines.** The ballista thumps for one bolt in three. Tower volleys whistle off. A mangonel
-  lets go with a heavier thump and its stone lands with a boom. A fire pot goes up with a whoomp and
+- **The engines.** The ballista never stops, so it makes no more than a faint tick for each bolt.
+  Tower volleys whistle off. A mangonel lets go with a thump and its stone lands with a boom. A fire pot goes up with a whoomp and
   the ground crackles while it burns.
 - **Giants and rams.** A giant roars as it arrives, now and then on the way in, and once more,
   lower, as it falls. Its footfalls land with its stride. Rams and clubs land in time with what you
@@ -133,7 +132,7 @@ itself, fire, oil, hooves, falling stone and the chimes.
   the spell seals with a ringing sound when it is. Lightning is a crackling zap and then thunder.
   Ask before he is ready and he hisses at you.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
-  the garrison cheering when the wagons get in. A wagon breaks up with a crunch.
+  a shout from the wall when the wagons get in. A wagon breaks up with a crunch.
 - Sounds go through a short echo, so the field sounds like open ground with walls round it.
 - Phones are fussy about sound: they only allow it from inside a tap, and they take it away when
   the screen locks or you switch apps. So every tap, click and key press checks that sound is
@@ -145,7 +144,7 @@ sound you ask for is the only one playing.
 
 ### The recordings
 
-53 small mono MP3s, about 745 KB in all, cut and levelled from two sets of sources.
+55 small mono MP3s, about 670 KB in all, cut and levelled from two sets of sources.
 
 **From [Pixabay](https://pixabay.com/sound-effects/).** These are used under the
 [Pixabay Content License](https://pixabay.com/service/license-summary/), which allows use in a game
@@ -155,12 +154,12 @@ Pixabay. Each is listed by the name it downloads under, which ends in its number
 
 | Files | What | Pixabay download (uploader, title, number) |
 | --- | --- | --- |
-| `horn.mp3` | their horn, every wave | `magiaz-horn-426570` |
-| `doom.mp3` | the second horn, when a giant walks | `freesound_community-dramatic-horn-44005` |
+| `horn.mp3` | their horn: every wave, and lower for a giant | `magiaz-horn-426570` |
 | `brass.mp3` | a wall lost | `charlie_raven-brass-shot-96185` |
 | `signal.mp3` | your horn: sortie, wall retaken | `freesound_community-french-horn-signal-3-97844` |
 | `far.mp3` | the relief column's horn | `naeftali-horn1-142917` |
 | `corps.mp3` | the relief column's band | `freesound_community-fanfare-corps-atmo-field-recording-22372` |
+| `drum1` to `drum4` | the drums of the march | the same recording: its bass drum, before the band comes in |
 | `clash1` to `clash7` | blade on blade | `freesound_community-sword-against-sword-6341` |
 | `clash8.mp3` | blade on blade | `alexis_gaming_cam-epee-342933` |
 | `melee.mp3` | the sword fight under the press at the wall | `freesound_community-swordbattle2-56044` |
@@ -169,7 +168,7 @@ Pixabay. Each is listed by the name it downloads under, which ends in its number
 | `chant.mp3` | the wizard whispering | `freesound_community-wizard-whisper-100425` |
 | `seal.mp3` | the orb full | `tommasomotteran-sacred-rune-lock-02-arcane-seal-activation-536458` |
 | `roar.mp3` | giants | `freesound_community-dragon-shout-roar-98277` |
-| `hey.mp3` | a shout all together | `freesound_community-men-shouting-hey-6376` |
+| `hey.mp3` | a shout all together: sortie, wall retaken, relief in | `freesound_community-men-shouting-hey-6376` |
 | `bolt.mp3` | ballista and mangonel | `freesound_community-crossbow-firing-95020` |
 | `whoosh1` to `whoosh5` | tower volleys | `freesound_community-arrow-cutting-through-the-air-39540` |
 | `boom.mp3` | a stone landing, a fire pot, a tower falling | `universfield-cannon-shot-326182` |
@@ -183,16 +182,15 @@ Pixabay. Each is listed by the name it downloads under, which ends in its number
 | `wood1` to `wood3` | haft on haft | [Medieval sound effects - Weapon impacts](https://opengameart.org/content/medieval-sound-effects-weapon-impacts) | Ben Jaszczak and Brian Nelson, Still North Media |
 | `thud1` to `thud4` | blows on a shield | [10 Impact/Shield Blocks](https://opengameart.org/content/10-impactshield-blocks) | StarNinjas |
 | `grunt1` to `grunt6` | men in the press | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup |
-| `crowd.mp3` | the host, war cries, cheers | [Crowd Shouting/Speaking Ambience](https://opengameart.org/content/crowd-shoutingspeaking-ambience) | StarNinjas |
 | `thunder.mp3` | thunder | [Rain + Long Thunder](https://opengameart.org/content/rain-long-thunder) | WuxiaScrub |
 
 To change a sound, replace its file with another MP3 of the same name. Each is played from its
 start, so trim any silence off the front. Where one name has several takes (`clash1` to `clash8`),
 one is picked at random each time; the number of takes is in `CLIPS` at the top of the sound code in
 `index.html`. How loud, how fast (and so how high) and with how much echo each is played is in the
-`SFX` table just below that. `crowd.mp3` and `melee.mp3` are loops: 0.3 seconds of lead-in, then 8
-seconds (the crowd) or 10 (the swords) that join up with themselves, then 0.3 seconds of lead-out.
-If a recording is missing, the game falls back on a synthesised sound for it, or goes without.
+`SFX` table just below that. `melee.mp3` is a loop: 0.3 seconds of lead-in, then 10 seconds that
+join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.master` in
+`audioGraph`. If a recording is missing, the game falls back on a synthesised sound for it, or goes without.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, fill the rally, charge the wizard, send a relief
