@@ -329,7 +329,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 25h25v-6H6z"/><path d="M8 19c0-7 3-10 10.5-10S29 12 29 19"/><circle cx="12" cy="29.5" r="4"/><circle cx="26" cy="29.5" r="4"/><path d="M31 22h5"/></svg>
         <div><h3>Relief column</h3><p>Every fourth wave, three wagons make for the wall with masons, riders and oil. Raiders run out to stop them. Shoot the raiders down, and each wagon that gets in delivers.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 29 4 12l9 7 7-12 7 12 9-7-2 17z" style="stroke:var(--vermilion)"/><path d="M6 34h28" style="stroke:var(--vermilion)"/></svg>
-        <div><h3>Captains</h3><p>Every tenth wave, one of the Warlord's captains comes with the assault. He halts out in the field under his standard and works against you until he is dead. Old Thrum the Drummer quickens the whole horde. Mother Marrow the Bone-caller raises its dead. Eirwen the Rime-witch freezes a tower and Father Tallow the Ember-priest burns one. Corvin the Hex-speaker smothers your mages. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. With the last wave comes Hargast, the Warlord himself: kill him and his horde breaks and runs.</p></div></li>
+        <div><h3>Captains</h3><p>Every tenth wave, one of the Warlord's captains comes with the assault. He halts out in the field and works against you until he is dead. No two look alike. Old Thrum the Drummer, an ogre with a kettledrum, quickens the whole horde. Mother Marrow the Bone-caller, antlered and afloat, raises its dead. Eirwen the Rime-witch, on her white stag, freezes a tower, and Father Tallow the Ember-priest, crowned with candles, burns one. Corvin the Hex-speaker, on his stilts, smothers your mages. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. With the last wave comes Hargast, the Warlord himself, in black plate and taller than a giant: kill him and his horde breaks and runs.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20l4 5v23H8z"/><path d="M13 15h14M13 21h14M13 27h9"/></svg>
         <div><h3>The campaign</h3><p>A hundred waves in ten chapters. Every tenth wave is an assault from every side. Your place is kept at the start of each wave, so you can stop and come back. If the keep falls, you can try again from the start of that chapter.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9v22M26 9v22" style="stroke-width:4"/></svg>
@@ -429,12 +429,12 @@ const HV = {                                   // big things with a number on th
    works one thing against the citadel for as long as he lives; when he has stood there long enough he comes on to the wall himself. Twice a captain is only driven
    off, to come back with another; the third time he is killed. Kill the warlord and what is left of the horde runs. */
 const LORD = { stand: 188, hold: 38, hp: 1.4, share: .1, guard: 7, guardW: .06,   // where they halt and for how long; a captain's strength as a share of a giant's of that wave; what lightning takes off one; the brutes who walk with him (+ per wave)
-  drum:  { who: 'Old Thrum',     name: 'Old Thrum',           title: 'Drummer of the Host',    does: 'they march faster while he lives',   col: '#ff9c86', haste: 1.3 },                         // the whole horde marches this much faster
-  bones: { who: 'Mother Marrow', name: 'Mother Marrow',       title: 'the Bone-caller',        does: 'their dead get up again',            col: '#9fdc6a', cd: 9, n: 10, nw: .25 },                // every so often he raises this many of the fallen (+ per wave)
-  frost: { who: 'Eirwen',        name: 'Eirwen Whitebreath',  title: 'the Rime-witch',         does: 'she freezes your towers',            col: '#bcd8ff', cd: 9, dur: 5.5, arc: 1.3 },          // she freezes the nearest tower within this arc of her, for this long
-  fire:  { who: 'Father Tallow', name: 'Father Tallow',       title: 'the Ember-priest',       does: 'he burns your towers',               col: '#ffb640', cd: 6.5, tower: 1.5, wall: 40 },       // his fire against a tower (as so many catapult stones) and against the wall
-  hex:   { who: 'Corvin',        name: 'Corvin Nine-tongues', title: 'the Hex-speaker',        does: 'your mages falter while he lives',   col: '#b79cff', slow: .45 },                      // the college and the wizard's orb work at this rate
-  war:   { who: 'Hargast',       name: 'Hargast',             title: 'Lord of the Long Siege', does: 'kill him and the siege is broken',   col: '#f2b632', cd: 11, n: 6, rage: 1.2, hp: 5, share: .05, hold: 12, r: 13, spd: 6, dps: 16, score: 500 } };   // he calls up more of his guard, every blow on the wall lands harder, and he takes some killing
+  drum:  { who: 'Old Thrum',     name: 'Old Thrum',           title: 'Drummer of the Host',    does: 'they march faster while he lives',   col: '#ff9c86', haste: 1.3, tall: 4.75 },                         // the whole horde marches this much faster
+  bones: { who: 'Mother Marrow', name: 'Mother Marrow',       title: 'the Bone-caller',        does: 'their dead get up again',            col: '#9fdc6a', cd: 9, n: 10, nw: .25, tall: 5.75 },                // every so often he raises this many of the fallen (+ per wave)
+  frost: { who: 'Eirwen',        name: 'Eirwen Whitebreath',  title: 'the Rime-witch',         does: 'she freezes your towers',            col: '#bcd8ff', cd: 9, dur: 5.5, arc: 1.3, tall: 5.4 },          // she freezes the nearest tower within this arc of her, for this long
+  fire:  { who: 'Father Tallow', name: 'Father Tallow',       title: 'the Ember-priest',       does: 'he burns your towers',               col: '#ffb640', cd: 6.5, tower: 1.5, wall: 40, tall: 5.5 },       // his fire against a tower (as so many catapult stones) and against the wall
+  hex:   { who: 'Corvin',        name: 'Corvin Nine-tongues', title: 'the Hex-speaker',        does: 'your mages falter while he lives',   col: '#b79cff', slow: .45, tall: 5.3 },                      // the college and the wizard's orb work at this rate
+  war:   { who: 'Hargast',       name: 'Hargast',             title: 'Lord of the Long Siege', does: 'kill him and the siege is broken',   col: '#f2b632', cd: 11, n: 6, rage: 1.2, hp: 5, share: .05, hold: 12, r: 13, spd: 6, dps: 16, score: 500, tall: 5.15 } };   // he calls up more of his guard, every blow on the wall lands harder, and he takes some killing
 const LORDS = { 10: ['drum'], 20: ['bones'], 30: ['frost'], 40: ['fire'], 50: ['hex'], 60: ['drum', 'bones'], 70: ['frost', 'fire'], 80: ['hex', 'drum'], 90: ['bones', 'frost'], 100: ['war', 'fire', 'hex'] };   // who comes with which wave
 const lastStand = role => Math.max(...Object.keys(LORDS).filter(w => LORDS[w].includes(role)));
 const lordNews = w => { const L = LORDS[w]; return !L ? '' : L.length === 1 || L[0] === 'war' ? LORD[L[0]].name + ', ' + LORD[L[0]].title : LORD[L[0]].who + ' and ' + LORD[L[1]].who + ' lead them'; };   // what the wave's banner says of them
@@ -2461,62 +2461,227 @@ function makeView3(THREE) {
     },
     crate: () => ({ body: model([[box(1.5, 1.5, 1.5), '#c99c58', at(0, .78, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, .25, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, 1.32, 0)]]) }),
   }, hGeo = {}, hPool = { ram: [], giant: [], cat: [], crate: [] }, hUsed = { ram: 0, giant: 0, cat: 0, crate: 0 };
-  /* the warlord and his captains: each is carried on a litter by his own men, under a standard tall enough to be found across the field. What marks one from another
-     is his colours and what he carries: a drum, a skull on a staff, a crown of ice, a brazier, a wide hat and a book, a great sword */
-  const LOOK = { drum: ['#6b4526', '#c2371f', '#d98a66', '#3a3a42'], bones: ['#59624e', '#9fdc6a', '#e8e4d0', '#2c3328'], frost: ['#cfe2f5', '#7fb0e0', '#e6eef5', '#eef7ff'],
-                 fire: ['#b0321a', '#f2b632', '#e0b890', '#f2b632'], hex: ['#4a2f6b', '#b79cff', '#e0b890', '#2e1c45'], war: ['#2c2c32', '#f2b632', '#d98a66', '#f2b632'] };   // robe or armour, trim, face, headgear
-  function lordGeo(role) {
-    const [robe, trim, skin, hat] = LOOK[role], war = role === 'war', y0 = .7, x = .2, B = [], col = LORD[role].col, K = LK[role] || LK.all;
-    let P = B; P.push([box(2, .12, 1.36), '#4a2f1e', at(0, y0 - .06, 0)], [box(2.06, .05, 1.42), trim, at(0, y0 - .15, 0)], [box(3.2, .08, .08), '#2f241c', at(0, y0 - .2, .74)], [box(3.2, .08, .08), '#2f241c', at(0, y0 - .2, -.74)]);
-    for (const [bx, bz] of [[1.35, .74], [1.35, -.74], [-1.35, .74], [-1.35, -.74], ...(war ? [[0, .74], [0, -.74]] : [])]) man(P, bx, bz, .155, '#7d2015');
-    P = [];                                                                   // the man himself, modelled at a bearer's scale and then drawn larger than life
-    if (role === 'drum') P.push([pill(.22, .42, 7), robe, at(x - .1, y0 + .5, 0)], [box(.2, .3, .16), '#3a2a20', at(x - .1, y0 + .14, .13)], [box(.2, .3, .16), '#3a2a20', at(x - .1, y0 + .14, -.13)], [cyl(.26, .26, .09, 8), trim, at(x - .1, y0 + .34, 0)],
-      [cyl(.46, .4, .5, 12), '#8c3322', at(x + .55, y0 + .38, 0, 0, 0, -.35)], [cyl(.47, .47, .04, 12), '#e6d7b0', at(x + .64, y0 + .62, 0, 0, 0, -.35)], [cyl(.48, .48, .05, 12), '#f2b632', at(x + .62, y0 + .57, 0, 0, 0, -.35)]);
-    else if (war) P.push([pill(.3, .55, 8), robe, at(x, y0 + .66, 0)], [box(.24, .4, .2), '#1e1e24', at(x, y0 + .2, .17)], [box(.24, .4, .2), '#1e1e24', at(x, y0 + .2, -.17)], [cyl(.34, .36, .1, 9), trim, at(x, y0 + .46, 0)], [box(.08, .3, .34), trim, at(x + .3, y0 + .8, 0)],
-      [sph(.22, 6, 4), '#4a4a54', ats(x, y0 + 1.12, .38, 0, 1, .7, 1)], [sph(.22, 6, 4), '#4a4a54', ats(x, y0 + 1.12, -.38, 0, 1, .7, 1)], [box(.06, 1.25, .86), '#8c1f14', at(x - .3, y0 + .62, 0, 0, 0, .16)],
-      [pill(.085, .5), robe, at(x + .16, y0 + .86, -.44, 0, 0, -.5)], [pill(.085, .5), robe, at(x + .1, y0 + .8, .44, .3, 0, 0)],
-      [box(.07, 1.7, .16), '#d9dde6', at(x + .46, y0 + 1.05, -.5)], [box(.1, .08, .46), trim, at(x + .46, y0 + .26, -.5)], [cyl(.045, .045, .3, 5), '#3a2a20', at(x + .46, y0 + .1, -.5)]);
-    else P.push([cyl(.15, .38, 1, 9), robe, at(x, y0 + .5, 0)], [cyl(.39, .39, .07, 9), trim, at(x, y0 + .04, 0)], [sph(.24, 7, 4), robe, ats(x, y0 + .98, 0, 0, 1, .5, 1.3)], [cyl(.17, .19, .06, 8), trim, at(x, y0 + .86, 0)],
-      [pill(.06, .42), robe, at(x + .2, y0 + .82, -.3, 0, 0, -1)], [pill(.06, .36), robe, at(x + .06, y0 + .76, .3, .5, 0, -.2)], [cyl(.028, .028, 2, 5), '#3a2a20', at(x + .42, y0 + .98, -.36)]);
-    const hy = y0 + (role === 'drum' ? 1.02 : war ? 1.42 : 1.2), hr = war ? .2 : .16;
-    P.push([sph(hr, 7, 5), skin, at(x + .02, hy, 0)]);
-    if (role === 'drum') P.push([sph(hr * 1.08, 7, 3, 0, TAU, 0, 1.3), hat, at(x + .02, hy + .03, 0)]);
-    if (role === 'bones') P.push([cone(.22, .42, 7), hat, at(x - .03, hy + .17, 0, 0, 0, .25)], [sph(.11, 6, 4), '#e8e4d0', at(x + .42, y0 + 2.02, -.36)]);
-    if (role === 'frost') { for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; P.push([cone(.045, .3, 4), hat, at(x + .02 + Math.cos(a) * .13, hy + .2, Math.sin(a) * .13, Math.sin(a) * .35, 0, -Math.cos(a) * .35)]); } P.push([new THREE.OctahedronGeometry(.14), '#eef7ff', at(x + .42, y0 + 2.06, -.36)]); }
-    if (role === 'fire') P.push([cone(.15, .5, 6), hat, at(x + .02, hy + .3, 0)], [cyl(.16, .08, .14, 7), '#3a3a42', at(x + .42, y0 + 1.98, -.36)]);
-    if (role === 'hex') P.push([cyl(.36, .36, .035, 10), hat, at(x + .02, hy + .12, 0)], [cone(.19, .5, 8), hat, at(x + .02, hy + .38, 0, 0, 0, .12)], [box(.22, .05, .3), '#efe3c2', at(x + .3, y0 + .78, .3)]);
-    if (war) P.push([cyl(.215, .2, .16, 8), hat, at(x + .02, hy + .1, 0)], [cone(.07, .44, 5), '#efe3c2', at(x + .02, hy + .3, .24, .7, 0, 0)], [cone(.07, .44, 5), '#efe3c2', at(x + .02, hy + .3, -.24, -.7, 0, 0)], [box(.1, .12, .2), '#1e1e24', at(x + .2, hy - .02, 0)]);
-    const grow = new THREE.Matrix4().makeTranslation(x, y0, 0).multiply(new THREE.Matrix4().makeScale(K, K, K)).multiply(new THREE.Matrix4().makeTranslation(-x, -y0, 0));
-    for (const q of P) { q[2] = grow.clone().multiply(q[2]); B.push(q); }
-    const sh = war ? 4.3 : 3.9, cw = war ? 1.7 : 1.4, ch = war ? 2 : 1.7;
-    const flag = model([[cyl(.04, .04, sh, 5), '#2f241c', at(0, sh / 2, 0)], [box(cw + .14, .07, .07), '#2f241c', at(0, sh - .12, 0)], [box(cw, ch, .04), col, at(0, sh - .16 - ch / 2, 0)], [box(cw, .12, .05), '#2a211c', at(0, sh - .2 - ch, 0)],
-      [box(cw * .34, cw * .34, .06), '#2a211c', at(0, sh - .16 - ch * .45, 0, 0, 0, Math.PI / 4)], [sph(.1, 6, 4), '#f2b632', at(0, sh + .06, 0)], ...(war ? [[sph(.12, 6, 4), '#e8e4d0', at(cw / 2 + .04, sh - .3, 0)], [sph(.12, 6, 4), '#e8e4d0', at(-cw / 2 - .04, sh - .3, 0)]] : [])]);
-    return { body: model(B), flag, y0, K, tip: [x + .42 * K, y0 + (role === 'fire' ? 2.16 : 2.06) * K, -.36 * K],
-      stick: role === 'drum' ? model([[pill(.065, .4), skin, at(.2, -.12, 0, 0, 0, -1.1)], [cyl(.025, .025, .5, 4), '#d8c79a', at(.52, -.2, 0, 0, 0, -1.9)], [sph(.05, 5, 3), '#efe3c2', at(.75, -.28, 0)]]) : null };
-  }
-  const LK = { all: 1.4, war: 1.25 }, LTIP = [.2 + .42 * LK.all, .7 + 2.06 * LK.all, -.36 * LK.all], ringGeo = flat(new THREE.RingGeometry(.86, 1, 40)), orbGeo = sph(.15, 9, 7);   // where on a captain the head of his staff is
-  for (const k in LOOK) { HGEO[k] = () => lordGeo(k); hPool[k] = []; hUsed[k] = 0; }
+  /* the warlord and his captains. No two are built alike: an ogre beating a kettledrum, a hag of bones who hangs in the air, a witch on a white stag, a fat priest
+     crowned with candles, a crow-masked thing on stilts, and a lord in black plate who stands taller than a giant. Each is a body, the parts of it that move, and how they move */
+  const IRON = '#3a3a42', BONE = '#e8e4d0', GILT = '#f2b632', WOOD = '#3a2a20';
+  const dome = (r, a, b, th = 1.5708) => new THREE.SphereGeometry(r, a, b, 0, TAU, 0, th), bowl = (r, a = 10, b = 4) => new THREE.SphereGeometry(r, a, b, 0, TAU, 1.5708, 1.5708),
+        oct = r => new THREE.OctahedronGeometry(r), hoop = (R, r, n = 12) => new THREE.TorusGeometry(R, r, 4, n).rotateX(Math.PI / 2);
+  const mtx = (x, y, z, rx, ry, rz, sx, sy, sz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz));
+  const UPV = new THREE.Vector3(0, 1, 0), along = (x0, y0, z0, x1, y1, z1) => new THREE.Matrix4().compose(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2),
+    new THREE.Quaternion().setFromUnitVectors(UPV, new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0).normalize()), new THREE.Vector3(1, 1, 1));
+  const bone = (c, x0, y0, z0, x1, y1, z1, r0, r1 = r0, n = 5) => [cyl(r1, r0, Math.hypot(x1 - x0, y1 - y0, z1 - z0), n), c, along(x0, y0, z0, x1, y1, z1)];   // a limb, a horn, a pole: from here to there, this thick at each end
+  const slab = (c, x0, y0, z0, x1, y1, z1, w, th = .05) => [box(th, Math.hypot(x1 - x0, y1 - y0, z1 - z0), w), c, along(x0, y0, z0, x1, y1, z1)];           // a strip of cloth or plate between two points
+  const drape = (c, x0, y0, z0, x1, y1, z1, w0, w1, th = .1) => [cyl(w1 / 2, w0 / 2, Math.hypot(x1 - x0, y1 - y0, z1 - z0), 4), c, along(x0, y0, z0, x1, y1, z1).multiply(new THREE.Matrix4().makeScale(th, 1, 1))];   // cloth that hangs, and widens as it falls
+  const grp = (M, parts) => parts.map(([g, c, m]) => [g, c, m ? M.clone().multiply(m) : M.clone()]);                                                       // several pieces, moved as one
+  const ringGeo = flat(new THREE.RingGeometry(.86, 1, 40)), discGeo = flat(new THREE.CircleGeometry(1, 28)), orbGeo = sph(.15, 9, 7);
+  const litMat = glow('#ffffff', { vertexColors: true });
+  const aura = (m, c, geo) => { const r = add(m, geo, glow(c, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), false, false); r.position.y = .06; r.rotation.order = 'XZY'; return r; };   // light on the ground under him
+  const mkOrb = (parent, c, x, y, z, k = 1) => { const o = add(parent, orbGeo, glow(c), false, false); o.position.set(x, y, z); o.k = k; return o; };
+  const BOSS = {
+    drum: {                                                                   // Old Thrum: squat, broad, a kettledrum slung on his belly and a rack of trophies on his back
+      k: 1.2,
+      geo() {
+        const skin = '#c47a5a', hide = '#a8553f', D = at(1.12, 1.52, 0, 0, 0, -.35);
+        const arm = s => model([[pill(.2, .62, 6), skin, at(0, -.46, 0)], [cyl(.25, .23, .24, 7), IRON, at(0, -.76, 0)], [sph(.25, 6, 4), hide, at(0, -1.02, 0)],
+          bone(BONE, -.14, -.98, s * .04, .62, -1.3, s * -.42, .05, .07), [sph(.17, 6, 4), '#f3ead2', at(.66, -1.32, s * -.45)]]);
+        const P = [[sph(.86, 9, 6), skin, ats(0, 1.28, 0, 0, 1, .95, 1.12)], [cyl(.84, .9, .2, 10), WOOD, at(0, .84, 0)], [cyl(.8, .95, .42, 10), '#7a2c1d', at(0, .6, 0)], [box(.1, .26, .32), GILT, at(.88, .84, 0)],
+          [sph(.8, 8, 5), skin, ats(-.12, 1.98, 0, 0, .92, .66, 1.5)], [sph(.62, 7, 4), hide, ats(-.5, 2.08, 0, 0, 1, .8, 1.25)],
+          [sph(.36, 8, 6), skin, at(.34, 2.34, 0)], [box(.3, .2, .42), hide, at(.52, 2.16, 0)], [cone(.05, .24, 4), BONE, at(.66, 2.3, .15)], [cone(.05, .24, 4), BONE, at(.66, 2.3, -.15)],
+          [box(.06, .07, .09), '#ffd76e', at(.67, 2.42, .14)], [box(.06, .07, .09), '#ffd76e', at(.67, 2.42, -.14)],
+          [dome(.4, 8, 3, 1.25), IRON, at(.34, 2.38, 0)], bone(BONE, .34, 2.6, .3, .5, 3.05, .72, .11, .02), bone(BONE, .34, 2.6, -.3, .42, 2.82, -.5, .11, .07),
+          ...grp(D, [[bowl(.8, 12, 4), '#a8532a', null], [cyl(.8, .8, .06, 14), '#e6d7b0', at(0, .02, 0)], [hoop(.81, .06, 14), GILT, null], [cyl(.3, .3, .07, 10), '#cdbb90', at(0, .03, 0)]]),
+          bone(WOOD, .55, 1.74, .62, -.3, 2.42, .5, .05), bone(WOOD, .55, 1.74, -.62, -.3, 2.42, -.5, .05),
+          bone(WOOD, -.62, 1.5, 0, -.9, 3.45, 0, .06, .045), bone(WOOD, -.84, 2.95, .8, -.84, 2.95, -.8, .04), [sph(.19, 6, 4), BONE, at(-.9, 3.56, 0)], [box(.14, .1, .16), '#cfc9b2', at(-.84, 3.42, 0)]];
+        for (const s of [1, -1]) P.push([cyl(.32, .32, .34, 9), '#8c3322', at(-1, 1.78, s * .47, 0, 0, 1.5708)], [cyl(.33, .33, .04, 9), '#e6d7b0', at(-1.18, 1.78, s * .47, 0, 0, 1.5708)],
+          slab(s > 0 ? '#c2371f' : '#9a2a18', -.86, 2.93, s * .42, -.92, 2.15, s * .42, .4), [sph(.14, 5, 4), BONE, at(-.84, 2.8, s * .8)]);
+        return { body: model(P), leg: model([[pill(.27, .3, 6), hide, at(0, -.3, 0)], [box(.52, .18, .42), WOOD, at(.1, -.62, 0)]]), arms: [arm(1), arm(-1)] };
+      },
+      rig(m, G, part, c) { m.legs = [part(G.leg, -.05, .72, .42), part(G.leg, -.05, .72, -.42)]; m.arms = [part(G.arms[0], -.05, 2.15, .95), part(G.arms[1], -.05, 2.15, -.95)]; m.ring = aura(m, c, ringGeo); },
+      pose(m, h, t, R, walk) {
+        const sw = Math.sin(t * 4.2 + h.max) * walk, k = (t * 2) % 1;
+        for (let i = 0; i < 2; i++) { const u = (t + i * .5) % 1; m.arms[i].rotation.z = .78 + .82 * (u < .72 ? ease(u / .72) : 1 - Math.pow((u - .72) / .28, 2)); }   // two beats a second, one hand and then the other
+        m.legs[0].rotation.z = sw * .45; m.legs[1].rotation.z = -sw * .45; m.rotation.x = sw * .06; m.position.y = Math.abs(sw) * .04 * R;
+        m.ring.scale.setScalar(lerp(.7, 6, k)); m.ring.material.opacity = (1 - k) * .5;                                                                         // and each beat goes out over the field
+      }
+    },
+    bones: {                                                                  // Mother Marrow: tall, thin, antlered, ribs worn outside her robe. She does not touch the ground
+      k: 1.2,
+      geo() {
+        const robe = '#5d6d4b', dark = '#3b4733', pale = '#d8d2b8', rr = y => .62 - .21 * (y - .45);
+        const P = [[cyl(.2, .62, 2, 9), robe, at(0, 1.45, 0)], [sph(.36, 7, 5), dark, ats(.06, 2.5, 0, 0, 1, .9, 1.25)], [sph(.33, 7, 5), dark, ats(.08, 2.96, 0, 0, 1.1, 1.1, 1.05)],
+          [sph(.23, 7, 5), BONE, at(.27, 2.93, 0)], [box(.14, .13, .2), pale, at(.41, 2.76, 0)],
+          bone(pale, .3, .25, -.8, .3, 3.3, -.8, .045, .04), [sph(.2, 7, 5), BONE, at(.3, 3.46, -.8)], [box(.14, .1, .16), pale, at(.42, 3.34, -.8)],
+          bone(BONE, .3, 3.58, -.68, .3, 3.98, -.46, .05, .01), bone(BONE, .3, 3.58, -.92, .3, 3.98, -1.14, .05, .01)];
+        for (let k = 0; k < 3; k++) P.push([hoop(rr(1.75 + k * .25) + .05, .04, 10), BONE, at(0, 1.75 + k * .25, 0)]);                                          // ribs
+        for (let k = 0; k < 7; k++) P.push([box(.1, .1, .16), BONE, at(-rr(1.1 + k * .22) - .02, 1.1 + k * .22, 0)]);                                            // a spine down her back
+        for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; P.push([cone(.17, .5, 4), k & 1 ? dark : robe, at(Math.cos(a) * .47, .3, Math.sin(a) * .47, Math.PI, 0, 0)]); }   // the hem hangs in rags
+        for (let k = 0; k < 8; k++) P.push([box(.13, .07, .13), pale, at(.3, .55 + k * .36, -.8)]);                                                              // her staff is a backbone, with a horned skull on it
+        for (const s of [1, -1]) P.push(bone(BONE, .05, 3.2, s * .2, -.1, 3.85, s * .68, .065, .04), bone(BONE, -.02, 3.5, s * .42, .28, 3.98, s * .54, .04, .012),
+          bone(BONE, -.1, 3.85, s * .68, .08, 4.32, s * .92, .04, .01), bone(BONE, -.1, 3.85, s * .68, -.36, 4.16, s * .98, .035, .01));                          // antlers
+        for (let k = -2; k <= 2; k++) P.push(bone(pale, -.3, 2.5, Math.sin(k * .5) * .2, -.52, 2.5 + Math.cos(k * .5), Math.sin(k * .5) * 1.05, .055, .012));   // a fan of ribs behind her shoulders
+        return { body: model(P),
+          arm: model([[cyl(.07, .17, .5, 5), dark, at(0, -.22, 0)], bone(BONE, 0, -.3, 0, 0, -.74, 0, .04), bone(BONE, 0, -.74, 0, .34, -1.18, 0, .035, .03), ...[-.1, 0, .1].map(z => bone(BONE, .34, -1.18, 0, .52, -1.4, z, .022, .006, 4))]),
+          skull: model([[sph(.16, 6, 5), BONE, null], [box(.12, .08, .14), pale, at(.08, -.13, 0)], [box(.05, .06, .06), dark, at(.14, .02, .065)], [box(.05, .06, .06), dark, at(.14, .02, -.065)]]),
+          lit: model([[box(.05, .07, .08), '#b8ff7a', at(.49, 2.98, .09)], [box(.05, .07, .08), '#b8ff7a', at(.49, 2.98, -.09)]]) };
+      },
+      rig(m, G, part, c) {
+        m.arms = [part(G.arm, .12, 2.62, .4), part(G.arm, .12, 2.62, -.4)]; m.skulls = [0, 1, 2, 3].map(() => part(G.skull, 0, 0, 0)); part(G.lit, 0, 0, 0, m, litMat);
+        m.orb = mkOrb(m, c, .3, 3.86, -.8, 1); m.ring = aura(m, c, ringGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const lift = .2 + .09 * Math.sin(t * 1.6 + h.max); m.position.y = lift * R; m.rotation.z = -.06 * walk + Math.sin(t * 1.1 + h.max) * .025;                 // she hangs in the air, and drifts
+        for (let i = 0; i < 2; i++) m.arms[i].rotation.z = lerp(.5 + Math.sin(t * 1.3 + i * 2) * .1, 2.7, c);                                                 // arms up, to call them out of the ground
+        for (let i = 0; i < 4; i++) { const a = t * 1.3 + i * TAU / 4, q = m.skulls[i], rr = 1.3 - .4 * c; q.position.set(Math.cos(a) * rr, 1.75 + Math.sin(t * 2 + i * 1.9) * .25 + c * .7, Math.sin(a) * rr); q.rotation.y = -a - 1.5708; }
+        m.ring.position.y = .06 - lift; m.ring.scale.setScalar(1.5 + .12 * Math.sin(t * 2.2) + c); m.ring.material.opacity = .3 + .45 * c;
+      }
+    },
+    frost: {                                                                  // Eirwen Whitebreath rides a white stag with antlers of ice
+      k: 1.2,
+      geo() {
+        const coat = '#eef2f7', shade = '#c9d4e0', ice = '#bfe6ff', gown = '#f6f8fc', cloak = '#7fb2ea', hoof = '#56677a';
+        const horn = s => [bone(ice, .34, .92, s * .1, .22, 1.5, s * .5, .055, .045), bone(ice, .22, 1.5, s * .5, .1, 1.98, s * .8, .045, .01), bone(ice, .26, 1.3, s * .37, .64, 1.64, s * .52, .04, .01), bone(ice, .2, 1.6, s * .56, -.14, 1.88, s * .72, .04, .01)];
+        const P = [[pill(.4, .85, 8), coat, at(0, 1.3, 0, 0, 0, 1.5708)], [sph(.47, 8, 6), coat, at(.5, 1.36, 0)], [sph(.44, 8, 6), coat, at(-.5, 1.3, 0)], [cone(.1, .3, 5), '#ffffff', at(-.96, 1.5, 0, 0, 0, .9)],
+          [cyl(.17, .6, 1, 9), gown, at(-.1, 2, 0)], [pill(.17, .32, 7), '#dde8f5', at(-.1, 2.62, 0)], [sph(.17, 8, 6), '#f1e6e0', at(-.06, 3.05, 0)], [box(.1, .7, .3), '#ffffff', at(-.25, 2.78, 0, 0, 0, -.12)],
+          drape(cloak, -.16, 2.88, 0, -.78, 2.1, 0, .5, 1.05), drape(cloak, -.74, 2.14, 0, -1.3, 1.22, 0, 1.05, 1.3), drape('#dcebfb', -1.28, 1.26, 0, -1.37, 1.1, 0, 1.3, 1.36, .12), [sph(.26, 7, 4), '#ffffff', ats(-.12, 2.84, 0, 0, 1, .5, 1.3)], bone(gown, -.1, 2.8, .22, .32, 2.3, .14, .07, .05)];
+        for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; P.push([cone(.045, .36, 4), ice, at(-.06 + Math.cos(a) * .13, 3.3, Math.sin(a) * .13, Math.sin(a) * .3, 0, -Math.cos(a) * .3)]); }   // a crown of ice
+        return { body: model(P),
+          leg: model([bone(coat, 0, .1, 0, 0, -.5, 0, .13, .08), bone(shade, 0, -.5, 0, .03, -1, 0, .065, .05), [box(.17, .1, .14), hoof, at(.05, -1.05, 0)]]),
+          head: model([[sph(.3, 7, 5), coat, at(-.14, -.16, 0)], bone(coat, -.1, -.1, 0, .32, .72, 0, .25, .15, 7), [sph(.2, 7, 5), coat, ats(.44, .84, 0, 0, 1.45, 1, 1)], [box(.28, .15, .17), shade, at(.7, .76, 0)], [box(.06, .08, .13), hoof, at(.86, .78, 0)],
+            [box(.05, .06, .05), '#3f9fe8', at(.56, .92, .17)], [box(.05, .06, .05), '#3f9fe8', at(.56, .92, -.17)], [cone(.06, .2, 4), coat, at(.34, 1.02, .2, .6, 0, 0)], [cone(.06, .2, 4), coat, at(.34, 1.02, -.2, -.6, 0, 0)], ...horn(1), ...horn(-1)]),
+          staff: model([bone(gown, 0, 0, 0, .32, -.22, -.08, .07, .05), bone('#8fa8c0', .34, -1.3, -.1, .34, 1, -.1, .03), [oct(.2), '#eef7ff', mtx(.34, 1.2, -.1, 0, 0, 0, 1, 1.6, 1)]]),
+          shard: model([[oct(.13), '#e2f3ff', mtx(0, 0, 0, 0, 0, 0, 1, 2.3, 1)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [[.52, .22], [.52, -.22], [-.52, .22], [-.52, -.22]].map(([x, z]) => part(G.leg, x, 1.1, z)); m.head = part(G.head, .78, 1.6, 0); m.staff = part(G.staff, -.08, 2.78, -.24);
+        m.orb = mkOrb(m.staff, c, .34, 1.2, -.1, 1.1); m.shards = [0, 1, 2].map(() => part(G.shard, 0, 0, 0)); m.ring = aura(m, c, discGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 5 + h.max) * walk;
+        for (let i = 0; i < 4; i++) m.legs[i].rotation.z = sw * (i === 0 || i === 3 ? .5 : -.5);                                                              // a trot: the legs go in diagonal pairs
+        m.position.y = Math.abs(sw) * .05 * R; m.head.rotation.z = sw * .06 + c * .4 + (walk ? 0 : Math.sin(t * .8 + h.max) * .05); m.head.rotation.y = walk ? 0 : Math.sin(t * .6 + h.max) * .3;
+        m.staff.rotation.z = -.12 - .9 * c;                                                                                                                 // the staff comes down level when she freezes a tower
+        for (let i = 0; i < 3; i++) { const a = -t * 1.7 + i * TAU / 3, q = m.shards[i]; q.position.set(Math.cos(a) * 1.5, 2.1 + Math.sin(t * 2.3 + i * 2) * .45, Math.sin(a) * 1.5); q.rotation.set(t * 2 + i, t * 1.3, .4); }
+        m.ring.scale.setScalar(1.9 + .1 * Math.sin(t * 1.4)); m.ring.material.opacity = .1 + .25 * c;
+      }
+    },
+    fire: {                                                                   // Father Tallow: a bell of red robes, wax running down him, a crown of lit candles, a censer on a chain
+      k: 1.2,
+      geo() {
+        const robe = '#9a2e1c', deep = '#5e1a10', wax = '#f3ead2', skin = '#e0b890';
+        const P = [[cyl(.5, 1.05, 1.5, 12), robe, at(0, .78, 0)], [cyl(1.07, 1.07, .12, 12), GILT, at(0, .09, 0)], [sph(.74, 9, 6), '#ab3620', ats(0, 1.62, 0, 0, 1, .88, 1)],
+          [cyl(.4, .88, .5, 12), deep, at(0, 2.02, 0)], [cyl(.9, .9, .07, 12), GILT, at(0, 1.78, 0)],
+          slab(GILT, .78, 1.7, 0, 1.08, .14, 0, .36), slab(GILT, -.78, 1.7, 0, -1.08, .14, 0, .52), [box(.08, .36, .36), deep, at(-.97, .9, 0, .7854, 0, 0)], [box(.08, .24, .24), deep, at(.96, .9, 0, .7854, 0, 0)],
+          [sph(.3, 8, 6), skin, at(.06, 2.46, 0)], [box(.12, .1, .3), '#b98a6a', at(.31, 2.36, 0)], [box(.05, .05, .07), '#2a211c', at(.34, 2.5, .1)], [box(.05, .05, .07), '#2a211c', at(.34, 2.5, -.1)],
+          [dome(.33, 8, 3, 1.2), wax, at(.04, 2.5, 0)],
+          bone(WOOD, .3, 0, -1, .3, 3.3, -1, .05), [cyl(.22, .1, .1, 8), GILT, at(.3, 3.32, -1)], [cyl(.11, .13, .5, 7), wax, at(.3, 3.62, -1)],
+          bone(robe, .02, 2.05, -.6, .3, 1.74, -.96, .18, .13), [sph(.11, 5, 4), skin, at(.3, 1.72, -1)]];
+        const F = [[.3, 3.9, -1, 1.7]];                                         // where the flames go, and how big each is
+        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; P.push([cone(.05, .22, 4), wax, at(.04 + Math.cos(a) * .3, 2.36, Math.sin(a) * .3, Math.PI, 0, 0)]); }
+        [.44, .3, .52, .34, .46].forEach((hh, k) => { const a = k / 5 * TAU + .3, x = .04 + Math.cos(a) * .2, z = Math.sin(a) * .2; P.push([cyl(.055, .065, hh, 6), wax, at(x, 2.76 + hh / 2, z)]); F.push([x, 2.78 + hh, z, 1]); });
+        P.push([cyl(.07, .08, .66, 6), wax, at(.04, 3.1, 0)]); F.push([.04, 3.45, 0, 1.2]);
+        for (const s of [1, -1]) { P.push([sph(.3, 6, 4), wax, ats(-.04, 2.2, s * .55, 0, 1, .35, 1)], [cyl(.085, .1, .42, 6), wax, at(-.02, 2.42, s * .58)], [cyl(.075, .09, .28, 6), wax, at(-.2, 2.34, s * .76)]); F.push([-.02, 2.65, s * .58, 1.1], [-.2, 2.5, s * .76, 1]); }
+        return { body: model(P), F, flame: model([[sph(.065, 5, 4), '#fff3c4', at(0, .05, 0)], [cone(.06, .26, 5), '#ffb640', at(0, .2, 0)]]),
+          arm: model([bone(robe, 0, 0, 0, .5, -.3, .1, .19, .14), [sph(.11, 5, 4), skin, at(.54, -.33, .1)]]),
+          cens: model([bone(IRON, 0, 0, 0, 0, -.8, 0, .022), [bowl(.21, 8, 3), '#c98a2a', at(0, -.84, 0)], [hoop(.21, .035, 8), GILT, at(0, -.84, 0)]]) };
+      },
+      rig(m, G, part, c) {
+        m.fl = G.F.map(([x, y, z, k]) => { const f = part(G.flame, x, y, z, m, litMat); f.k = k; return f; });
+        m.arm = part(G.arm, .05, 2.1, .64); m.cens = part(G.cens, .54, -.36, .1, m.arm); m.orb = mkOrb(m.cens, c, 0, -.82, 0, 1); m.ring = aura(m, '#ff9a3c', discGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 3.6 + h.max) * walk; m.rotation.x = sw * .07; m.position.y = Math.abs(sw) * .03 * R;                                         // he waddles
+        m.fl.forEach((f, i) => f.scale.set(f.k, f.k * (1 + .28 * Math.sin(t * 17 + i * 2.4) + .15 * Math.sin(t * 29 + i) + c), f.k));                       // every candle gutters to its own time
+        m.arm.rotation.z = .1 + c * 1.1; m.cens.rotation.z = Math.sin(t * 2.4 + h.max) * .55 - c * .4; m.cens.rotation.x = Math.cos(t * 2.4 + h.max) * .3;   // and the censer swings on its chain
+        m.ring.scale.setScalar(2.3 + .08 * Math.sin(t * 13)); m.ring.material.opacity = .1 + .03 * Math.sin(t * 19) + .15 * c;
+      }
+    },
+    hex: {                                                                    // Corvin Nine-tongues: a beaked mask under a crooked hat, a cloak of feathers, and stilts
+      k: 1.2,
+      geo() {
+        const coat = '#6d4aa0', dark = '#412a66', trim = '#b79cff', hat = '#2c1c4a';
+        const wing = s => model([bone(dark, 0, 0, 0, 0, -.1, s * 1.02, .09, .05), ...[0, 1, 2, 3, 4, 5].flatMap(k => { const l = 1.08 - k * .12, z = s * (.1 + k * .17); return [[box(.05, l, .2), k & 1 ? coat : dark, at(-.01 * k, -.04 - l / 2, z)], [box(.06, .14, .2), trim, at(-.01 * k, -.04 - l, z)]]; })]);
+        const P = [[sph(.27, 7, 5), dark, at(0, 2.32, 0)], [pill(.25, .5, 7), coat, at(.1, 2.78, 0, 0, 0, -.35)], [sph(.5, 8, 5), dark, ats(-.12, 2.95, 0, 0, .85, .7, 1.25)],
+          [sph(.21, 7, 5), dark, at(.42, 3.22, 0)], [sph(.18, 7, 5), BONE, at(.56, 3.2, 0)], bone(BONE, .58, 3.2, 0, 1.38, 2.86, 0, .14, .012, 5),
+          [cyl(.47, .47, .045, 12), hat, at(.4, 3.4, 0, 0, 0, -.12)], [cyl(.26, .27, .07, 8), trim, at(.4, 3.45, 0, 0, 0, -.12)], [cyl(.13, .25, .42, 8), hat, at(.39, 3.66, 0, 0, 0, -.06)], bone(hat, .38, 3.84, 0, .12, 4.18, 0, .13, .02, 6)];
+        for (let k = -2; k <= 2; k++) P.push(bone(k & 1 ? coat : dark, -.3, 2.72, k * .12, -.98, 1.5 + Math.abs(k) * .14, k * .36, .12, .015, 4));                // tail feathers
+        const tongue = g => model([-1, 0, 1].flatMap(j => { const z = g * .3 + j * .1; return [bone('#fff', 0, 0, z * .2, .1, -.45, z * .7, .035, .028, 4), bone('#fff', .1, -.45, z * .7, .36, -.92, z * 1.3, .028, .016, 4), bone('#fff', .36, -.92, z * 1.3, .72, -1.22, z * 1.7, .016, .004, 4)]; }));
+        const rune = model([[flat(new THREE.RingGeometry(1.5, 1.62, 9)), '#fff', null], [flat(new THREE.RingGeometry(.92, .98, 9)), '#fff', null],
+          ...Array.from({ length: 9 }, (_, k) => [flat(new THREE.PlaneGeometry(.07, .5)), '#fff', at(Math.sin(k / 9 * TAU) * 1.24, 0, Math.cos(k / 9 * TAU) * 1.24, 0, k / 9 * TAU, 0)])]);
+        return { body: model(P), wings: [wing(1), wing(-1)], tongues: [-1, 0, 1].map(tongue), rune,
+          stilt: model([bone(coat, 0, .05, 0, 0, -.7, 0, .14, .09), bone(WOOD, 0, -.55, 0, 0, -2.28, 0, .055, .045), [box(.16, .05, .16), WOOD, at(0, -2.275, 0)], [box(.26, .05, .15), WOOD, at(.07, -.74, 0)], [box(.17, .07, .17), trim, at(0, -.8, 0)]]),
+          lit: model([[box(.05, .07, .08), '#e3d4ff', at(.705, 3.28, .1)], [box(.05, .07, .08), '#e3d4ff', at(.705, 3.28, -.1)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [part(G.stilt, 0, 2.3, .2), part(G.stilt, 0, 2.3, -.2)]; m.wings = [part(G.wings[0], .02, 3.02, .3), part(G.wings[1], .02, 3.02, -.3)]; part(G.lit, 0, 0, 0, m, litMat);
+        const tm = glow(c); m.tongues = G.tongues.map(g => part(g, .64, 3.08, 0, m, tm)); m.ring = aura(m, c, G.rune); m.tip = new THREE.Object3D(); m.tip.position.set(1.38, 2.86, 0); m.add(m.tip);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 2.7 + h.max), th = walk ? .7 + Math.sin(t * 1.2) * .08 : .12 + Math.sin(t * 1.5 + h.max) * .14;                                // on the march the wings hang like a cloak; standing off, he spreads them
+        m.legs[0].rotation.z = walk ? sw * .3 : .07; m.legs[1].rotation.z = walk ? -sw * .3 : -.07; m.rotation.x = walk * sw * .05; m.position.y = walk * Math.abs(Math.cos(t * 2.7 + h.max)) * .05 * R;
+        m.rotation.z = walk ? 0 : Math.sin(t * .9 + h.max) * .03; m.wings[0].rotation.x = th; m.wings[1].rotation.x = -th;
+        m.tongues.forEach((q, i) => { q.rotation.z = .15 + Math.sin(t * 1.9 + i * 2.1) * .28; q.rotation.x = Math.sin(t * 1.4 + i * 1.7) * .22; });           // nine tongues, never still
+        m.ring.rotation.y = t * .5; m.ring.scale.setScalar(1 + .04 * Math.sin(t * 3)); m.ring.material.opacity = .45 + .15 * Math.sin(t * 3);
+      }
+    },
+    war: {                                                                    // Hargast: black plate, a crowned and horned helm, a cloak, two banners at his back, and a sword as long as he is tall
+      k: 1.12,
+      geo() {
+        const plate = '#30303a', deep = '#1c1c22', red = '#8c1f14', fur = '#5e4a38', steel = '#d9dde6';
+        const P = [[cyl(.5, .74, .6, 10), deep, at(0, 1.18, 0)], [cyl(.76, .76, .07, 10), GILT, at(0, .9, 0)], [cyl(.54, .54, .15, 10), GILT, at(0, 1.5, 0)], [sph(.13, 6, 4), BONE, at(.55, 1.5, 0)],
+          [pill(.5, .5, 9), plate, ats(0, 2.05, 0, 0, 1, 1, 1.3)], [box(.08, .42, .42), GILT, at(.5, 2.2, 0, .7854, 0, 0)], [sph(.75, 9, 5), fur, ats(-.12, 2.66, 0, 0, .95, .42, 1.6)],
+          [cyl(.27, .31, .42, 8), plate, at(.06, 3.06, 0)], [dome(.28, 8, 3), plate, at(.06, 3.26, 0)], [cyl(.3, .3, .09, 8), GILT, at(.06, 3.31, 0)], [box(.08, .3, .09), GILT, at(.35, 3.12, 0)]];
+        for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; P.push([cone(.05, .26, 4), GILT, at(.06 + Math.cos(a) * .27, 3.46, Math.sin(a) * .27, Math.sin(a) * .3, 0, -Math.cos(a) * .3)]); }
+        for (const s of [1, -1]) P.push([sph(.44, 8, 5), IRON, ats(0, 2.76, s * .88, 0, 1, .8, 1)], [hoop(.45, .05, 10), GILT, at(0, 2.64, s * .88)],
+          [cone(.09, .48, 5), BONE, at(0, 3.2, s * .88)], [cone(.08, .42, 5), BONE, at(0, 3.04, s * 1.16, s * .8, 0, 0)], [cone(.08, .38, 5), BONE, at(.3, 3.04, s * .88, 0, 0, -.7)], [cone(.08, .38, 5), BONE, at(-.3, 3.04, s * .88, 0, 0, .7)],
+          bone(BONE, .06, 3.2, s * .26, .06, 3.42, s * .74, .12, .09), bone(BONE, .06, 3.42, s * .74, .26, 3.95, s * .9, .09, .012));
+        const CP = along(0, 0, 0, -.5, -2, 0), SW = at(0, -1.02, 0, 0, 0, -1.047);
+        return { body: model(P),
+          leg: model([[pill(.25, .5, 7), plate, at(0, -.42, 0)], [sph(.2, 6, 4), GILT, at(.12, -.66, 0)], [cyl(.18, .21, .5, 7), IRON, at(0, -.94, 0)], [box(.52, .17, .36), deep, at(.1, -1.19, 0)]]),
+          cape: model(grp(CP, [[box(.06, 2.07, 1.36), red, null], [box(.07, .1, 1.38), GILT, at(0, -.92, 0)], [box(.05, .52, .52), GILT, at(.04, .1, 0, .7854, 0, 0)], ...[-.52, -.26, 0, .26, .52].map(z => [cone(.15, .42, 4), red, at(0, 1.2, z)])])),
+          flag: model([bone('#2f241c', 0, 0, 0, 0, 1.95, 0, .04), [box(.62, .05, .05), '#2f241c', at(0, 1.9, 0)], [box(.56, 1.05, .04), '#c2371f', at(0, 1.36, 0)], [box(.26, .26, .05), GILT, at(0, 1.45, 0, 0, 0, .7854)],
+            [cone(.14, .3, 4), '#c2371f', at(.14, .7, 0, Math.PI, 0, 0)], [cone(.14, .3, 4), '#c2371f', at(-.14, .7, 0, Math.PI, 0, 0)], [sph(.07, 5, 4), GILT, at(0, 2, 0)]]),
+          sword: model([[pill(.2, .7, 7), plate, at(0, -.5, 0)], [cyl(.25, .25, .2, 7), GILT, at(0, -.78, 0)], [sph(.24, 6, 4), IRON, at(0, -1.02, 0)],
+            ...grp(SW, [[cyl(.06, .06, .7, 5), WOOD, at(0, 0, 0, 0, 0, 1.5708)], [sph(.11, 5, 4), GILT, at(-.4, 0, 0)], [box(.13, .84, .17), GILT, at(.38, 0, 0)], [box(2.1, .34, .1), steel, at(1.48, 0, 0)], [box(1.9, .1, .13), '#8a8f9c', at(1.4, 0, 0)],
+              [cone(.17, .42, 4), steel, mtx(2.74, 0, 0, 0, 0, -1.5708, 1, 1, .3)]])]),
+          shield: model([[pill(.2, .7, 7), plate, at(0, -.5, 0)], [sph(.23, 6, 4), IRON, at(0, -1, 0)],
+            ...grp(at(.26, -.72, .12, 0, -.35, 0), [[box(.1, 1.3, .98), deep, null], [box(.11, 1.1, .78), red, at(.01, 0, 0)], [box(.13, .1, 1), GILT, at(0, .65, 0)], [box(.12, .34, .34), GILT, at(.02, .05, 0, .7854, 0, 0)], [cone(.49, .5, 4), deep, mtx(0, -.9, 0, Math.PI, 0, 0, .2, 1, 1)]])]),
+          lit: model([[box(.05, .07, .15), '#ffb640', at(.34, 3.08, .1)], [box(.05, .07, .15), '#ffb640', at(.34, 3.08, -.1)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [part(G.leg, 0, 1.28, .34), part(G.leg, 0, 1.28, -.34)]; m.cape = part(G.cape, -.42, 2.72, 0); m.armR = part(G.sword, 0, 2.62, -.92); m.armL = part(G.shield, 0, 2.62, .92);
+        m.flags = [part(G.flag, -.5, 2.45, .5), part(G.flag, -.5, 2.45, -.5)]; for (const f of m.flags) f.rotation.order = 'YXZ';
+        part(G.lit, 0, 0, 0, m, litMat); m.ring = aura(m, c, ringGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 2.6 + h.max) * walk; let th;
+        if (h.atWall) { const u = (t * .7 + h.max * .37) % 1; th = u < .55 ? lerp(.9, 2.9, ease(u / .55)) : u < .68 ? lerp(2.9, .72, Math.pow((u - .55) / .13, 2)) : .72; m.rotation.z = lerp(-.08, .08, (th - .72) / 2.18); }   // the great sword goes up over his head, and comes down on your wall
+        else th = lerp(walk ? .5 + sw * .06 : 1.05 + Math.sin(t * 1.1) * .03, 2.45, c);   // on the march its point goes ahead of him; standing off, he levels it at the keep; and it goes up when he calls his guard
+        m.armR.rotation.z = th; m.armL.rotation.z = .35 - sw * .15; m.legs[0].rotation.z = h.atWall ? .22 : sw * .42; m.legs[1].rotation.z = h.atWall ? -.22 : -sw * .42;
+        m.position.y = Math.abs(sw) * .04 * R; m.rotation.x = sw * .03; m.cape.rotation.z = (walk ? -.22 : -.04) + Math.sin(t * 1.7 + h.max) * .05;
+        for (let i = 0; i < 2; i++) { const f = m.flags[i]; f.rotation.y = -m.rotation.y; f.rotation.x = -.42; f.rotation.z = (i ? -.1 : .1) + Math.sin(t * 2.1 + i * 2) * .04; }   // the banners at his back face you wherever he stands
+        const k = (t * .5 + h.max) % 1; m.ring.scale.setScalar(lerp(1.3, 4.6, k)); m.ring.material.opacity = (1 - k) * (.3 + .5 * c);
+      }
+    }
+  };
+  const tips = new WeakMap();                                                 // where in the world the head of a captain's staff is, or the point of his beak, for whatever runs from it
+  for (const k in BOSS) { HGEO[k] = BOSS[k].geo; hPool[k] = []; hUsed[k] = 0; }
   let beamGeo = null; const THRALL_C = new THREE.Color(.72, .8, 1.9);
   function heavyMesh(kind, i) {
     const pool = hPool[kind]; if (pool[i]) return pool[i];
-    const G = hGeo[kind] || (hGeo[kind] = HGEO[kind]()), mat = lam('#ffffff', { vertexColors: true }), m = add(scene, G.body, mat), lord = !!LOOK[kind], seen = kind === 'ram' || kind === 'giant' || lord;
-    const part = (geo, x, y, z) => { const p = add(m, geo, mat); p.position.set(x, y, z); if (seen) p.layers.enable(1); return p; };
+    const G = hGeo[kind] || (hGeo[kind] = HGEO[kind]()), mat = lam('#ffffff', { vertexColors: true }), m = add(scene, G.body, mat), boss = BOSS[kind], seen = kind === 'ram' || kind === 'giant' || !!boss;
+    const part = (geo, x, y, z, on = m, mt = mat) => { const p = add(on, geo, mt, mt === mat, mt === mat); p.position.set(x, y, z); if (seen && mt === mat) p.layers.enable(1); return p; };   // a piece hung on the body, or on another piece
     if (seen) m.layers.enable(1);
     if (kind === 'ram') m.log = part(G.log, 0, .95, 0);
     if (kind === 'giant') { m.legs = [part(G.leg, 0, .78, .27), part(G.leg, 0, .78, -.27)]; m.armL = part(G.arm, 0, 1.85, .68); m.armR = part(G.club, 0, 1.85, -.68); }
     if (kind === 'cat') m.arm = part(G.arm, .15, 1.62, 0);
-    if (lord) {
-      const c = LORD[kind].col, K = G.K; m.flag = part(G.flag, -.85, G.y0, 0); m.flag.rotation.order = 'YXZ'; m.flag.rotation.x = -.5;                    // leaning back, to be read from above
-      if (kind === 'drum') { m.sticks = [part(G.stick, .2 - .14 * K, G.y0 + .86 * K, .27 * K), part(G.stick, .2 - .14 * K, G.y0 + .86 * K, -.27 * K)]; for (const q of m.sticks) q.scale.setScalar(K); m.ring = add(m, ringGeo, glow(c, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), false, false); m.ring.position.y = .06; }
-      else if (kind !== 'war') { m.orb = add(m, orbGeo, glow(c), false, false); m.orb.position.set(G.tip[0], G.tip[1], G.tip[2]); }
-    }
+    if (boss) { m.rotation.order = 'YZX'; boss.rig(m, G, part, LORD[kind].col); }                               // turned to face, then leant, then rocked from foot to foot
     if (kind === 'crate') m.beam = add(m, beamGeo || (beamGeo = new THREE.CylinderGeometry(.5, 1.05, 9, 12, 1, true).translate(0, 5.2, 0)), glow(C.gold, { transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, fog: false }), false, false);
     return pool[i] = m;
   }
   function updHeavies(t) {
     const us = S.unitScale; for (const k in hUsed) hUsed[k] = 0;
     for (const h of S.thralls.length ? S.heavies.concat(S.thralls) : S.heavies) {
-      const key = h.kind === 'lord' ? h.role : h.kind, m = heavyMesh(key, hUsed[key]++), R = h.r * us, ours = S.thralls.includes(h); m.visible = true; m.material.emissive.setScalar(h.flash > .05 ? h.flash * .4 : 0);
+      const key = h.kind === 'lord' ? h.role : h.kind, m = heavyMesh(key, hUsed[key]++), R = h.r * us * (BOSS[key] ? BOSS[key].k : 1), ours = S.thralls.includes(h); m.visible = true; m.material.emissive.setScalar(h.flash > .05 ? h.flash * (BOSS[key] ? .07 : .4) : 0);   // a captain is under fire the whole time he is out there: he flinches, but he is not bleached by it
       if (key === 'giant') m.material.color.copy(ours ? THRALL_C : WHITE_C);
       if (h.kind === 'crate') {
         const left = CRATE_WAIT - (h.wait || 0), a = Math.min(1, h.age * 2);     // about to be lost: it flickers
@@ -2525,10 +2690,10 @@ function makeView3(THREE) {
       m.position.set(h.x, 0, h.y); m.scale.setScalar(R); m.rotation.y = ours ? -h.face : -Math.atan2(-h.y, -h.x) + (S.rout ? Math.PI : 0);   // in a rout they show you their backs
       if (h.kind === 'lord') {
         const halted = h.atWall || h.hold > 0 && Math.hypot(h.x, h.y) <= LORD.stand + 1;
-        m.position.y = halted ? 0 : Math.abs(Math.sin(t * 5 + h.max)) * .035 * R;                                 // borne along at a walk
-        m.flag.rotation.y = -m.rotation.y; m.flag.rotation.z = Math.sin(t * 2.3 + h.max) * .03;                    // the standard faces you wherever he stands
-        if (m.orb) m.orb.scale.setScalar(1 + .16 * Math.sin(t * 6 + h.max) + h.cast * 1.7);
-        if (m.sticks) { const ph = t * TAU, k = (t * 2) % 1; m.sticks[0].rotation.z = Math.max(0, Math.sin(ph)) * .8; m.sticks[1].rotation.z = Math.max(0, -Math.sin(ph)) * .8; m.ring.scale.setScalar(lerp(.7, 6, k)); m.ring.material.opacity = (1 - k) * .5; }   // two beats a second, and each one goes out over the field
+        m.rotation.x = m.rotation.z = 0; BOSS[key].pose(m, h, t, R, halted ? 0 : 1, Math.pow(h.cast, .45));
+        if (m.orb) m.orb.scale.setScalar(m.orb.k * (1 + .16 * Math.sin(t * 6 + h.max) + h.cast * 1.2));
+        if (m.ring) { m.ring.rotation.x = -m.rotation.x; m.ring.rotation.z = -m.rotation.z; }                     // however he leans, the light under him lies flat
+        let v = tips.get(h); if (!v) tips.set(h, v = new THREE.Vector3()); (m.tip || m.orb || m).getWorldPosition(v);
       } else if (h.kind === 'ram') { const u = (t * 1.15 + h.max * .37) % 1; m.log.position.x = h.atWall ? (u < .72 ? -.6 * ease(u / .72) : lerp(-.6, .32, (u - .72) / .28)) : Math.sin(t * 2.2 + h.max) * .05; }   // drawn back slowly, then let go
       else if (h.kind === 'giant') {
         const ph = t * 3.2 + h.max, sw = Math.sin(ph);
@@ -2777,7 +2942,7 @@ function makeView3(THREE) {
     }
     for (const h of S.heavies) {                                                // what a captain's staff is doing: the Rime-witch's ray to the tower she has frozen, the Hex-speaker's thread to the keep
       if (h.kind !== 'lord' || h.hp <= 0 || h.role !== 'frost' && h.role !== 'hex') continue;
-      const d = Math.hypot(h.x, h.y) || 1, R = h.r * S.unitScale, fx = -h.x / d, fz = -h.y / d, x0 = h.x + R * (LTIP[0] * fx - LTIP[2] * fz), y0 = R * LTIP[1], z0 = h.y + R * (LTIP[0] * fz + LTIP[2] * fx);
+      const d = Math.hypot(h.x, h.y) || 1, v = tips.get(h); if (!v) continue; const x0 = v.x, y0 = v.y, z0 = v.z;
       if (h.role === 'frost') {
         const m = h.cast > .2 && S.mounts.find(q => q.slot === h.mark); if (!m) continue;
         const ta = S.rot + m.a, x1 = Math.cos(ta) * WALL_R, y1 = TOW_H[m.lvl] + 2, z1 = Math.sin(ta) * WALL_R;
@@ -2992,6 +3157,11 @@ function makeView3(THREE) {
     if (S.mode === 'won' && !REDUCED) { const u = Math.max(0, S.overT - 1); turn = FETE.turn * (u - 3 + 3 * Math.exp(-u / 3)); near = 1 - .1 * ease(clamp(u / 9, 0, 1)); }   // the siege broken: the eye drifts round the citadel, and a little closer
     const cz = camBase.z * near; cam.position.set(Math.sin(turn) * cz, 8 + (camBase.y - 8) * near, Math.cos(turn) * cz); cam.lookAt(0, 8, 0);
     cam.position.x += (Math.random() - .5) * shake / ppu; cam.position.y += (Math.random() - .5) * shake / ppu;
+    if (S.look) {                                                             // for taking a picture of something: [x, y on the field, how close (1 is the usual distance), from which side, from how high]
+      const [lx, lz, k, ya = 0, el = EL, up = 8] = S.look, D = Math.hypot(camBase.z, camBase.y - 8) * k;
+      cam.position.set(lx + Math.sin(ya) * D * Math.cos(el), up + D * Math.sin(el), lz + Math.cos(ya) * D * Math.cos(el)); cam.lookAt(lx, up, lz);
+      if (cam.near > 12) { cam.near = 10; cam.updateProjectionMatrix(); }
+    }
     cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     updFete(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updMounts(t); updUnits(t); updHeavies(t); updShots(t); updFires(t); updClouds(t); updZones(t); updCompanies(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
     renderer.info.reset(); renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
@@ -3023,7 +3193,7 @@ function drawOverlay() {                          // numbers, markers and banner
       label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, 3);
       label(h.x, h.y, REWARD[h.reward].name.toUpperCase(), 12, C.gold, a, top, -13);
     } else if (offscreen(h.x, h.y)) marker(Math.atan2(h.y, h.x), h.kind === 'lord' ? LORD[h.role].who.toUpperCase() : '' + Math.ceil(h.hp), .9, h.kind === 'lord' ? LORD[h.role].col : undefined);
-    else if (h.kind === 'lord') { const L = LORD[h.role], top = h.r * us * (h.role === 'war' ? 4.9 : 4.5) + 4; label(h.x, h.y, '' + Math.ceil(h.hp), 17, C.vellum, 1, top, 3, true); label(h.x, h.y, L.who.toUpperCase(), 12, L.col, 1, top, -12, true); }
+    else if (h.kind === 'lord') { const L = LORD[h.role], top = h.r * us * L.tall + 4; label(h.x, h.y, '' + Math.ceil(h.hp), 17, C.vellum, 1, top, -9, true); label(h.x, h.y, L.who.toUpperCase(), 12, L.col, 1, top, -24, true); }   // clear of his head: each stands as tall as his own figure
     else label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
   }
   for (const h of S.thralls) if (!offscreen(h.x, h.y)) { const top = h.r * us * 3.1 + 5; label(h.x, h.y, '' + Math.ceil(h.dur - h.t), 20, C.vellum, 1, top, -8); label(h.x, h.y, 'TURNED', 12, MAGIC, 1, top, -26); }   // a giant fighting for you, and how many seconds it has left
@@ -3267,7 +3437,7 @@ function heavyUnder(cx, cy) {                     // the ram or giant drawn unde
   const us = S.unitScale; let best = null, bd = 1e9;
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside || h.kind === 'crate' || h.kind === 'cat') continue;
-    const R = h.r * us, p = toScreen(h.x, h.y, R * (h.kind === 'giant' ? 1.5 : h.kind === 'lord' ? 1.3 : .8)), x = p[0], y = p[1], q = toScreen(h.x + R, h.y), rp = Math.max(18, Math.abs(q[0] - toScreen(h.x, h.y)[0]) * (h.kind === 'giant' ? 1.9 : h.kind === 'lord' ? 1.6 : 1.3) + 8);
+    const R = h.r * us, p = toScreen(h.x, h.y, R * (h.kind === 'giant' ? 1.5 : h.kind === 'lord' ? LORD[h.role].tall * .45 : .8)), x = p[0], y = p[1], q = toScreen(h.x + R, h.y), rp = Math.max(18, Math.abs(q[0] - toScreen(h.x, h.y)[0]) * (h.kind === 'giant' ? 1.9 : h.kind === 'lord' ? 1.6 : 1.3) + 8);
     const d = Math.hypot(cx - x, cy - y); if (d < rp && d < bd) { bd = d; best = h; }
   }
   return best;

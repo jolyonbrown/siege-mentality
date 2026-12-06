@@ -176,25 +176,30 @@ and more hits the later the wave.
   twelfth. Brutes toughen slowly to wave 70 and quickly from there, so the last three chapters are
   the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
   fourteen seconds after the last of them has marched.
-- **Captains.** Every tenth wave is led by one of the Warlord's captains, carried on a litter
-  under a standard and guarded by brutes. He comes to within sight of the wall, stops there for
-  about forty seconds working his craft, and then advances on the wall like a giant. Kill him and
+- **Captains.** Every tenth wave is led by one of the Warlord's captains, guarded by brutes. No
+  two look alike (see below). He comes to within sight of the wall, stops there for about forty
+  seconds working his craft, and then advances on the wall like a giant. Kill him and
   his craft stops at once, and he leaves spoils. Each comes back in a later wave beside another,
   and the Warlord brings two with him. The first two times a captain is beaten he is only driven
   off; the third time he is slain, and the screen says so.
-  - **Old Thrum, Drummer of the Host** (waves 10, 60, 80): while he lives the whole horde marches
-    three tenths faster, and the march is beaten quicker.
-  - **Mother Marrow, the Bone-caller** (20, 60, 90): every nine seconds a squad of their dead gets
-    up, green, near where men have just fallen.
-  - **Eirwen Whitebreath, the Rime-witch** (30, 70, 90): every nine seconds she freezes the tower
-    nearest her for five and a half seconds. A frozen tower turns white and does not shoot.
+  - **Old Thrum, Drummer of the Host** (waves 10, 60, 80): a squat ogre with a kettledrum slung
+    on his belly and a rack of trophies on his back. While he lives the whole horde marches three
+    tenths faster, and the march is beaten quicker.
+  - **Mother Marrow, the Bone-caller** (20, 60, 90): tall, thin and antlered, ribs worn outside
+    her robe, hanging a little above the ground with skulls circling her. Every nine seconds a
+    squad of their dead gets up, green, near where men have just fallen.
+  - **Eirwen Whitebreath, the Rime-witch** (30, 70, 90): rides a white stag with antlers of ice.
+    Every nine seconds she freezes the tower nearest her for five and a half seconds. A frozen tower turns white and does not shoot.
     Turning the citadel takes a tower out of her reach.
-  - **Father Tallow, the Ember-priest** (40, 70, 100): throws fire at the nearest tower, or at the
+  - **Father Tallow, the Ember-priest** (40, 70, 100): a fat priest in a bell of red robes,
+    crowned with lit candles and swinging a censer. Throws fire at the nearest tower, or at the
     wall if no tower is in reach.
-  - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): while he lives the wizard's orb and
-    all the mages' spells go at less than half speed. A violet thread runs from him to the keep.
+  - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): a beaked mask under a crooked hat, a
+    cloak of feathers, and stilts. While he lives the wizard's orb and all the mages' spells go at
+    less than half speed. A violet thread runs from his beak to the keep.
 - **Hargast, Lord of the Long Siege.** The Warlord leads wave 100, with Father Tallow and Corvin
-  at his side. He has several times a captain's strength, he sends brutes on ahead, and the horde
+  at his side: black plate, a crowned and horned helm, two banners at his back, taller than a
+  giant, with a sword as long as he is. He has several times a captain's strength, he sends brutes on ahead, and the horde
   hits the walls a fifth harder while he lives. He stays back until both his captains are dead
   and then comes on himself. **Kill him and the siege is broken**: the whole horde turns and runs
   for the edge of the field, and the garrison cuts down whoever is still inside the walls.
@@ -356,8 +361,15 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
   gets there, and leaves its dead on the field for a few seconds. Each squad has its own shade and,
   from eight heads up, a banner under its number. Rams swing their log, giants walk and bring the
   club down on the wall, and catapults have a crew.
-- A captain rides a litter carried by four bearers, under a standard in his own colour, with the
-  light of his craft at the tip of his staff. The dead he raises are green, a tower he freezes is
+- Each captain is his own figure, a different size and shape from the rest, built to be told
+  apart from above and from behind, and each moves in his own way. Old Thrum waddles and beats
+  his drum twice a second, one hand and then the other, and a ring goes out over the field on
+  every beat. Mother Marrow drifts, and throws her arms up when she calls the dead. Eirwen's stag
+  trots, and she levels her staff at the tower she freezes. Father Tallow's candles gutter and his
+  censer swings on its chain. Corvin strides on his stilts with his wings folded, and spreads them
+  when he stands off to speak his hex. Hargast walks with the point of his sword ahead of him,
+  levels it at the keep while he stands off, raises it when he calls his guard, and at the wall
+  brings it down over his head. The dead a captain raises are green, a tower he freezes is
   white. The college's hoarfrost is a pale patch with shards of ice standing in it, its dread a
   dark disc with rings closing on the middle, its risen dead are pale blue, and a giant it has
   turned goes violet and has **Turned** and the seconds left over its head.
@@ -369,8 +381,9 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the captains in
-`LORD` (and which wave each leads in `LORDS`), the companies in `COMP`, and the towers in
-`TOWER_*`, `MANG` and `FIRE`.
+`LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
+drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
+towers in `TOWER_*`, `MANG` and `FIRE`.
 
 For a balance read, run `__siege.sim()` in the browser console: it plays one whole campaign
 headlessly with the auto-defender (about a minute and a half of real time) and returns the wave
@@ -393,6 +406,9 @@ column.
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.
+- `__siege.S.look = [x, y, zoom, side, height]` points the camera at a spot on the field, for
+  taking a close picture of whatever stands there (`zoom` 1 is the usual distance, `.15` is a
+  portrait; `side` and `height` are angles). Delete it to get the view back.
 
 How hard the end is comes down mostly to `CAMP.rage` (how much harder each wave hits the stone
 than the one before), then `CAMP.bruteLate` (how fast brutes toughen after wave `CAMP.late`) and
