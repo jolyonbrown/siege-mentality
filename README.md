@@ -6,7 +6,8 @@ lightning, and send out the riders, while your towers, your Mages' College and y
 companies grow into an army of their own. The horde has named captains with spells of their own,
 and on the hundredth wave the Warlord comes himself.
 
-Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
+Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch). It is
+also set up to go out on itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
 
 To run it locally, open `index.html` in a browser. There is no build step. The one dependency is the
 copy of three.js in `vendor/`, which draws the field. Opened straight off a disk the game
@@ -15,6 +16,16 @@ with `python3 -m http.server`.
 
 `icons/` holds the icon a phone shows when the game is added to the Home Screen, and the browser
 tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 pixels.
+
+| Where | What |
+| --- | --- |
+| `index.html` | The whole game: page, styles, rules, drawing and sound |
+| `vendor/three.min.js` | three.js, which draws the field |
+| `sounds/`, `icons/` | The recordings and the icons |
+| `tools/package.py` | Builds the zip that itch.io is given |
+| `itch/` | The itch.io page: cover, screenshots, description and settings |
+| `.github/workflows/itch.yml` | Sends each new version to itch.io |
+| `mocks/` | Mock-ups of camera angles that were tried (see View mocks) |
 
 ## Controls
 
@@ -35,6 +46,10 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
   pauses itself when the page is put in the background.
 - **How to play**, on the title screen and the pause screen, lists all of this in the game. It shows
   the keys only where there is a mouse or trackpad, and says "click" there instead of "tap".
+- **About**, beside it on both screens, says who made the game and links to the blog
+  (jolyonbrown.com), this repository, X and Ko-fi, with a line of credits for the sounds, three.js
+  and the lettering. The links open in a new tab, so a siege in progress is left where it was.
+  Back or Escape closes it.
 
 Everything works with a mouse and keyboard as well as by touch: drag with the mouse to turn, click
 for oil and lightning, and every button has a key.
@@ -227,6 +242,27 @@ and more hits the later the wave.
   start of that chapter, with everything as it stood then. **New siege** starts over.
 - **The garrison and the heavy things.** A ram or giant that gets inside a wall is worn down by the
   garrison at a fixed share of its strength a shot, so even the last rams can be dealt with there.
+
+## itch.io
+
+The game is packed for itch.io the same way as its siblings. `python3 tools/package.py` writes
+`dist/siege-mentality-html5.zip`: `index.html` at the top level with `vendor/three.min.js`,
+`icons/` and `sounds/`, and nothing else (60 files, about 960 KB). The same sources always give
+byte-for-byte the same zip.
+
+`.github/workflows/itch.yml` builds that zip and uploads it with butler, itch.io's own uploader,
+to a channel called `html5` at `jolyonbrown/siege-mentality`, on every push to the repository's
+default branch (the branch GitHub Pages serves, whatever it is called), or when it is run by hand
+from the Actions tab. It needs one repository secret, `BUTLER_API_KEY` (an itch.io API key, from
+itch.io → Settings → API keys), added under **Settings → Secrets and variables → Actions**. Until
+that secret exists the workflow says so and sends nothing. The itch.io page has to be created
+first, by hand: `itch/README.md` has the settings, the description, the tags, the cover and five
+screenshots, all taken from a siege played by the Lab's auto-defender.
+
+On itch.io the game runs in a frame on itch's own domain. Nothing in it depends on where it is
+served from: every file is fetched by a relative path, and saving is wrapped so that a browser
+which refuses a framed page its storage (Safari does) costs only **Continue** and the best wave.
+Saved sieges are kept per site, so a siege on itch.io and one on jolyonbrown.com are separate.
 
 ## Sound
 

@@ -112,7 +112,7 @@ body.ended .acts,body.ended .oil,body.ended .hud,body.ended #labCorner{visibilit
 .veil[hidden]{display:none}
 .veil > *{pointer-events:auto}
 #paused{pointer-events:auto;justify-content:center;gap:clamp(20px,6vh,44px);background:rgba(10,16,48,.78)}   /* it covers the field: nothing under it can be touched */
-body.paused #labCorner{z-index:1} #how{z-index:2}   /* except the Lab, which stays in reach so that the sound check can be run with the battle stopped */
+body.paused #labCorner{z-index:1} #how,#about{z-index:2}   /* except the Lab, which stays in reach so that the sound check can be run with the battle stopped */
 h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112px);line-height:.8;
   letter-spacing:.005em;color:var(--gold);text-shadow:0 3px 0 var(--ink)}
 .veil .foot{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:36ch}
@@ -135,9 +135,20 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 .btns{display:flex;flex-direction:column;align-items:center;gap:12px}
 .btn.ghost{font-size:18px;padding:8px 20px 9px;color:var(--vellum);background:rgba(10,16,48,.6);border:1px solid rgba(239,227,194,.5);box-shadow:none}
 .btn.ghost:active{transform:none;background:rgba(239,227,194,.18)}
-/* how to play: a sheet that scrolls inside the veil, over whichever screen opened it */
-#how{pointer-events:auto;justify-content:flex-start;gap:12px;padding:18px 14px 16px;background:rgba(10,16,48,.965);text-align:left}
-#how h2{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,8vw,46px);line-height:.9;color:var(--gold);text-shadow:0 2px 0 var(--ink);text-align:center}
+.pair{display:flex;gap:10px}                                                   /* the two quiet buttons share a line, so the stack stays short on a phone */
+/* about: who made it and where to find them, one broad button to a link */
+#about .sheet{max-width:460px;text-align:center}
+.links{display:grid;gap:10px;margin:4px auto 20px}
+.links a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;padding:11px 16px 12px;color:var(--vellum);text-decoration:none;text-align:left;
+  background:rgba(239,227,194,.07);border:1px solid rgba(239,227,194,.45);border-radius:4px}
+.links a b{font-weight:400;font-size:20px;letter-spacing:.03em;white-space:nowrap}
+.links a span{font-size:14px;opacity:.75;white-space:nowrap}                    /* on a narrow phone a long address drops under its name whole, never broken in the middle */
+.links a:hover,.links a:focus-visible{border-color:var(--gold);background:rgba(242,182,50,.12)} .links a:active{background:rgba(239,227,194,.18)}
+.links a.kofi{color:var(--ink);background:var(--gold);border-color:var(--gold)} .links a.kofi span{opacity:.8} .links a.kofi:hover,.links a.kofi:focus-visible{background:#ffc94f}
+.sheet p.thanks{font-size:14px;line-height:1.35;opacity:.75;max-width:44ch;margin:0 auto;text-wrap:balance}
+/* how to play, and about: a sheet that scrolls inside the veil, over whichever screen opened it */
+#how,#about{pointer-events:auto;justify-content:flex-start;gap:12px;padding:18px 14px 16px;background:rgba(10,16,48,.965);text-align:left}
+#how h2,#about h2{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,8vw,46px);line-height:.9;color:var(--gold);text-shadow:0 2px 0 var(--ink);text-align:center}
 .sheet{flex:1;min-height:0;width:100%;max-width:1120px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:4px 6px 34px;
   -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 30px),transparent)}   /* it fades out at the foot: there is more below */
 .sheet:focus{outline:none}
@@ -156,7 +167,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
   h1{font-size:clamp(36px,15vh,60px)} h1 br{display:none}
   .veil .foot{gap:10px;max-width:64ch} .veil p{font-size:16px} .veil p.small{display:none} .veil dd{font-size:26px}
   .btn{font-size:20px;padding:8px 22px 10px} .btn.ghost{font-size:17px} .btns{flex-direction:row;gap:14px}
-  #how{gap:8px;padding:10px 14px} #how h2{font-size:30px} .sheet .lede{font-size:15px;margin-bottom:12px}
+  #how,#about{gap:8px;padding:10px 14px} #how h2,#about h2{font-size:30px} .sheet .lede{font-size:15px;margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.hint,.layers circle{transition:none} .rally.go,.wiz.go,#won{animation:none}}
 </style>
@@ -256,7 +267,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <p class="small"><span class="tap">Tap</span> the wall to pour boiling oil, or out in the field to call down lightning. Break crates for towers and riders.</p>
     <p class="laurel" id="laurel" hidden></p>
     <p id="nogl" hidden>This browser is not offering WebGL, which the game needs to draw its field. Try another browser, or switch on hardware acceleration in this one.</p>
-    <div class="btns"><button class="btn" id="cont" type="button" hidden>Continue</button><button class="btn" id="start" type="button">Man the walls</button><button class="btn ghost" id="howT" type="button">How to play</button></div>
+    <div class="btns"><button class="btn" id="cont" type="button" hidden>Continue</button><button class="btn" id="start" type="button">Man the walls</button><span class="pair"><button class="btn ghost" id="howT" type="button">How to play</button><button class="btn ghost" id="aboutT" type="button">About</button></span></div>
   </div>
 </section>
 
@@ -290,7 +301,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
   <h1>Paused</h1>
   <div class="foot">
     <p>The siege waits for you.</p>
-    <div class="btns"><button class="btn" id="resume" type="button">Back to the walls</button><button class="btn ghost" id="howP" type="button">How to play</button></div>
+    <div class="btns"><button class="btn" id="resume" type="button">Back to the walls</button><span class="pair"><button class="btn ghost" id="howP" type="button">How to play</button><button class="btn ghost" id="aboutP" type="button">About</button></span></div>
   </div>
 </section>
 
@@ -338,6 +349,20 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     </ul>
   </div>
   <button class="btn" id="howBack" type="button">Back</button>
+</section>
+<section class="veil" id="about" hidden aria-labelledby="aboutH">
+  <h2 id="aboutH">About</h2>
+  <div class="sheet" id="aboutSheet" tabindex="0" role="region" aria-labelledby="aboutH">
+    <p class="lede">Siege Mentality is a horde-defence game by Jolyon Brown. A hundred waves, one citadel, no ads, no accounts and nothing to buy.</p>
+    <nav class="links" aria-label="Links">
+      <a href="https://jolyonbrown.com" target="_blank" rel="noopener"><b>Blog</b><span>jolyonbrown.com</span></a>
+      <a href="https://github.com/jolyonbrown/siege-mentality" target="_blank" rel="noopener"><b>Source</b><span>github.com/jolyonbrown/siege-mentality</span></a>
+      <a href="https://x.com/eddie_catflap" target="_blank" rel="noopener"><b>X</b><span>@eddie_catflap</span></a>
+      <a href="https://ko-fi.com/eddie_catflap" target="_blank" rel="noopener" class="kofi"><b>Buy me a coffee</b><span>ko-fi.com/eddie_catflap</span></a>
+    </nav>
+    <p class="thanks">The sounds of battle are recordings from Pixabay and OpenGameArt, each one listed with its source in the README. The field is drawn with three.js. The lettering is Grenze Gotisch and Germania One.</p>
+  </div>
+  <button class="btn" id="aboutBack" type="button">Back</button>
 </section>
 
 <script src="vendor/three.min.js"></script>
@@ -3369,15 +3394,18 @@ $('cont').addEventListener('click', () => begin(save.now || save.cp));
 $('retry').addEventListener('click', () => begin(save.cp));
 $('pause').addEventListener('click', () => setPause(true));
 $('resume').addEventListener('click', () => setPause(false));
-let howFrom = '';                                 // how to play opens over the title or the pause screen, and goes back to whichever it was
-function showHow(on) {
-  const h = $('how'); if (on === !h.hidden) return;
-  if (on) { howFrom = !$('paused').hidden ? 'paused' : !$('title').hidden ? 'title' : ''; if (!howFrom) return; setLab(false); $(howFrom).hidden = true; h.hidden = false; $('howSheet').scrollTop = 0; $('howSheet').focus(); }
-  else { h.hidden = true; if (howFrom) { $(howFrom).hidden = false; $(howFrom === 'paused' ? 'howP' : 'howT').focus(); } howFrom = ''; }
+let howFrom = '', sheetUp = '';                   // How to play and About open over the title or the pause screen, and go back to whichever it was
+function showSheet(id, on) {
+  const h = $(id); if (on === !h.hidden) return;
+  if (on) { if (sheetUp) return; howFrom = !$('paused').hidden ? 'paused' : !$('title').hidden ? 'title' : ''; if (!howFrom) return; setLab(false); $(howFrom).hidden = true; h.hidden = false; sheetUp = id; $(id + 'Sheet').scrollTop = 0; $(id + 'Sheet').focus(); }
+  else { h.hidden = true; sheetUp = ''; if (howFrom) { $(howFrom).hidden = false; $(id + (howFrom === 'paused' ? 'P' : 'T')).focus(); } howFrom = ''; }
 }
+const showHow = on => showSheet('how', on);
 $('howT').addEventListener('click', () => showHow(true));
 $('howP').addEventListener('click', () => showHow(true));
 $('howBack').addEventListener('click', () => showHow(false));
+for (const k of ['T', 'P']) $('about' + k).addEventListener('click', () => showSheet('about', true));
+$('aboutBack').addEventListener('click', () => showSheet('about', false));
 $('snd').addEventListener('click', () => { muted = !muted; $('snd').textContent = muted ? 'Sound off' : 'Sound on'; if (!muted) audioInit(); });
 function setLab(open) { $('lab').hidden = !open; $('snds').hidden = true; audition(false); $('labBtn').setAttribute('aria-expanded', String(open)); if (open) $('hint').classList.remove('on'); }
 $('labBtn').addEventListener('click', () => setLab($('lab').hidden && $('snds').hidden));
@@ -3469,7 +3497,7 @@ cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { hover
 cv.addEventListener('pointerleave', () => { hover = null; });
 const KEYS = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = new Set();
 addEventListener('keydown', e => {
-  if (!$('how').hidden) { if (e.key === 'Escape') { showHow(false); e.preventDefault(); } return; }   // reading the rules: Escape goes back, the other keys scroll
+  if (sheetUp) { if (e.key === 'Escape') { showSheet(sheetUp, false); e.preventDefault(); } return; }   // reading the rules, or About: Escape goes back, the other keys scroll
   if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && !e.repeat && !S.demo) { setPause(!paused); e.preventDefault(); return; }
   if (paused) return;
   if (KEYS[e.key]) { held.add(e.key); keyDir = KEYS[e.key]; S.botHold = 1.2; e.preventDefault(); }
