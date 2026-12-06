@@ -42,8 +42,18 @@ jobs:
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      # Plain git rather than actions/checkout: this repository keeps its history in SHA-256, which
+      # actions/checkout@v4 cannot fetch. git clone takes the format from the remote.
+      - name: Fetch this version of the game
         if: steps.ready.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          git -c "http.extraheader=$auth" clone --quiet --depth 1 --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git -c "http.extraheader=$auth" fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='%h %s'
 
       - name: Build the upload
         if: steps.ready.outputs.go == 'true'

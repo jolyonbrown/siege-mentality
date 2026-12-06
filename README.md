@@ -255,8 +255,9 @@ to a channel called `html5` at `jolyonbrown/siege-mentality`, on every push to t
 default branch (the branch GitHub Pages serves, whatever it is called), or when it is run by hand
 from the Actions tab. It needs one repository secret, `BUTLER_API_KEY` (an itch.io API key, from
 itch.io → Settings → API keys), added under **Settings → Secrets and variables → Actions**. Until
-that secret exists the workflow says so and sends nothing. The itch.io page has to be created
-first, by hand: `itch/README.md` has the settings, the description, the tags, the cover and five
+that secret exists the workflow says so and sends nothing. It fetches the code with plain `git`
+rather than `actions/checkout`, because this repository keeps its history in SHA-256 and that
+action (at v4) cannot fetch it. The itch.io page has to be created first, by hand: `itch/README.md` has the settings, the description, the tags, the cover and five
 screenshots, all taken from a siege played by the Lab's auto-defender.
 
 On itch.io the game runs in a frame on itch's own domain. Nothing in it depends on where it is
