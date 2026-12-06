@@ -8,7 +8,7 @@ companies grow into an army of their own.
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
 
 To run it locally, open `index.html` in a browser. There is no build step. The one dependency is the
-copy of three.js in `vendor/`, which draws the tilted view. Opened straight off a disk the game
+copy of three.js in `vendor/`, which draws the field. Opened straight off a disk the game
 cannot fetch its recordings (see Sound), so to hear those serve the folder instead, for example
 with `python3 -m http.server`.
 
@@ -252,24 +252,24 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the college
 its next lesson, skip ten waves, fill the rally, charge the wizard, send a relief column, switch on
-an auto-defender, speed up time, run the sound check, or swap between the tilted and flat views.
+an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
 is running again.
 
 ## The view
 
 The field is drawn from a three-quarter angle: the citadel sits in the middle of the screen with the
-camera above and to the south of it, looking down at about 54°. The rules and the simulation are the
-same as before and still run in flat field coordinates. Only the drawing changed.
+camera above and to the south of it, looking down at about 54°. The rules and the simulation know
+nothing about the camera: they run in flat field coordinates, and the drawing reads them.
 
 - three.js (`vendor/three.min.js`, r160) draws the field on one canvas. A second canvas on top
   carries the numbers, edge markers and banners.
 - Attackers hidden behind a wall show through it as red silhouettes, and squad numbers are always
   drawn on top, so the far side of the citadel can still be read.
 - Dragging and tapping work on the ground under your finger, not on the flat of the screen.
-- The old top-down drawing is still there as the flat view. The game uses it when WebGL is not
-  available, and **View** in the Lab swaps between the two and remembers the choice.
-  `?view=flat` or `?view=tilted` in the address picks one for that visit.
+- This is the only view. The top-down drawing the game began with has been taken out, so the game
+  needs WebGL: where a browser does not offer it, the title screen says so and the game does not
+  start.
 - Walls, towers and the keep are coursed stone with sentries on the turrets and houses in the
   baileys, which burn down with the ring when it is given up. The field has trees, rocks and the
   besiegers' camp round its edge. Tower arrows fly in an arc, and spent shots stay stuck in the
@@ -281,7 +281,7 @@ same as before and still run in flat field coordinates. Only the drawing changed
   gets there, and leaves its dead on the field for a few seconds. Each squad has its own shade and,
   from eight heads up, a banner under its number. Rams swing their log, giants walk and bring the
   club down on the wall, and catapults have a crew.
-- If frames run slow for a few seconds the tilted view drops shadows, then sharpness. `?q=0`, `?q=1`
+- If frames run slow for a few seconds the drawing drops shadows, then sharpness. `?q=0`, `?q=1`
   or `?q=2` pins the quality (2 is everything on).
 
 ## Tuning
@@ -315,13 +315,15 @@ How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes tough
 ## View mocks
 
 `mocks/` holds static pictures of one posed battle seen three ways, made to weigh up a change of
-camera before building one. They are not playable. The tilted one has since been built into the game.
+camera before building one. They are not playable. The tilted one has since been built into the
+game, and is now its only view.
 
-- `view-now-top-down.jpg`: the top-down view the game had then (now its flat view).
+- `view-now-top-down.jpg`: the top-down view the game had then, since removed.
 - `view-tilted.jpg`: the same layout from a three-quarter angle.
 - `view-behind.jpg` and `view-behind-landscape.jpg`: up and behind the keep, looking out along the
   ballista, with the top-down view shrunk to a radar.
 
 `mocks/index.html` draws the 3D views in the browser (`?view=tilt` or `?view=behind`) from
 `mocks/state.js`, which is a dump of real game state from `__siege.dump()`. `mocks/pose.js` stages
-that battle and writes the dump; it needs Playwright.
+that battle and writes the dump; it needs Playwright. It no longer takes the top-down picture, which
+came from the game while it still drew that way.

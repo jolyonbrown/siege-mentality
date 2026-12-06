@@ -1,5 +1,5 @@
 // Pose a mid-battle state in the real game and export it for the view mocks.
-// Needs Playwright: node mocks/pose.js  (writes mocks/state.js and the top-down reference shot)
+// Needs Playwright: node mocks/pose.js  (writes mocks/state.js)
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
@@ -44,9 +44,7 @@ const fs = require('fs');
     const d = G.dump(); d.dbg = dbg; return d;
   });
   fs.writeFileSync(__dirname + '/state.js', 'window.STATE = ' + JSON.stringify(st) + ';');
-  await p.evaluate(() => { document.getElementById('hint').classList.remove('on'); });
-  await p.waitForTimeout(600);
-  await p.screenshot({ path: __dirname + '/view-now-top-down.jpg', type: 'jpeg', quality: 88 });
+  // view-now-top-down.jpg was a screenshot taken here while the game still had its top-down view. It is kept as it was.
   console.log(st.dbg.join('\n'));
   console.log('exported', { units: st.units.length / 5, heavies: st.heavies.map(h => h.kind + ':' + Math.ceil(h.hp)), gates: st.gates.length, rgates: st.rgates.length, bolts: st.bolts.length / 4, riders: st.riders.map(r => Math.round(r.d)), slicks: st.slicks.length, gaps: st.rings[0].filter(s => s.gap).length, inside: st.inside, wave: st.wave, mounts: st.mounts.length, rot: +st.rot.toFixed(2) });
   await b.close();

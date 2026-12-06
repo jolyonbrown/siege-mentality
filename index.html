@@ -14,8 +14,7 @@
 :root{
   /* Layout: one full-bleed battlefield with the citadel dead centre; HUD and copy live in the fog bands
      above and below it. The field is drawn in 3D from a three-quarter angle (#gl), with numbers and
-     banners on a 2D canvas over it (#c). Without WebGL, #c draws the whole field flat, like a manuscript
-     miniature. Single theme by choice. */
+     banners on a 2D canvas over it (#c). Single theme by choice. */
   --ultramarine:#1b2a6b;   /* the field */
   --night:#0a1030;         /* fog, page ground */
   --vellum:#efe3c2;        /* stone, text */
@@ -127,6 +126,7 @@ h1{font-family:var(--font-display);font-weight:800;font-size:clamp(54px,15vw,112
 .btn{font:inherit;font-size:24px;letter-spacing:.03em;color:var(--ink);background:var(--gold);
   border:2px solid var(--ink);border-radius:3px;padding:11px 28px 13px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
 .btns{display:flex;flex-direction:column;align-items:center;gap:12px}
 .btn.ghost{font-size:18px;padding:8px 20px 9px;color:var(--vellum);background:rgba(10,16,48,.6);border:1px solid rgba(239,227,194,.5);box-shadow:none}
 .btn.ghost:active{transform:none;background:rgba(239,227,194,.18)}
@@ -157,7 +157,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
 </style>
 </head>
 <body>
-<canvas id="gl" hidden aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="c" aria-label="Battlefield. Drag, or use the left and right arrow keys, to turn the citadel. Tap the wall, or press space, to pour boiling oil. Tap out in the field, or press L, and the wizard calls lightning down there. The Sortie button, or the up arrow, sends riders out. P or Escape pauses. After a wall is lost, the Rally button, or R, retakes it once it has filled."></canvas>
 
 <header class="hud" id="hud" hidden>
@@ -188,7 +188,6 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
 <div class="corner r" id="labCorner" hidden>
   <div class="lab" id="lab" hidden>
     <p>Try a mechanic</p>
-    <button class="chip" id="labView" type="button" hidden>View: tilted</button>
     <button class="chip" id="labBreach" type="button">Breach this wall</button>
     <button class="chip" id="labLose" type="button">Lose this wall</button>
     <button class="chip" id="labWave" type="button">Send next wave</button>
@@ -244,6 +243,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
   <div class="foot">
     <p>A hundred waves, from every side. Drag to turn the citadel so your ballista faces them.</p>
     <p class="small"><span class="tap">Tap</span> the wall to pour boiling oil, or out in the field to call down lightning. Break crates for towers and riders.</p>
+    <p id="nogl" hidden>This browser is not offering WebGL, which the game needs to draw its field. Try another browser, or switch on hardware acceleration in this one.</p>
     <div class="btns"><button class="btn" id="cont" type="button" hidden>Continue</button><button class="btn" id="start" type="button">Man the walls</button><button class="btn ghost" id="howT" type="button">How to play</button></div>
   </div>
 </section>
@@ -342,13 +342,12 @@ const angNorm = a => { a %= TAU; return a < 0 ? a + TAU : a; };
 const angDiff = (a, b) => { let d = (a - b) % TAU; if (d > Math.PI) d -= TAU; else if (d < -Math.PI) d += TAU; return d; };
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
 
 const cv = $('c'), ctx = cv.getContext('2d');
 const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = { field: tok('--ultramarine'), night: tok('--night'), vellum: tok('--vellum'), ink: tok('--ink'), red: tok('--vermilion'), gold: tok('--gold') };
-const STONE = [hex(C.vellum), hex('#dc9a4c'), hex('#8a2f1f')], WHITE = [255, 255, 255];
+const STONE = [hex(C.vellum), hex('#dc9a4c'), hex('#8a2f1f')];
 const FONT_UI = '"Germania One",Impact,"Arial Narrow",sans-serif';
 const FONT_DISPLAY = '"Grenze Gotisch","Germania One",Georgia,serif';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1581,7 +1580,7 @@ function stepHeavies(dt) {
     h.flash *= .85; h.age += dt;
     if (h.hp <= 0) continue;
     const d = Math.hypot(h.x, h.y) || 1, R = h.r * us, mv = h.spd * dt, a = Math.atan2(h.y, h.x);
-    if (h.kind === 'ram' || h.kind === 'giant') {                            // heard as they are seen: the log and the club land on the same beat the tilted view draws them on
+    if (h.kind === 'ram' || h.kind === 'giant') {                            // heard as they are seen: the log and the club land on the same beat they are drawn on
       const k = Math.floor(h.kind === 'ram' ? S.t * 1.15 + h.max * .37 : S.t * .8 + h.max * .37 + .3);
       if (k !== h.beat) { h.beat = k; if (h.atWall) sfx(h.kind === 'ram' ? 'ram' : 'smash'); }
       if (h.kind === 'giant' && (h.roarT = (h.roarT || rand(6, 10)) - dt) <= 0) { h.roarT = rand(7, 12); sfx('roar', .8); }
@@ -1784,239 +1783,19 @@ function step(dt) {
 }
 
 /* ───────── view ───────── */
-let W = 0, H = 0, dpr = 1, sc = 1, X = 0, Y = 0, diaper = null, diaperScale = 0;
+let W = 0, H = 0, dpr = 1, sc = 1, X = 0, Y = 0;
 function resize() {
   W = window.innerWidth; H = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   sc = Math.min(W, H) * .225 / WALL_R;
   if (V3) V3.resize();
 }
-function makeDiaper() {                                                    // the lozenge-and-dot ground of a manuscript miniature
-  const t = document.createElement('canvas'), n = 96, g = t.getContext('2d'); t.width = t.height = n;
-  g.strokeStyle = C.gold; g.fillStyle = C.gold; g.lineWidth = 1.5; g.globalAlpha = .11;
-  g.beginPath(); g.moveTo(0, n / 2); g.lineTo(n / 2, 0); g.lineTo(n, n / 2); g.lineTo(n / 2, n); g.closePath(); g.stroke();
-  g.globalAlpha = .16;
-  for (const [x, y] of [[n / 2, n / 2], [0, 0], [n, 0], [0, n], [n, n]]) { g.beginPath(); g.arc(x, y, 3.4, 0, TAU); g.fill(); }
-  g.globalAlpha = .1;
-  for (const [x, y] of [[n / 2, 0], [0, n / 2], [n, n / 2], [n / 2, n]]) { g.fillRect(x - 2.5, y - 2.5, 5, 5); }
-  diaper = ctx.createPattern(t, 'repeat');
-}
 const ringR = i => WALL_R * RINGS[i].rr / S.camR, ringT = i => WALL_T * RINGS[i].rr / S.camR;
-const world = () => ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * X, dpr * Y);
 const screen = () => ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-const disc = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); };
 
-function stoneColor(s) {
-  const k = clamp(s.hp / s.max, 0, 1);
-  let c = k > .5 ? mix(STONE[1], STONE[0], (k - .5) * 2) : mix(STONE[2], STONE[1], k * 2);
-  if (s.flash > .02) c = mix(c, WHITE, Math.min(.7, s.flash));
-  return rgb(c);
-}
-function drawGhostRing(i, alpha) {                                          // a lost wall: only its underdrawing is left
-  const R = ringR(i), T = ringT(i), n = RINGS[i].segs;
-  ctx.globalAlpha = alpha * .07; ctx.fillStyle = C.vellum;
-  ctx.beginPath(); ctx.arc(0, 0, R + T / 2, 0, TAU); ctx.arc(0, 0, R - T / 2, TAU, 0, true); ctx.fill();
-  ctx.globalAlpha = alpha * .5; ctx.strokeStyle = C.vellum; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
-  disc(0, 0, R + T / 2); ctx.stroke(); disc(0, 0, R - T / 2); ctx.stroke();
-  ctx.setLineDash([]); ctx.beginPath();
-  for (let k = 0; k < n; k++) { const a = k * TAU / n, c = Math.cos(a), s = Math.sin(a); ctx.moveTo(c * (R - T / 2), s * (R - T / 2)); ctx.lineTo(c * (R + T / 2), s * (R + T / 2)); }
-  ctx.stroke(); ctx.globalAlpha = 1;
-}
-function drawRing(i, active, alpha) {
-  const R = ringR(i), T = ringT(i), ro = R + T / 2, ri = R - T / 2, rw = ro - T * .32, segs = S.rings[i].segs, n = segs.length, w = TAU / n, gap = .013, ghw = GAP_HW * S.unitScale;
-  const stretch = (a0, a1) => { ctx.beginPath(); ctx.arc(0, 0, ro, a0, a1); ctx.arc(0, 0, ri, a1, a0, true); ctx.closePath(); ctx.fill(); ctx.stroke(); };
-  const inGap = a => { const k = Math.floor(a / w) % n; return segs[k].gap && Math.abs(a - (k + .5) * w) < ghw; };
-  ctx.globalAlpha = alpha; ctx.strokeStyle = C.ink; ctx.lineWidth = active ? 1.4 : 1;
-  for (let k = 0; k < n; k++) {
-    const s = segs[k], a0 = k * w + gap, a1 = (k + 1) * w - gap, mid = (k + .5) * w;
-    ctx.fillStyle = s.wood ? rgb(mix(hex('#a67c4a'), WHITE, Math.min(.7, s.flash))) : stoneColor(s);   // a barricaded stretch is timber
-    if (!s.gap) { stretch(a0, a1); continue; }
-    stretch(a0, mid - ghw); stretch(mid + ghw, a1);                         // a breach: two stumps, rubble between
-    ctx.fillStyle = '#b9a47c';
-    for (let q = 0; q < 6; q++) { const a = mid + (q - 2.5) * ghw * .36, rr = ri + T * (.15 + (q * 37 % 10) / 10 * .7); disc(Math.cos(a) * rr, Math.sin(a) * rr, 1.2 + (q % 3) * .5); ctx.fill(); }
-  }
-  ctx.beginPath();                                                          // battlements
-  for (let j = 0, m = n * (active ? 7 : 4); j < m; j++) { const a = (j + .5) * TAU / m; if (inGap(a)) continue; const c = Math.cos(a), s = Math.sin(a); ctx.moveTo(c * rw, s * rw); ctx.lineTo(c * ro, s * ro); }
-  ctx.lineWidth = .8; ctx.globalAlpha = alpha * .55; ctx.stroke();
-  ctx.beginPath();
-  for (let k = 0; k < n; k++) for (const [b0, b1] of segs[k].gap ? [[k * w, (k + .5) * w - ghw], [(k + .5) * w + ghw, (k + 1) * w]] : [[k * w, (k + 1) * w]]) { ctx.moveTo(Math.cos(b0) * rw, Math.sin(b0) * rw); ctx.arc(0, 0, rw, b0, b1); }
-  ctx.globalAlpha = alpha * .35; ctx.stroke();
-  if (active) {                                                             // cracks, by how hurt each stretch is
-    ctx.beginPath();
-    for (let k = 0; k < n; k++) {
-      const hp = segs[k].hp / segs[k].max; if (hp > .72) continue;
-      for (let c = 0, cn = hp < .25 ? 3 : hp < .5 ? 2 : 1; c < cn; c++) {
-        const a = (k + .2 + ((k * 7 + c * 3) % 10) / 10 * .6) * w, P = (da, r) => [Math.cos(a + da) * r, Math.sin(a + da) * r];
-        if (inGap(a)) continue;
-        ctx.moveTo(...P(0, ro)); ctx.lineTo(...P(.022, ro - T * .35)); ctx.lineTo(...P(-.016, ro - T * .68)); ctx.lineTo(...P(.012, ri));
-      }
-    }
-    ctx.lineWidth = 1.1; ctx.globalAlpha = alpha * .9; ctx.stroke();
-  }
-  ctx.globalAlpha = alpha; ctx.lineWidth = active ? 1.2 : .9; ctx.fillStyle = C.vellum;
-  for (let k = 0; k < n; k++) { const a = k * w; disc(Math.cos(a) * R, Math.sin(a) * R, T * .42); ctx.fill(); ctx.stroke(); }
-  ctx.globalAlpha = 1;
-}
-function drawCastle(top) {                        // in two passes, so whoever is inside the bailey is drawn between ground and walls
-  const L = S.level, f = S.fall, g = f ? f.ghost : 0;
-  ctx.save(); ctx.rotate(S.rot);
-  if (!top) {
-    for (let i = 0; i < L; i++) drawGhostRing(i, 1);
-    if (f) drawGhostRing(L, g);
-    ctx.fillStyle = '#0d1436';                                              // the courtyard
-    if (g < 1) { ctx.globalAlpha = 1 - g; disc(0, 0, ringR(L)); ctx.fill(); ctx.globalAlpha = 1; }
-    if (f) { disc(0, 0, ringR(L + 1)); ctx.fill(); }
-    ctx.restore(); return;
-  }
-  for (let i = L; i < RINGS.length; i++) { const a = i === L && f ? 1 - g : 1; if (a > 0) drawRing(i, i === L || (f && i === L + 1), a); }
-  const kr = (ringR(2) - ringT(2) / 2) * .64, q = kr * .62;                 // the keep itself: a round donjon under a gold roof
-  ctx.fillStyle = C.vellum; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; disc(0, 0, kr); ctx.fill(); ctx.stroke();
-  ctx.save(); ctx.rotate(Math.PI / 4);
-  ctx.fillStyle = C.gold; ctx.fillRect(-q, -q, q * 2, q * 2); ctx.strokeRect(-q, -q, q * 2, q * 2);
-  ctx.beginPath(); ctx.moveTo(-q, -q); ctx.lineTo(q, q); ctx.moveTo(q, -q); ctx.lineTo(-q, q); ctx.lineWidth = .8; ctx.stroke();
-  ctx.restore();
-  const Rm = f ? lerp(ringR(L), ringR(L + 1), f.z) : WALL_R;                // the garrison and its weapons
-  for (let k = 1; k < MOUNT_SLOTS.length; k++) if (S.wrecks[k] && !S.mounts.some(m => m.slot === k)) {   // where a tower has come down
-    ctx.save(); ctx.rotate(MOUNT_SLOTS[k]); ctx.translate(Rm, 0); ctx.fillStyle = '#6b5f4c'; ctx.strokeStyle = C.ink; ctx.lineWidth = 1;
-    for (let j = 0; j < 6; j++) { ctx.beginPath(); ctx.rect(Math.cos(j * 2.4) * 5 - 2, Math.sin(j * 2.4) * 5 - 1.6, 3.6 + (j % 3), 3 + (j % 2)); ctx.fill(); ctx.stroke(); }
-    ctx.restore();
-  }
-  for (const m of S.mounts) {
-    const main = m.type === 'bow', r = main ? 11.5 : 7.5 + Math.min(m.lvl, 3) * .9 + Math.max(0, m.lvl - 3) * .6, k = m.kick, hurt = main ? 0 : clamp(1 - m.hp / m.max, 0, 1);
-    ctx.save(); ctx.rotate(m.a); ctx.translate(Rm, 0);
-    ctx.fillStyle = main ? C.vellum : rgb(mix(mix(STONE[0], STONE[2], hurt * .8), WHITE, Math.min(.6, m.flash))); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; disc(0, 0, r); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = main ? C.gold : ['', '#c9b888', '#7f9be0', C.gold, '#f6f1e2', MAGIC][m.lvl]; ctx.lineWidth = 1; disc(0, 0, r * .62); ctx.fill(); ctx.stroke();
-    ctx.lineCap = 'round';
-    if (main) {
-      ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-4 - k * 2, 0); ctx.lineTo(15 - k * 3, 0); ctx.stroke();
-      ctx.lineWidth = 1.9; ctx.beginPath(); ctx.moveTo(8 - k * 3, -9.5); ctx.quadraticCurveTo(16 - k * 3, 0, 8 - k * 3, 9.5); ctx.stroke();
-    } else {
-      if (m.aim !== null) ctx.rotate(m.aim - S.rot - m.a);                  // towers turn to whatever they are shooting at
-      if (m.type === 'archer') {
-        ctx.lineWidth = 1.9; ctx.beginPath(); ctx.moveTo(-2, 0); ctx.lineTo(10 - k * 2.5, 0); ctx.stroke();
-        ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(5 - k * 2.5, -5); ctx.quadraticCurveTo(10 - k * 2.5, 0, 5 - k * 2.5, 5); ctx.stroke();
-      } else if (m.type === 'mangonel') {                                   // a throwing arm, and the stone in its cup
-        ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-6 + k * 4, 0); ctx.lineTo(7, 0); ctx.stroke();
-        ctx.fillStyle = '#cfc3a0'; ctx.lineWidth = 1; disc(-6 + k * 12, 0, 2.7); ctx.fill(); ctx.stroke();
-      } else {                                                              // a brazier
-        ctx.fillStyle = Math.sin(S.t * 14 + m.slot) > 0 ? '#ff9a2e' : '#ffd76e'; ctx.lineWidth = 1; disc(0, 0, 3.4 + k * 1.6); ctx.fill(); ctx.stroke();
-      }
-    }
-    ctx.lineCap = 'butt'; ctx.restore();
-  }
-  if (S.companies.length) {                                                 // archer companies in the bailey: a block of bowmen, eight abreast
-    const rc = compR(); ctx.fillStyle = '#4f6fc4'; ctx.strokeStyle = C.ink; ctx.lineWidth = .5;
-    for (const c of S.companies) {
-      const rows = c.n >> 3; ctx.save(); ctx.rotate(c.a); ctx.translate(rc, 0);
-      for (let k = 0; k < c.n; k++) { disc(((k >> 3) - (rows - 1) / 2) * 2.9 - c.kick * .8, ((k & 7) - 3.5) * 2.7, 1.15 + c.pop * .5); ctx.fill(); ctx.stroke(); }
-      ctx.restore();
-    }
-  }
-  ctx.restore();
-}
-function drawHeavy(h) {
-  const us = S.unitScale, R = h.r * us, fl = h.flash;
-  ctx.save(); ctx.translate(h.x, h.y); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4;
-  if (h.kind === 'crate') {
-    const left = CRATE_WAIT - (h.wait || 0);                                // about to be lost: it flickers
-    ctx.globalAlpha = Math.min(1, h.age * 2) * (left < 5 ? .45 + .55 * Math.abs(Math.sin(left * 5)) : 1); ctx.rotate(Math.sin(S.t * 2 + h.max) * .08);
-    ctx.fillStyle = '#c99c58'; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.strokeRect(-R, -R, R * 2, R * 2);
-    ctx.fillStyle = C.gold; ctx.fillRect(-R, -R, R * 2, R * .34); ctx.fillRect(-R, R * .66, R * 2, R * .34); ctx.lineWidth = .8; ctx.strokeRect(-R, -R + R * .34, R * 2, R * 1.32);
-    if (fl > .05) { ctx.globalAlpha = fl * .6; ctx.fillStyle = '#fff'; ctx.fillRect(-R, -R, R * 2, R * 2); }
-  } else {
-    ctx.rotate(Math.atan2(-h.y, -h.x));
-    const bash = h.atWall ? Math.max(0, Math.sin(S.t * 9)) * R * .35 : 0;
-    if (h.kind === 'ram') {
-      ctx.fillStyle = '#8c2a1c'; ctx.fillRect(-R * 1.3, -R * .78, R * 2.3, R * 1.56); ctx.strokeRect(-R * 1.3, -R * .78, R * 2.3, R * 1.56);
-      ctx.beginPath(); ctx.moveTo(-R * 1.3, 0); ctx.lineTo(R, 0); ctx.lineWidth = .8; ctx.stroke(); ctx.lineWidth = 1.4;
-      ctx.fillStyle = '#d8c79a'; ctx.fillRect(R * .5 + bash, -R * .24, R * 1.1, R * .48); ctx.strokeRect(R * .5 + bash, -R * .24, R * 1.1, R * .48);
-      ctx.fillStyle = C.ink; disc(R * 1.66 + bash, 0, R * .32); ctx.fill();
-    } else if (h.kind === 'giant') {
-      ctx.fillStyle = '#b3261a'; ctx.beginPath(); ctx.ellipse(0, 0, R * .78, R * 1.12, 0, 0, TAU); ctx.fill(); ctx.stroke();
-      for (const sgn of [-1, 1]) { disc(R * .62 + (sgn > 0 ? bash : R * .35 - bash), sgn * R * .98, R * .36); ctx.fill(); ctx.stroke(); }
-      ctx.fillStyle = C.red; disc(R * .12, 0, R * .5); ctx.fill(); ctx.stroke();
-    } else {
-      const sw = h.cd < .5 ? 1 - h.cd * 2 : 0;
-      ctx.fillStyle = '#7a3b22'; ctx.fillRect(-R, -R * .72, R * 2, R * 1.44); ctx.strokeRect(-R, -R * .72, R * 2, R * 1.44);
-      ctx.strokeStyle = '#d8c79a'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(R * .7, 0); ctx.lineTo(-R * .7 + sw * R * 1.2, 0); ctx.stroke();
-      ctx.fillStyle = '#bcae8a'; ctx.strokeStyle = C.ink; ctx.lineWidth = 1; disc(-R * .7 + sw * R * 1.2, 0, R * .3); ctx.fill(); ctx.stroke();
-    }
-    if (fl > .05) { ctx.globalAlpha = fl * .55; ctx.fillStyle = '#fff'; disc(0, 0, R * 1.05); ctx.fill(); }
-  }
-  ctx.restore(); ctx.globalAlpha = 1;
-}
-function drawRiders(q) {                          // a wedge of white horses, lances forward, point first
-  ctx.save(); ctx.rotate(q.a); ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
-  const head = Math.min(q.d, FOG_R), tail = Math.max(WALL_OUT, q.d - 150);   // the ground they have just ridden over
-  if (q.age < .5) { ctx.fillStyle = `rgba(242,182,50,${(.3 * (1 - q.age / .5)).toFixed(3)})`; ctx.fillRect(WALL_OUT, -LANE_HW, FOG_R - WALL_OUT, LANE_HW * 2); }   // the lane they are about to take
-  if (head > tail) { const g = ctx.createLinearGradient(tail, 0, head, 0); g.addColorStop(0, 'rgba(242,182,50,0)'); g.addColorStop(1, 'rgba(242,182,50,.3)'); ctx.fillStyle = g; ctx.fillRect(tail, -LANE_HW, head - tail, LANE_HW * 2); }
-  for (let row = 0, n = 0; row < RIDER_ROWS; row++) for (let j = 0; j <= row; j++, n++) {
-    const x = q.d - row * RIDER_ROW + Math.sin(S.t * 22 + n * 1.7) * 1.1, y = (j - row / 2) * RIDER_GAP;
-    if (x < WALL_OUT - 3 || x > FOG_R + 6) continue;                         // not yet out of the gate, or gone into the fog
-    ctx.globalAlpha = clamp((FOG_R + 6 - x) / 40, 0, 1);
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x + 1, y + 2.8); ctx.lineTo(x + 14, y + 2.8); ctx.stroke(); ctx.strokeStyle = C.ink;
-    ctx.fillStyle = '#fffaf0'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(x, y, 7.4, 3.4, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(x + 6.7, y, 2.9, 1.8, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.gold; disc(x - 1.2, y, 2.7); ctx.fill(); ctx.stroke();
-  }
-  ctx.lineCap = 'butt'; ctx.globalAlpha = 1; ctx.restore();
-}
 const hsh = n => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };   // a number that looks random but is the same every time it is asked for
-function drawStrike(q) {                          // lightning, from the keep to where it falls, and on through the crowd
-  const k = q.t / STRIKE_T, f = Math.floor(q.t / .05), sd = q.seed + f * 7.3, len = Math.hypot(q.x, q.y), nx = -q.y / len, ny = q.x / len, n = 9, al = (1 - k) * (.7 + .3 * hsh(sd));
-  ctx.lineCap = ctx.lineJoin = 'round';
-  const path = () => { ctx.beginPath(); ctx.moveTo(0, 0);
-    for (let i = 1; i <= n; i++) { const t = i / n, o = i < n ? (hsh(sd + i) - .5) * 26 * Math.sin(Math.PI * t) + (hsh(sd + i * 3.1) - .5) * 5 : 0; ctx.lineTo(q.x * t + nx * o, q.y * t + ny * o); }
-    for (const arc of q.arcs) { ctx.moveTo(arc[0], arc[1]); for (let i = 2; i < arc.length; i += 2) { const mx = (arc[i - 2] + arc[i]) / 2 + (hsh(sd + i + arc[2]) - .5) * 5, my = (arc[i - 1] + arc[i + 1]) / 2 + (hsh(sd + i * 1.7 + arc[3]) - .5) * 5; ctx.lineTo(mx, my); ctx.lineTo(arc[i], arc[i + 1]); } } };
-  ctx.globalAlpha = al * .35; ctx.strokeStyle = STORM; ctx.lineWidth = 6; path(); ctx.stroke();
-  ctx.globalAlpha = al; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.7; ctx.stroke();
-  ctx.globalAlpha = (1 - k) * .5; ctx.fillStyle = STORM; disc(q.x, q.y, q.r * (.45 + .6 * k)); ctx.fill();
-  ctx.globalAlpha = (1 - k) * .9; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; disc(q.x, q.y, q.r * (.3 + .75 * k)); ctx.stroke();
-  ctx.globalAlpha = 1; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
-}
-function drawRelief() {                           // the relief column: covered wagons, a horse in the shafts, an outrider either side
-  const q = S.relief, R = RELIEF.r * S.unitScale;
-  for (const w of q.wag) {
-    if (w.in || w.lost) continue;
-    ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(q.a + Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.1;
-    for (const sg of [-1, 1]) { const bob = Math.sin(S.t * 9 + w.k + sg) * .6;
-      ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.ellipse(bob, sg * R * 1.6, R * .62, R * .3, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.gold; disc(bob - R * .1, sg * R * 1.6, R * .24); ctx.fill(); ctx.stroke(); }
-    ctx.fillStyle = '#8a5a3a'; ctx.beginPath(); ctx.ellipse(R * 1.3, 0, R * .5, R * .26, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#7a5230'; ctx.fillRect(-R, -R * .62, R * 1.9, R * 1.24); ctx.lineWidth = 1.4; ctx.strokeRect(-R, -R * .62, R * 1.9, R * 1.24);
-    ctx.fillStyle = C.vellum; ctx.fillRect(-R * .82, -R * .5, R * 1.54, R); ctx.lineWidth = 1; ctx.strokeRect(-R * .82, -R * .5, R * 1.54, R);
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.6; ctx.beginPath(); for (const o of [-.5, 0, .5]) { ctx.moveTo(-R * .05 + o * R, -R * .5); ctx.lineTo(-R * .05 + o * R, R * .5); } ctx.stroke();
-    if (w.flash > .05) { ctx.globalAlpha = w.flash * .6; ctx.fillStyle = '#fff'; ctx.fillRect(-R, -R * .62, R * 1.9, R * 1.24); ctx.globalAlpha = 1; }
-    ctx.restore();
-  }
-}
-function drawFlung() {                            // the ridden-down, in the air: they grow as they rise, over a shadow left on the ground
-  const us = S.unitScale;
-  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath();
-  for (const f of S.flung) { const r = UT[f.type].r * us * .8; ctx.moveTo(f.x + r, f.y); ctx.arc(f.x, f.y, r, 0, TAU); }
-  ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = .8;
-  for (const f of S.flung) {
-    const k = f.t / f.life, h = 4 * f.h * k * (1 - k), r = UT[f.type].r * us * (1 + h / 30);
-    ctx.fillStyle = f.type ? '#a3271a' : C.red; disc(f.x, f.y - h * .55, r); ctx.fill(); ctx.stroke();
-  }
-}
-const sprites = [{ cv: document.createElement('canvas'), key: '' }, { cv: document.createElement('canvas'), key: '' }];
-function unitSprites(us) {                        // a crowd is drawn by stamping one small picture per head; redraw the stamps when the scale changes
-  const k = dpr * sc, key = k + ':' + us;
-  for (let type = 0; type < UT.length; type++) {
-    const q = sprites[type]; if (q.key === key) continue;
-    const r = UT[type].r * us, lw = type ? 1.5 : 1.1, px = Math.ceil((r + lw / 2) * k) * 2 + 2, g = q.cv.getContext('2d');
-    q.key = key; q.cv.width = q.cv.height = px; q.w = px / k; q.h = q.w / 2;
-    g.setTransform(k, 0, 0, k, px / 2, px / 2);
-    g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = type ? '#a3271a' : C.red; g.fill(); g.strokeStyle = C.ink; g.lineWidth = lw; g.stroke();
-    if (type) { g.beginPath(); g.arc(0, 0, r * .36, 0, TAU); g.fillStyle = C.gold; g.fill(); }
-  }
-}
-let view3 = false;                               // which view is drawing: the tilted one, or the flat one
 const spot = [0, 0];
-function toScreen(wx, wy, up = 0) {              // a place on the field, in screen pixels; "up" is height off the ground, which only the tilted view has
-  if (view3) return V3.project(wx, up, wy, spot);
-  spot[0] = X + wx * sc; spot[1] = Y + wy * sc; return spot;
-}
+const toScreen = (wx, wy, up = 0) => V3.project(wx, up, wy, spot);   // a place on the field, in screen pixels; "up" is height off the ground
 function label(wx, wy, str, size, fill, alpha = 1, up = 0, dy = 0) {
   const p = toScreen(wx, wy, up), x = p[0], y = p[1] + dy;
   ctx.globalAlpha = alpha; ctx.font = `${size}px ${FONT_UI}`; ctx.lineWidth = Math.max(3, size * .3);
@@ -2024,14 +1803,11 @@ function label(wx, wy, str, size, fill, alpha = 1, up = 0, dy = 0) {
 }
 function marker(a, str, pulse, col = C.red) {                                            // "they are out there": a chevron at the edge of sight
   let c = Math.cos(a), s = Math.sin(a), x, y; const m = 16;
-  if (view3) {                                                              // walk out along that bearing to the edge of the screen, or of the fog
+  {                                                                         // walk out along that bearing to the edge of the screen, or of the fog
     let lo = 0, hi = FOG_R;
     for (let i = 0; i < 11; i++) { const t = (lo + hi) / 2, p = toScreen(c * t, s * t); if (p[0] < m || p[0] > W - m || p[1] < m || p[1] > H - m) hi = t; else lo = t; }
     const p0 = toScreen(c * (lo - 12), s * (lo - 12)), x0 = p0[0], y0 = p0[1], p = toScreen(c * lo, s * lo); x = p[0]; y = p[1];
     const l = Math.hypot(x - x0, y - y0) || 1; c = (x - x0) / l; s = (y - y0) / l;
-  } else {
-    const tx = c > 1e-6 ? (W - m - X) / c : c < -1e-6 ? (m - X) / c : 1e9, ty = s > 1e-6 ? (H - m - Y) / s : s < -1e-6 ? (m - Y) / s : 1e9;
-    const t = Math.min(tx, ty, FOG_R * sc); x = X + c * t; y = Y + s * t;
   }
   ctx.globalAlpha = pulse; ctx.fillStyle = col; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(x - c * 9, y - s * 9); ctx.lineTo(x + c * 3 - s * 7, y + s * 3 + c * 7); ctx.lineTo(x + c * 3 + s * 7, y + s * 3 - c * 7); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -2040,10 +1816,9 @@ function marker(a, str, pulse, col = C.red) {                                   
 }
 const offscreen = (wx, wy) => { const p = toScreen(wx, wy), x = p[0], y = p[1]; return x < 8 || x > W - 8 || y < 8 || y > H - 8 || wx * wx + wy * wy > (FOG_R + 8) * (FOG_R + 8); };
 
-/* ───────── the tilted view ─────────
-   The same simulation drawn in 3D from a three-quarter angle, with three.js. Everything sits in the same view units
-   as the flat view (x stays x, y becomes z, height is new), so the rules know nothing about it. The flat view above
-   stays as the fallback, and the Lab can switch between the two. */
+/* ───────── the field, drawn ─────────
+   The simulation drawn in 3D from a three-quarter angle, with three.js. Everything sits in the rules' own view units
+   (x stays x, y becomes z, height is new), so the rules know nothing about it. */
 function makeView3(THREE) {
   const EL = 54 * Math.PI / 180, FOV = 36, WT = 15, KEEP_TOP = 82;                           // camera elevation and lens; WT: how tall the wall you hold always stands
   const TOP = [15, 19, 23], GATE_H = 18, RGATE_H = 20, TLIFE = TOWER_FLY;
@@ -2796,7 +2571,7 @@ function makeView3(THREE) {
   const pr = () => Math.min(window.devicePixelRatio || 1, quality ? 2 : 1.25);
   function resize3() {
     renderer.setPixelRatio(pr()); renderer.setSize(W, H, false); cam.aspect = W / H;
-    const t = Math.tan(FOV * Math.PI / 360), half = FOV * Math.PI / 360 * .95, R = 228, tilt = Math.PI / 2 - EL; let D = 300;   // far enough back to see what the flat view shows
+    const t = Math.tan(FOV * Math.PI / 360), half = FOV * Math.PI / 360 * .95, R = 228, tilt = Math.PI / 2 - EL; let D = 300;   // far enough back to take in the whole field
     for (; D < 9000; D *= 1.02) { const cy = D * Math.sin(EL), cz = D * Math.cos(EL); if (D * t * cam.aspect >= R && tilt - Math.atan2(cz - R, cy) <= half && Math.atan2(cz + R, cy) - tilt <= half) break; }
     camBase.set(0, 8 + D * Math.sin(EL), D * Math.cos(EL)); cam.position.copy(camBase); cam.lookAt(0, 8, 0);
     cam.near = D * .4; cam.far = D * 1.8 + 600; cam.updateProjectionMatrix(); ppu = H / (2 * D * t);
@@ -2827,139 +2602,14 @@ function makeView3(THREE) {
   }
   return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, towerTop: (lvl, kind) => TOW_H[lvl] + (kind !== 'archer' ? 14 : lvl > 1 ? 11.5 + ROOF_H[lvl] : 12), info: () => renderer.info.render, scene };
 }
-const V3 = (() => { if (!window.THREE) return null; try { return makeView3(window.THREE); } catch (e) { console.warn('Tilted view unavailable, using the flat one:', e); return null; } })();   // no WebGL, no library: the flat view carries on alone
-function setView(tilted) {
-  view3 = !!V3 && !!tilted; $('gl').hidden = !view3; $('labView').hidden = !V3; $('labView').textContent = 'View: ' + (view3 ? 'tilted' : 'flat');
-}
+const V3 = (() => { if (!window.THREE) return null; try { return makeView3(window.THREE); } catch (e) { console.warn('The field cannot be drawn:', e); return null; } })();   // no WebGL, or no library: the title says so
 
 function render() {
-  const sh = REDUCED ? 0 : S.shake;
-  if (view3) { X = W / 2; Y = H / 2; V3.draw(sh); screen(); ctx.clearRect(0, 0, W, H); }
-  else { X = W / 2 + (Math.random() - .5) * sh; Y = H / 2 + (Math.random() - .5) * sh; drawFlat(); }
+  X = W / 2; Y = H / 2; V3.draw(REDUCED ? 0 : S.shake); screen(); ctx.clearRect(0, 0, W, H);
   drawOverlay(); syncHud();
 }
-function drawFlat() {                             // the whole field from straight above
-  const us = S.unitScale;
-
-  /* ground */
-  screen(); ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
-  ctx.translate(X, Y);
-  const R = SPAWN_R * sc, gg = ctx.createRadialGradient(0, 0, WALL_R * sc * .6, 0, 0, R);
-  gg.addColorStop(0, '#2b40a0'); gg.addColorStop(.45, C.field); gg.addColorStop(1, C.night);
-  ctx.fillStyle = gg; disc(0, 0, R); ctx.fill();
-  const ds = sc * 30 / S.camR / 96;
-  if (ds !== diaperScale) { diaperScale = ds; diaper.setTransform(new DOMMatrix([ds, 0, 0, ds, 0, 0])); }
-  ctx.fillStyle = diaper; ctx.fill();
-
-  /* field */
-  world(); ctx.lineCap = 'butt';
-  { const a = S.rot + S.mounts[0].a, c = Math.cos(a), s = Math.sin(a);          // where the ballista is pointing
-    ctx.strokeStyle = C.gold; ctx.setLineDash([3, 5]); ctx.globalAlpha = .34; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.moveTo(c * (WALL_OUT + 16), s * (WALL_OUT + 16)); ctx.lineTo(c * FOG_R, s * FOG_R); ctx.stroke(); ctx.setLineDash([]); }
-  for (const s of S.slicks) {                                                 // burning oil at the foot of the wall
-    const k = Math.min(1, (OIL_BURN - s.t) / .6), a0 = s.a - OIL_HW, a1 = s.a + OIL_HW;
-    ctx.beginPath(); ctx.arc(0, 0, WALL_OUT + OIL_DEPTH, a0, a1); ctx.arc(0, 0, WALL_OUT, a1, a0, true); ctx.closePath();
-    ctx.globalAlpha = .85 * k; ctx.fillStyle = '#34170a'; ctx.fill();
-    ctx.globalAlpha = k * (.6 + .4 * Math.sin(S.t * 30 + s.a * 9)); ctx.strokeStyle = C.gold; ctx.lineWidth = 1.6; ctx.stroke();
-  }
-  for (const f of S.fires) {                                                  // ground a fire pot has set alight
-    const k = Math.min(1, (f.dur - f.t) / .5, f.t / .15);
-    ctx.globalAlpha = .8 * k; ctx.fillStyle = '#34170a'; disc(f.x, f.y, f.r); ctx.fill();
-    ctx.globalAlpha = k * (.6 + .4 * Math.sin(S.t * 30 + f.x)); ctx.strokeStyle = '#ff9a2e'; ctx.lineWidth = 1.8; ctx.stroke(); ctx.fillStyle = C.gold; disc(f.x, f.y, f.r * .4); ctx.fill();
-  }
-  for (const q of S.scars) { ctx.globalAlpha = .55 * Math.min(1, (SCAR_T - q.t) / 2); ctx.fillStyle = '#0c0a18'; disc(q.x, q.y, q.r); ctx.fill(); }   // where lightning has fallen
-  for (const c of S.clouds) { ctx.globalAlpha = .5 * Math.min(1, c.t / .8, (c.dur - c.t) / 1.5); ctx.fillStyle = '#1f3a14'; disc(c.x, c.y, c.r); ctx.fill(); }   // the ground under a poison cloud
-  ctx.globalAlpha = 1;
-  for (const g of S.rgates) {                                                 // enemy gates
-    const al = Math.min(1, g.age * 2) * (g.life < 3 ? .45 + .55 * Math.abs(Math.sin(g.life * 7)) : 1), a0 = g.a - g.hw, a1 = g.a + g.hw;
-    ctx.globalAlpha = al; ctx.lineCap = 'round';
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 8.5 + g.pulse * 4; ctx.beginPath(); ctx.arc(0, 0, g.r, a0, a1); ctx.stroke();
-    ctx.strokeStyle = g.flash > .35 ? '#fff' : C.red; ctx.lineWidth = 5.5 + g.pulse * 4; ctx.beginPath(); ctx.arc(0, 0, g.r, a0, a1); ctx.stroke();
-    ctx.lineCap = 'butt'; ctx.fillStyle = C.red; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
-    for (const a of [a0, a1]) { disc(Math.cos(a) * g.r, Math.sin(a) * g.r, 4.4); ctx.fill(); ctx.stroke(); }
-  }
-  ctx.globalAlpha = 1;
-  for (const g of S.gates) {                                                  // multiplier gates
-    const al = Math.min(1, g.age * 2) * (g.life < 3 ? .45 + .55 * Math.abs(Math.sin(g.life * 7)) : 1), a0 = g.a - g.hw, a1 = g.a + g.hw;
-    ctx.strokeStyle = C.gold; ctx.lineCap = 'round';
-    ctx.globalAlpha = al * (.2 + g.pulse * .3); ctx.lineWidth = 10 + g.pulse * 6; ctx.beginPath(); ctx.arc(0, 0, g.r, a0, a1); ctx.stroke();
-    ctx.globalAlpha = al; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.arc(0, 0, g.r, a0, a1); ctx.stroke();
-    ctx.lineCap = 'butt'; ctx.fillStyle = C.vellum; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
-    for (const a of [a0, a1]) { disc(Math.cos(a) * g.r, Math.sin(a) * g.r, 3.6); ctx.fill(); ctx.stroke(); }
-  }
-  ctx.globalAlpha = 1;
-  drawCastle(false);
-  for (const h of S.heavies) drawHeavy(h);
-  unitSprites(us);                                                            // the horde: one stamped sprite a head
-  for (let i = 0; i < un; i++) { const q = sprites[ut[i]]; ctx.drawImage(q.cv, ux[i] - q.h, uy[i] - q.h, q.w, q.w); }
-  ctx.beginPath();                                                            // bolts
-  for (let i = 0; i < bn; i++) { ctx.moveTo(bx[i], by[i]); ctx.lineTo(bx[i] - bvx[i] * .03, by[i] - bvy[i] * .03); }
-  ctx.lineCap = 'round'; ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.stroke();
-  ctx.strokeStyle = '#fff3cf'; ctx.lineWidth = .7; ctx.stroke(); ctx.lineCap = 'butt';
-  if (S.volleys.length) {                                                     // a company's volley, in the air
-    ctx.beginPath();
-    for (const v of S.volleys) for (let k = 0; k < v.n; k++) {
-      const e = clamp(v.t * 1.1 - hsh(v.seed + k * 5.3) * .1, 0, 1); if (e <= 0) continue;
-      const an = hsh(v.seed + k * 1.7) * TAU, d = Math.sqrt(hsh(v.seed + k * 3.1 + 5)) * v.r, sx = v.x0 + (hsh(v.seed + k * 2.3) - .5) * 12, sy = v.y0 + (hsh(v.seed + k * 4.1) - .5) * 12;
-      const dx = v.x1 + Math.cos(an) * d - sx, dy = v.y1 + Math.sin(an) * d - sy, run = Math.hypot(dx, dy) || 1, x = sx + dx * e, y = sy + dy * e - Math.sin(Math.PI * e) * 9;
-      ctx.moveTo(x, y); ctx.lineTo(x - dx / run * 5, y - dy / run * 5 + Math.cos(Math.PI * e) * 2.2);
-    }
-    ctx.lineCap = 'round'; ctx.strokeStyle = '#fff4d6'; ctx.lineWidth = 1; ctx.stroke(); ctx.lineCap = 'butt';
-  }
-  if (S.pops.length) {                                                        // where shots have just burst
-    ctx.lineWidth = 1.2;
-    for (const q of S.pops) { const k = q.t / .16; ctx.strokeStyle = q.c ? MAGIC : C.gold; ctx.globalAlpha = (1 - k) * .8; disc(q.x, q.y, q.r * (.35 + .65 * k)); ctx.stroke(); }
-    ctx.globalAlpha = 1;
-  }
-  for (const c of S.clouds) {                                                 // the poison cloud: a heap of slow green puffs
-    const k = Math.min(1, c.t / .8, (c.dur - c.t) / 1.5); ctx.fillStyle = FUME; ctx.globalAlpha = .17 * k;
-    for (let j = 0; j < 8; j++) { const h1 = hsh(c.seed + j * 3.3), h2 = hsh(c.seed + j * 7.1 + 2), an = h1 * TAU + S.t * (.12 + h2 * .2) * (j & 1 ? 1 : -1), d = j ? Math.sqrt(h2) * c.r * .6 : 0; disc(c.x + Math.cos(an) * d, c.y + Math.sin(an) * d, c.r * (j ? .4 + h1 * .2 : .8) * k); ctx.fill(); }
-    ctx.globalAlpha = .55 * k; ctx.strokeStyle = FUME; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); disc(c.x, c.y, c.r); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-  }
-  if (S.relief) drawRelief();
-  for (const q of S.riders) drawRiders(q);
-  if (S.flung.length) drawFlung();
-
-  drawCastle(true);
-  if (S.zaps.length) {                                                        // point-blank shots from towers and the inner garrison
-    ctx.beginPath(); for (const z of S.zaps) { ctx.moveTo(z.x0, z.y0); ctx.lineTo(z.x1, z.y1); }
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.3; ctx.globalAlpha = .85; ctx.stroke(); ctx.globalAlpha = 1;
-  }
-  { const ch = clamp(S.wiz.t / WIZ.cd, 0, 1), r = 4.2 + (ch >= 1 ? 1.2 * Math.abs(Math.sin(S.t * 4)) : 0);   // the wizard's orb on the keep roof: it fills as he gathers the next bolt
-    ctx.fillStyle = C.ink; disc(0, 0, 5.2); ctx.fill(); ctx.fillStyle = STORM; ctx.globalAlpha = .25 + .75 * ch; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + TAU * ch); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
-  for (const q of S.strikes) drawStrike(q);
-  if (S.missiles.length) {                                                    // magic missiles: a bright dart with a violet tail
-    ctx.lineCap = 'round'; ctx.beginPath(); for (const m of S.missiles) if (m.wait <= 0) { ctx.moveTo(m.x2, m.y2); ctx.lineTo(m.x, m.y); } ctx.strokeStyle = MAGIC; ctx.lineWidth = 2.2; ctx.globalAlpha = .8; ctx.stroke();
-    ctx.beginPath(); for (const m of S.missiles) if (m.wait <= 0) { ctx.moveTo(m.x1, m.y1); ctx.lineTo(m.x, m.y); } ctx.strokeStyle = '#fff'; ctx.lineWidth = .9; ctx.globalAlpha = 1; ctx.stroke(); ctx.lineCap = 'butt';
-  }
-  for (let i = 0; i < 2; i++) if (i ? S.col.gas : S.col.missile) { const an = S.t * .9 + i * Math.PI; ctx.fillStyle = i ? FUME : MAGIC; ctx.strokeStyle = C.ink; ctx.lineWidth = .7; disc(Math.cos(an) * 8.5, Math.sin(an) * 8.5, 1.9 + S.col.cast * (i ? .5 : 1.2)); ctx.fill(); ctx.stroke(); }   // and what else the college knows, circling the keep
-
-  for (const r of S.rocks) {                                                  // catapult stones
-    const e = r.t, x = lerp(r.x0, Math.cos(r.a) * WALL_OUT, e), y = lerp(r.y0, Math.sin(r.a) * WALL_OUT, e), hgt = Math.sin(e * Math.PI);
-    ctx.globalAlpha = .3; ctx.fillStyle = C.ink; disc(x, y, 3.5); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = '#bcae8a'; ctx.strokeStyle = C.ink; ctx.lineWidth = 1; disc(x, y - hgt * 22, 3.4 + hgt * 2.6); ctx.fill(); ctx.stroke();
-  }
-  for (const q of S.shells) {                                                 // stones and fire pots from your own towers
-    if (q.t < 0) continue; const e = q.t, x = lerp(q.x0, q.x1, e), y = lerp(q.y0, q.y1, e), hgt = Math.sin(e * Math.PI);
-    ctx.globalAlpha = .3; ctx.fillStyle = C.ink; disc(x, y, 3); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = q.kind ? '#ff9a2e' : '#cfc3a0'; ctx.strokeStyle = C.ink; ctx.lineWidth = 1; disc(x, y - hgt * 20, (q.kind ? 2.4 : 3) + hgt * 2.2); ctx.fill(); ctx.stroke();
-  }
-  if (S.sally) { const k = clamp(S.sally.t / .7, 0, 1); ctx.globalAlpha = 1 - k; ctx.strokeStyle = C.gold; ctx.lineWidth = 5; disc(0, 0, lerp(WALL_OUT, ringR(S.level) + ringT(S.level) / 2, ease(k))); ctx.stroke(); ctx.globalAlpha = 1; }   // the garrison going out to retake its wall
-  const PCOL = [C.red, C.vellum, C.gold, MAGIC, FUME];
-  for (let c = 0; c < 5; c++) {
-    ctx.beginPath();
-    for (let i = 0; i < pn; i++) if (pc[i] === c) { const s = ps[i] * (pl[i] / pm[i]); ctx.rect(px[i] - s / 2, py[i] - s / 2, s, s); }
-    ctx.fillStyle = PCOL[c]; ctx.fill();
-  }
-
-  /* fog */
-  screen(); ctx.translate(X, Y);
-  const fg = ctx.createRadialGradient(0, 0, R * .78, 0, 0, R);
-  fg.addColorStop(0, 'rgba(10,16,48,0)'); fg.addColorStop(1, C.night);
-  ctx.fillStyle = fg; ctx.fillRect(-X, -Y, W, H);
-}
-function drawOverlay() {                          // numbers, markers and banners: drawn in screen pixels over either view
-  const us = S.unitScale, play = !S.demo, v = view3, R = SPAWN_R * sc;
+function drawOverlay() {                          // numbers, markers and banners: drawn in screen pixels over the field
+  const us = S.unitScale, play = !S.demo, R = SPAWN_R * sc;
   screen(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
 
   for (const id of S.liveSq) { const q = S.sq[id]; q.n = 0; q.cx = 0; q.cy = 0; }
@@ -2968,67 +2618,65 @@ function drawOverlay() {                          // numbers, markers and banner
   for (const id of S.liveSq) {                                                // a number on every squad
     const q = S.sq[id], x = q.cx / q.n, y = q.cy / q.n;
     if (offscreen(x, y)) { if (play) marker(Math.atan2(y, x), '' + q.n, .9); }
-    else if (q.n >= 3) { const sz = clamp(11 + Math.sqrt(q.n) * .9, 13, 24), flag = v && q.n >= BANNER_MIN && Math.hypot(x, y) >= WALL_OUT + 14; label(x, y, '' + q.n, sz, q.raid && S.relief ? '#ff9c86' : C.vellum, 1, v ? (flag ? (q.type ? 24.5 : 19.6) : q.type ? 15.5 : 10.5) * us : 0, flag ? -sz * .45 : 0); }
+    else if (q.n >= 3) { const sz = clamp(11 + Math.sqrt(q.n) * .9, 13, 24), flag = q.n >= BANNER_MIN && Math.hypot(x, y) >= WALL_OUT + 14; label(x, y, '' + q.n, sz, q.raid && S.relief ? '#ff9c86' : C.vellum, 1, (flag ? (q.type ? 24.5 : 19.6) : q.type ? 15.5 : 10.5) * us, flag ? -sz * .45 : 0); }
   }
   for (const h of S.heavies) {
     if (h.kind === 'crate') {
-      const a = Math.min(1, h.age * 2), top = v ? h.r * us * 1.75 + 5 : 0;
-      label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, v ? 3 : 0);
-      label(h.x, h.y - (v ? 0 : h.r * us), REWARD[h.reward].name.toUpperCase(), 12, C.gold, a, top, v ? -13 : -9);
+      const a = Math.min(1, h.age * 2), top = h.r * us * 1.75 + 5;
+      label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, 3);
+      label(h.x, h.y, REWARD[h.reward].name.toUpperCase(), 12, C.gold, a, top, -13);
     } else if (offscreen(h.x, h.y)) marker(Math.atan2(h.y, h.x), '' + Math.ceil(h.hp), .9);
-    else if (v) label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
-    else label(h.x, h.y - (h.kind === 'giant' ? 0 : h.r * us), '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, 0, h.kind === 'giant' ? 0 : -8);
+    else label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
   }
   if (S.relief) {                                                             // the relief column: how each wagon is holding up, and where it is if it is out of sight
-    const q = S.relief, up = v ? RELIEF.r * us * 2 : 0, lift = v ? 0 : RELIEF.r * us * sc + 7; let lead = null;
+    const q = S.relief, up = RELIEF.r * us * 2; let lead = null;
     for (const w of q.wag) {
       if (w.in || w.lost) continue; if (!lead) lead = w; if (offscreen(w.x, w.y)) continue;
-      const p = toScreen(w.x, w.y, up), k = clamp(w.hp / w.max, 0, 1), bw = 20, x = p[0] - bw / 2, y = p[1] - lift - 2;
+      const p = toScreen(w.x, w.y, up), k = clamp(w.hp / w.max, 0, 1), bw = 20, x = p[0] - bw / 2, y = p[1] - 2;
       ctx.fillStyle = C.ink; ctx.fillRect(x - 1.5, y - 1.5, bw + 3, 6); ctx.fillStyle = k > .4 ? C.gold : C.red; ctx.fillRect(x, y, bw * k, 3);
     }
-    if (lead) { if (offscreen(lead.x, lead.y)) marker(q.a, 'Relief', .6 + .4 * Math.abs(Math.sin(S.t * 5)), C.gold); else label(lead.x, lead.y, 'RELIEF', 12, C.gold, 1, up, -lift - 12); }
+    if (lead) { if (offscreen(lead.x, lead.y)) marker(q.a, 'Relief', .6 + .4 * Math.abs(Math.sin(S.t * 5)), C.gold); else label(lead.x, lead.y, 'RELIEF', 12, C.gold, 1, up, -12); }
   }
   for (const g of S.rgates) {
     const c = Math.cos(g.a), s = Math.sin(g.a), al = Math.min(1, g.age * 2);
-    if (v) { label(c * g.r, s * g.r, '×' + g.mult, 19 + g.pulse * 4, C.red, al, 22, -13); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al, 8, 3); }
-    else { label(c * (g.r + 17), s * (g.r + 17), '×' + g.mult, 19 + g.pulse * 4, C.red, al); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al); }
+    { label(c * g.r, s * g.r, '×' + g.mult, 19 + g.pulse * 4, C.red, al, 22, -13); label(c * g.r, s * g.r, '' + g.hp, 15, C.vellum, al, 8, 3); }
   }
-  for (const g of S.gates) { const o = v ? 0 : 15; label(Math.cos(g.a) * (g.r + o), Math.sin(g.a) * (g.r + o), '×' + g.mult, 19 + g.pulse * 4, C.gold, Math.min(1, g.age * 2), v ? 20 : 0, v ? -11 : 0); }
+  for (const g of S.gates) { label(Math.cos(g.a) * g.r, Math.sin(g.a) * g.r, '×' + g.mult, 19 + g.pulse * 4, C.gold, Math.min(1, g.age * 2), 20, -11); }
   if (play && S.mode !== 'over') {                                            // wall strength, where it is being tested
     const segs = S.rings[S.level].segs, n = segs.length;
     for (let k = 0; k < n; k++) {
       const s = segs[k]; if (s.hp >= s.max * .6 && s.flash < .12 || s.hp <= 0) continue;
-      const a = S.rot + (k + .5) * TAU / n, r = v ? WALL_R : S.level === 2 ? 76 : 83;
-      label(Math.cos(a) * r, Math.sin(a) * r, '' + Math.ceil(s.hp), 12, s.hp < s.max * .3 ? C.red : C.vellum, S.fall ? 1 - S.fall.ghost : 1, v ? 21 : 0);
+      const a = S.rot + (k + .5) * TAU / n, r = WALL_R;
+      label(Math.cos(a) * r, Math.sin(a) * r, '' + Math.ceil(s.hp), 12, s.hp < s.max * .3 ? C.red : C.vellum, S.fall ? 1 - S.fall.ghost : 1, 21);
     }
   }
   if (play && S.mode === 'play' && S.rings[S.level].segs.some(s => s.gap)) {   // how close the breached wall is to being overrun
     const inN = S.inside + S.insideH, cap = overrun();
-    label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum, 1, v ? V3.keepTop + 6 : 0);
+    label(0, 0, Math.min(inN, cap) + '/' + cap, 20, inN > cap * .6 ? C.red : C.vellum, 1, V3.keepTop + 6);
   }
   if (play && S.mode === 'play') {                                            // a breach left in peace: how near it is to being barricaded
     const segs = S.rings[S.level].segs, n = segs.length;
     for (let k = 0; k < n; k++) {
       const s = segs[k], q = s.gap ? (S.t - s.busyT) / BARRICADE_T : 0; if (q < .12) continue;
-      const a = S.rot + (k + .5) * TAU / n, wx = Math.cos(a) * WALL_R, wy = Math.sin(a) * WALL_R, p = toScreen(wx, wy, v ? 22 : 0), w = 38, x = p[0] - w / 2, y = p[1] - (v ? 0 : 16);
+      const a = S.rot + (k + .5) * TAU / n, wx = Math.cos(a) * WALL_R, wy = Math.sin(a) * WALL_R, p = toScreen(wx, wy, 22), w = 38, x = p[0] - w / 2, y = p[1];
       ctx.fillStyle = C.ink; ctx.fillRect(x - 1.5, y - 1.5, w + 3, 7); ctx.fillStyle = C.gold; ctx.fillRect(x, y, w * clamp(q, 0, 1), 4);
-      label(wx, wy, 'Barricading', 12, C.gold, 1, v ? 22 : 0, v ? -11 : -27);
+      label(wx, wy, 'Barricading', 12, C.gold, 1, 22, -11);
     }
   }
   if (play && S.frontT > 0) for (const a of S.fronts) marker(a, '', clamp(S.frontT, 0, 1) * (.5 + .5 * Math.abs(Math.sin(S.t * 6))));
   for (const m of S.mounts) if (m.type !== 'bow' && m.hp < m.max - .5) {       // a hurt tower shows how much it has left
-    const a = S.rot + m.a, p = toScreen(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, v ? V3.towerTop(m.lvl, m.type) : 0), k = clamp(m.hp / m.max, 0, 1), w = 30, x = p[0] - w / 2, y = p[1] - (v ? 4 : 20);
+    const a = S.rot + m.a, p = toScreen(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, V3.towerTop(m.lvl, m.type)), k = clamp(m.hp / m.max, 0, 1), w = 30, x = p[0] - w / 2, y = p[1] - 4;
     ctx.fillStyle = C.ink; ctx.fillRect(x - 1.5, y - 1.5, w + 3, 7); ctx.fillStyle = k > .5 ? C.gold : C.red; ctx.fillRect(x, y, w * k, 4);
   }
-  for (const q of S.riders) if (q.kills && q.d < FOG_R) label(Math.cos(q.a) * q.d, Math.sin(q.a) * q.d, '' + q.kills, clamp(14 + Math.sqrt(q.kills) * .9, 16, 26), C.gold, clamp((FOG_R - q.d) / 30, 0, 1), v ? 30 : 0, v ? 0 : -16);
-  for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, v ? 9 : 0, -k * 26); }
+  for (const q of S.riders) if (q.kills && q.d < FOG_R) label(Math.cos(q.a) * q.d, Math.sin(q.a) * q.d, '' + q.kills, clamp(14 + Math.sqrt(q.kills) * .9, 16, 26), C.gold, clamp((FOG_R - q.d) / 30, 0, 1), 30, 0);
+  for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, 9, -k * 26); }
   if (hover && play && S.mode === 'play' && !paused && !drag && wizReady()) {   // a mouse over the field while the orb is full: where a click would strike
     const g = pField(hover[0], hover[1]), d = Math.hypot(g[0], g[1]), gx = g[0], gy = g[1];
     if (d >= WIZ.min && d < FOG_R - 8) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * TAU, p = toScreen(gx + Math.cos(a) * WIZ.r * us, gy + Math.sin(a) * WIZ.r * us); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
       ctx.setLineDash([5, 5]); ctx.lineDashOffset = -S.t * 14; ctx.strokeStyle = STORM; ctx.lineWidth = 1.6; ctx.globalAlpha = .8; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; cv.style.cursor = 'crosshair'; }
     else cv.style.cursor = '';
   } else if (cv.style.cursor) cv.style.cursor = '';
-  if (S.flash > .02 && !REDUCED) { ctx.fillStyle = `rgba(200,222,255,${(S.flash * (v ? .12 : .2)).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }   // the whole field lit for an instant
+  if (S.flash > .02 && !REDUCED) { ctx.fillStyle = `rgba(200,222,255,${(S.flash * .12).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }   // the whole field lit for an instant
   if (S.banner) {
     const b = S.banner, a = clamp(Math.min(b.t / .25, (b.dur - b.t) / .5), 0, 1), y = Y - Math.min(H * .3, R * .62), size = Math.min(44, W * .088);
     ctx.globalAlpha = a; ctx.font = `800 ${size}px ${FONT_DISPLAY}`; ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.strokeText(b.title, X, y); ctx.fillStyle = C.gold; ctx.fillText(b.title, X, y);
@@ -3162,19 +2810,18 @@ $('labRelief').addEventListener('click', () => sendRelief());
 $('labWiz').addEventListener('click', () => { if (!S.demo && S.mode === 'play') S.wiz.t = WIZ.cd; });
 $('labRally').addEventListener('click', () => { if (!S.demo && S.mode === 'play' && S.level > 0) S.rally.from = S.kills - S.rally.need; });
 $('labAuto').addEventListener('click', () => { if (S.demo) return; S.auto = !S.auto; $('labAuto').textContent = 'Auto-defend ' + (S.auto ? 'on' : 'off'); });
-$('labView').addEventListener('click', () => { setView(!view3); try { localStorage.setItem('siege-mentality-view', view3 ? 'tilted' : 'flat'); } catch (e) {} });
 $('labSpeed').addEventListener('click', () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 3 : 1; $('labSpeed').textContent = 'Speed ×' + S.speed; });
 
 /* turning: grab the field anywhere and the citadel follows your finger round its centre, like a wheel */
 let drag = null, hover = null;
-const pAng = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.atan2(g[1], g[0]); } return Math.atan2(e.clientY - H / 2, e.clientX - W / 2); };   // in the tilted view, where the finger is on the ground
-const pFar = e => { if (view3) { const g = V3.pick(e.clientX, e.clientY); return Math.hypot(g[0], g[1]) > 26; } return Math.hypot(e.clientX - W / 2, e.clientY - H / 2) > 26; };
-const fpt = [0, 0], pField = (cx, cy) => { if (view3) return V3.pick(cx, cy, fpt); fpt[0] = (cx - W / 2) / sc; fpt[1] = (cy - H / 2) / sc; return fpt; };   // the spot on the field under a finger
-function heavyUnder(cx, cy) {                     // the ram or giant drawn under a finger. A giant stands tall in the tilted view, so this is judged on the screen, not on the ground
+const pAng = e => { const g = V3.pick(e.clientX, e.clientY); return Math.atan2(g[1], g[0]); };   // where the finger is on the ground
+const pFar = e => { const g = V3.pick(e.clientX, e.clientY); return Math.hypot(g[0], g[1]) > 26; };
+const fpt = [0, 0], pField = (cx, cy) => V3.pick(cx, cy, fpt);   // the spot on the field under a finger
+function heavyUnder(cx, cy) {                     // the ram or giant drawn under a finger. A giant stands tall, so this is judged on the screen, not on the ground
   const us = S.unitScale; let best = null, bd = 1e9;
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside || h.kind === 'crate' || h.kind === 'cat') continue;
-    const R = h.r * us, p = toScreen(h.x, h.y, view3 ? R * (h.kind === 'giant' ? 1.5 : .8) : 0), x = p[0], y = p[1], q = toScreen(h.x + R, h.y), rp = Math.max(18, Math.abs(q[0] - toScreen(h.x, h.y)[0]) * (h.kind === 'giant' && view3 ? 1.9 : 1.3) + 8);
+    const R = h.r * us, p = toScreen(h.x, h.y, R * (h.kind === 'giant' ? 1.5 : .8)), x = p[0], y = p[1], q = toScreen(h.x + R, h.y), rp = Math.max(18, Math.abs(q[0] - toScreen(h.x, h.y)[0]) * (h.kind === 'giant' ? 1.9 : 1.3) + 8);
     const d = Math.hypot(cx - x, cy - y); if (d < rp && d < bd) { bd = d; best = h; }
   }
   return best;
@@ -3186,7 +2833,7 @@ function tap(cx, cy) {
   if (d >= WIZ.min && (wizReady() || d >= WIZ.min + WIZ.slack)) strike(g[0], g[1]); else pourOil(Math.atan2(g[1], g[0]));   // just past the oil's reach with the orb still charging: they meant the oil
 }
 cv.addEventListener('pointerdown', e => {
-  if (drag || paused) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (drag || paused || !V3) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   drag = { id: e.pointerId, a: pAng(e), ok: pFar(e), x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0 };
 });
 cv.addEventListener('pointermove', e => {
@@ -3231,7 +2878,7 @@ function frame(now) {
   const el = Math.min(.1, (now - last) / 1000 || 0); last = now; if (paused) acc = 0; else acc += el * S.speed;
   let n = 0; while (acc >= DT && n < 8) { step(DT); acc -= DT; n++; }
   if (n === 8) acc = 0;
-  if (view3) V3.tick(el * 1000);
+  V3.tick(el * 1000);
   fraySync(); render(); requestAnimationFrame(frame);
 }
 function start(data) {
@@ -3240,17 +2887,15 @@ function start(data) {
   if (muted) $('snd').textContent = 'Sound off';
   try { const q = data.save || JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (q && (q.now || q.cp)) save = { now: q.now || null, cp: q.cp || null }; } catch (e) {}
   titleButtons();
-  let view = ''; try { view = localStorage.getItem('siege-mentality-view') || ''; } catch (e) {}
-  const qs = new URLSearchParams(location.search); view = qs.get('view') || view;      // ?view=flat or ?view=tilted; ?q=0..2 pins the tilted view's quality
-  if (V3 && qs.get('q')) V3.setQuality(+qs.get('q'), true);
-  setView(view !== 'flat');
-  resize(); makeDiaper(); newGame(true); loadClips();
+  if (!V3) { $('nogl').hidden = false; $('start').disabled = $('cont').disabled = true; newGame(true); return; }   // nothing to draw the field with: say so, and stop there
+  const q = new URLSearchParams(location.search).get('q'); if (q) V3.setQuality(+q, true);   // ?q=0..2 pins the drawing quality
+  resize(); newGame(true); loadClips();
   for (let i = 0; i < 60 * 9; i++) step(DT);                                  // open on a siege already under way
   requestAnimationFrame(frame);
 }
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
-  get S() { return S; }, get view3() { return view3; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, setView, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
+  get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
   spawnSquad, spawnHeavy, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
