@@ -1,8 +1,9 @@
 # Siege Mentality
 
-A casual horde-defence prototype. You hold a round citadel in the middle of the field and the enemy
-comes from every bearing at once. You turn the citadel, pour oil, call down lightning, and send out
-the riders.
+A casual horde-defence game. You hold a round citadel in the middle of the field through a hundred
+waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
+lightning, and send out the riders, while your towers, your college of wizards and your archer
+companies grow into an army of their own.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch).
 
@@ -35,7 +36,7 @@ tab's icon. `icon.svg` is the drawing; the PNGs are that drawing at 180 and 192 
 Everything works with a mouse and keyboard as well as by touch: drag with the mouse to turn, click
 for oil and lightning, and every button has a key.
 
-## Mechanics in this prototype
+## Mechanics
 
 - **Turn to aim.** The ballista is fixed to the wall and fires a fan of three bolts straight out, so
   where the citadel faces is where you shoot. Each bolt bursts where it lands and takes everything
@@ -55,19 +56,28 @@ for oil and lightning, and every button has a key.
     spearmen who walk into it die, brutes and siege engines are worn down as they cross.
 - **Towers grow.** A Tower crate raises a tower while there is an empty place for one, of whichever
   kind you have fewest (archers first, then a mangonel, then fire). After that it adds a storey to
-  the lowest tower, up to three: more reach and more hit points, a bigger volley, heavier stones or
-  a wider fire, and the tower is mended in full.
+  the lowest tower: more reach and more hit points, a bigger volley, heavier stones or a wider fire,
+  and the tower is mended in full. Three storeys at first, a fourth from wave 21 and a fifth from
+  wave 41. A mangonel or fire tower of four storeys throws two at a time, and of five storeys three,
+  each at a different part of the horde. A five-storey archer tower looses nine arrows a volley.
 - **Towers fall.** A tower has hit points of its own (a bar shows over it once it is hurt, and it
   burns when it is under half). Anything battering the wall beside a tower batters the tower as
-  well, catapults aim their stones at the nearest tower, and a breach opened under a tower brings it
-  down. Towers turn with the citadel, so you can swing one out of harm's way. Masons mend towers as
-  they mend the wall. A fallen tower leaves a heap of rubble, and the next Tower crate builds there
-  again.
+  well, at half strength. Catapults aim their stones at the nearest tower, and a breach opened under
+  a tower shakes it badly (three tenths of its strength). Towers turn with the citadel, so you can
+  swing one out of harm's way. Masons mend towers as they mend the wall. A fallen tower leaves a
+  heap of rubble, and the next Tower crate builds the same kind there again, one storey shorter
+  than it was. The masons get quicker as the siege goes on, so a tower is never built with fewer
+  than two storeys from wave 11, or three from wave 21. From wave 11, while two or more places
+  stand empty, every crate is a Tower crate.
 - **Boiling oil.** Cauldrons clear everything small at the foot of one stretch of wall and burn for a
   couple of seconds. They refill one at a time.
 - **Numbers on everything.** Squads show their head-count, rams and giants show hit points.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
-  zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, or masons.
+  zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, masons,
+  and from wave 11 archers, a tome for the college, or stonework. Crates favour towers while there
+  is a tower left to build.
+- **Stonework.** A Stonework crate thickens every wall, and the towers on it, by an eighth of what
+  they started with. Ten at most.
 - **Sortie.** Riders are a stored charge (you start with one, crates give more, three at most).
   Sound the horn and a wedge of fifteen charges out along the ballista's line to the edge of the
   field. The lane lights up as they set off. They ride down everything small in it, slowing where
@@ -84,17 +94,41 @@ for oil and lightning, and every button has a key.
   crate walls a breach up in stone and turns timber back into stone.
 - **Onion walls.** When a ring is overrun it is left as a ruin, the camera closes in, and the next
   ring fills the same space on screen. Lose the keep and the run ends.
+- **A shorter wall is easier to hold.** On the inner wall the towers, the companies and the college
+  all work a quarter faster, and on the keep half as fast again. The ballista does not change.
 - **Rally and retake.** Falling back is not final. From the wall you fell back to, every kill fills
-  the Rally gauge (about a quarter of a wave's heads fills it, more each time you have used it).
-  When it is full, **Retake the wall**: the garrison goes out, everything small between the two
-  walls is cut down, catapults there are wrecked, rams and giants are driven back hurt, and the
-  lost wall stands again at most of its strength with its breaches closed.
+  the Rally gauge (six tenths of a wave's heads fills it, more each time you have used it, up to
+  two and a half times that). When it is full, **Retake the wall**: the garrison goes out,
+  everything small between the two walls is cut down, catapults there are wrecked, rams and giants
+  are driven back hurt, and the lost wall stands again at most of its strength with its breaches
+  closed. A long siege goes back and forth this way many times.
 
 - **The wizard.** He stands on the keep with an orb that takes fourteen seconds to charge. A strike
   kills everything small where it lands, then forks three ways and jumps from soldier to soldier
   through the squad. It takes about a third off a ram or a giant, wrecks a catapult, and hurts a
   red gate or a crate. It cannot fall closer to the wall than the oil reaches, and it leaves a
   scorch mark for a few seconds.
+- **The college.** The keep holds a college, and it studies for the whole siege: one lesson after
+  another, eighteen in all, each longer than the last (about an hour of study from first to last).
+  The line under the wall's name says what is being learned and how long is left, and a Tome crate
+  is worth forty seconds of study.
+  - **Lightning** is the spell you aim. Each of its six further lessons shortens the charge (down
+    to seven and a half seconds), widens the strike and adds forks and jumps.
+  - **Magic missiles** come first, about a minute in. The college casts them by itself: a salvo
+    of violet bolts every second or so that curve out over the wall and home on the horde, mostly
+    on whoever is nearest the wall and wherever the ballista is not pointing. Each bursts on a few.
+    Three to a salvo at first, sixteen by the seventh lesson.
+  - **Poison cloud** comes fourth. Every quarter of a minute or so the college lays a green cloud
+    in the path of the thickest crowd, and whoever walks through it sickens: spearmen drop, brutes
+    are worn down, and rams and giants lose a little every second they stand in it. One cloud at
+    first, three at a time by the fifth lesson.
+- **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
+  bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
+  Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
+  Later crates reinforce them, to twenty-four bows from wave 41 and thirty-two from wave 61, and
+  the bigger companies shoot heavier arrows that tell on brutes. Standing in the bailey, each
+  company also lets the ring take six more attackers inside before it is given up, and adds its
+  blades to the garrison's.
 - **Relief column.** Every fourth wave three wagons come in from the edge of the field, beside one
   of the horde's roads, carrying masons, riders and oil. Three parties of raiders run out from the
   fog to stop the lead wagon, first on one flank and then the other, and any squad that passes
@@ -104,7 +138,25 @@ for oil and lightning, and every button has a key.
   sortie, oil adds a cauldron and fills them all. A wagon that runs out of hit points is lost. The
   column does not retake a wall; that is still the rally's job.
 
-Later waves swap more and more of their squads for brutes: a third the heads, several hits each.
+Later waves swap more and more of their squads for brutes: a third the heads, several hits each,
+and more hits the later the wave.
+
+### The campaign
+
+- **A hundred waves in ten chapters.** The horde grows fast for the first twelve waves and steadily
+  after that. Every tenth wave is an assault from every side with two fifths more heads, and the
+  wave after it is a lull. Fronts grow from one to six, a wave brings up to eight rams (ten in an
+  assault) and five catapults, and giants come every fifth wave and with every wave past the
+  twelfth. Brutes toughen slowly to wave 70 and quickly from there, so the last three chapters are
+  the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
+  fourteen seconds after the last of them has marched.
+- **Hold wave 100 and the siege is broken.** A whole campaign takes a little over an hour.
+- **Your place is kept.** The game saves as each wave begins (on this device, in the browser), so
+  the title screen offers **Continue** next time. A wave taken up again starts with a clear field.
+- **Try again from the chapter.** If the keep falls, **Try again from wave N** goes back to the
+  start of that chapter, with everything as it stood then. **New siege** starts over.
+- **The garrison and the heavy things.** A ram or giant that gets inside a wall is worn down by the
+  garrison at a fixed share of its strength a shot, so even the last rams can be dealt with there.
 
 ## Sound
 
@@ -131,6 +183,10 @@ fire, oil, hooves, falling stone and the chimes.
 - **The wizard.** He whispers his incantation for the last few seconds before the orb is full, and
   the spell seals with a ringing sound when it is. Lightning is a crackling zap and then thunder.
   Ask before he is ready and he hisses at you.
+- **The college and the companies.** These go off all the time, so they are kept small: a thin
+  glassy note for a salvo of missiles and a soft pop where one bursts, a low hiss for a poison
+  cloud, a brush of arrows for a company's volley. Three rising notes when a lesson is learned.
+- **Victory.** Your horn's whole signal and the band, when the hundredth wave is held.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
   a shout from the wall when the wagons get in. A wagon breaks up with a crunch.
 - Sounds go through a short echo, so the field sounds like open ground with walls round it.
@@ -193,9 +249,10 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 `audioGraph`. If a recording is missing, the game falls back on a synthesised sound for it, or goes without.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
-send the next wave, raise a tower, hand out riders, fill the rally, charge the wizard, send a relief
-column, switch on an auto-defender, speed up time, run the sound check, or swap between the tilted
-and flat views. It stays in reach on the pause screen; what it changes there shows once the game
+send the next wave, raise a tower, hand out riders, muster a company of archers, teach the college
+its next lesson, skip ten waves, fill the rally, charge the wizard, send a relief column, switch on
+an auto-defender, speed up time, run the sound check, or swap between the tilted and flat views.
+Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
 is running again.
 
 ## The view
@@ -228,16 +285,31 @@ same as before and still run in flat field coordinates. Only the drawing changed
 
 ## Tuning
 
-All rules and numbers are in the constants at the top of the script in `index.html`. For a quick
-balance read, run `__siege.sim()` in the browser console: it plays one full run headlessly with the
-auto-defender and returns the wave reached, how often each ring was breached, when each fell, which
-towers were lost and to what (`towerLog`), which walls were retaken (`retaken`), how many breaches
-were barricaded (`barricades`), how many times the wizard struck (`strikes`), how the relief columns
-fared (`relief`: columns sent, wagons in, wagons lost), and who made the kills (`by`: ballista,
-archers, everything else, mangonels, fire pots, lightning; `early` is the same split at the start of
-wave 10). The auto-defender uses the wizard and turns to shoot raiders off the relief column.
-`__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim, which
-reads closer to a person than a perfect shot does.
+All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
+curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`
+and `LESSONS`, the companies in `COMP`, and the towers in `TOWER_*`, `MANG` and `FIRE`.
+
+For a balance read, run `__siege.sim()` in the browser console: it plays one whole campaign
+headlessly with the auto-defender (about a minute and a half of real time) and returns the wave
+reached and whether it was won (`won`), how often each ring was breached, when each fell
+(`falls`), which walls were retaken (`retaken`), which towers were lost and to what (`towerLog`),
+what the college learned and when (`learned`), which wall was held as each wave began (`ring`, one
+digit a wave), how the relief columns fared (`relief`), and who made the kills (`by`: ballista,
+tower archers, everything else, mangonels, fire pots, lightning, magic missiles, poison cloud,
+archer companies; `at` is how things stood at the end of each chapter). The auto-defender uses the
+wizard, pours oil, sounds the horn, retakes walls and turns to shoot raiders off the relief
+column.
+
+- `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim,
+  which reads closer to a person than a perfect shot does.
+- `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
+  run without changing the file.
+- `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
+  and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
+  to try again and again.
+
+How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes toughen after wave
+`CAMP.late`) and `RALLY.share`.
 
 ## View mocks
 
