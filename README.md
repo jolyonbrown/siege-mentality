@@ -183,9 +183,10 @@ fire, oil, hooves, falling stone and the chimes.
 - **The wizard.** He whispers his incantation for the last few seconds before the orb is full, and
   the spell seals with a ringing sound when it is. Lightning is a crackling zap and then thunder.
   Ask before he is ready and he hisses at you.
-- **The college and the companies.** These go off all the time, so they are kept small: a thin
-  glassy note for a salvo of missiles and a soft pop where one bursts, a low hiss for a poison
-  cloud, a brush of arrows for a company's volley. Three rising notes when a lesson is learned.
+- **The college and the companies.** These go off all the time, so they are kept small and spaced
+  out: a thin glassy note for a salvo of missiles (one every second and a half at most) and a soft
+  pop where one bursts, a low hiss for a poison cloud, a brush of arrows for a company's volley.
+  Three rising notes when a lesson is learned.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
   a shout from the wall when the wagons get in. A wagon breaks up with a crunch.
