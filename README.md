@@ -166,14 +166,24 @@ for oil and lightning, and every button has a key.
   - **Dread.** A dark pall laid on a crowd still out in the field. Whoever is in it turns and runs
     back the way he came until it lifts, which buys the wall five to seven seconds and bunches
     them up for everything else.
-  - **Risen dead.** Where the enemy's dead lie near the living, eight to sixteen of them get up,
-    pale, and fall on their old comrades. Each strikes five to nine blows and then lies down
-    again.
-  - **Thrall.** The strongest giant in sight is turned, the one at the wall before any other. For
-    fourteen to twenty seconds it is yours: it goes for the nearest ram, catapult, giant or
-    captain, or else for the nearest crowd, and lays about it with its club. When the spell wears
-    off it falls, and leaves a giant's spoils. A giant nearly dead is not worth turning, and no
-    more than two are held at once.
+  - **Risen dead.** Where the enemy's dead lie near the living, eight to sixteen of them get up
+    and fall on their old comrades. Each strikes five to nine blows and then lies down again.
+    The spell shows for as long as it works: a ring of pale gold light burns on the ground for
+    three and a half seconds with a thread running to it from the keep, the dead climb out of the
+    earth inside it over the first second, bone-white and glowing so that they cannot be taken
+    for the enemy, and the words **The dead rise for you** stand over the place. Once the ring has
+    burnt out the band is labelled **RISEN** until the last of them lies down. (Mother Marrow's
+    dead come up the same way in her green, under **Their dead rise**.)
+  - **Thrall.** The strongest giant in sight is turned, the one at the wall before any other. It
+    takes a little under two seconds: the giant stops, a rose ring closes round its feet and
+    climbs it, a thread runs to it from the keep, and it clutches its head while its colour
+    changes. Then it turns about with a roar, **It fights for you** goes up, and for fourteen to
+    twenty seconds it is yours: it goes for the nearest ram, catapult, giant or captain, or else
+    for the nearest crowd, and lays about it with its club. It is rose-coloured for as long as it
+    is yours, with a mark on the ground under it and **TURNED** and the seconds it has left over
+    its head (and on the marker at the edge of the screen when it is out of sight). When the
+    spell wears off it falls, and leaves a giant's spoils. A giant nearly dead is not worth
+    turning, and no more than two are held at once.
 - **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
   bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
   Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
@@ -226,6 +236,18 @@ and more hits the later the wave.
   - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): a beaked mask under a crooked hat, a
     cloak of feathers, and stilts. While he lives the wizard's orb and all the mages' spells go at
     less than half speed. A violet thread runs from his beak to the keep.
+- **Wyverns.** From wave 25 a wyvern comes with every third wave (and one more with each assault,
+  two at a time from wave 61, never more than three in the air). It flies in over the horde and
+  circles the wall, too high for the towers, the companies and every spell: **nothing reaches it
+  but the ballista**. After seven seconds on its round it stoops on the nearest tower, hangs in
+  front of it and breathes fire for nearly two seconds, which costs a tower of five storeys about
+  a tenth of its strength and a new one nearly a fifth (a third of a wall's worth either way);
+  with no tower in reach it burns the wall. Then it climbs away and comes round again. Turn the
+  ballista on it and it comes down in three to five seconds of fire, since its strength is
+  measured in what your ballista throws: aim at the beast where you see it, and the bolts that
+  find it are drawn going up. A wyvern shot down falls outside the wall and crushes whatever is under it. Turning the
+  citadel while it breathes takes the tower out of the fire. The wave is not held while one is
+  still up. Its hit points are over it, and a marker at the edge of the screen points to it.
 - **Hargast, Lord of the Long Siege.** The Warlord leads wave 100, with Father Tallow and Corvin
   at his side: black plate, a crowned and horned helm, two banners at his back, taller than a
   giant, with a sword as long as he is. He has several times a captain's strength, he sends brutes on ahead, and the horde
@@ -237,6 +259,14 @@ and more hits the later the wave.
   short name is over his head with his hit points, and on the marker at the edge of the screen
   when he is out of sight. The names, titles and lines are in the `LORD` table (`who`, `name`,
   `title`, `does`), so they are easy to change.
+- **The chronicle.** The last four things that happened are listed in the top left corner, newest
+  at the bottom, each in the colour of whoever did it: a wave coming on or held, a captain taking
+  the field, a wall breached, lost or retaken, a tower lost and to what, a crate and what was in
+  it, a lesson learned, every spell the college casts and where ("in the south-east": south is
+  towards you), a giant walking or falling, a wyvern, the relief column, the riders, the oil. A
+  line fades after about eleven seconds, and the same thing twice running is one line with a
+  count. **Pause to read further back**: up to nine lines, none of them faded. It never takes a
+  tap, it moves down out of the way of a captain's name, and a long line is never cut in half.
 - A whole campaign takes a little over an hour.
 - **The ending.** When the last of them falls the buttons and numbers clear away. The college sends
   thirty lights up from the keep to burst over the citadel, a gold standard is run up on every
@@ -312,6 +342,8 @@ fire, oil, hooves, falling stone and the chimes.
   long way off for frost (theirs or yours), something low under the ground for dread, a breath
   out of the earth when the dead rise (theirs or yours). A fireball lands like a fire pot and a stone together, and a giant roars when it is
   turned.
+- **Wyverns.** A thin high screech as one arrives and again each time it stoops, then the sound
+  of a fire pot while it breathes. Shot down, it groans like a giant and lands like a stone.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
   quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
@@ -380,7 +412,7 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
 their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
-last), go straight to the ending (**Break the siege**: it is not recorded
+last), send a wyvern (from about where the ballista is looking), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
@@ -432,7 +464,8 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
-`FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the captains in
+`FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
+`WYV`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
 towers in `TOWER_*`, `MANG` and `FIRE`.
@@ -445,9 +478,10 @@ what the college learned and when (`learned`), which captains were killed and in
 (`lords`), which wall was held as each wave began (`ring`, one digit a wave), how the relief
 columns fared (`relief`), and who made the kills (`by`: ballista, tower archers, everything else,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
-dead, turned giants; `at` is how things stood at the end of each chapter). The auto-defender uses the
-wizard, pours oil, sounds the horn, retakes walls and turns to shoot raiders off the relief
-column.
+dead, turned giants; `at` is how things stood at the end of each chapter), and how many wyverns
+came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`). The auto-defender uses the
+wizard, pours oil, sounds the horn, retakes walls, turns to shoot raiders off the relief
+column and turns on a wyvern as soon as one is over the wall.
 
 - `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim,
   which reads closer to a person than a perfect shot does.
