@@ -4,9 +4,10 @@
 
 A casual horde-defence game. You hold a round citadel in the middle of the field through a hundred
 waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
-lightning, and send out the riders, while your towers, your Mages' College and your archer
-companies grow into an army of their own. The horde has named captains with spells of their own,
-and on the hundredth wave the Warlord comes himself.
+lightning, and send out the riders, while your towers, your Mages' College, your archer
+companies and your men-at-arms grow into an army of their own. The horde has siege towers,
+wyverns and named captains with spells of their own, and on the hundredth wave the Warlord comes
+himself.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch), or on
 itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
@@ -105,7 +106,7 @@ for oil and lightning, and every button has a key.
 - **Numbers on everything.** Squads show their head-count, rams and giants show hit points.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
   zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, masons,
-  and from wave 11 archers, a tome for the college, or stonework. Crates favour towers while there
+  from wave 8 more men-at-arms, and from wave 11 archers, a tome for the college, or stonework. Crates favour towers while there
   is a tower left to build.
 - **Stonework.** A Stonework crate thickens every wall, and the towers on it, by an eighth of what
   they started with. Ten at most.
@@ -123,6 +124,21 @@ for oil and lightning, and every button has a key.
 - **Barricades.** A breach that nobody is making for is closed with timber after six seconds, at
   about a third of the wall's strength. A bar over the breach shows how close that is. A Masons
   crate walls a breach up in stone and turns timber back into stone.
+- **Men-at-arms.** From wave 8 a body of twelve men-at-arms stands on the wall, in blue under a
+  white standard, and looks after itself. When a way in is opened and somebody is making for it
+  (a breach, or a siege tower's ramp) they go to it along the wall-walk, half the wall round in
+  seven seconds, and stand in it. **While one of them is on his feet nothing gets through**,
+  small or large. Whoever presses them wears them down: a man is worth 18% of a stretch of wall,
+  so a crowd of spearmen costs them a man every two or three seconds, and a giant goes through
+  twelve of them in six to ten. Their front rank of six cuts down about six a second in return, or
+  chips at the ram or giant in front of it. **A breach they have held for seven seconds is shut
+  with timber behind them**, pressed or not; a bar under their number shows how near that is.
+  They can only be in one place, and on a ramp there is nothing to shut, so they hold it until
+  the tower is destroyed or they are. With nothing to hold they go where they will be wanted: to
+  meet a siege tower that is nearly at the wall, or else behind the stretch of wall nearest to
+  giving. Half the body's losses are back as each wave begins and all of them when a wave is
+  held. A Men-at-arms crate adds six, up to twenty-four. Their number is over them while they
+  march or hold.
 - **Onion walls.** When a ring is overrun it is left as a ruin, the camera closes in, and the next
   ring fills the same space on screen. Lose the keep and the run ends.
 - **A shorter wall is easier to hold.** On the inner wall the towers, the companies and the college
@@ -236,6 +252,19 @@ and more hits the later the wave.
   - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): a beaked mask under a crooked hat, a
     cloak of feathers, and stilts. While he lives the wizard's orb and all the mages' spells go at
     less than half speed. A violet thread runs from his beak to the keep.
+- **Siege towers.** From wave 15 a siege tower rolls up with every other wave and with every
+  assault, two at a time from wave 45 and three from wave 75: timber on four wheels, hung with
+  hides and pushed by its crew at about a giant's walk, with half a giant's strength. It batters
+  nothing. When it reaches the wall its ramp drops (**RAMP DOWN** over it, and a line in red in
+  the chronicle), and from then on the men round it climb it and come over the wall five a
+  second, breach or no breach, whichever stretch of wall is turned to face it. A wall can be lost
+  to one tower without a stone out of place. It is timber, so **fire is what it fears**: a pour
+  of oil takes 15% of it at once and then burns it five times as fast as it would a ram, ground
+  set alight by a fire pot takes 6% of it a second, and a mangonel's stone and the mages'
+  fireball each do it two and a half times the usual harm. Bolts do it no special harm, but they
+  add up. Stop it on the way in if you can. If it docks, the men-at-arms hold the top of the
+  ramp, where only four can come at them at once, while you burn it. The wave is not held while
+  one stands. Its hit points are over it, and a marker at the edge of the screen points to it.
 - **Wyverns.** From wave 25 a wyvern comes with every third wave (and one more with each assault,
   two at a time from wave 61, never more than three in the air). It flies in over the horde and
   circles the wall, too high for the towers, the companies and every spell: **nothing reaches it
@@ -263,7 +292,8 @@ and more hits the later the wave.
   at the bottom, each in the colour of whoever did it: a wave coming on or held, a captain taking
   the field, a wall breached, lost or retaken, a tower lost and to what, a crate and what was in
   it, a lesson learned, every spell the college casts and where ("in the south-east": south is
-  towards you), a giant walking or falling, a wyvern, the relief column, the riders, the oil. A
+  towards you), a giant walking or falling, a siege tower rolling up, docking and burning, the
+  men-at-arms taking a breach or a ramp, a wyvern, the relief column, the riders, the oil. A
   line fades after about eleven seconds, and the same thing twice running is one line with a
   count. **Pause to read further back**: up to nine lines, none of them faded. It never takes a
   tap, it moves down out of the way of a captain's name, and a long line is never cut in half.
@@ -344,6 +374,8 @@ fire, oil, hooves, falling stone and the chimes.
   turned.
 - **Wyverns.** A thin high screech as one arrives and again each time it stoops, then the sound
   of a fire pot while it breathes. Shot down, it groans like a giant and lands like a stone.
+- **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
+  a crash when a tower burns or breaks, and steel now and then where the men-at-arms are fighting.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
   quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
@@ -412,7 +444,8 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
 their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
-last), send a wyvern (from about where the ballista is looking), go straight to the ending (**Break the siege**: it is not recorded
+last), send a wyvern or a siege tower (from about where the ballista is looking), muster
+men-at-arms (twelve, and six more with each press), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
@@ -465,7 +498,7 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
-`WYV`, the chronicle in `SAGA`, the captains in
+`WYV`, the siege towers in `SIEGE`, the men-at-arms in `GUARD`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
 towers in `TOWER_*`, `MANG` and `FIRE`.
@@ -478,17 +511,20 @@ what the college learned and when (`learned`), which captains were killed and in
 (`lords`), which wall was held as each wave began (`ring`, one digit a wave), how the relief
 columns fared (`relief`), and who made the kills (`by`: ballista, tower archers, everything else,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
-dead, turned giants; `at` is how things stood at the end of each chapter), and how many wyverns
-came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`). The auto-defender uses the
-wizard, pours oil, sounds the horn, retakes walls, turns to shoot raiders off the relief
-column and turns on a wyvern as soon as one is over the wall.
+dead, turned giants, men-at-arms; `at` is how things stood at the end of each chapter), how many wyverns
+came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`), how
+many siege towers came, how many were destroyed, how many reached the wall and how many men
+they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), and how many men-at-arms fell
+(`guardLost`). The auto-defender uses the
+wizard, pours oil (on a docked siege tower before anything else), sounds the horn, retakes walls,
+turns to shoot raiders off the relief column and turns on a wyvern as soon as one is over the wall.
 
 - `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim,
   which reads closer to a person than a perfect shot does.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
-  (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables
-  (`{ set: { FROST: { cd: [0, 30, 27, 24] } } }`).
+  (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers
+  and the men-at-arms (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 } } }`).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.

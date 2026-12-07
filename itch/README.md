@@ -71,9 +71,12 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > fireball, dread, the risen dead, and a giant turned to fight for you.
 > **Archer companies** in the bailey, **riders** who charge out when you sound the horn, and
 > **relief wagons** that need covering on their way in.
+> **Men-at-arms** who go to whichever breach is being pressed, hold it, and shut it with timber
+> behind them.
 >
 > The horde has rams, giants, catapults and red gates that multiply whoever marches through
-> them. (The gold gates are yours: they multiply your bolts.) From wave 25 it has **wyverns**
+> them. (The gold gates are yours: they multiply your bolts.) From wave 15 it has **siege
+> towers**, which put it straight over your wall unless you burn them first. From wave 25 it has **wyverns**
 > too, which circle the wall out of reach of everything but your ballista and burn your towers
 > until you turn and shoot them down. Lose a wall and you fall back to
 > the next one in: the outer wall, the inner wall, the keep, then nothing. Kill enough and you
