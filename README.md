@@ -8,7 +8,8 @@ lightning, and send out the riders, while your towers, your Mages' College, your
 companies and your men-at-arms grow into an army of their own, with a ditch full of stakes
 before the wall and, late on, a trebuchet on the keep. The horde has siege towers,
 squads marching under locked shields, sappers with casks of wyrmfire, wyverns and named captains
-with spells of their own, and on the hundredth wave the Warlord comes himself.
+with spells of their own, and on the hundredth wave the Warlord comes himself. From wave 9 the
+weather takes a hand: rain, fog and storm each help you and hinder you.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch), or on
 itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
@@ -339,6 +340,30 @@ and more hits the later the wave.
   find it are drawn going up. A wyvern shot down falls outside the wall and crushes whatever is under it. Turning the
   citadel while it breathes takes the tower out of the fire. The wave is not held while one is
   still up. Its hit points are over it, and a marker at the edge of the screen points to it.
+- **Weather.** From wave 9 the weather turns now and then. A spell of it lasts two or three
+  waves, three to five clear waves follow, and the kinds come round in no fixed order, never the
+  same twice running. The first is always rain, and the hundredth wave is always fought under a
+  storm. It sets in as a wave begins and comes on over about five seconds: the chronicle says
+  so, the wave's banner says what it means, and its name stays in the top right corner, under
+  the count of the slain, for as long as it lasts. Each kind helps and hinders.
+  - **Rain.** Burning oil, ground set alight by a fire pot or by the mages' fireball, and the
+    fire a cask of wyrmfire leaves behind all burn half as long. Rams and siege towers bog down
+    and roll three tenths slower. So the wall is hit later and a siege tower is longer under
+    your stones, but fire, which is what a siege tower fears, does half its work.
+  - **Fog.** Sight ends 200 from the keep, where on a clear day it ends at 300 (the wall stands
+    at 100). Nothing of yours reaches past it: not the towers, the mangonels or the fire pots,
+    not the companies, the wizard or the college, and the trebuchet is left the narrow ground
+    between 150 and 200. Nothing out there has a number over it or a marker at the edge of the
+    screen. The catapults stand just beyond it, safe, but they are blind too: they cannot pick
+    out your towers, and their stones fall on the wall instead. A captain halts just inside it,
+    where he can still be seen and struck. The ballista shoots as far as ever, into what you
+    cannot see.
+  - **Storm.** The wind carries off half your archers' arrows: half of what a tower looses and
+    half of every company's volley sails away to the east and comes down in the grass, hurting
+    nobody. Bolts, stones, fire pots and spells fly as they always do, and so does an arrow shot
+    straight down at whoever is at the foot of its tower. The wizard gathers lightning twice as
+    fast. Lightning a long way off lights the field for an instant every five
+    to eleven seconds.
 - **Hargast, Lord of the Long Siege.** The Warlord leads wave 100, with Father Tallow and Corvin
   at his side: black plate, a crowned and horned helm, two banners at his back, taller than a
   giant, with a sword as long as he is. He has several times a captain's strength, he sends brutes on ahead, and the horde
@@ -447,6 +472,8 @@ fire, oil, hooves, falling stone and the chimes.
 - **The trebuchet.** A knock of timber and a rush of air as the arm comes over, and a low, short
   thump when the stone lands, with a smaller one for the bound. Both are quieter than the
   mangonels. The ditch has no sound of its own: men fall in it as they fall anywhere.
+- **Weather.** Rain and fog are silent. A storm has far thunder: a low, soft roll a second or two
+  after some of its flashes, never louder than the battle and never continuous.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
   quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
@@ -518,7 +545,8 @@ their next lesson, skip ten waves, send a captain (each press sends the next of 
 last), send a wyvern, a siege tower, a party of sappers or a testudo of forty (each from about
 where the ballista is looking), muster
 men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
-counterweight), dig the ditch (press again to cut it deeper), go straight to the ending (**Break the siege**: it is not recorded
+counterweight), dig the ditch (press again to cut it deeper), change the weather (each press
+brings rain, then fog, then a storm, then a clear sky), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
@@ -563,6 +591,15 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
   white. The college's hoarfrost is a pale patch with shards of ice standing in it, its dread a
   dark disc with rings closing on the middle, its risen dead are pale blue, and a giant it has
   turned goes violet and has **Turned** and the seconds left over its head.
+- Weather is drawn over the field and does not hide it. Rain is thin pale streaks coming almost
+  straight down, with rings opening on the ground where they land, under a greyer sun. In fog
+  the murk that always rings the field goes pale and closes in to where sight ends, banks of
+  mist drift round beyond the wall, and a floor of mist lies over everything past it: tall
+  things (giants, siege towers, trees) loom out of it as dark shapes with no numbers on them.
+  A storm darkens the field and drives long streaks flat across it, the arrows the wind takes
+  can be seen peeling away downwind, and now and then a forked bolt comes down beyond the far
+  edge. With reduced motion set on the device the streaks hang
+  still, and there are no rings, no bolts and no flashes.
 - If frames run slow for a few seconds the drawing drops shadows, then sharpness. `?q=0`, `?q=1`
   or `?q=2` pins the quality (2 is everything on).
 
@@ -572,7 +609,7 @@ All rules and numbers are in the constants at the top of the script in `index.ht
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
 `WYV`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`,
-the trebuchet in `TREB`, the ditch in `DITCH`, the chronicle in `SAGA`, the captains in
+the trebuchet in `TREB`, the ditch in `DITCH`, the weather in `SKY`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
 towers in `TOWER_*`, `MANG` and `FIRE`.
@@ -596,7 +633,9 @@ many were shot open before the wall and how many arrows and bolts their shields 
 `tesShot`, `warded`), how many counterweights the trebuchet ended with, how many stones it
 threw and how many catapults it smashed (`treb`, `stones`, `smashed`), and how deep the ditch
 ended, how many times a man came over its lip while it had strength there, and how many
-engines stopped to fill it (`ditch`, `ditched`, `filled`). The auto-defender uses the
+engines stopped to fill it (`ditch`, `ditched`, `filled`), how many waves were fought under
+each kind of weather (`sky`), and how many arrows the archers loosed and how many of them the
+wind took (`loosed`, `blown`). The auto-defender uses the
 wizard, pours oil (on a docked siege tower before anything else), sounds the horn, retakes walls,
 turns to shoot raiders off the relief column, turns on a wyvern as soon as one is over the wall,
 turns on a party of sappers once it is well into the field, and turns its soundest stretch of
@@ -607,8 +646,9 @@ wall to a lit cask in the last second or so of the fuse.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
   (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers,
-  the sappers, the testudo, the men-at-arms, the trebuchet and the ditch
-  (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 }, DITCH: { rest: 4 } } }`).
+  the sappers, the testudo, the men-at-arms, the trebuchet, the ditch and the weather
+  (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 }, DITCH: { rest: 4 }, SKY: { from: 5, storm: { lose: .3 } } } }`;
+  one number inside a kind of weather can be changed and the rest of it is left alone).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.
@@ -616,10 +656,14 @@ wall to a lit cask in the last second or so of the fuse.
   taking a close picture of whatever stands there (`zoom` 1 is the usual distance, `.15` is a
   portrait; `side` and `height` are angles). Delete it to get the view back.
 
-How hard the end is comes down mostly to `CAMP.rage` (how much harder each wave hits the stone
-than the one before), then `CAMP.bruteLate` (how fast brutes toughen after wave `CAMP.late`) and
-`RALLY.share`. How long a captain's craft lasts is his strength: `LORD.hp`, and `LORD.war.hp` for
-the Warlord.
+How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes toughen after wave
+`CAMP.late`), then `RALLY.share`. Measured with the bot over full campaigns, weather on: at 2.3 it
+won about nine in ten, at 2.8 nine of twelve, at 3.2 (the shipped number) six of twelve, and at 3.4
+ten of twenty-four. Twelve campaigns is a small sample, so read one batch as "about half" and no
+finer; the losses fall mostly just after the wave-80 assault and in the last five waves.
+`CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
+line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,
+and `LORD.war.hp` for the Warlord.
 
 ## View mocks
 

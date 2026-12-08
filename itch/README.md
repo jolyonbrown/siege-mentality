@@ -90,6 +90,11 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > the next one in: the outer wall, the inner wall, the keep, then nothing. Kill enough and you
 > can rally and take the wall back.
 >
+> From wave 9 the **weather** takes a hand, two or three waves at a time, and each kind cuts
+> both ways. Rain bogs down their rams and siege towers and puts your fires out in half the
+> time. Fog hides the horde until it is close, and hides your towers from their catapults. A
+> storm carries off half your arrows and has the wizard throwing lightning twice as fast.
+>
 > **Five named captains** lead the worst of it, each with a spell of his or her own: Old Thrum the
 > Drummer, Mother Marrow the Bone-caller, Eirwen the Rime-witch, Father Tallow the Ember-priest
 > and Corvin the Hex-speaker. On the hundredth wave Hargast, Lord of the Long Siege, comes

@@ -42,6 +42,8 @@ canvas[hidden]{display:none}
 .stat b{font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
 .stat.r{align-items:flex-end;text-align:right}
 .stat b i{font-style:normal} .stat b small{font-size:14px;opacity:.6;margin-left:2px}
+.sky{display:flex;align-items:center;gap:5px;margin-top:6px;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.7)} .sky[hidden]{display:none} .stat .sky span{color:inherit}
+.sky svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .layers{display:flex;flex-direction:column;align-items:center;gap:3px}
 .layers svg{width:40px;height:40px;display:block}
 .layers circle{fill:none;stroke:var(--vellum);stroke-width:3;transition:stroke .4s,opacity .4s}
@@ -193,7 +195,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <span id="ringName">Outer Wall</span>
     <span class="study" id="study" hidden></span>
   </div>
-  <div class="stat r"><span>Slain</span><b id="slain">0</b></div>
+  <div class="stat r"><span>Slain</span><b id="slain">0</b><em class="sky" id="sky" hidden></em></div>
 </header>
 
 <ol class="saga" id="saga" aria-label="Chronicle" hidden></ol>
@@ -231,6 +233,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" id="labGuard" type="button">Muster men-at-arms</button>
     <button class="chip" id="labTreb" type="button">Raise the trebuchet</button>
     <button class="chip" id="labDitch" type="button">Dig the ditch</button>
+    <button class="chip" id="labSky" type="button">Change the weather</button>
     <button class="chip" id="labAuto" type="button">Auto-defend off</button>
     <button class="chip" id="labSpeed" type="button">Speed ×1</button>
     <button class="chip" id="labSnd" type="button">Sound check</button>
@@ -273,6 +276,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" type="button" data-s="wyrm">Wyrmfire</button>
     <button class="chip" type="button" data-s="treb">Trebuchet</button>
     <button class="chip" type="button" data-s="greatstone">Great stone</button>
+    <button class="chip" type="button" data-s="rumble">Far thunder</button>
     <button class="chip" type="button" data-s="win">Victory</button>
     <button class="chip" type="button" data-s="spark">Sky light</button>
     <button class="chip" id="sndBack" type="button">Back</button>
@@ -356,6 +360,8 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
         <div><h3>The ditch</h3><p>From wave 13 a crate has a ditch cut before the wall you hold, with a bank behind it and sharpened stakes in it. It lies in the ground, so it does not turn with the citadel. Men cross it slowly and some stay on the stakes, a testudo has to open its shields to get down into it, and a ram or a siege tower must stop at the lip for a few seconds to fill it in. Each stretch is trodden down by those who cross it: the stakes thin out and the trench fills. Your men dig a stretch out again once it has been left alone for a few seconds, a Masons crate digs all of it out at once, and two more crates cut it deeper. A wall that falls takes its ditch with it, and a new one is cut before the wall behind.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 33h28M12 33l8-18 8 18"/><path d="M8 22L31 9"/><path d="M27 9h7v7h-7z" style="stroke:var(--gold)"/><path d="M8 22l-1 4"/><circle cx="6.5" cy="28.5" r="2.5"/></svg>
         <div><h3>The trebuchet</h3><p>From wave 31 a crate raises a trebuchet on the keep. It aims for itself and reaches the whole field, whichever way the citadel faces: one great stone every dozen seconds, at the biggest thing standing far out. Catapults come first, then a captain, a siege tower, sappers, a giant, a ram, and failing those the thickest of the crowd. A gold ring on the ground shows where the stone will come down. It flattens whatever is there, bounds once and lands again further on. It cannot throw short, so whatever reaches the wall is for the towers. Two more crates hang a heavier counterweight on it, and it throws oftener. The horde answers it by bringing more catapults.</p></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 22a6.5 6.5 0 0 1 1-13 9 9 0 0 1 17.2 2.3A5.6 5.6 0 0 1 28.5 22z"/><path d="M13 27l-2 6M20 27l-2 6M27 27l-2 6"/></svg>
+        <div><h3>Weather</h3><p>From wave 9 the weather turns now and then, for two or three waves at a time, and the top corner says what it is doing. Each kind helps and hinders. In rain, fire and oil burn half as long, and their rams and siege towers bog down. In fog nothing is seen until it is close: your towers and the trebuchet cannot shoot into it, and their catapults cannot pick out your towers. In a storm the wind carries off half your archers' arrows, and the wizard gathers lightning twice as fast. The last wave is fought under a storm.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="10.5"/><path d="M27.75 6.58A15.5 15.5 0 1 0 35.26 17.31"/><path d="M37 5l-6.5 6.5M30.5 7v4.5H35" style="stroke:var(--vermilion)"/></svg>
         <div><h3>Breaches</h3><p>A stretch of wall that takes too much breaks open and they pour in. Burn them with oil, or turn the breach away from them. If too many get inside, you fall back to the next wall. A shorter wall is easier to hold: on the inner rings everything but the ballista shoots faster. Lose the keep and the siege is over.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 4v10c0 8-5 13-12 16-7-3-12-8-12-16V9z"/><path d="M20 5v30M8.5 17h23"/></svg>
@@ -464,7 +470,7 @@ const COMP_SLOTS = [180, 36, 324, 108, 252].map(d => d * Math.PI / 180);   // wh
 /* The campaign: a hundred waves in ten chapters. Each chapter ends in an assault and opens on a lull. Past the early waves the horde grows less in heads than in weight:
    more fronts, harder brutes, heavier engines, and all of it hitting the stone harder. What the masons and the muster can do for you opens up chapter by chapter. */
 const WAVES = 100, UNLOCK = { company: 11, stone: 11, storey4: 21, storey5: 41, size2: 41, size3: 61 }, THICK = .125;   // what each Stonework crate adds to every wall
-const CAMP = { knee: 12, heads: 70, squads: .15, assault: 1.4, lull: .7, brute: .45, bruteKnee: 20, late: 70, bruteLate: 2.3, rage: .028, rageKnee: 10, rams: 8, ram: 70, cats: 5, giant: 70,
+const CAMP = { knee: 12, heads: 70, squads: .15, assault: 1.4, lull: .7, brute: .45, bruteKnee: 20, late: 70, bruteLate: 3.2, rage: .028, rageKnee: 10, rams: 8, ram: 70, cats: 5, giant: 70,
   dur: 24, grace: 14, towerHp: 2, batter: .5, breach: .3, rock: .2, inside: .008, wFree: 6, wTower: 4, wComp: 3, wTome: 1, wStone: 1, wGuard: 2, stoneEvery: 2.5, behind: 5, crates3: 999, focus: [1, 1.25, 1.5], botLord: 1.5 };   // (and how sturdy towers are, and what the crates favour)
 const RELIEF = { every: 4, spd: 10.5, gap: 22, see: 80, r: 7, hp: 60, hpw: 9, guard: .6, raids: [4, 9, 14], raidOff: .27, raidN: 8, raidW: 1.6, run: 1.5, cargo: ['masons', 'riders', 'oil'] };   // a relief column comes every so many waves: wagon speed and spacing; how far off the horde sees it; a wagon's size and strength (+ per wave); how many a second its guards cut down; when the raiders come for it, how far off its flank, how many (+ per wave) and how much faster than a march; what each wagon carries
 const GAP_PULL = .55, GAP_HW = .075;                       // how far along the wall a breach draws attackers, and its half-width
@@ -583,7 +589,7 @@ function snap(w) {                                // the siege as it stands when
   return { wave: w, lab: S.lab, level: S.level, t: Math.round(S.t), kills: S.kills, crates: S.crates, stats: { ...S.stats }, oil: S.oil.max, sortie: S.sortie.n, stone: S.stone,
     rings: S.rings.map(r => r.segs.map(q => [q.gap ? 0 : Math.round(q.hp), q.wood ? 1 : 0])), mounts: S.mounts.slice(1).map(m => ({ slot: m.slot, type: m.type, lvl: m.lvl, hp: +(m.hp / m.max).toFixed(2) })), fell: S.fell.slice(),
     col: { k: S.col.k, t: Math.round(S.col.t), bolt: S.col.bolt, missile: S.col.missile, gas: S.col.gas, frost: S.col.frost, fire: S.col.fire, dread: S.col.dread, risen: S.col.risen, thrall: S.col.thrall }, comp: S.companies.map(c => [c.slot, c.n]), rally: [S.rally.taken, S.kills - S.rally.from, S.rally.need],
-    guard: S.guard.max, treb: S.treb.n, ditch: S.ditch.lvl, tally: JSON.parse(JSON.stringify(S.tally)), seen: Object.keys(seen) };
+    guard: S.guard.max, treb: S.treb.n, ditch: S.ditch.lvl, sky: [S.sky.kind, S.sky.left, S.sky.next, S.sky.bag.join(' '), S.sky.was], tally: JSON.parse(JSON.stringify(S.tally)), seen: Object.keys(seen) };
 }
 function keep() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 function restore(q) {                             // a siege taken up again from a snap: the field is empty, and that wave begins
@@ -595,7 +601,9 @@ function restore(q) {                             // a siege taken up again from
   Object.assign(S.col, q.col); S.col.k = lessonAt(); setBolt(S.col.bolt); S.wiz.t = WIZ.cd;   // a place kept before the college had more to learn: it takes up whatever it has not yet learned
   S.companies = q.comp.map(c => ({ slot: c[0], a: COMP_SLOTS[c[0]], n: c[1], cd: rand(1, 2.5), kick: 0, pop: 0 }));
   S.rally.taken = q.rally[0]; if (S.level > 0) { S.rally.need = q.rally[2]; S.rally.from = S.kills - q.rally[1]; }
-  Object.assign(S.tally, JSON.parse(JSON.stringify(q.tally))); while (S.tally.by.length < 15) S.tally.by.push(0); S.treb.n = Math.min(TREB.top, q.treb || 0); S.treb.cd = 4; S.ditch.lvl = Math.min(DITCH.top, q.ditch || 0); mendDitch(1); S.guard.max = S.guard.n = q.guard || 0; for (const k of q.seen) seen[k] = 1;
+  Object.assign(S.tally, JSON.parse(JSON.stringify(q.tally))); while (S.tally.by.length < 15) S.tally.by.push(0); S.treb.n = Math.min(TREB.top, q.treb || 0); S.treb.cd = 4; S.ditch.lvl = Math.min(DITCH.top, q.ditch || 0); mendDitch(1);
+  if (q.sky) { const k = S.sky; k.kind = SKY[q.sky[0]] ? q.sky[0] : ''; k.left = q.sky[1] | 0; k.next = q.sky[2] | 0; k.bag = (q.sky[3] || '').split(' ').filter(v => SKY[v]); k.was = q.sky[4] || ''; if (k.kind) k[k.kind] = 1; }   // the weather it was left in
+  S.guard.max = S.guard.n = q.guard || 0; for (const k of q.seen) seen[k] = 1;
   S.wave = q.wave - 1; startWave();
 }
 function newGame(demo) {
@@ -607,7 +615,7 @@ function newGame(demo) {
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false, wood: false, busyT: 0 })) })),
     mounts: [{ slot: 0, a: 0, type: 'bow', cd: 0, kick: 0, aim: null }], wrecks: [0, 0, 0, 0, 0],
     stats: { rate: 1, multi: 3, pierce: 0 },
-    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
+    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
     sortie: { n: 1 }, guard: { max: 0, n: 0, a: 0, st: 'rest', way: null, post: -1, t: 0, cd: 0, hurt: 0, press: 0, big: null, fight: 0, pop: 0 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, retakes: 0, barricades: 0, strikes: 0, relief: [0, 0, 0], by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], at: {}, peak: 0, shed: 0, fled: 0, ring: '', tw: '' },
     wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
@@ -830,6 +838,7 @@ const SFX = {
   screech: [2.5, () => { tone(1750, .34, 'sawtooth', .013, 900); tone(1320, .3, 'triangle', .02, 700, .03); hiss(.3, .018, 3200, 'bandpass', 1500, .02); }],                   // a wyvern: a hawk's cry, thin and a long way up
   shields: [.5, () => { play('clash', { rate: rand(.62, .74), vol: .28, wet: .2 }) || tone(300, .06, 'square', .03, 160); play('thud', { rate: rand(1.1, 1.3), vol: .3, delay: .06 }); play('wood', { rate: rand(1.2, 1.4), vol: .25, delay: .13 }); }],   // a testudo's shields coming down
   treb:   [.5,  () => { play('wood', { rate: rand(.5, .6), vol: .3, wet: .2 }); hiss(.5, .07, 320, 'bandpass', 1100); tone(64, .25, 'sine', .14, 36); }],        // the trebuchet let go: timber, and a long breath of air
+  rumble: [4, (v = 1) => { if (!play('thunder', { off: 1.5, att: .3, rate: rand(.58, .7), vol: .2 * v, wet: .6, lp: 620, pan: rand(-.6, .6) })) { hiss(1.9, .07 * v, 240, 'lowpass', 70, 0, .3); tone(50, 1.5, 'sine', .07 * v, 32, .1, .3); } }],   // a storm's thunder, a long way off: low, soft and seldom
   greatstone: [.4, () => { tone(44, .55, 'sine', .34, 22); hiss(.5, .16, 300, 'lowpass'); play('boom', { rate: rand(.42, .5), vol: .5, wet: .4 }); play('thud', { rate: rand(.45, .55), vol: .35, delay: .06 }); }],   // its stone coming down: lower than a mangonel's, and longer
   fuse:   [.5,  () => { hiss(.7, .05, 5200, 'highpass', 0, 0, .3); hiss(.12, .05, 2600, 'bandpass', 900); }],                                                  // a fuse catching: a spit, and then the hiss of it
   tick:   [.6,  () => tone(1180, .05, 'square', .012, 900)],                                                                                           // its last three seconds
@@ -931,7 +940,7 @@ function lordWork(h, dt, d, a) {                  // what a captain does to you 
     const ta = S.rot + m.a; m.frozen = L.dur; h.cast = 1; h.mark = m.slot; floatText(Math.cos(ta) * WALL_R, Math.sin(ta) * WALL_R, 'Frozen', L.col, 15, 1.5); sfx('frost'); say(L.who + ' freezes ' + towerName(m), L.col);
     hint('frost', 'A frozen tower does nothing until it thaws. Kill the Rime-witch, or turn the tower away from her', 7);
   } else if (h.role === 'fire') {                                              // fire thrown at the nearest tower in front of him, else at the wall
-    let ta = a, near = ROCK_ARC, tw = false; for (const q of S.mounts) if (q.type !== 'bow') { const da = Math.abs(angDiff(S.rot + q.a, a)); if (da < near) { near = da; ta = S.rot + q.a; tw = true; } }
+    let ta = a, near = ROCK_ARC, tw = false; if (!S.sky.blind) for (const q of S.mounts) if (q.type !== 'bow') { const da = Math.abs(angDiff(S.rot + q.a, a)); if (da < near) { near = da; ta = S.rot + q.a; tw = true; } }
     S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: .8 + d / 170, tw, fire: true }); h.cast = 1; sfx('pot');
   } else if (h.role === 'war') { spawnSquad(1, L.n, a + rand(-.25, .25)); h.cast = 1; }   // more of his guard, out of the dark behind him
 }
@@ -998,7 +1007,7 @@ function pourOil(ang) {                           // tip a cauldron over the wal
   if (S.mode !== 'play') return false;
   const o = S.oil, c = Math.cos(ang), s = Math.sin(ang);
   if (o.n <= 0) { floatText(c * (WALL_OUT + 24), s * (WALL_OUT + 24), 'Oil still heating', C.vellum, 13, .9); return false; }
-  o.n--; S.tally.pours++; say('Boiling oil goes over the wall', C.vellum); S.slicks.push({ a: ang, t: 0 }); S.shake = Math.max(S.shake, 2.5); sfx('oil');
+  o.n--; S.tally.pours++; say('Boiling oil goes over the wall', C.vellum); S.slicks.push({ a: ang, t: 0, dur: OIL_BURN * S.sky.burn }); S.shake = Math.max(S.shake, 2.5); sfx('oil');
   for (let k = 0; k < 24; k++) { const a = ang + rand(-OIL_HW, OIL_HW), d = WALL_OUT + rand(2, OIL_DEPTH); puff(Math.cos(a) * d, Math.sin(a) * d, 1, k & 1 ? 2 : 0, 34, 3.6, .7); }
   for (const h of S.heavies) if (h.kind !== 'crate' && !h.inside && Math.hypot(h.x, h.y) - h.r * S.unitScale < WALL_OUT + OIL_DEPTH && Math.abs(angDiff(Math.atan2(h.y, h.x), ang)) < OIL_HW + .1) { h.hp -= Math.max(20, h.max * OIL_SCALD) * (h.kind === 'siege' ? SIEGE.oil : h.kind === 'sap' ? SAP.oil : 1); h.flash = 1; if (h.kind === 'siege' || h.kind === 'sap') h.burnT = S.t; }
   return true;
@@ -1016,7 +1025,7 @@ function nearUnit(x, y, R) {                      // the nearest attacker still 
 }
 function strike(x, y) {
   if (S.mode !== 'play') return false;
-  const us = S.unitScale, d = Math.hypot(x, y) || 1, nd = clamp(d, WIZ.min, FOG_R - 8); x *= nd / d; y *= nd / d;   // never at the foot of the wall, never out in the fog
+  const us = S.unitScale, d = Math.hypot(x, y) || 1, nd = clamp(d, WIZ.min, S.sky.see - 8); x *= nd / d; y *= nd / d;   // never at the foot of the wall, never out in the fog
   if (!wizReady()) { floatText(x, y, 'The wizard is not ready', C.vellum, 13, .9); sfx('fizz'); return false; }
   const R = WIZ.r * us, arcs = [], a0 = rand(TAU);
   S.wiz.t = 0; S.wiz.face = Math.atan2(y, x); S.tally.strikes++; gridBuild(); killSrc = 5;
@@ -1044,7 +1053,7 @@ function strike(x, y) {
   sweepUnits(); return true;
 }
 function wizTarget(min) {                         // where lightning would do most good, left in ST: a giant, a ram or a catapult the ballista is not already facing, else the thick of the crowd
-  const us = S.unitScale, aim = S.rot + S.mounts[0].a, lo = WIZ.min - 4, hi = FOG_R - 14; let best = min, tx = 0, ty = 0;
+  const us = S.unitScale, aim = S.rot + S.mounts[0].a, lo = WIZ.min - 4, hi = Math.min(FOG_R - 14, S.sky.see - 6); let best = min, tx = 0, ty = 0;   // (in fog, as far as can be seen: a captain standing off is just inside it)
   const rw = reliefLead(), off = (x, y) => (Math.abs(angDiff(Math.atan2(y, x), aim)) > .5 ? 1.4 : .75) * (rw && Math.hypot(x - rw.x, y - rw.y) < 75 ? 1.7 : 1);
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside || h.kind === 'crate') continue;
@@ -1072,7 +1081,7 @@ function strikeWorst() {                          // the Lightning button and th
 }
 function stepWiz(dt) {
   const q = S.wiz;
-  if (q.t < WIZ.cd) { const was = q.t, at = WIZ.cd - CHANT.lead; q.t += dt * CAMP.focus[S.level] * S.hex; if (was < at && q.t >= at) sfx('chant'); if (q.t >= WIZ.cd) sfx('charged'); }
+  if (q.t < WIZ.cd) { const was = q.t, at = WIZ.cd - CHANT.lead; q.t += dt * CAMP.focus[S.level] * S.hex * S.sky.wiz; if (was < at && q.t >= at) sfx('chant'); if (q.t >= WIZ.cd) sfx('charged'); }
   if (!wizReady()) q.own = 0;
   else if ((q.own = (q.own || 0) + dt) > WIZ.own) { q.own = WIZ.own - .5; if (!S.demo && wizTarget(WIZ.worth)) strike(ST.x, ST.y); }   // a full orb left alone: he picks his own mark, once there is one worth it
   if (S.wave === 1 && S.waveT > 12 && un > 12 || S.wave > 1) hint('wiz', 'The wizard strikes by himself when his orb is full. ' + TAP + ' the field first to choose the spot', 7);
@@ -1203,6 +1212,15 @@ function stepDitch(dt) {                          // a stretch nobody has been i
   for (let k = 0; k < DITCH.n; k++) if (D.hp[k] < m && S.t - D.at[k] > DITCH.rest) { D.hp[k] = Math.min(m, D.hp[k] + m * DITCH.dig * dt); D.dug = true; }
 }
 
+/* ───────── weather ───────── */
+const SKY = { from: 9, len: [2, 3], gap: [3, 5], turn: 5, kinds: ['rain', 'fog', 'storm'],   // the wave the first spell of weather sets in; how many waves a spell lasts, and how many clear ones follow; seconds it takes to come on or pass
+  rain: { name: 'Rain', burn: .5, bog: .7, col: '#a9c8f0', on: 'Rain sets in', off: 'The rain passes', sub: 'Rain: fire burns out fast, and their engines bog down',
+    how: 'Rain. Fire and oil burn half as long, and their rams and siege towers bog down in the mud' },                                   // how long fire lasts, and how fast a ram or a siege tower rolls
+  fog: { name: 'Fog', see: 200, col: '#d5dbe0', on: 'Fog comes down', off: 'The fog lifts', sub: 'Fog: nothing is seen until it is close',
+    how: 'Fog. Nothing is seen until it is close: your towers and the trebuchet cannot shoot into it, and their catapults cannot pick out your towers' },   // how far from the keep anything can be seen
+  storm: { name: 'Storm', wiz: 2, lose: .5, aim: .05, drift: [26, 62], wind: [.93, .36], flash: [5, 11], col: '#c9b8ff', on: 'A storm breaks', off: 'The storm blows over', sub: 'A storm: the wind takes half your arrows, and the wizard is quick',
+    how: 'A storm. The wind carries off half your archers\' arrows, and the wizard gathers lightning twice as fast' } };                    // how fast the wizard gathers lightning; the share of the archers' arrows the wind takes, how far off line the rest fly, how far downwind a lost one comes down and which way the wind blows; seconds between flashes
+
 /* ───────── waves ───────── */
 const chapterOf = w => Math.max(0, Math.floor((w - 1) / 10)), assault = w => w > 0 && w % 10 === 0, lull = w => w > 10 && w % 10 === 1;
 const waveSquads = w => 5 + Math.floor(w <= CAMP.knee ? w * .9 : CAMP.knee * .9 + (w - CAMP.knee) * CAMP.squads);
@@ -1212,6 +1230,35 @@ const waveHeads = w => {                           // how many march in a wave, 
 };
 const squadSize = w => waveHeads(w) / waveSquads(w);
 const ramHp = w => w <= 20 ? 60 + w * 16 + w * w : 780 + (w - 20) * CAMP.ram, giantHp = w => w <= 20 ? 240 + w * 48 + w * w * 3 : 2400 + (w - 20) * CAMP.giant, siegeHp = w => Math.round(giantHp(w) * SIEGE.hp), sapHp = w => Math.max(40, Math.round(SAP.secs * 8 * S.stats.rate * (1 + (S.stats.multi - 1) * .5) + giantHp(w) * SAP.hp));   // the screen is measured in what the ballista throws at the middle of the field, where about half a fan of bolts finds something that small
+function setSky(kind, waves) {                     // the weather turns: a spell of it for so many waves, or '' for a clear sky
+  const q = S.sky; if (q.kind === kind) { if (kind) q.left = Math.max(q.left, waves || 1); return; }
+  if (q.kind) { q.was = q.kind; if (!kind) say(SKY[q.kind].off, C.vellum); }
+  q.kind = kind; q.left = kind ? waves || 1 : 0; if (!kind) return;
+  const K = SKY[kind]; say(K.on, K.col); hint('sky-' + kind, K.how, 8); if (kind === 'storm') q.flashT = 1.2;
+}
+function turnSky(w) {                             // as each wave begins: a spell of weather runs out its waves, and after some clear ones another sets in. Returns a line for the wave's banner when one does
+  const q = S.sky, pick = v => v[0] + (Math.random() * (v[1] - v[0] + 1) | 0), was = q.kind; if (S.demo) return '';
+  if (q.kind && --q.left <= 0) { setSky(''); q.next = w + pick(SKY.gap); }
+  if (w === WAVES) setSky('storm', 1);                                        // the last wave is fought under a storm
+  else if (!q.kind && w >= q.next) {
+    if (!q.bag.length) { q.bag = SKY.kinds.slice().sort(() => Math.random() - .5); if (q.bag[0] === q.was) q.bag.push(q.bag.shift()); }   // each kind in its turn, in no fixed order, and never the same twice running
+    setSky(q.bag.shift(), pick(SKY.len));
+  }
+  if (q.kind) { S.tally.sky = S.tally.sky || {}; S.tally.sky[q.kind] = (S.tally.sky[q.kind] || 0) + 1; }
+  return q.kind && q.kind !== was ? SKY[q.kind].sub : '';
+}
+function stepSky(dt) {                            // it comes on and passes over a few seconds, and what it does follows how much of it there is
+  const q = S.sky, r = dt / SKY.turn;
+  for (const k of SKY.kinds) q[k] = clamp(q[k] + (q.kind === k ? r : -r), 0, 1);
+  q.burn = 1 - (1 - SKY.rain.burn) * q.rain; q.bog = 1 - (1 - SKY.rain.bog) * q.rain;
+  q.see = FOG_R - (FOG_R - SKY.fog.see) * ease(q.fog); q.blind = q.fog > .5;
+  q.wiz = 1 + (SKY.storm.wiz - 1) * q.storm; q.lose = SKY.storm.lose * q.storm; q.aim = SKY.storm.aim * q.storm;
+  if (q.storm > .5 && (q.flashT -= dt) <= 0) {                                // lightning out beyond the field, and after it the thunder
+    q.flashT = rand(SKY.storm.flash[0], SKY.storm.flash[1]); q.bolt = { a: -Math.PI * rand(.33, .67), t: 0, seed: rand(1000) }; S.flash = Math.max(S.flash, .34); if (Math.random() < .7) q.thunderT = rand(.8, 1.9);
+  }
+  if (q.bolt && (q.bolt.t += dt) > .4) q.bolt = null;
+  if (q.thunderT > 0 && (q.thunderT -= dt) <= 0) sfx('rumble', rand(.6, 1));
+}
 function planWave(w) {
   const big = assault(w), nF = w < 2 ? 1 : w < 3 ? 2 : w < 6 ? 3 : w < 25 ? 4 : w < 55 ? 5 : 6, fronts = [];
   if (nF > 4) { const a0 = rand(TAU); for (let i = 0; i < nF; i++) fronts.push(a0 + i * TAU / nF + rand(-.2, .2)); }
@@ -1253,7 +1300,8 @@ function startWave() {
   S.queue = plan.q; S.fronts = plan.fronts; S.frontT = 4; S.waveT = 0; S.lastSpawnT = 0; S.calm = 0; S.cleared = false;
   const big = assault(w), g = S.guard;
   if (!S.demo && w >= GUARD.from && !g.max) { musterGuard(); say('Men-at-arms take post on the wall', GUARD.col); } else if (g.max) g.n = Math.min(g.max, g.n + Math.ceil(g.max * GUARD.back));   // half of those the men-at-arms lost are back
-  banner('Wave ' + w, NEWS[w] || lordNews(w) || (w === WAVES ? 'The last of them. Hold, and the siege is broken' : big ? 'An assault from every side' : w % 5 === 0 ? 'A giant walks' : plan.fronts.length + ' fronts'), big || NEWS[w] && w > 10 ? 3.2 : 2.4); sfx('horn', w % 5 === 0); say('Wave ' + w + ' comes on' + (big ? ', from every side' : ''), SAGA.dim);
+  const sk = turnSky(w);
+  banner('Wave ' + w, NEWS[w] || lordNews(w) || (w === WAVES ? 'The last of them. Hold, and the siege is broken' : sk ? sk : big ? 'An assault from every side' : w % 5 === 0 ? 'A giant walks' : plan.fronts.length + ' fronts'), big || sk || NEWS[w] && w > 10 ? 3.2 : 2.4); sfx('horn', w % 5 === 0); say('Wave ' + w + ' comes on' + (big ? ', from every side' : ''), SAGA.dim);
   if (w === 2) hint('sortie', 'Sound the horn: riders charge out where the ballista points', 6);
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
@@ -1271,7 +1319,7 @@ function spawn(e) {
 function win() {                                  // the hundredth wave is held: there is nobody left to send
   S.mode = 'won'; S.overT = 0; S.log.push({ ev: 'won', t: Math.round(S.t) }); S.tally.at[WAVES] = { t: Math.round(S.t), kills: S.kills, by: S.tally.by.slice(), level: S.level };
   S.gates.length = S.rgates.length = 0; S.heavies = S.heavies.filter(h => h.kind !== 'crate'); S.fronts.length = 0; S.texts.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = 0;   // the field is theirs no longer
-  S.fete = makeFete(); banner('The siege is broken', 'A hundred waves, and the citadel stands', 3.4); say('The siege is broken', C.gold); sfx('win');   // gone before the victory screen comes up over it
+  setSky(''); S.fete = makeFete(); banner('The siege is broken', 'A hundred waves, and the citadel stands', 3.4); say('The siege is broken', C.gold); sfx('win');   // gone before the victory screen comes up over it
 }
 /* The siege broken. The college lights the sky from the keep, colours go up on every tower, and the murk the horde came
    out of lifts into morning. What happens when is decided here; the drawing reads S.fete and S.overT. */
@@ -1553,18 +1601,18 @@ function burst(x, y, R, foot, bite) {                   // a shot bursts where i
 }
 const TT = Array.from({ length: 10 }, () => ({ x: 0, y: 0, h: null })), AV = [];
 function towerTargets(tx, ty, R, K) {             // what a volley is loosed at: the nearest attacker in reach (the foot of the wall included), then others at random so it spreads
-  const us = S.unitScale, R2 = R * R; let best = R2, bj = -1, bh = null, seen = 0, n = 1;
+  const us = S.unitScale, R2 = R * R, see2 = S.sky.see * S.sky.see; let best = R2, bj = -1, bh = null, seen = 0, n = 1;
   for (let gy = cell(ty - R), y1 = cell(ty + R); gy <= y1; gy++) for (let gx = cell(tx - R), x1 = cell(tx + R); gx <= x1; gx++) {
     for (let j = ghead[gy * GN + gx]; j >= 0; j = gnext[j]) {
       if (uhp[j] <= 0 || uin[j]) continue;
-      const dx = ux[j] - tx, dy = uy[j] - ty, d2 = dx * dx + dy * dy; if (d2 >= R2) continue;
+      const dx = ux[j] - tx, dy = uy[j] - ty, d2 = dx * dx + dy * dy; if (d2 >= R2 || ux[j] * ux[j] + uy[j] * uy[j] > see2) continue;
       if (d2 < best) { best = d2; bj = j; }
       const k = ++seen < K ? seen : Math.random() * seen < K - 1 ? 1 + (Math.random() * (K - 1) | 0) : 0;   // keep a fair sample of the rest
       if (k) { TT[k].x = ux[j]; TT[k].y = uy[j]; TT[k].h = null; if (k >= n) n = k + 1; }
     }
   }
   for (const h of S.heavies) {
-    if (h.hp <= 0 || h.inside) continue;                                     // crates too, when nothing nearer threatens
+    if (h.hp <= 0 || h.inside || h.x * h.x + h.y * h.y > see2) continue;      // crates too, when nothing nearer threatens
     const d = Math.max(0, Math.hypot(h.x - tx, h.y - ty) - h.r * us); if (d * d < best) { best = d * d; bh = h; }
   }
   if (!bh && bj < 0) return 0;
@@ -1573,12 +1621,12 @@ function towerTargets(tx, ty, R, K) {             // what a volley is loosed at:
   return K;
 }
 function shellTarget(tx, ty, rmin, rmax, stones, spd, av, avR, crowd) {   // where a stone or a fire pot should come down: on a catapult if one is in reach, else in the thick of the crowd, led a little. av: where the same throw's other shells are already going, to be kept clear of by avR
-  const us = S.unitScale, lo2 = rmin * rmin, hi2 = rmax * rmax, foot = WALL_OUT + 16 * us, foot2 = foot * foot;
+  const us = S.unitScale, lo2 = rmin * rmin, hi2 = rmax * rmax, foot = WALL_OUT + 16 * us, foot2 = foot * foot, see2 = S.sky.see * S.sky.see;
   let best = crowd || (stones ? 1.4 : 3.5), bh = null, bc = -1;                // a fire pot is not spent on a straggler (crowd: only the crowd is looked at, and it has to be at least this thick)
   const taken = (x, y) => { if (av) for (let k = 0; k < av.length; k += 2) if ((x - av[k]) * (x - av[k]) + (y - av[k + 1]) * (y - av[k + 1]) < avR * avR) return true; return false; };
   if (!crowd) for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside) continue;
-    const dx = h.x - tx, dy = h.y - ty, d2 = dx * dx + dy * dy; if (d2 < lo2 || d2 > hi2 || h.x * h.x + h.y * h.y < foot2) continue;
+    const dx = h.x - tx, dy = h.y - ty, d2 = dx * dx + dy * dy, r2 = h.x * h.x + h.y * h.y; if (d2 < lo2 || d2 > hi2 || r2 < foot2 || r2 > see2) continue;
     const v = h.kind === 'crate' ? 1.5 : stones ? (h.kind === 'cat' ? 70 : h.kind === 'siege' ? 40 : h.kind === 'sap' ? 34 : h.kind === 'giant' ? 24 : h.kind === 'lord' ? 20 : 14) : h.kind === 'siege' ? 30 : h.kind === 'sap' ? 26 : 7;
     if (v > best && !(h.kind !== 'giant' && taken(h.x, h.y))) { best = v; bh = h; }
   }
@@ -1590,7 +1638,7 @@ function shellTarget(tx, ty, rmin, rmax, stones, spd, av, avR, crowd) {   // whe
   for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
     const c = gy * GN + gx, own = cellW[c]; if (!own) continue;
     const qx = (gx + .5 - GH) * GC, qy = (gy + .5 - GH) * GC, dx = qx - tx, dy = qy - ty, d2 = dx * dx + dy * dy;
-    if (d2 < lo2 || d2 > hi2 || qx * qx + qy * qy < foot2 || taken(qx, qy)) continue;
+    if (d2 < lo2 || d2 > hi2 || qx * qx + qy * qy < foot2 || qx * qx + qy * qy > see2 || taken(qx, qy)) continue;
     let v = own; if (gx > x0) v += cellW[c - 1] * .4; if (gx < x1) v += cellW[c + 1] * .4; if (gy > y0) v += cellW[c - GN] * .4; if (gy < y1) v += cellW[c + GN] * .4;
     if (v > best) { best = v; bc = c; bh = null; }
   }
@@ -1623,7 +1671,7 @@ function stepShells(dt) {
       kx[kn] = x; ky[kn] = y; ka[kn] = rand(TAU); kt[kn] = S.t; kk[kn] = 1; kn = (kn + 1) % STK;
     } else {                                                                 // a fire pot: it breaks and the ground burns
       killSrc = 4; splash(x, y, 7 * us, 1); killSrc = 2;
-      if (S.fires.length < 28) S.fires.push({ x, y, r: FIRE.r[q.lvl] * us, t: 0, dur: FIRE.burn[q.lvl] });
+      if (S.fires.length < 28) S.fires.push({ x, y, r: FIRE.r[q.lvl] * us, t: 0, dur: FIRE.burn[q.lvl] * S.sky.burn });
       puff(x, y, 10, 2, 70, 3.4, .5); sfx('flames');
     }
   }
@@ -1638,7 +1686,7 @@ function trebTarget() {                           // where its next stone should
   let best = 0, bh = null;
   for (const h of S.heavies) {
     const w = TREB.want[h.kind]; if (!w || h.hp <= 0 || h.inside || h.lit || h.fled) continue;
-    const d = Math.hypot(h.x, h.y); if (d < TREB.min || d > TREB.max) continue;
+    const d = Math.hypot(h.x, h.y); if (d < TREB.min || d > Math.min(TREB.max, S.sky.see)) continue;
     const v = w + 9 * h.hp / h.max; if (v > best) { best = v; bh = h; }
   }
   if (!bh) return shellTarget(0, 0, TREB.min, TREB.max, true, 80, null, 0, TREB.crowd);
@@ -1740,7 +1788,7 @@ function stepBalls(dt) {
     S.balls.splice(i, 1); const x = b.x1, y = b.y1, R = BALL.r[b.k] * us;
     killSrc = 9; splash(x, y, R, 99); killSrc = 2;
     for (const h of S.heavies) { if (h.hp <= 0 || h.inside || h.kind === 'crate' || Math.hypot(h.x - x, h.y - y) > R + h.r * us) continue; h.hp -= h.kind === 'cat' ? h.max : Math.max(60, h.max * BALL.heavy[b.k] * (h.kind === 'lord' ? .5 : h.kind === 'siege' ? SIEGE.ball : 1)); h.flash = 1; if (h.kind === 'siege') h.burnT = S.t; }
-    if (S.fires.length < 28) S.fires.push({ x, y, r: R * .62, t: 0, dur: BALL.burn });
+    if (S.fires.length < 28) S.fires.push({ x, y, r: R * .62, t: 0, dur: BALL.burn * S.sky.burn });
     S.scars.push({ x, y, r: R * .8, t: 0 }); if (S.scars.length > 6) S.scars.shift();
     puff(x, y, 30, 2, 130, 4.4, .7); puff(x, y, 12, 1, 70, 3.4, .9); S.shake = Math.max(S.shake, 9); S.flash = Math.max(S.flash, .45); if (S.pops.length < 90) S.pops.push({ x, y, r: R, t: 0 }); sfx('flames'); sfx('crash');
   }
@@ -1768,7 +1816,7 @@ function stepAllies(dt) {                         // the risen: each makes for w
 }
 function castThrall() {                           // the strongest giant in sight is turned, the one at the wall before any other
   const q = S.col, k = q.thrall; let best = null, bv = 0;
-  for (const h of S.heavies) { if (h.kind !== 'giant' || h.hp <= 0 || h.inside || h.hp < h.max * THRALL.min || Math.hypot(h.x, h.y) > FOG_R - 30) continue; const v = h.hp * (h.atWall ? 2 : 1); if (v > bv) { bv = v; best = h; } }
+  for (const h of S.heavies) { if (h.kind !== 'giant' || h.hp <= 0 || h.inside || h.hp < h.max * THRALL.min || Math.hypot(h.x, h.y) > S.sky.see - 30) continue; const v = h.hp * (h.atWall ? 2 : 1); if (v > bv) { bv = v; best = h; } }
   if (!best || S.thralls.length >= 2) return false;
   S.heavies.splice(S.heavies.indexOf(best), 1); S.thralls.push(best); best.atWall = false; best.still = true; best.t = -THRALL.turn; best.dur = THRALL.dur[k]; best.cd = .6; best.face = Math.atan2(-best.y, -best.x); best.flash = 1;
   S.kills += best.score; q.cast = 1; S.wiz.face = Math.atan2(best.y, best.x); puff(best.x, best.y, 14, 3, 50, 3.6, .8); floatText(best.x, best.y, 'The college turns a giant', CHARM, 16, THRALL.turn); rite(best.x, best.y, best.r * S.unitScale * 1.5, THRALL.turn + .7, 1, best); sfx('dread', .7); say('The college turns a giant in the ' + compass(S.wiz.face), CHARM); return true;
@@ -1850,7 +1898,7 @@ function wyrmfire(x, y, atWall) {                  // the cask goes off: against
       if (s.gap) S.tally.blown = (S.tally.blown || 0) + 1; else { s.flash = 1; floatText(x, y, 'The wall stands', C.gold, 16, 2.2); say('The wall stands, barely', C.gold); }
     }
   } else if (!atWall) { S.tally.casks = (S.tally.casks || 0) + 1; }
-  if (S.fires.length < 28) S.fires.push({ x, y, r: R * .6, t: 0, dur: SAP.burn, wyrm: true });
+  if (S.fires.length < 28) S.fires.push({ x, y, r: R * .6, t: 0, dur: SAP.burn * S.sky.burn, wyrm: true });
   S.scars.push({ x, y, r: R * .8, t: 0 }); if (S.scars.length > 6) S.scars.shift();
   S.blasts.push({ x, y, r: SAP.r * us, t: 0, wall: atWall, seed: rand(1000) });
   puff(x, y, 40, 6, 170, 5, .9); puff(x, y, 16, 1, 90, 3.8, 1.1); puff(x, y, 10, 2, 120, 3.4, .6); S.shake = Math.max(S.shake, atWall ? 15 : 11); S.flash = Math.max(S.flash, .6);
@@ -1971,7 +2019,7 @@ function fieldWeights() {                         // how many stand in each cell
   for (let c = 0; c < GN * GN; c++) { let n = 0; for (let j = ghead[c]; j >= 0; j = gnext[j]) if (uhp[j] > 0 && !uin[j]) n += ut[j] ? 3 : 1; cellW[c] = n; }
 }
 function thickest(lo, hi, min, ok) {              // the cell with the most in and around it, between lo and hi from the keep and wherever ok allows; the middle of its crowd is left in ST (needs fieldWeights)
-  const lo2 = lo * lo, hi2 = hi * hi, c0 = Math.max(1, cell(-hi)), c1 = Math.min(GN - 2, cell(hi)); let best = min, bc = -1;
+  hi = Math.min(hi, S.sky.see); const lo2 = lo * lo, hi2 = hi * hi, c0 = Math.max(1, cell(-hi)), c1 = Math.min(GN - 2, cell(hi)); let best = min, bc = -1;
   for (let gy = c0; gy <= c1; gy++) for (let gx = c0; gx <= c1; gx++) {
     const c = gy * GN + gx, own = cellW[c]; if (!own) continue;
     const qx = (gx + .5 - GH) * GC, qy = (gy + .5 - GH) * GC, d2 = qx * qx + qy * qy; if (d2 < lo2 || d2 > hi2) continue;
@@ -1983,7 +2031,7 @@ function thickest(lo, hi, min, ok) {              // the cell with the most in a
   ST.x = x / n; ST.y = y / n; return true;
 }
 function missileTargets(n) {                      // marks for a salvo, left in MT: a fair draw among everyone out there, weighted to whoever is nearest the wall and wherever the ballista is not looking
-  const aim = S.rot + S.mounts[0].a, far = FOG_R - 10; let m = 0;
+  const aim = S.rot + S.mounts[0].a, far = S.sky.see - 10; let m = 0;
   const put = (x, y, h, w) => {
     const key = Math.pow(Math.random(), 1 / w); let t;
     if (m < n) t = MT[m++]; else { t = MT[0]; for (let k = 1; k < n; k++) if (MT[k].key < t.key) t = MT[k]; if (key <= t.key) return; }
@@ -2075,13 +2123,20 @@ function muster() {                               // a new company where there i
   c.n += COMP.more; c.pop = 1; return 'Company reinforced: ' + c.n + ' bows';
 }
 function stonework() { S.stone++; for (let L = 0; L < RINGS.length; L++) { const max = Math.round(RINGS[L].hp * (1 + THICK * S.stone)), add = RINGS[L].hp * THICK; for (const s of S.rings[L].segs) { s.max = max; if (!s.gap) s.hp = Math.min(max, s.hp + add); s.flash = 1; } } for (const m of S.mounts) if (m.type !== 'bow') { const k = m.hp / m.max; m.max = towerMax(m.lvl); m.hp = m.max * k; } }
+const VA = { x: 0, y: 0 };
+function volleyAt(v, k) {                         // where the k-th arrow of a volley comes down (left in VA): somewhere in its patch, or well downwind of it if the wind has it
+  const lost = k < (v.lost || 0), a = hsh(v.seed + k * 1.7) * TAU, d = Math.sqrt(hsh(v.seed + k * 3.1 + 5)) * v.r * (lost ? .6 : 1), W = SKY.storm, w = lost ? v.r + W.drift[0] + hsh(v.seed + k * 7.7) * (W.drift[1] - W.drift[0]) : 0;   // (a lost one is carried clear of the patch, however wide it is)
+  VA.x = v.x1 + Math.cos(a) * d + W.wind[0] * w; VA.y = v.y1 + Math.sin(a) * d + W.wind[1] * w;
+}
 function stepCompanies(dt) {
   const us = S.unitScale, V = S.volleys;
   for (let i = V.length - 1; i >= 0; i--) {                                  // a volley comes down: every arrow in it lands somewhere in its patch
     const v = V[i]; if ((v.t += dt / v.dur) < 1) continue;
     V.splice(i, 1); killSrc = 8;
+    S.tally.blown = (S.tally.blown || 0) + (v.lost || 0); S.tally.loosed = (S.tally.loosed || 0) + v.n;
     for (let k = 0; k < v.n; k++) {
-      const a = hsh(v.seed + k * 1.7) * TAU, d = Math.sqrt(hsh(v.seed + k * 3.1 + 5)) * v.r, x = v.x1 + Math.cos(a) * d, y = v.y1 + Math.sin(a) * d;
+      volleyAt(v, k); const x = VA.x, y = VA.y;
+      if (k < (v.lost || 0)) { if (hsh(v.seed + k * 9.1) < .5) { kx[kn] = x; ky[kn] = y; ka[kn] = Math.atan2(SKY.storm.wind[1], SKY.storm.wind[0]) + rand(-.4, .4); kt[kn] = S.t; kk[kn] = 0; kn = (kn + 1) % STK; } continue; }   // the wind had this one: it stands in the grass
       burst(x, y, COMP.burst, true, v.bite);
       for (const h of S.heavies) if (h.hp > 0 && !h.inside && h.kind !== 'crate' && Math.hypot(h.x - x, h.y - y) < h.r * us + 1.5) { h.hp -= 2; h.flash = 1; break; }
     }
@@ -2095,7 +2150,7 @@ function stepCompanies(dt) {
     const ca = S.rot + c.a, R = (COMP.r + c.n * .25) * us;
     if (!thickest(COMP.lo + 4 * us, COMP.hi, 5, (x, y) => Math.abs(angDiff(Math.atan2(y, x), ca)) < COMP.arc && !V.some(v => (x - v.x1) * (x - v.x1) + (y - v.y1) * (y - v.y1) < v.r * v.r))) { c.cd = .5; continue; }
     const x0 = Math.cos(ca) * rc, y0 = Math.sin(ca) * rc, dur = .55 + Math.hypot(ST.x - x0, ST.y - y0) / COMP.spd, d = Math.hypot(ST.x, ST.y) || 1, nd = Math.max(COMP.lo + 4 * us, d - 15 * dur * .7);   // aimed where they will be when it lands
-    V.push({ x0, y0, x1: ST.x * nd / d, y1: ST.y * nd / d, r: R, n: c.n, bite: COMP.bite[COMP.size.indexOf(c.n)] || 1, t: 0, dur, seed: rand(1000) });
+    V.push({ x0, y0, x1: ST.x * nd / d, y1: ST.y * nd / d, r: R, n: c.n, bite: COMP.bite[COMP.size.indexOf(c.n)] || 1, t: 0, dur, seed: rand(1000), lost: Math.min(c.n, Math.round(c.n * S.sky.lose * rand(.85, 1.15))) });   // lost: how many of them the wind has
     c.cd = COMP.cd * rand(.92, 1.08); c.kick = 1; c.aim = Math.atan2(ST.y - y0, ST.x - x0); sfx('volley');
   }
 }
@@ -2143,11 +2198,14 @@ function stepMounts(dt) {
     if (!n) { m.cd = 0; continue; }
     m.cd += 1 / TOWER_RATE; m.kick = 1; m.aim = Math.atan2(TT[0].y - ty, TT[0].x - tx); sfx('arrows');
     for (let k = 0; k < n; k++) {
-      const tg = TT[k], dx = tg.x - tx, dy = tg.y - ty, dist = Math.hypot(dx, dy) || 1;
+      const tg = TT[k], dx = tg.x - tx, dy = tg.y - ty, dist = Math.hypot(dx, dy) || 1; if (dist >= 12) S.tally.loosed = (S.tally.loosed || 0) + 1;
       if (dist < 12) {                                                       // point blank: no flight worth simulating
         killSrc = 1; if (tg.h) { tg.h.hp -= 2; tg.h.flash = 1; } else burst(tg.x, tg.y, TOWER_BURST, true); killSrc = 2;
         if (S.zaps.length < 60) S.zaps.push({ x0: tx, y0: ty, x1: tg.x, y1: tg.y, t: 0 });
-      } else { const h = Math.atan2(dy, dx) + (k ? rand(-.035, .035) : 0); addBolt(tx + dx / dist * 4, ty + dy / dist * 4, Math.cos(h) * BOLT_SPD, Math.sin(h) * BOLT_SPD, 0, TOWER_FLY, 0, dist / BOLT_SPD); }
+      } else if (Math.random() < S.sky.lose) {                                  // the wind has it: it sails off downwind and comes down in the grass
+        const W = SKY.storm, w = rand(W.drift[0], W.drift[1]), hx = dx + W.wind[0] * w, hy = dy + W.wind[1] * w, hd = Math.hypot(hx, hy) || 1;
+        addBolt(tx + hx / hd * 4, ty + hy / hd * 4, hx / hd * BOLT_SPD, hy / hd * BOLT_SPD, -2, TOWER_FLY, 0, Math.min(hd, TOWER_REACH[TOWER_TOP] + 8) / BOLT_SPD); S.tally.blown = (S.tally.blown || 0) + 1;
+      } else { const h = Math.atan2(dy, dx) + (k ? rand(-.035, .035) : 0) + rand(-1, 1) * S.sky.aim; addBolt(tx + dx / dist * 4, ty + dy / dist * 4, Math.cos(h) * BOLT_SPD, Math.sin(h) * BOLT_SPD, 0, TOWER_FLY, 0, dist / BOLT_SPD); }
     }
   }
 }
@@ -2157,6 +2215,11 @@ function stepBolts(dt) {
     const x0 = bx[i], y0 = by[i], x = x0 + bvx[i] * dt, y = y0 + bvy[i] * dt, r2 = x * x + y * y;
     let dead = r2 > kill2 || (bl[i] -= dt) <= 0;
     bx[i] = x; by[i] = y; killSrc = bk[i] ? 0 : 1;
+    if (bp[i] === -2) {                                                      // an arrow the wind took: it touches nothing on the way, and stands where it comes down
+      if (!dead && TOWER_FLY - bl[i] >= bz[i]) { dead = true; if (Math.random() < .6) { kx[kn] = x; ky[kn] = y; ka[kn] = Math.atan2(bvy[i], bvx[i]) + rand(-.3, .3); kt[kn] = S.t; kk[kn] = 0; kn = (kn + 1) % STK; } }
+      if (dead) { bn--; bx[i] = bx[bn]; by[i] = by[bn]; bvx[i] = bvx[bn]; bvy[i] = bvy[bn]; bp[i] = bp[bn]; bl[i] = bl[bn]; bk[i] = bk[bn]; bz[i] = bz[bn]; }
+      continue;
+    }
     if (!dead && anyGate) {
       const r0 = Math.hypot(x0, y0), r1 = Math.sqrt(r2);
       for (const g of gates) {                                               // gold gates multiply the bolt
@@ -2215,7 +2278,7 @@ function stepHeavies(dt) {
   for (const h of S.heavies) {
     h.flash *= .85; h.age += dt;
     if (h.hp <= 0) continue;
-    const d = Math.hypot(h.x, h.y) || 1, R = h.r * us, cold = S.frosts.length && !h.inside && inZone(S.frosts, h.x, h.y) ? FROST.slow : 1, mv = h.spd * dt * cold, a = Math.atan2(h.y, h.x);   // cold: in hoarfrost it can barely move or strike
+    const d = Math.hypot(h.x, h.y) || 1, R = h.r * us, cold = S.frosts.length && !h.inside && inZone(S.frosts, h.x, h.y) ? FROST.slow : 1, mv = h.spd * dt * cold * (h.kind === 'ram' || h.kind === 'siege' ? S.sky.bog : 1), a = Math.atan2(h.y, h.x);   // cold: in hoarfrost it can barely move or strike
     if (S.rout && h.kind !== 'crate') {                                      // the warlord is dead: engines and giants go back into the dark
       h.atWall = false; if (h.inside) { h.hp = 0; continue; }
       h.x += h.x / d * mv * 2.6; h.y += h.y / d * mv * 2.6; if (d > SPAWN_R + 6) { h.hp = 0; h.fled = true; }
@@ -2235,9 +2298,9 @@ function stepHeavies(dt) {
     }
     if (h.kind === 'cat') {
       if (d > CAT_R) inward(1);
-      else if ((h.cd -= dt) <= 0) {                                          // it shells the nearest tower it can see, else the wall in front of it
+      else if ((h.cd -= dt) <= 0) {                                          // it shells the nearest tower it can see (none, in fog), else the wall in front of it
         let ta = a, near = ROCK_ARC, tw = false;
-        for (const m of S.mounts) if (m.type !== 'bow') { const da = Math.abs(angDiff(S.rot + m.a, a)); if (da < near) { near = da; ta = S.rot + m.a; tw = true; } }
+        if (!S.sky.blind) for (const m of S.mounts) if (m.type !== 'bow') { const da = Math.abs(angDiff(S.rot + m.a, a)); if (da < near) { near = da; ta = S.rot + m.a; tw = true; } }
         h.cd = 4.2; S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: 1.5, tw });
       }
     } else if (h.kind === 'crate') {
@@ -2358,7 +2421,7 @@ function stepOil(dt) {
   const o = S.oil;
   if (o.n < o.max) { if ((o.t += dt) >= OIL_CD) { o.t = 0; o.n++; } } else o.t = 0;
   for (let i = S.slicks.length - 1; i >= 0; i--) {
-    const s = S.slicks[i]; if ((s.t += dt) > OIL_BURN) { S.slicks.splice(i, 1); continue; }
+    const s = S.slicks[i]; if ((s.t += dt) > s.dur) { S.slicks.splice(i, 1); continue; }
     if (Math.random() < .5) { const a = s.a + rand(-OIL_HW, OIL_HW), d = WALL_OUT + rand(2, OIL_DEPTH); puff(Math.cos(a) * d, Math.sin(a) * d, 1, Math.random() < .6 ? 2 : 0, 22, 3, .45); }
   }
   if (S.atWall >= 5) hint('oil', 'Bolts cannot reach the foot of the wall. ' + TAP + ' there to pour boiling oil', 7);
@@ -2455,9 +2518,9 @@ function step(dt) {
   S.rot += clamp((S.rotTarget - S.rot) * 16 * dt, -7 * dt, 7 * dt);
   stepFx(dt);
   if (S.mode === 'fall') { stepFall(dt); return; }
-  if (S.mode === 'over' || S.mode === 'won') { S.overT += dt; if (S.fete) stepFete(); return; }
+  if (S.mode === 'over' || S.mode === 'won') { S.overT += dt; if (S.fete) stepFete(); if (S.mode === 'won') stepSky(dt); return; }
   stepWaves(dt); if (S.mode !== 'play') return;
-  stepOil(dt); stepWiz(dt); stepUnits(dt); stepGuard(dt); stepRelief(dt); stepMounts(dt); stepTreb(dt); stepDitch(dt); stepCollege(dt); stepCompanies(dt); stepRiders(dt); stepHeavies(dt); stepCasks(dt); stepWyverns(dt); stepGarrison(dt);
+  stepOil(dt); stepWiz(dt); stepUnits(dt); stepGuard(dt); stepRelief(dt); stepMounts(dt); stepTreb(dt); stepDitch(dt); stepSky(dt); stepCollege(dt); stepCompanies(dt); stepRiders(dt); stepHeavies(dt); stepCasks(dt); stepWyverns(dt); stepGarrison(dt);
   if (!S.demo && S.inside + S.insideH >= overrun()) { loseRing(); return; }
   stepRocks(dt); stepShells(dt); stepStones(dt); stepBolts(dt); stepBarricades(); sweepUnits(); stepSound(dt);
 }
@@ -2495,6 +2558,7 @@ function marker(a, str, pulse, col = C.red) {                                   
   if (str) { ctx.font = `14px ${FONT_UI}`; ctx.lineWidth = 3; ctx.strokeText(str, x - c * 24, y - s * 24); ctx.fillStyle = C.vellum; ctx.fillText(str, x - c * 24, y - s * 24); }
   ctx.globalAlpha = 1;
 }
+const fogged = (wx, wy) => S.sky.fog > .05 && wx * wx + wy * wy > (S.sky.see + 12) * (S.sky.see + 12);   // out in the fog: not seen, so not told of either
 const offscreen = (wx, wy) => { const p = toScreen(wx, wy), x = p[0], y = p[1]; return x < 8 || x > W - 8 || y < 8 || y > H - 8 || wx * wx + wy * wy > (FOG_R + 8) * (FOG_R + 8); };
 
 /* ───────── the field, drawn ─────────
@@ -3313,8 +3377,8 @@ function makeView3(THREE) {
     let nb = bn;
     for (const v of S.volleys) for (let k = 0; k < v.n && nb < MAXB; k++) {    // a company's volley: every arrow on its own arc over the wall, to its own place in the patch
       const e = clamp(v.t * 1.1 - hsh(v.seed + k * 5.3) * .1, 0, 1); if (e <= 0) continue;
-      const an = hsh(v.seed + k * 1.7) * TAU, d = Math.sqrt(hsh(v.seed + k * 3.1 + 5)) * v.r, sx = v.x0 + (hsh(v.seed + k * 2.3) - .5) * 12, sz = v.y0 + (hsh(v.seed + k * 4.1) - .5) * 12;
-      const ddx = v.x1 + Math.cos(an) * d - sx, ddz = v.y1 + Math.sin(an) * d - sz, run = Math.hypot(ddx, ddz) || 1, arc = 30 + run * .2, y = 4 + (low - 4) * e + Math.sin(Math.PI * e) * arc;
+      volleyAt(v, k); const sx = v.x0 + (hsh(v.seed + k * 2.3) - .5) * 12, sz = v.y0 + (hsh(v.seed + k * 4.1) - .5) * 12;
+      const ddx = VA.x - sx, ddz = VA.y - sz, run = Math.hypot(ddx, ddz) || 1, arc = 30 + run * .2, y = 4 + (low - 4) * e + Math.sin(Math.PI * e) * arc;
       let sl = (low - 4 + Math.PI * Math.cos(Math.PI * e) * arc) / run, dx = ddx / run, dz = ddz / run; const q = 1 / Math.hypot(1, sl), o = nb * 16, len = 6.5, th = .6; dx *= q; dz *= q; sl *= q;
       a[o] = dx * len; a[o + 1] = sl * len; a[o + 2] = dz * len; a[o + 3] = 0; a[o + 4] = 0; a[o + 5] = th; a[o + 6] = 0; a[o + 7] = 0; a[o + 8] = -ddz / run * th; a[o + 9] = 0; a[o + 10] = ddx / run * th; a[o + 11] = 0;
       a[o + 12] = sx + ddx * e - dx * len / 2; a[o + 13] = y - sl * len / 2; a[o + 14] = sz + ddz * e - dz * len / 2; a[o + 15] = 1;
@@ -3783,6 +3847,12 @@ function makeView3(THREE) {
       const g = schoolOrbs[i], on = wizG.visible && col[ORBS[i][0]] > 0; g.visible = on; if (!on) continue;
       const an = t * .9 + k++ * TAU / lit, rr = 6.5 + Math.max(0, lit - 2) * .7; g.position.set(Math.cos(an) * rr, top + 9 + Math.sin(t * 1.7 + i * 2) * .8, Math.sin(an) * rr); g.scale.setScalar((lit > 3 ? .8 : 1) * (1 + col.cast * .4 + col.glow * .8));
     }
+    const sb = S.sky.bolt;
+    if (sb && !REDUCED) {                                                     // a storm's lightning, a long way off beyond the field
+      const lit2 = (.5 + .5 * hsh(sb.seed + Math.floor(sb.t / .06))) * (1 - sb.t / .4), R = SPAWN_R + 50, bx = Math.cos(sb.a) * R, bz = Math.sin(sb.a) * R, N = 8; let lx = bx + (hsh(sb.seed) - .5) * 70, ly = 340, lz = bz;
+      for (let i = 1; i <= N; i++) { const e = i / N, x = bx + (hsh(sb.seed + i * 2.3) - .5) * 50 * (1 - e * .5), y = 340 * (1 - e), z = bz + (hsh(sb.seed + i * 4.9) - .5) * 50 * (1 - e * .5);
+        seg(lx, ly, lz, x, y, z, 5.5, STORM_C, .5 * lit2); seg(lx, ly, lz, x, y, z, 1.7, CORE_C, lit2); lx = x; ly = y; lz = z; }
+    }
     ltM.count = n; sent(ltM.instanceMatrix, n, 16); sent(ltM.instanceColor, n, 3);
     const fl = REDUCED ? 0 : S.flash; sky.intensity = skyI + fl * 1.9; sun.intensity = sunI + fl * 1.4;   // the field lit for an instant
   }
@@ -3827,16 +3897,16 @@ function makeView3(THREE) {
     flameM.instanceColor.needsUpdate = true; }
   function updOil(t) {
     if (t < oilT || S.level !== oilL) oilMarks.length = 0; oilT = t; oilL = S.level;                               // a new siege, or a wall given up: the ground is not this ground
-    for (const s of S.slicks) if (!oilSeen.has(s)) { oilSeen.add(s); oilMarks.push({ a: s.a, t0: t - s.t }); if (oilMarks.length > CHARN) oilMarks.shift(); }
-    while (oilMarks.length && t - oilMarks[0].t0 > OIL_BURN + CHAR_T) oilMarks.shift();
+    for (const s of S.slicks) if (!oilSeen.has(s)) { oilSeen.add(s); oilMarks.push({ a: s.a, t0: t - s.t, dur: s.dur }); if (oilMarks.length > CHARN) oilMarks.shift(); }
+    while (oilMarks.length && t - oilMarks[0].t0 > oilMarks[0].dur + CHAR_T) oilMarks.shift();
     for (let i = 0; i < Math.max(oilMarks.length, chars.length); i++) {                                            // the black it leaves
       const q = oilMarks[i], m = chars[i] || (q && (chars[i] = add(scene, oilGeo, glow('#150b06', { transparent: true, depthWrite: false }), false, false))); if (!m) continue;
       m.visible = !!q; if (!q) continue; const age = t - q.t0;
-      m.position.y = .3; m.rotation.y = -q.a; m.material.opacity = age < OIL_BURN ? .88 * Math.min(1, age / .2) : .62 * (1 - (age - OIL_BURN) / CHAR_T);
+      m.position.y = .3; m.rotation.y = -q.a; m.material.opacity = age < q.dur ? .88 * Math.min(1, age / .2) : .62 * (1 - (age - q.dur) / CHAR_T);
     }
     const a = flameM.instanceMatrix.array, pa = pourM.instanceMatrix.array, n = Math.min(S.slicks.length, OILN); let np = 0;
     for (let i = 0; i < n; i++) {
-      const s = S.slicks[i], k = Math.min(1, (OIL_BURN - s.t) / .6), leap = 1 + .8 * clamp(1 - (s.t - .2) / .55, 0, 1), beat = .82 + .18 * Math.sin(t * 13 + i * 2);
+      const s = S.slicks[i], k = Math.min(1, (s.dur - s.t) / .6), leap = 1 + .8 * clamp(1 - (s.t - .2) / .55, 0, 1), beat = .82 + .18 * Math.sin(t * 13 + i * 2);
       const e = embers[i] || (embers[i] = add(scene, oilGeo, lit('#ff6a14'), false, false)), l = licks[i] || (licks[i] = add(scene, lickGeo, lit('#ff8a2a', { vertexColors: true, side: THREE.DoubleSide }), false, false));
       const on = clamp((s.t - .16) / .3, 0, 1) * k;                                                                 // the fire catches a moment after the oil lands
       e.visible = l.visible = true; e.position.y = .36; e.rotation.y = l.rotation.y = -s.a; e.material.opacity = .5 * on * beat; l.material.opacity = .55 * on * beat;
@@ -3975,6 +4045,51 @@ function makeView3(THREE) {
     v3.set(px2 / W * 2 - 1, 1 - py2 / H * 2, .5).unproject(cam).sub(cam.position);
     const k = (6 - cam.position.y) / v3.y; out[0] = cam.position.x + v3.x * k; out[1] = cam.position.z + v3.z * k; return out;
   }
+  /* weather: rain coming down, fog lying on the field, a storm blowing over. One set of streaks serves for rain and for the gale; the light, the murk and the mist follow how much of each there is */
+  const RAINN = 620, SPLN = 80, MISTN = 20, WET_C = new THREE.Color('#aebfe0'), MIST_C = new THREE.Color('#4e5964'), RAIN_C = new THREE.Color('#d2e2ff'), GALE_C = new THREE.Color('#efe7d2');
+  const rainM = crowd(box(1, 1, 1), glow('#ffffff', { transparent: true, opacity: 0, depthWrite: false, fog: false }), RAINN), splashM = tint(crowd(ringGeo, lit('#ffffff', { fog: false }), SPLN));
+  const mistM = crowd(flat(new THREE.PlaneGeometry(2, 2)), glow('#cfd8de', { transparent: true, opacity: 0, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    map: tex(64, 64, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.5, 'rgba(255,255,255,.5)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); }) }), MISTN);
+  const hazeM = add(scene, flat(new THREE.PlaneGeometry(860, 860)), glow('#d3dbe1', { transparent: true, opacity: 0, depthWrite: false, fog: false,   // a floor of mist over everything beyond sight: whatever stands taller than it looms out of it as a dark shape
+    map: tex(256, 256, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.36, 'rgba(255,255,255,0)'); rg.addColorStop(.52, 'rgba(255,255,255,1)'); rg.addColorStop(.8, 'rgba(255,255,255,1)'); rg.addColorStop(.98, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, w); }) }), false, false);
+  hazeM.position.y = 12; hazeM.visible = false; hazeM.renderOrder = 2; splashM.renderOrder = 3; mistM.renderOrder = 4; rainM.renderOrder = 5;
+  const rainB = new Float32Array(RAINN * 4), mistB = new Float32Array(MISTN * 5);
+  { let q = 29; const dr = () => { q = (q * 1103515245 + 12345) & 0x7fffffff; return q / 0x7fffffff; };   // (its own dice)
+    for (let i = 0; i < RAINN; i++) { const a = dr() * TAU, r = Math.sqrt(dr()) * 380; rainB[i * 4] = Math.cos(a) * r; rainB[i * 4 + 1] = Math.sin(a) * r; rainB[i * 4 + 2] = dr(); rainB[i * 4 + 3] = dr(); }
+    for (let i = 0; i < MISTN; i++) { mistB[i * 5] = dr() * TAU; mistB[i * 5 + 1] = 138 + dr() * 190; mistB[i * 5 + 2] = 46 + dr() * 58; mistB[i * 5 + 3] = (dr() - .5) * .06; mistB[i * 5 + 4] = dr() * 10; } }
+  let skyOn = false;
+  function updSky(t) {
+    const q = S.sky, rain = q.rain, fog = ease(q.fog), storm = q.storm, fete = S.mode === 'won' && S.fete, any = rain + fog + storm > 0;
+    if (!fete && (any || skyOn)) {                                            // the light goes grey and wet, or dark; in fog the murk closes in and pales
+      skyOn = any; sunI = 3.5 * (1 - .2 * rain - .34 * storm - .14 * fog); skyI = 1.05 * (1 - .05 * rain - .16 * storm + .14 * fog); sun.color.copy(SUN0).lerp(WET_C, Math.min(1, .6 * rain + .8 * storm + .6 * fog));
+      tmpC.copy(NIGHT_C).lerp(MIST_C, fog); scene.fog.color.copy(tmpC); renderer.setClearColor(tmpC, 1); scene.fog.near = lerp(FOG0[0], SKY.fog.see - 64, fog); scene.fog.far = lerp(FOG0[1], SKY.fog.see + 22, fog);
+    }
+    const gale = storm > rain, w = Math.max(rain, storm), n = Math.round(RAINN * (REDUCED ? .45 : quality ? 1 : .55) * w), tr = REDUCED ? 0 : t, a = rainM.instanceMatrix.array;   // with reduced motion the streaks hang still
+    if (n) {                                                                  // rain falls almost straight; a gale drives its streaks flat across the field
+      const dx = gale ? .93 : .1, dy = gale ? -.05 : -1, dz = gale ? .36 : .04, dl = Math.hypot(dx, dy, dz), fx = dx / dl, fy = dy / dl, fz = dz / dl, rl = Math.hypot(fz, fx) || 1, rx = fz / rl, rz = -fx / rl, ux2 = fy * rz, uy2 = fz * rx - fx * rz, uz2 = -fy * rx;
+      const span = gale ? 800 : 172, rate = gale ? .62 : 1.45, len = gale ? 30 : 11, th = Math.max(gale ? .4 : .34, (gale ? 1.25 : 1.1) / ppu);
+      for (let i = 0; i < n; i++) {
+        const o = i * 16, b = i * 4, v = rainB[b + 3], u = (rainB[b + 2] + tr * rate * (.8 + .4 * v)) % 1 - .5, L = len * (.7 + .6 * v), y0 = gale ? 4 + v * 64 : 87;
+        a[o] = rx * th; a[o + 1] = 0; a[o + 2] = rz * th; a[o + 3] = 0; a[o + 4] = fx * L; a[o + 5] = fy * L; a[o + 6] = fz * L; a[o + 7] = 0; a[o + 8] = ux2 * th; a[o + 9] = uy2 * th; a[o + 10] = uz2 * th; a[o + 11] = 0;
+        a[o + 12] = rainB[b] + fx * u * span; a[o + 13] = y0 + fy * u * span; a[o + 14] = rainB[b + 1] + fz * u * span; a[o + 15] = 1;
+      }
+      rainM.material.opacity = (gale ? .17 : .36) * w; rainM.material.color.copy(gale ? GALE_C : RAIN_C); sent(rainM.instanceMatrix, n, 16);
+    }
+    rainM.count = n;
+    const ns = REDUCED ? 0 : Math.round(SPLN * rain), sa = splashM.instanceMatrix.array, sc = splashM.instanceColor.array;
+    for (let i = 0; i < ns; i++) {                                            // where the drops land: a ring that opens and is gone
+      const cyc = t * 2.4 + i * .37, k = cyc % 1, sd = Math.floor(cyc) * 13.7 + i * 5.1, ang = hsh(sd) * TAU, r = WALL_OUT + 5 + hsh(sd + 3) * 235, z = (1 + 2.5 * k) * Math.max(1, 1.5 / ppu), o = i * 16, f = (1 - k) * .5;
+      sa.fill(0, o, o + 16); sa[o] = sa[o + 10] = z; sa[o + 5] = 1; sa[o + 12] = Math.cos(ang) * r; sa[o + 13] = .5; sa[o + 14] = Math.sin(ang) * r; sa[o + 15] = 1; sc[i * 3] = .6 * f; sc[i * 3 + 1] = .75 * f; sc[i * 3 + 2] = f;
+    }
+    splashM.count = ns; if (ns) { sent(splashM.instanceMatrix, ns, 16); sent(splashM.instanceColor, ns, 3); }
+    const nm = fog > .01 ? MISTN : 0, ma = mistM.instanceMatrix.array;
+    for (let i = 0; i < nm; i++) {                                            // banks of mist, drifting round the field beyond the wall
+      const b = i * 5, ang = mistB[b] + t * mistB[b + 3], r = mistB[b + 1] + Math.sin(t * .13 + i) * 9, z = mistB[b + 2] * (1 + .12 * Math.sin(t * .21 + i * 2.1)), o = i * 16, c = Math.cos(ang), sn = Math.sin(ang);
+      ma.fill(0, o, o + 16); ma[o] = -sn * z * 1.7; ma[o + 2] = c * z * 1.7; ma[o + 5] = 1; ma[o + 8] = c * z; ma[o + 10] = sn * z; ma[o + 12] = c * r; ma[o + 13] = 9 + mistB[b + 4]; ma[o + 14] = sn * r; ma[o + 15] = 1;
+    }
+    mistM.count = nm; if (nm) { sent(mistM.instanceMatrix, nm, 16); mistM.material.opacity = .2 * fog; }
+    hazeM.visible = fog > .01; hazeM.material.opacity = .2 * fog;
+  }
   let keepTop = 60;
   function draw(shake) {
     const t = S.t; let turn = 0, near = 1;
@@ -3987,11 +4102,11 @@ function makeView3(THREE) {
       if (cam.near > 12) { cam.near = 10; cam.updateProjectionMatrix(); }
     }
     cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    updFete(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updTreb(t); updDitch(t); updMounts(t); updUnits(t); updHeavies(t); updSap(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
+    updFete(t); updSky(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updTreb(t); updDitch(t); updMounts(t); updUnits(t); updHeavies(t); updSap(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
     renderer.info.reset(); renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
     cam.layers.set(1); scene.overrideMaterial = ghost; renderer.render(scene, cam); scene.overrideMaterial = null;   // whoever is behind a wall shows through it as a shadow
   }
-  return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, towerTop: (lvl, kind) => TOW_H[lvl] + (kind !== 'archer' ? 14 : lvl > 1 ? 11.5 + ROOF_H[lvl] : 12), info: () => renderer.info.render, ditch: () => ({ on: bankM.visible, stakes: dS.reduce((n, v) => n + (v > .5), 0), f: Array.from(dF, v => +v.toFixed(2)) }), scene };
+  return { draw, resize: resize3, project, pick, tick, setQuality, get keepTop() { return keepTop; }, get quality() { return quality; }, towerTop: (lvl, kind) => TOW_H[lvl] + (kind !== 'archer' ? 14 : lvl > 1 ? 11.5 + ROOF_H[lvl] : 12), info: () => renderer.info.render, sky: () => ({ streaks: rainM.count, rings: splashM.count, banks: mistM.count, haze: hazeM.visible, near: Math.round(scene.fog.near), far: Math.round(scene.fog.far), sun: +sunI.toFixed(2) }), ditch: () => ({ on: bankM.visible, stakes: dS.reduce((n, v) => n + (v > .5), 0), f: Array.from(dF, v => +v.toFixed(2)) }), scene };
 }
 const V3 = (() => { if (!window.THREE) return null; try { return makeView3(window.THREE); } catch (e) { console.warn('The field cannot be drawn:', e); return null; } })();   // no WebGL, or no library: the title says so
 
@@ -4007,7 +4122,7 @@ function drawOverlay() {                          // numbers, markers and banner
   for (let i = 0; i < un; i++) { const q = S.sq[usq[i]]; q.n++; q.cx += ux[i]; q.cy += uy[i]; }
   S.liveSq = S.liveSq.filter(id => S.sq[id].n > 0);
   for (const id of S.liveSq) {                                                // a number on every squad
-    const q = S.sq[id], x = q.cx / q.n, y = q.cy / q.n;
+    const q = S.sq[id], x = q.cx / q.n, y = q.cy / q.n; if (fogged(x, y)) continue;
     if (offscreen(x, y)) { if (play) { if (q.tes > 0) marker(Math.atan2(y, x), 'Testudo', .9, TES.col); else marker(Math.atan2(y, x), '' + q.n, .9); } }
     else if (q.n >= 3) {
       const sz = clamp(11 + Math.sqrt(q.n) * .9, 13, 24), flag = q.n >= BANNER_MIN && Math.hypot(x, y) >= WALL_OUT + 14, up = (flag ? (q.type ? 24.5 : 19.6) : q.type ? 15.5 : 10.5) * us, dy = flag ? -sz * .45 : 0;
@@ -4019,6 +4134,7 @@ function drawOverlay() {                          // numbers, markers and banner
     }
   }
   for (const h of S.heavies) {
+    if (fogged(h.x, h.y)) continue;
     if (h.kind === 'crate') {
       const a = Math.min(1, h.age * 2), top = h.r * us * 1.75 + 5;
       label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, 3);
@@ -4044,7 +4160,7 @@ function drawOverlay() {                          // numbers, markers and banner
     else { label(h.x, h.y, '' + Math.ceil(h.dur - h.t), 20, C.vellum, 1, top, -8); label(h.x, h.y, 'TURNED', 12, CHARM, 1, top, -26); }
   }
   for (const v of S.wyverns) {                                                // a wyvern: what it still has in it, written over it where it flies
-    if (v.st === 'fall') continue; const top = v.z + 11 * us;
+    if (v.st === 'fall' || fogged(v.x, v.y)) continue; const top = v.z + 11 * us;
     if (offscreen(v.x, v.y)) { if (play) marker(Math.atan2(v.y, v.x), 'WYVERN', .9, WYV.col); }
     else { label(v.x, v.y, '' + Math.ceil(v.hp), 17, C.vellum, 1, top, -9, true); label(v.x, v.y, 'WYVERN', 12, WYV.col, 1, top, -24, true); }
   }
@@ -4104,7 +4220,7 @@ function drawOverlay() {                          // numbers, markers and banner
   for (const t of S.texts) { const k = t.t / t.dur; label(t.x, t.y, t.str, t.size, t.color, k < .75 ? 1 : (1 - k) * 4, 9, -k * 26); }
   if (hover && play && S.mode === 'play' && !paused && !drag && wizReady()) {   // a mouse over the field while the orb is full: where a click would strike
     const g = pField(hover[0], hover[1]), d = Math.hypot(g[0], g[1]), gx = g[0], gy = g[1];
-    if (d >= WIZ.min && d < FOG_R - 8) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * TAU, p = toScreen(gx + Math.cos(a) * WIZ.r * us, gy + Math.sin(a) * WIZ.r * us); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+    if (d >= WIZ.min && d < S.sky.see - 8) { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * TAU, p = toScreen(gx + Math.cos(a) * WIZ.r * us, gy + Math.sin(a) * WIZ.r * us); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
       ctx.setLineDash([5, 5]); ctx.lineDashOffset = -S.t * 14; ctx.strokeStyle = STORM; ctx.lineWidth = 1.6; ctx.globalAlpha = .8; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; cv.style.cursor = 'crosshair'; }
     else cv.style.cursor = '';
   } else if (cv.style.cursor) cv.style.cursor = '';
@@ -4121,7 +4237,8 @@ function drawOverlay() {                          // numbers, markers and banner
 
 /* ───────── page chrome ───────── */
 const clock = v => { v = Math.max(0, Math.ceil(v)); return (v / 60 | 0) + ':' + String(v % 60).padStart(2, '0'); };
-const hud = { wave: -1, kills: -1, level: -1, oil: [], horn: -1, rally: -2, wiz: -1, study: null, bot: 0 }, oilPips = [...document.querySelectorAll('#oil i')];
+const SKY_ICON = { rain: '<path d="M7 14a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.5 1.4A3.4 3.4 0 0 1 17.5 14z"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>', fog: '<path d="M3 8c3-2.4 6 2.4 9 0s6 2.4 9 0M3 13c3-2.4 6 2.4 9 0s6 2.4 9 0M3 18c3-2.4 6 2.4 9 0s6 2.4 9 0"/>', storm: '<path d="M7.5 13.5H7a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.5 1.4 3.4 3.4 0 0 1-.6 6.6h-1"/><path d="M13 10.5l-3.5 5h4l-2.5 5.5"/>' };
+const hud = { wave: -1, kills: -1, level: -1, oil: [], horn: -1, rally: -2, wiz: -1, study: null, bot: 0, sky: null }, oilPips = [...document.querySelectorAll('#oil i')];
 let sagaKey = '', sagaFor = '', sagaMax = 0;
 function sagaRoom(w, top, lh) {                   // stopped: how many lines there is room for, clear of the Paused sheet (all of them, if the sheet is off to one side)
   const k = [...$('paused').children].map(e => e.getBoundingClientRect()).filter(r => r.width > 0); if (!k.length) return SAGA.all;
@@ -4146,6 +4263,7 @@ function syncHud() {
   if (S.demo) return;
   if (hud.wave !== S.wave) $('wave').textContent = hud.wave = Math.max(1, S.wave);
   if (hud.kills !== S.kills) { hud.kills = S.kills; $('slain').textContent = S.kills.toLocaleString('en-GB'); }
+  if (hud.sky !== S.sky.kind) { const k = hud.sky = S.sky.kind, el = $('sky'); el.hidden = !k; if (k) { el.style.color = SKY[k].col; el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + SKY_ICON[k] + '</svg><span>' + SKY[k].name + '</span>'; } }
   const lv = S.mode === 'over' ? 3 : S.level + (S.fall && S.fall.ghost > .5 ? 1 : 0);
   const breached = lv < 3 && S.mode === 'play' && S.rings[S.level].segs.some(s => s.gap), key = lv * 2 + (breached ? 1 : 0);
   if (hud.level !== key) {
@@ -4307,6 +4425,7 @@ $('wiz').addEventListener('click', () => { strikeWorst(); S.botHold = Math.max(S
 $('labRelief').addEventListener('click', () => sendRelief());
 $('labSiege').addEventListener('click', () => spawnSiege(S.rot + S.mounts[0].a + rand(-.4, .4)));
 $('labSap').addEventListener('click', () => spawnSap(S.rot + S.mounts[0].a + rand(-.4, .4)));
+$('labSky').addEventListener('click', () => { if (S.demo || S.mode !== 'play') return; const k = ['', ...SKY.kinds], n = k[(k.indexOf(S.sky.kind) + 1) % k.length]; setSky(n, 3); if (!n) S.sky.next = S.wave + 4; });   // round it goes: rain, fog, storm, clear
 $('labDitch').addEventListener('click', () => { const msg = digDitch(); floatText(0, -34, msg, C.gold, 17, 2); say(msg, C.gold); sfx('reward'); });
 $('labTreb').addEventListener('click', () => { const msg = raiseTreb(); floatText(0, -34, msg, C.gold, 17, 2); say(msg, C.gold); sfx('reward'); });
 $('labTes').addEventListener('click', () => spawnSquad(0, 40, S.rot + S.mounts[0].a + rand(-.4, .4), 0, true));   // on the side the ballista is looking
@@ -4406,7 +4525,7 @@ function start(data) {
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
   get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, FROST, BALL, DREAD, RISE, THRALL, lessonAt, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
-  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, ST, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
@@ -4416,11 +4535,11 @@ window.__siege = {
   },
   sim(o = {}) {
     const keep = { ...CAMP }, keepR = { ...RALLY }, keepS = { ...save }, keepL = { ...LORD }, keepW = { ...LORD.war }; Object.assign(CAMP, o.camp || {}); Object.assign(RALLY, o.rally || {}); Object.assign(LORD, o.lord || {}); Object.assign(LORD.war, o.war || {});
-    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, TREB, DITCH, HV }, keepT = {}; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; Object.assign(TUNE[k], o.set[k]); }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
+    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, TREB, DITCH, SKY, HV }, keepT = {}, keepN = []; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; for (const f in o.set[k]) { const v = o.set[k][f], cur = TUNE[k][f]; if (v && cur && typeof v === 'object' && typeof cur === 'object' && !Array.isArray(v) && !Array.isArray(cur)) { keepN.push([cur, { ...cur }]); Object.assign(cur, v); } else TUNE[k][f] = v; } }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
     if (o.from) restore(o.from); else newGame(false);
     S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0; if (o.snapAt) { S.snaps = {}; S.snapAt = o.snapAt; }
     for (let i = 0; i < 60 * 60 * 110 && S.mode !== 'over' && S.mode !== 'won' && S.wave <= (o.until || WAVES); i++) step(DT);
-    Object.assign(CAMP, keep); Object.assign(RALLY, keepR); Object.assign(save, keepS); Object.assign(LORD, keepL); Object.assign(LORD.war, keepW); for (const k in keepT) Object.assign(TUNE[k], keepT[k]);
+    Object.assign(CAMP, keep); Object.assign(RALLY, keepR); Object.assign(save, keepS); Object.assign(LORD, keepL); Object.assign(LORD.war, keepW); for (const k in keepT) Object.assign(TUNE[k], keepT[k]); for (const [cur, was] of keepN) Object.assign(cur, was);
     const r = { wave: S.wave, won: S.mode === 'won', level: S.level, col: colStr(), comp: S.companies.map(c => c.n), stone: S.stone, towers: S.mounts.slice(1).map(m => m.type[0] + m.lvl).join(' '), learned: S.log.filter(e => e.ev === 'learn').map(e => e.what[0] + e.rank + '@' + e.wave).join(' '), kills: S.kills, secs: Math.round(S.t), falls: S.log.filter(e => e.ev === 'fall'), retaken: S.log.filter(e => e.ev === 'retake'), breaches: RINGS.map((_, i) => S.log.filter(e => e.ev === 'breach' && e.ring === i).length),
       firstBreach: S.log.find(e => e.ev === 'breach') || null, towerLog: S.log.filter(e => e.ev === 'tower').map(e => 'w' + e.wave + ' ' + e.why + ' L' + e.lvl).join(', '), mounts: S.mounts.length, treb: S.treb.n, ditch: S.ditch.lvl, stats: S.stats, oilMax: S.oil.max, snaps: S.snaps, lords: S.log.filter(e => e.ev === 'lord').map(e => e.role + (e.last ? '!' : '') + '@' + e.wave).join(' '), ...S.tally };
     newGame(true); return r;
