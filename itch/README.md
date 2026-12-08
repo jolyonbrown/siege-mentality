@@ -76,9 +76,13 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 >
 > The horde has rams, giants, catapults and red gates that multiply whoever marches through
 > them. (The gold gates are yours: they multiply your bolts.) From wave 15 it has **siege
-> towers**, which put it straight over your wall unless you burn them first. From wave 25 it has **wyverns**
+> towers**, which put it straight over your wall unless you burn them first. From wave 18 some
+> squads come on as a **testudo**, shields locked overhead, and arrows and bolts glance off
+> until the shields are beaten down: stones, fire and spells are what break it. From wave 25 it has **wyverns**
 > too, which circle the wall out of reach of everything but your ballista and burn your towers
-> until you turn and shoot them down. Lose a wall and you fall back to
+> until you turn and shoot them down. From wave 27 **sappers** run a cask of wyrmfire up to the
+> wall under a timber screen. Shoot them down on the way, or the fuse is lit and you have eight
+> seconds to turn your soundest stretch of wall to face it. Lose a wall and you fall back to
 > the next one in: the outer wall, the inner wall, the keep, then nothing. Kill enough and you
 > can rally and take the wall back.
 >

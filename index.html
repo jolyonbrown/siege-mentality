@@ -107,7 +107,7 @@ body.paused .saga{height:auto;z-index:1}                                /* stopp
 .lab p{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .lab.snds{display:grid;grid-template-columns:repeat(3,1fr);justify-items:stretch;padding:10px;background:rgba(9,13,44,.92);border:1px solid rgba(239,227,194,.28)}   /* the sound check: a panel of its own, over the field */
 .lab.snds[hidden]{display:none} .lab.snds p,.lab.snds #sndBack{grid-column:1/-1} .lab.snds .chip{font-size:12px;padding:9px 6px;text-align:center}
-@media (max-height:560px){.lab.snds{grid-template-columns:repeat(5,1fr)} .lab.snds .chip{padding:7px 8px}}
+@media (max-height:560px){.lab.snds{grid-template-columns:repeat(6,1fr)} .lab.snds .chip{padding:7px 6px}}
 @media (max-height:700px){.lab{display:grid;grid-template-columns:auto auto;justify-items:end} .lab p{grid-column:1/-1} .lab:not(.snds) .chip{font-size:12px;padding:9px 8px}}   /* a short screen: two columns, so the list fits */
 @media (max-height:560px){.lab:not(.snds){grid-template-columns:auto auto auto}}   /* a phone on its side: three */
 
@@ -226,6 +226,8 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" id="labLord" type="button">Send a captain</button>
     <button class="chip" id="labWyv" type="button">Send a wyvern</button>
     <button class="chip" id="labSiege" type="button">Send a siege tower</button>
+    <button class="chip" id="labSap" type="button">Send sappers</button>
+    <button class="chip" id="labTes" type="button">Send a testudo</button>
     <button class="chip" id="labGuard" type="button">Muster men-at-arms</button>
     <button class="chip" id="labAuto" type="button">Auto-defend off</button>
     <button class="chip" id="labSpeed" type="button">Speed ×1</button>
@@ -264,6 +266,9 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" type="button" data-s="frost">Frost</button>
     <button class="chip" type="button" data-s="dread">Dread</button>
     <button class="chip" type="button" data-s="screech">Wyvern</button>
+    <button class="chip" type="button" data-s="shields">Shields down</button>
+    <button class="chip" type="button" data-s="fuse">Fuse lit</button>
+    <button class="chip" type="button" data-s="wyrm">Wyrmfire</button>
     <button class="chip" type="button" data-s="win">Victory</button>
     <button class="chip" type="button" data-s="spark">Sky light</button>
     <button class="chip" id="sndBack" type="button">Back</button>
@@ -358,6 +363,10 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
         <div><h3>Wyverns</h3><p>From wave 25 a wyvern comes in over the heads of the horde. It circles the wall where no tower, spell or rider can touch it, and every few seconds it stoops on the nearest tower and burns it. Only the ballista reaches it: point at the beast itself and the bolts climb to it. Bring it down and it falls on whoever is underneath. Turning the tower out of its way spares the tower, and the wall takes the fire instead.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 30 13 8h12l2 22z" style="stroke:var(--vermilion)"/><path d="M12.5 16h13M12 23h14.5" style="stroke:var(--vermilion)"/><circle cx="13.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><circle cx="24.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><path d="M25 9l10 4" style="stroke:var(--vermilion)"/></svg>
         <div><h3>Siege towers</h3><p>From wave 15 siege towers roll up with the horde. One that reaches the wall drops its ramp, and they climb it and come straight over, breach or no breach. It batters nothing, but it is timber and fire is what it fears: boiling oil, fire pots and the mages' fireball eat it fast, and stones break it. Stop it on the way in. If it gets there, the men-at-arms hold the ramp while you burn it.</p></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 11h9v8H5zM15.5 11h9v8h-9zM26 11h9v8h-9zM5 21h9v8H5zM15.5 21h9v8h-9zM26 21h9v8h-9z" style="stroke:var(--vermilion)"/></svg>
+        <div><h3>The testudo</h3><p>From wave 18 some squads of spearmen come on in a block, with their shields locked over their heads. Arrows and bolts stop on the shields. A shield takes two of them before it is knocked away, and a bolt that strikes one is spent: no burst, and it goes no further through the ranks. So the ballista, the tower archers and the companies have to strip a man's shield before they can kill him. Whatever falls heavy or burns goes straight through: stones, fire pots, oil, lightning and the mages' spells, and your riders ride it down like any other squad. It marches slower than the rest, and the shields come down when it reaches the wall.</p></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 16c0-3 16-3 16 0v15c0 3-16 3-16 0z" style="stroke:var(--vermilion)"/><path d="M12 21h16M12 27h16M20 13.5c0-5 5-3 6-7" style="stroke:var(--vermilion)"/><circle cx="26.5" cy="4.5" r="1.6" style="stroke:var(--gold)"/></svg>
+        <div><h3>Sappers</h3><p>From wave 27 a party of sappers runs in under a timber screen, carrying a cask of wyrmfire. Hold the ballista on the screen for a few seconds and it is shot to pieces, and the cask goes off among their own men. If they reach the wall they light it, and after that nothing puts it out. A number counts the fuse down, and the stretch of wall it will take glows green. It takes most of a stretch, whichever one is standing in front of it when the fuse runs out: a sound stretch is left on its last legs, a battered one comes down. So in those eight seconds turn your soundest wall to face the cask, or a breach that is already lost.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20l4 5v23H8z"/><path d="M13 15h14M13 21h14M13 27h9"/></svg>
         <div><h3>The campaign</h3><p>A hundred waves in ten chapters. Every tenth wave is an assault from every side. Your place is kept at the start of each wave, so you can stop and come back. If the keep falls, you can try again from the start of that chapter.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 9v22M26 9v22" style="stroke-width:4"/></svg>
@@ -466,6 +475,7 @@ const HV = {                                   // big things with a number on th
   giant: { r: 15,  spd: 6,   dps: 12, score: 50 },
   cat:   { r: 8.5, spd: 11,  dps: 0,  score: 15 },
   siege: { r: 10.5, spd: 6.5, dps: 0, score: 30 },
+  sap:   { r: 7,   spd: 12,  dps: 0,  score: 20 },
   crate: { r: 8.5, spd: 5,   dps: 0,  score: 0 },
   lord:  { r: 9.5, spd: 7.5, dps: 9,  score: 100 },
 };
@@ -486,6 +496,17 @@ const SIEGE = { from: 15, every: 2, two: 45, three: 75, hp: .5, rate: 5, abreast
    they have held for a few seconds is shut with timber behind them. With nothing to hold they go where they will be wanted: to meet a siege tower that is nearly at the wall, or
    else behind the stretch of wall nearest to giving. Half of those lost are back for the next wave, all of them once a wave is held. */
 const GUARD = { from: 8, n: 12, more: 6, max: 24, hp: .18, spd: 44, front: 6, beat: 1, bite: .34, heavy: .012, wall: 7, back: .5, see: 1.5, meet: 45, weak: .7, walk: 15, col: '#9db8ff' };   // the wave they muster in; how many, and what a crate adds, up to how many; one man's strength as a share of a stretch of wall; how fast they go round the wall; how many fight at once and how often each strikes; what a blow takes off a brute, and off a ram or giant; seconds held before a breach is shut; the share of the body back each wave; how long ago a way in must have been pressed to count; how near the wall a siege tower is met; how worn a stretch of wall must be for them to stand behind it; the height of the wall-walk
+/* The testudo. From wave 18 one squad of spearmen in each wave (more later, and one more with every assault) comes on in a block with its shields locked over its heads.
+   Arrows and bolts stop on the shields: each one knocks a shield away and is spent, with no burst and no going on through the ranks, so the ballista, the archers on
+   the towers and the companies in the bailey have to strip a man's shield before they can kill him.
+   Whatever comes down heavy or burns goes straight through: stones, fire pots, oil, lightning and the college's spells, and riders and men-at-arms cut into it as into
+   anyone. It marches slower than a loose squad, and the shields come down when it reaches the wall, or when dread sends it running. */
+const TES = { from: 18, two: 30, three: 60, min: 14, hits: 2, slow: .8, gap: 1.04, fall: .8, col: '#f08a5d' };   // when they come, and the waves two and three come from; the fewest men worth forming up; how many arrows or bolts a man's shield stops before it is knocked away; how much slower they march; how close they stand (in men); how long a shield takes to fall
+/* Sappers. From wave 27 a party comes in at a run under a timber screen, every third wave (two parties late on, and one more with every assault), carrying a cask of wyrmfire.
+   Once they reach the wall its fuse is lit, and nothing puts it out: when it has burnt down the cask takes most of a stretch of wall with it, whichever stretch is standing in
+   front of it at that moment. A sound stretch is left on its last legs; one already battered is breached. Kill the party on the way in and the cask goes off among the horde.
+   The screen is as strong as the ballista is: a few seconds of fire held on it shoots it to pieces, however far the siege has gone. */
+const SAP = { from: 27, every: 3, two: 60, secs: 5, hp: 0, fuse: 8, blast: .85, r: 30, near: .5, heavy: .25, guard: .34, oil: 4, burn: 3, bot: 600, turn: 1.3, col: '#d8ff4a' };   // when they come and how often, and the wave two come from; the party's strength, in seconds of the ballista's fire held on it at the middle of the field, and anything more as a share of a giant's; seconds of fuse; what the blast takes off the stretch in front of it, as a share of that stretch whole; how wide it kills, and how much less wide when it goes off against the wall; what it takes off an engine or a giant caught in it; the share of the men-at-arms standing in a breach it goes off in; how much harder burning oil is on the party than on a ram; how long the ground burns after; how the bot weighs them, and how late it turns its soundest wall to a lit cask
 const LORD = { stand: 188, hold: 38, hp: 1.4, share: .1, guard: 7, guardW: .06,   // where they halt and for how long; a captain's strength as a share of a giant's of that wave; what lightning takes off one; the brutes who walk with him (+ per wave)
   drum:  { who: 'Old Thrum',     name: 'Old Thrum',           title: 'Drummer of the Host',    does: 'they march faster while he lives',   col: '#ff9c86', haste: 1.3, tall: 4.75 },                         // the whole horde marches this much faster
   bones: { who: 'Mother Marrow', name: 'Mother Marrow',       title: 'the Bone-caller',        does: 'their dead get up again',            col: '#9fdc6a', cd: 9, n: 10, nw: .25, tall: 5.75 },                // every so often he raises this many of the fallen (+ per wave)
@@ -512,16 +533,16 @@ const REWARD = {
 };
 const CAP = { rate: 2, multi: 5, pierce: 2, oil: 5, riders: 3, stone: 10 };   // how far crates can take the ballista, the cauldrons, the stables and the stonework
 const NEWS = { 1: 'Turn the citadel to face them', 2: 'Two fronts. Your riders are ready', 3: 'Battering rams', 4: 'A red gate doubles what marches through', 5: 'A giant walks', 6: 'Catapults. They aim for your towers',
-  8: 'Men-at-arms take post on the wall', 11: 'Archer companies can muster in the bailey', 15: 'A siege tower. Burn it before it reaches the wall', 25: 'A wyvern is on the wing. Only the ballista reaches it', 21: 'Towers can rise to four storeys', 41: 'Towers can rise to five storeys', 61: 'Companies can muster at full strength' };
+  8: 'Men-at-arms take post on the wall', 11: 'Archer companies can muster in the bailey', 15: 'A siege tower. Burn it before it reaches the wall', 18: 'A testudo. Arrows glance off it: use stones, fire and spells', 25: 'A wyvern is on the wing. Only the ballista reaches it', 27: 'Sappers, with a cask of wyrmfire. Shoot them down before they reach the wall', 21: 'Towers can rise to four storeys', 41: 'Towers can rise to five storeys', 61: 'Companies can muster at full strength' };
 
 /* ───────── storage: struct-of-arrays for the crowds ───────── */
 const MAXU = 1800, MAXB = 1400, MAXP = 900;
 const ux = new Float32Array(MAXU), uy = new Float32Array(MAXU), uhp = new Int16Array(MAXU), ut = new Uint8Array(MAXU), usq = new Uint16Array(MAXU),
-      uin = new Uint8Array(MAXU), ugate = new Uint8Array(MAXU);   // uin: through a breach and inside the wall; ugate: last red gate crossed
+      uin = new Uint8Array(MAXU), ugate = new Uint8Array(MAXU), ush = new Uint8Array(MAXU);   // uin: through a breach and inside the wall; ugate: last red gate crossed; ush: a shield held overhead, in a testudo
 const bx = new Float32Array(MAXB), by = new Float32Array(MAXB), bvx = new Float32Array(MAXB), bvy = new Float32Array(MAXB), bp = new Int8Array(MAXB), bl = new Float32Array(MAXB), bk = new Uint8Array(MAXB), bz = new Float32Array(MAXB);   // bk: 1 a ballista bolt, 0 a tower's arrow; bz: how long an arrow's flight to its mark is
 const STK = 220, kx = new Float32Array(STK), ky = new Float32Array(STK), ka = new Float32Array(STK), kt = new Float32Array(STK).fill(-99), kk = new Uint8Array(STK); let kn = 0;   // spent shots left in the ground, for show (kk: 1 a mangonel's stone)
 const CORP = 420, cpx = new Float32Array(CORP), cpy = new Float32Array(CORP), cpa = new Float32Array(CORP), cpt = new Float32Array(CORP).fill(-99), cpk = new Uint8Array(CORP); let cpn = 0;   // the fallen, left lying for a while (cpk: type, +2 if burnt)
-const CORPSE_T = 7, BANNER_MIN = 8, STRIKE_T = .42, SCAR_T = 9, STORM = '#bcd8ff', MAGIC = '#b79cff', FUME = '#9fdc6a', GRAVE = '#f6e7b0', CHARM = '#ff8ad0';                        // how long the fallen lie, and how many make a squad worth a banner
+const CORPSE_T = 7, BANNER_MIN = 8, STRIKE_T = .42, BLAST_T = 1.1, SCAR_T = 9, STORM = '#bcd8ff', MAGIC = '#b79cff', FUME = '#9fdc6a', GRAVE = '#f6e7b0', CHARM = '#ff8ad0';                        // how long the fallen lie, and how many make a squad worth a banner
 const corpse = (x, y, type, burnt) => { cpx[cpn] = x; cpy[cpn] = y; cpa[cpn] = Math.random() * TAU; cpt[cpn] = S.t; cpk[cpn] = type + (burnt ? 2 : 0); cpn = (cpn + 1) % CORP; };
 const px = new Float32Array(MAXP), py = new Float32Array(MAXP), pvx = new Float32Array(MAXP), pvy = new Float32Array(MAXP),
       pl = new Float32Array(MAXP), pm = new Float32Array(MAXP), ps = new Float32Array(MAXP), pc = new Uint8Array(MAXP);
@@ -562,7 +583,7 @@ function newGame(demo) {
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false, wood: false, busyT: 0 })) })),
     mounts: [{ slot: 0, a: 0, type: 'bow', cd: 0, kick: 0, aim: null }], wrecks: [0, 0, 0, 0, 0],
     stats: { rate: 1, multi: 3, pierce: 0 },
-    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
+    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
     sortie: { n: 1 }, guard: { max: 0, n: 0, a: 0, st: 'rest', way: null, post: -1, t: 0, cd: 0, hurt: 0, press: 0, big: null, fight: 0, pop: 0 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, retakes: 0, barricades: 0, strikes: 0, relief: [0, 0, 0], by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], at: {}, peak: 0, shed: 0, fled: 0, ring: '', tw: '' },
     wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
@@ -783,6 +804,10 @@ const SFX = {
   dread:  [1.5, () => { tone(74, 1.3, 'sine', .04, 55); tone(111, 1.1, 'sine', .018, 84, .1); hiss(1.2, .014, 300, 'lowpass', 120, 0, .5); }],                             // dread laid on a crowd: something low, under the ground
   frost:  [1,   () => { tone(2100, .5, 'sine', .016, 880); tone(3150, .3, 'sine', .008, 1500, .05); hiss(.3, .014, 7000, 'highpass'); }],                 // a tower frozen: glass, a long way off
   screech: [2.5, () => { tone(1750, .34, 'sawtooth', .013, 900); tone(1320, .3, 'triangle', .02, 700, .03); hiss(.3, .018, 3200, 'bandpass', 1500, .02); }],                   // a wyvern: a hawk's cry, thin and a long way up
+  shields: [.5, () => { play('clash', { rate: rand(.62, .74), vol: .28, wet: .2 }) || tone(300, .06, 'square', .03, 160); play('thud', { rate: rand(1.1, 1.3), vol: .3, delay: .06 }); play('wood', { rate: rand(1.2, 1.4), vol: .25, delay: .13 }); }],   // a testudo's shields coming down
+  fuse:   [.5,  () => { hiss(.7, .05, 5200, 'highpass', 0, 0, .3); hiss(.12, .05, 2600, 'bandpass', 900); }],                                                  // a fuse catching: a spit, and then the hiss of it
+  tick:   [.6,  () => tone(1180, .05, 'square', .012, 900)],                                                                                           // its last three seconds
+  wyrm:   [.6,  () => { tone(52, .7, 'sine', .3, 24); hiss(.9, .2, 900, 'lowpass', 140); hiss(.5, .05, 4200, 'bandpass', 1400, .05); play('boom', { rate: rand(.5, .6), vol: .5, wet: .4 }); play('boom', { rate: rand(.9, 1.05), vol: .22, lp: 1500, wet: .3, delay: .07 }); }],   // wyrmfire going off: deeper than a fire pot, and longer in the ground
   stomp:  [.3,  (v = 1) => { tone(62, .2, 'sine', .14 * v, 34); play('stomp', { rate: rand(.6, .74), vol: .5 * v, wet: .35 }); }],                                 // and its feet, as it comes
 };
 function draws(n, delay) { for (let i = 0; i < n; i++) play('draw', { rate: rand(.9, 1.15), vol: rand(.22, .36), delay: delay + i * .13 + rand(.06), pan: rand(-.6, .6), wet: .2 }); }   // swords coming out of their scabbards
@@ -814,16 +839,42 @@ function stepSound(dt) {
 }
 
 /* ───────── spawning ───────── */
-function spawnSquad(type, n, ang, dist) {
+function spawnSquad(type, n, ang, dist, tes) {
   n = Math.round(n); if (n > MAXU - un) { S.tally.shed += n - Math.max(0, MAXU - un); n = MAXU - un; } if (n <= 0) return;
   const id = S.sq.length; S.sq.push({ n: 0, cx: 0, cy: 0, type }); S.liveSq.push(id);
   const blob = UT[type].r * S.unitScale * Math.sqrt(n) * 1.35, cd = dist || SPAWN_R + blob + 4;
   const cx = Math.cos(ang) * cd, cy = Math.sin(ang) * cd;
+  if (tes && !type && n >= TES.min) {                                       // a testudo: ranks and files, shields locked, and every man marching the same way
+    const q = S.sq[id], sp = UT[0].r * S.unitScale * 2 * TES.gap, cols = Math.ceil(Math.sqrt(n * 1.5)), rows = Math.ceil(n / cols), rx = Math.cos(ang), ry = Math.sin(ang);
+    q.tes = 1; q.sh = q.sh0 = n; q.hx = -rx; q.hy = -ry; q.hitT = -9; S.tally.tes = (S.tally.tes || 0) + 1;
+    for (let k = 0; k < n; k++) {
+      const row = (k / cols) | 0, inRow = row === rows - 1 ? n - row * cols : cols, u = (row - (rows - 1) / 2) * sp + (dist ? 0 : rows * sp / 2), v = (k % cols - (inRow - 1) / 2) * sp;
+      ux[un] = cx + rx * u - ry * v; uy[un] = cy + ry * u + rx * v; uhp[un] = 1; ut[un] = 0; usq[un] = id; uin[un] = 0; ugate[un] = 0; ush[un] = TES.hits; un++;
+    }
+    say('A testudo comes on in the ' + compass(ang), TES.col); if (!S.demo) hint('tes', 'A testudo: shields locked overhead. Arrows and bolts glance off until the shields are beaten down. Stones, fire, oil and spells go straight through', 8);
+    return q;
+  }
   for (let k = 0; k < n; k++) {
     const a = rand(TAU), d = Math.sqrt(Math.random()) * blob;
-    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = type ? S.bruteHp : 1; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; un++;
+    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = type ? S.bruteHp : 1; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; ush[un] = 0; un++;
   }
   return S.sq[id];
+}
+const shielded = j => ush[j] > 0 && (killSrc === 0 || killSrc === 1 || killSrc === 8);   // is this man's shield in the way of what is coming at him: arrows and bolts, yes
+function dropShield(j) {                           // let go, or knocked out of his hands: it comes down where he was. With the last of them the squad is a testudo no longer
+  if (S.shards.length < 260) S.shards.push({ x: ux[j], y: uy[j], t: 0, seed: rand(1000), a: Math.atan2(-uy[j], -ux[j]), l: usq[j] % 5 });
+  ush[j] = 0; const q = S.sq[usq[j]]; if (--q.sh <= 0) q.tes = 0;
+}
+function ward(j) {                                 // an arrow or a bolt stopped by a shield, and spent. The shield is knocked away by it (or by the last of those it can stop)
+  const q = S.sq[usq[j]]; q.hitT = S.t; S.tally.warded = (S.tally.warded || 0) + 1; puff(ux[j], uy[j], 1, 1, 46, 1.9 * S.unitScale, .22);
+  if (ush[j] > 1) { ush[j]--; return; }
+  dropShield(j); if (Math.random() < .2) sfx('shields');
+  if (!q.tes) { S.tally.tesShot = (S.tally.tesShot || 0) + 1; floatText(ux[j], uy[j], 'Shields down', C.gold, 15, 1.6); say('A testudo is broken open in the ' + compass(Math.atan2(uy[j], ux[j])), C.gold); }
+}
+function breakTes(q) {                             // the shields all come down together: let go at the wall, or thrown away in a fright
+  const id = S.sq.indexOf(q); sfx('shields');
+  for (let i = 0; i < un; i++) if (usq[i] === id && ush[i]) dropShield(i);
+  q.tes = 0;
 }
 function spawnHeavy(kind, ang, hp, dist = SPAWN_R + 12) {
   const h = { kind, ...HV[kind], x: Math.cos(ang) * dist, y: Math.sin(ang) * dist, hp, max: hp, flash: 0, cd: 2.5, atWall: false, inside: false, age: 0 };
@@ -909,7 +960,8 @@ function addRedGate(ang) {                        // an enemy gate: whatever mar
 function multiplyUnit(i, g) {
   ugate[i] = g.id; g.pulse = 1;
   for (let k = 1; k < g.mult && un < MAXU; k++, un++) {
-    ux[un] = ux[i] + rand(-2, 2); uy[un] = uy[i] + rand(-2, 2); uhp[un] = ut[i] ? S.bruteHp : 1; ut[un] = ut[i]; usq[un] = usq[i]; uin[un] = 0; ugate[un] = g.id;
+    ux[un] = ux[i] + rand(-2, 2); uy[un] = uy[i] + rand(-2, 2); uhp[un] = ut[i] ? S.bruteHp : 1; ut[un] = ut[i]; usq[un] = usq[i]; uin[un] = 0; ugate[un] = g.id; ush[un] = ush[i];
+    if (ush[i]) { const q = S.sq[usq[i]]; q.sh++; q.sh0++; }                  // and a shield comes through with each of them
   }
 }
 function pourOil(ang) {                           // tip a cauldron over the wall: it clears the foot of that stretch and burns for a moment
@@ -918,7 +970,7 @@ function pourOil(ang) {                           // tip a cauldron over the wal
   if (o.n <= 0) { floatText(c * (WALL_OUT + 24), s * (WALL_OUT + 24), 'Oil still heating', C.vellum, 13, .9); return false; }
   o.n--; S.tally.pours++; say('Boiling oil goes over the wall', C.vellum); S.slicks.push({ a: ang, t: 0 }); S.shake = Math.max(S.shake, 2.5); sfx('oil');
   for (let k = 0; k < 24; k++) { const a = ang + rand(-OIL_HW, OIL_HW), d = WALL_OUT + rand(2, OIL_DEPTH); puff(Math.cos(a) * d, Math.sin(a) * d, 1, k & 1 ? 2 : 0, 34, 3.6, .7); }
-  for (const h of S.heavies) if (h.kind !== 'crate' && !h.inside && Math.hypot(h.x, h.y) - h.r * S.unitScale < WALL_OUT + OIL_DEPTH && Math.abs(angDiff(Math.atan2(h.y, h.x), ang)) < OIL_HW + .1) { h.hp -= Math.max(20, h.max * OIL_SCALD) * (h.kind === 'siege' ? SIEGE.oil : 1); h.flash = 1; if (h.kind === 'siege') h.burnT = S.t; }
+  for (const h of S.heavies) if (h.kind !== 'crate' && !h.inside && Math.hypot(h.x, h.y) - h.r * S.unitScale < WALL_OUT + OIL_DEPTH && Math.abs(angDiff(Math.atan2(h.y, h.x), ang)) < OIL_HW + .1) { h.hp -= Math.max(20, h.max * OIL_SCALD) * (h.kind === 'siege' ? SIEGE.oil : h.kind === 'sap' ? SAP.oil : 1); h.flash = 1; if (h.kind === 'siege' || h.kind === 'sap') h.burnT = S.t; }
   return true;
 }
 /* The wizard stands on the keep and calls lightning down on one spot out in the field. Whatever is small there dies, and it forks on through the crowd
@@ -967,7 +1019,7 @@ function wizTarget(min) {                         // where lightning would do mo
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside || h.kind === 'crate') continue;
     const d = Math.hypot(h.x, h.y); if (d > hi) continue;
-    let v = (h.kind === 'giant' ? 60 : h.kind === 'siege' ? 50 : h.kind === 'lord' ? 44 : h.kind === 'cat' ? 34 : 26) * off(h.x, h.y) * (h.atWall ? 1.5 : 1);
+    let v = (h.kind === 'giant' ? 60 : h.kind === 'sap' ? 56 : h.kind === 'siege' ? 50 : h.kind === 'lord' ? 44 : h.kind === 'cat' ? 34 : 26) * off(h.x, h.y) * (h.atWall ? 1.5 : 1);
     if (h.kind !== 'cat' && h.hp < h.max * .12) v *= .3;                    // nearly done for already
     if (v > best) { best = v; tx = h.x; ty = h.y; }
   }
@@ -1116,7 +1168,7 @@ const waveHeads = w => {                           // how many march in a wave, 
   return (w <= k ? h(w) : h(k) + (w - k) * CAMP.heads) * (assault(w) ? CAMP.assault : lull(w) ? CAMP.lull : 1);
 };
 const squadSize = w => waveHeads(w) / waveSquads(w);
-const ramHp = w => w <= 20 ? 60 + w * 16 + w * w : 780 + (w - 20) * CAMP.ram, giantHp = w => w <= 20 ? 240 + w * 48 + w * w * 3 : 2400 + (w - 20) * CAMP.giant, siegeHp = w => Math.round(giantHp(w) * SIEGE.hp);
+const ramHp = w => w <= 20 ? 60 + w * 16 + w * w : 780 + (w - 20) * CAMP.ram, giantHp = w => w <= 20 ? 240 + w * 48 + w * w * 3 : 2400 + (w - 20) * CAMP.giant, siegeHp = w => Math.round(giantHp(w) * SIEGE.hp), sapHp = w => Math.max(40, Math.round(SAP.secs * 8 * S.stats.rate * (1 + (S.stats.multi - 1) * .5) + giantHp(w) * SAP.hp));   // the screen is measured in what the ballista throws at the middle of the field, where about half a fan of bolts finds something that small
 function planWave(w) {
   const big = assault(w), nF = w < 2 ? 1 : w < 3 ? 2 : w < 6 ? 3 : w < 25 ? 4 : w < 55 ? 5 : 6, fronts = [];
   if (nF > 4) { const a0 = rand(TAU); for (let i = 0; i < nF; i++) fronts.push(a0 + i * TAU / nF + rand(-.2, .2)); }
@@ -1129,11 +1181,13 @@ function planWave(w) {
     const brute = w >= 4 && (i === 1 || Math.random() < brutes), n = size * rand(.7, 1.3);
     q.push({ t: 1 + i / squads * dur + rand(1.2), kind: brute ? 'brute' : 'grunt', n: Math.round(brute ? n / 3 : n), a: fronts[i % nF] + rand(-.3, .3) });
   }
+  if (w >= TES.from) { let left = (w >= TES.three ? 3 : w >= TES.two ? 2 : 1) + (big ? 1 : 0); for (const e of q) if (left && e.kind === 'grunt' && e.n >= TES.min) { e.tes = true; left--; } }
   if (w >= 3) for (let i = 0, n = Math.min(CAMP.rams, 1 + Math.floor((w - 3) / 2)) + (big ? 2 : 0); i < n; i++) q.push({ t: rand(4, dur), kind: 'ram', hp: ramHp(w), a: pick() + rand(-.2, .2) });
   if (w >= 6) for (let i = 0, n = Math.min(CAMP.cats, 1 + Math.floor((w - 6) / 3)); i < n; i++) q.push({ t: rand(2, dur * .6), kind: 'cat', hp: 50 + w * 10, a: rand(TAU) });
   for (let i = 0, n = (big ? 2 + Math.floor(w / 40) : w % 5 === 0 ? 1 + Math.floor(w / 50) : 0) + (w > 12 ? 1 : 0); i < n; i++) q.push({ t: dur * (.3 + .5 * i / n), kind: 'giant', hp: giantHp(w), a: fronts[i % nF] });
   if (w >= WYV.from) for (let i = 0, n = (w % WYV.every === WYV.from % WYV.every ? (w >= WYV.two ? 2 : 1) : 0) + (big ? 1 : 0); i < n; i++) q.push({ t: dur * (.2 + .3 * i), kind: 'wyvern', a: fronts[(i + 1) % nF] + rand(-.3, .3) });
   if (w >= SIEGE.from) for (let i = 0, n = ((w - SIEGE.from) % SIEGE.every === 0 ? (w >= SIEGE.three ? 3 : w >= SIEGE.two ? 2 : 1) : 0) + (big ? 1 : 0); i < n; i++) q.push({ t: dur * (.1 + .3 * i), kind: 'siege', a: fronts[(i + 2) % nF] + rand(-.15, .15) });
+  if (w >= SAP.from) for (let i = 0, n = ((w - SAP.from) % SAP.every === 0 ? (w >= SAP.two ? 2 : 1) : 0) + (big ? 1 : 0); i < n; i++) q.push({ t: dur * (.35 + .3 * i), kind: 'sap', a: fronts[(i + 3) % nF] + rand(-.2, .2) });
   if (LORDS[w]) LORDS[w].forEach((role, i) => q.push(LORDS[w][0] === 'war' ? { t: dur * .4 + (i ? 1.5 : 0), kind: 'lord', role, a: fronts[0] + [0, .3, -.3][i] } : { t: dur * .25 + i * 4, kind: 'lord', role, a: fronts[i * (nF >> 1)] }));   // captains come at you from opposite sides; the warlord's stand beside him
   if (w >= 4) q.push({ t: .3, kind: 'rgate', a: fronts[0] + rand(-.08, .08) });
   if (w >= 9) q.push({ t: .3, kind: 'rgate', a: fronts[1] + rand(-.08, .08) });
@@ -1161,18 +1215,19 @@ function startWave() {
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
 function spawn(e) {
-  if (e.kind === 'grunt' || e.kind === 'brute') { spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a); }
+  if (e.kind === 'grunt' || e.kind === 'brute') { spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a, 0, e.tes); }
   else if (e.kind === 'crate') spawnCrate(e.a, e.spare);
   else if (e.kind === 'rgate') addRedGate(e.a);
   else if (e.kind === 'relief') sendRelief();
   else if (e.kind === 'lord') spawnLord(e.role, e.a);
   else if (e.kind === 'wyvern') spawnWyvern(e.a);
   else if (e.kind === 'siege') spawnSiege(e.a);
+  else if (e.kind === 'sap') spawnSap(e.a);
   else { spawnHeavy(e.kind, e.a, e.hp); if (e.kind === 'giant') { sfx('roar'); say('A giant walks in the ' + compass(e.a), C.vellum); } }
 }
 function win() {                                  // the hundredth wave is held: there is nobody left to send
   S.mode = 'won'; S.overT = 0; S.log.push({ ev: 'won', t: Math.round(S.t) }); S.tally.at[WAVES] = { t: Math.round(S.t), kills: S.kills, by: S.tally.by.slice(), level: S.level };
-  S.gates.length = S.rgates.length = 0; S.heavies = S.heavies.filter(h => h.kind !== 'crate'); S.fronts.length = 0; S.texts.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = 0;   // the field is theirs no longer
+  S.gates.length = S.rgates.length = 0; S.heavies = S.heavies.filter(h => h.kind !== 'crate'); S.fronts.length = 0; S.texts.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = 0;   // the field is theirs no longer
   S.fete = makeFete(); banner('The siege is broken', 'A hundred waves, and the citadel stands', 3.4); say('The siege is broken', C.gold); sfx('win');   // gone before the victory screen comes up over it
 }
 /* The siege broken. The college lights the sky from the keep, colours go up on every tower, and the murk the horde came
@@ -1196,7 +1251,7 @@ function stepWaves(dt) {
   const q = S.queue;
   while (q.length && q[0].t <= S.waveT) { spawn(q.shift()); S.lastSpawnT = S.waveT; }
   if (q.length) return;
-  if (un === 0 && !S.heavies.some(h => h.kind !== 'crate') && !S.wyverns.length) {
+  if (un === 0 && !S.heavies.some(h => h.kind !== 'crate') && !S.wyverns.length && !S.casks.length) {   // (a wave is not held while a fuse is still burning)
     if (!S.cleared) { S.cleared = true; masons(.2); floatText(0, -WALL_OUT - 26, 'Wave held. Masons patch the wall', C.vellum, 16, 2); if (S.wave) say('Wave ' + S.wave + ' is held. Masons patch the wall', C.gold); S.guard.n = S.guard.max; }
     S.calm += dt;
     if (S.wave >= WAVES) { if (S.calm > 2.2) win(); }
@@ -1238,7 +1293,7 @@ function loseRing() {
   const L = S.level, n = S.rings[L].segs.length;
   S.log.push({ ev: 'fall', ring: L, wave: S.wave, t: Math.round(S.t) }); say('The ' + RINGS[L].name.toLowerCase() + ' is lost', C.red);
   for (let k = 0; k < n; k++) { const a = S.rot + (k + .5) * TAU / n; puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 8, 1, 90, 4, 1.1); }
-  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.strikes.length = 0; S.scars.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; S.flung.length = 0; S.shells.length = 0; S.fires.length = 0; S.missiles.length = 0; S.clouds.length = 0; S.volleys.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.rites.length = 0; sfx('lost');
+  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.strikes.length = 0; S.scars.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; S.flung.length = 0; S.shells.length = 0; S.fires.length = 0; S.missiles.length = 0; S.clouds.length = 0; S.volleys.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.rites.length = S.casks.length = 0; sfx('lost');
   if (L === RINGS.length - 1) { S.mode = 'over'; S.overT = 0; return; }
   S.guard.way = null; S.guard.post = -1; S.guard.st = 'rest'; S.guard.press = 0; S.mode = 'fall'; S.fall = { p: 0, from: S.camR, to: RINGS[L + 1].rr, ghost: 0, z: 0 };
   const burn = WALL_OUT + 42;                      // the garrison fires the bailey as it falls back: whoever is inside or at the wall burns
@@ -1266,7 +1321,7 @@ function retake() {                               // the garrison has rallied: i
     const out = h.kind === 'crate' ? CRATE_PARK / k : reach + h.r * S.unitScale + 4; h.x *= out / d; h.y *= out / d; h.inside = false; h.atWall = false;
     if (h.kind !== 'crate') { h.hp = Math.max(1, h.hp - Math.ceil(h.max * .4)); h.flash = 1; }
   }
-  S.rocks.length = S.slicks.length = S.strikes.length = S.scars.length = S.zaps.length = S.pops.length = S.riders.length = S.shells.length = S.fires.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = 0; S.inside = S.insideH = 0;
+  S.rocks.length = S.slicks.length = S.strikes.length = S.scars.length = S.zaps.length = S.pops.length = S.riders.length = S.shells.length = S.fires.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.casks.length = 0; S.inside = S.insideH = 0;
   for (const s of S.rings[M].segs) { s.gap = false; s.wood = false; s.hp = s.max * RALLY.hp; s.flash = 1; }           // the lost wall, made good enough to hold
   for (const s of S.rings[L].segs) { if (s.gap) { s.gap = false; s.hp = s.max * .5; } else s.hp = Math.min(s.max, s.hp + s.max * .25); s.wood = false; }   // and the one behind it patched while there is time
   S.guard.way = null; S.guard.post = -1; S.guard.st = 'rest'; S.guard.press = 0; S.level = M; S.mode = 'fall'; S.fall = { p: 1, from: RINGS[M].rr, to: RINGS[L].rr, ghost: 1, z: 1, back: true }; S.sally = { t: 0, n };
@@ -1350,7 +1405,8 @@ function stepUnits(dt) {
         const dd = Math.sqrt(d2), f = (rr - dd) / dd * .5; qx += dx * f; qy += dy * f;
       }
     }
-    let step = T.spd * dt * haste, hx = -x / d0, hy = -y / d0, open = false, held = false, fear = 0, fight = false, climb = null;   // heading: straight for the centre...
+    const Q = S.sq[usq[i]], tes = Q.tes > 0 && !uin[i];
+    let step = T.spd * dt * haste * (tes ? TES.slow : 1), hx = tes ? Q.hx : -x / d0, hy = tes ? Q.hy : -y / d0, open = false, held = false, fear = 0, fight = false, climb = null;   // heading: straight for the centre (a testudo: the way the whole block is going)...
     if (rout && !uin[i]) {                                                   // ...unless the warlord is dead: then it is back the way they came, and whoever reaches the dark is gone
       x += x / d0 * step * 1.8 + qx * .6; y += y / d0 * step * 1.8 + qy * .6; ux[i] = x; uy[i] = y;
       if (x * x + y * y > far2) { uhp[i] = 0; S.tally.fled++; }
@@ -1358,7 +1414,7 @@ function stepUnits(dt) {
     }
     if (uin[i]) inside += ut[i] ? 3 : 1;
     else if (frosts.length && inZone(frosts, x, y)) { held = true; step = 0; qx = qy = 0; }   // ...or frozen where he stands
-    else if (dreads.length && (fear = dreadAt(x, y, d0))) { held = true; if (fear > 1) { hx = x / d0; hy = y / d0; step *= DREAD.run; } else { step = 0; qx = qy = 0; } }   // ...or running from what the college has laid there, and then standing off from it
+    else if (dreads.length && (fear = dreadAt(x, y, d0))) { held = true; if (fear > 1) { hx = x / d0; hy = y / d0; step *= DREAD.run; if (tes) breakTes(Q); } else { step = 0; qx = qy = 0; } }   // ...or running from what the college has laid there, and then standing off from it
     else if (gaps.length && d0 < WALL_OUT + 90) {                            // ...unless a breach is near enough to make for
       const a = Math.atan2(y, x); let near = GAP_PULL, ga = 0, gk = -1;
       for (let k = 0; k < gaps.length; k++) { const da = Math.abs(angDiff(gaps[k], a)); if (da < near) { near = da; ga = gaps[k]; gk = k; } }
@@ -1406,10 +1462,11 @@ function stepUnits(dt) {
       let rate = 0; for (let k = 0; k < clouds.length; k++) { const c = clouds[k], dx = x - c.x, dy = y - c.y; if (dx * dx + dy * dy < c.r * c.r) { rate = c.rate; break; } }
       if (rate && Math.random() < rate * dt && --uhp[i] <= 0) { ux[i] = x; uy[i] = y; uhp[i] = 0; S.kills++; S.tally.by[7]++; puff(x, y, 1, 4, 16, 2.6 * us, .6); corpse(x, y, ut[i], 0); continue; }
     }
-    if (open) { if (d < WALL_IN - 1) uin[i] = 1; ux[i] = x; uy[i] = y; continue; }
+    if (open) { if (tes) breakTes(Q); if (d < WALL_IN - 1) uin[i] = 1; ux[i] = x; uy[i] = y; continue; }
     const minD = WALL_OUT + r, hit = d < minD;
     if (hit) { x *= minD / d; y *= minD / d; }
     ux[i] = x; uy[i] = y;
+    if (hit && tes) breakTes(Q);                                       // at the wall the shields come down: they need their hands
     if (hit) { atWall++; if (fight) { if (!held) S.guard.press += T.dps * S.rage * dt; if (nFoe < FOES) foes[nFoe++] = i; } else if (!held) wallDamage(Math.atan2(y, x), T.dps * S.rage * dt); }
   }
   S.inside = inside; S.atWall = atWall;
@@ -1423,16 +1480,17 @@ function hurtUnit(j, ox, oy) {
   if (d < .5) { const a = rand(TAU); dx = Math.cos(a); dy = Math.sin(a); } else { dx /= d; dy /= d; }
   S.flung.push({ x: ux[j], y: uy[j], vx: dx * v, vy: dy * v, t: 0, life: rand(.32, .6), h: rand(4, 11) * (ut[j] ? .6 : 1), type: ut[j], spin: rand(8, 16) * (Math.random() < .5 ? -1 : 1) });
 }
-function sweepUnits() { for (let i = un - 1; i >= 0; i--) if (uhp[i] <= 0) { un--; ux[i] = ux[un]; uy[i] = uy[un]; uhp[i] = uhp[un]; ut[i] = ut[un]; usq[i] = usq[un]; uin[i] = uin[un]; ugate[i] = ugate[un]; } }
+function sweepUnits() { for (let i = un - 1; i >= 0; i--) if (uhp[i] <= 0) { if (ush[i]) { const q = S.sq[usq[i]]; if (--q.sh <= 0) q.tes = 0; } un--; ux[i] = ux[un]; uy[i] = uy[un]; uhp[i] = uhp[un]; ut[i] = ut[un]; usq[i] = usq[un]; uin[i] = uin[un]; ugate[i] = ugate[un]; ush[i] = ush[un]; } }
 
 function addBolt(x, y, vx, vy, pierce, life = 2, kind = 1, fly = 0) { if (bn >= MAXB) return; bx[bn] = x; by[bn] = y; bvx[bn] = vx; bvy[bn] = vy; bp[bn] = pierce; bl[bn] = life; bk[bn] = kind; bz[bn] = fly; bn++; }
 function burst(x, y, R, foot, bite) {                   // a shot bursts where it lands and hits everything small within R
-  const us = S.unitScale, cx = cell(x), cy = cell(y), lim = foot ? 0 : WALL_OUT + FOOT * us;
+  const us = S.unitScale, cx = cell(x), cy = cell(y), lim = foot ? 0 : WALL_OUT + FOOT * us; let stopped = false;
   for (let gy = cy > 0 ? cy - 1 : 0; gy <= cy + 1 && gy < GN; gy++) for (let gx = cx > 0 ? cx - 1 : 0; gx <= cx + 1 && gx < GN; gx++) {
     for (let j = ghead[gy * GN + gx]; j >= 0; j = gnext[j]) {
       if (uhp[j] <= 0 || uin[j]) continue;
       const dx = x - ux[j], dy = y - uy[j], rr = R * us + UT[ut[j]].r * us * .5;
       if (dx * dx + dy * dy > rr * rr || lim && ux[j] * ux[j] + uy[j] * uy[j] < lim * lim) continue;
+      if (shielded(j)) { if (!stopped) { stopped = true; ward(j); } continue; }   // locked shields: one of them takes it, and nobody under them is touched
       if (bite > 1 && ut[j]) uhp[j] = Math.max(1, uhp[j] - bite + 1);
       hurtUnit(j, x, y);
     }
@@ -1469,7 +1527,7 @@ function shellTarget(tx, ty, rmin, rmax, stones, spd, av, avR) {   // where a st
   for (const h of S.heavies) {
     if (h.hp <= 0 || h.inside) continue;
     const dx = h.x - tx, dy = h.y - ty, d2 = dx * dx + dy * dy; if (d2 < lo2 || d2 > hi2 || h.x * h.x + h.y * h.y < foot2) continue;
-    const v = h.kind === 'crate' ? 1.5 : stones ? (h.kind === 'cat' ? 70 : h.kind === 'siege' ? 40 : h.kind === 'giant' ? 24 : h.kind === 'lord' ? 20 : 14) : h.kind === 'siege' ? 30 : 7;
+    const v = h.kind === 'crate' ? 1.5 : stones ? (h.kind === 'cat' ? 70 : h.kind === 'siege' ? 40 : h.kind === 'sap' ? 34 : h.kind === 'giant' ? 24 : h.kind === 'lord' ? 20 : 14) : h.kind === 'siege' ? 30 : h.kind === 'sap' ? 26 : 7;
     if (v > best && !(h.kind !== 'giant' && taken(h.x, h.y))) { best = v; bh = h; }
   }
   const x0 = cell(tx - rmax), x1 = cell(tx + rmax), y0 = cell(ty - rmax), y1 = cell(ty + rmax);
@@ -1642,6 +1700,52 @@ function dock(h, a) {                              // it stands against the wall
   h.atWall = true; h.cap = 1; h.busyT = S.t; h.dockT = S.t; S.tally.docks = (S.tally.docks || 0) + 1; S.shake = Math.max(S.shake, 6); puff(Math.cos(a) * (WALL_OUT + 2), Math.sin(a) * (WALL_OUT + 2), 12, 1, 60, 3.4, .6); sfx('wood'); sfx('thud');
   floatText(h.x, h.y, 'The ramp is down', C.red, 16, 2.2); say('A siege tower is at the wall in the ' + compass(a), C.red);
   hint('ramp', 'They are climbing the siege tower and coming over the wall. Burn it: oil, fire pots and stones hurt it most', 8);
+}
+function spawnSap(ang, w = Math.max(1, S.wave), dist) {   // sappers: a party under a screen, running a cask of wyrmfire up to the wall
+  const h = spawnHeavy('sap', ang, sapHp(Math.max(SAP.from, w)), dist); S.tally.sapSeen = (S.tally.sapSeen || 0) + 1;
+  say('Sappers run in under a screen in the ' + compass(ang), SAP.col); if (!S.demo) hint('sap', 'Sappers, running a cask of wyrmfire up to the wall. Hold the ballista on them: killed on the way in, the cask goes off among their own', 7);
+  return h;
+}
+function lightCask(h, a) {                         // they are at the wall: the cask is set down against it under the screen, the fuse is lit, and the sappers get out from under
+  h.hp = 0; h.lit = true; S.tally.fuses = (S.tally.fuses || 0) + 1;
+  const c = { x: h.x, y: h.y, a, t: SAP.fuse, age: 0, seg: -1, seed: h.max }; S.casks.push(c);
+  spawnSquad(0, 4, a, Math.hypot(h.x, h.y) + 5 * S.unitScale);
+  floatText(c.x, c.y, 'Fuse lit', C.red, 17, 2.2); say('Sappers light a cask of wyrmfire at the wall in the ' + compass(a), C.red); sfx('fuse'); S.shake = Math.max(S.shake, 3);
+  hint('fuse', 'The fuse is lit and nothing puts it out. Turn your soundest stretch of wall to face the cask: a whole one is left standing, a battered one comes down', 9);
+}
+function stepCasks(dt) {                           // fuses burning down at the foot of the wall
+  for (let i = S.casks.length - 1; i >= 0; i--) {
+    const c = S.casks[i], was = c.t; c.age += dt; if (S.rout) { S.casks.splice(i, 1); puff(c.x, c.y, 8, 1, 40, 3, .5); continue; }   // the horde has run: nobody is left to see it through, and it is put out
+    c.t -= dt * (S.frosts.length && inZone(S.frosts, c.x, c.y) ? FROST.slow : 1);   // in hoarfrost it burns slowly
+    c.seg = segAt(c.a); const s = S.rings[S.level].segs[c.seg]; if (!s.gap) s.doom = S.t;                                    // the stretch it would take, if it went off now
+    if (c.t < 3 && Math.ceil(c.t) !== Math.ceil(was) && c.t > 0) sfx('tick');
+    if (Math.random() < dt * 22) puff(c.x + rand(-2, 2), c.y + rand(-2, 2), 1, 6, 26, 2.2, .35);
+    if (c.t > 0) continue;
+    S.casks.splice(i, 1); wyrmfire(c.x, c.y, true);
+  }
+}
+function wyrmfire(x, y, atWall) {                  // the cask goes off: against the wall it takes the stretch in front of it; out in the field, whoever is standing round it
+  const us = S.unitScale, R = SAP.r * us * (atWall ? SAP.near : 1), a = Math.atan2(y, x);
+  killSrc = 2; splash(x, y, R, 99);
+  for (const q of S.heavies) if (q.kind !== 'crate' && q.hp > 0 && !q.inside && Math.hypot(q.x - x, q.y - y) < R + q.r * us) { q.hp -= q.kind === 'cat' || q.kind === 'sap' ? q.max : Math.max(60, q.max * SAP.heavy); q.flash = 1; if (q.kind === 'siege') q.burnT = S.t; }   // a catapult is matchwood, and another party's cask goes off with this one
+  if (atWall && S.mode === 'play' && !S.demo) {
+    const L = S.level, s = S.rings[L].segs[segAt(a)], g = S.guard, name = RINGS[L].name.toLowerCase();
+    S.tally.blasts = (S.tally.blasts || 0) + 1;
+    if (s.gap) {                                                            // nothing left there to bring down
+      if (guardWay() === s) { const lost = Math.min(g.n, Math.ceil(g.n * SAP.guard)); g.n -= lost; g.pop = 1; S.tally.guardLost = (S.tally.guardLost || 0) + lost; say('Wyrmfire goes off among the men-at-arms in the ' + compass(a), C.red); }
+      else say('Wyrmfire goes off in the breach in the ' + compass(a), C.vellum);
+      floatText(x, y, 'Wasted on a breach', C.gold, 15, 2);
+    } else {
+      say('Wyrmfire goes off against the ' + name + ' in the ' + compass(a), C.red);
+      wallDamage(a, s.max * SAP.blast);
+      if (s.gap) S.tally.blown = (S.tally.blown || 0) + 1; else { s.flash = 1; floatText(x, y, 'The wall stands', C.gold, 16, 2.2); say('The wall stands, barely', C.gold); }
+    }
+  } else if (!atWall) { S.tally.casks = (S.tally.casks || 0) + 1; }
+  if (S.fires.length < 28) S.fires.push({ x, y, r: R * .6, t: 0, dur: SAP.burn, wyrm: true });
+  S.scars.push({ x, y, r: R * .8, t: 0 }); if (S.scars.length > 6) S.scars.shift();
+  S.blasts.push({ x, y, r: SAP.r * us, t: 0, wall: atWall, seed: rand(1000) });
+  puff(x, y, 40, 6, 170, 5, .9); puff(x, y, 16, 1, 90, 3.8, 1.1); puff(x, y, 10, 2, 120, 3.4, .6); S.shake = Math.max(S.shake, atWall ? 15 : 11); S.flash = Math.max(S.flash, .6);
+  if (S.pops.length < 90) S.pops.push({ x, y, r: SAP.r * us, t: 0 }); sfx('wyrm');
 }
 const guardWay = () => { const g = S.guard; return g.n > 0 && g.st === 'hold' ? g.way : null; };   // the way in the men-at-arms are standing in just now, if any: a stretch of wall that is a breach, or a siege tower
 function musterGuard() {                          // the first body of men-at-arms takes post on the wall; after that, more men for it, or its losses made good
@@ -1983,6 +2087,7 @@ function stepBolts(dt) {
           if (uhp[j] <= 0 || uin[j]) continue;
           const dx = x - ux[j], dy = y - uy[j], rr = UT[ut[j]].r * us + 2;
           if (dx * dx + dy * dy > rr * rr) continue;
+          if (shielded(j)) { ward(j); dead = true; break scan; }              // it strikes a shield and is spent: no burst, and it goes no further
           hurtUnit(j, x0, y0); burst(x, y, bk[i] ? BURST_R : TOWER_BURST, !bk[i]);
           if (--bp[i] < 0) dead = true; else { bx[i] += bvx[i] * .03; by[i] += bvy[i] * .03; }           // pierce: on to burst again further in
           break scan;
@@ -2032,9 +2137,10 @@ function stepHeavies(dt) {
       insideH += h.kind === 'giant' ? 15 : 6;
       if (d > innerR + R) inward(1); else { h.atWall = true; innerDamage(a, h.dps * S.rage * dt); }
     } else {
-      const wood = h.kind === 'siege';
-      if (slicks.length && d - R < WALL_OUT + OIL_DEPTH) for (const s of slicks) if (Math.abs(angDiff(a, s.a)) < OIL_HW + .1) { h.hp -= Math.max(8, h.max * OIL_SEAR) * (wood ? SIEGE.oil : 1) * dt; if (h.flash < .4) h.flash = .4; if (wood) { h.burnT = S.t; if (Math.random() < dt * 14) puff(h.x + rand(-R, R) * .5, h.y + rand(-R, R) * .5, 1, 2, 34, 3.6, .6); } break; }
+      const wood = h.kind === 'siege' || h.kind === 'sap';
+      if (slicks.length && d - R < WALL_OUT + OIL_DEPTH) for (const s of slicks) if (Math.abs(angDiff(a, s.a)) < OIL_HW + .1) { h.hp -= Math.max(8, h.max * OIL_SEAR) * (h.kind === 'siege' ? SIEGE.oil : h.kind === 'sap' ? SAP.oil : 1) * dt; if (h.flash < .4) h.flash = .4; if (wood) { h.burnT = S.t; if (Math.random() < dt * 14) puff(h.x + rand(-R, R) * .5, h.y + rand(-R, R) * .5, 1, 2, 34, 3.6, .6); } break; }
       if (d > WALL_OUT + R) { inward(1); continue; }
+      if (h.kind === 'sap') { lightCask(h, a); continue; }                    // sappers batter nothing either: they set the cask down and light it
       if (wood) { if (!h.atWall) dock(h, a); h.cap = Math.min(2, h.cap + SIEGE.rate * dt); continue; }   // a siege tower batters nothing: it stands against the wall and lets them up
       let near = GAP_PULL, ga = null, gs = null;                             // at the wall: batter it, unless a breach is close by
       for (let k = 0; k < n; k++) if (segs[k].gap) { const g = S.rot + (k + .5) * w, da = Math.abs(angDiff(g, a)); if (da < near) { near = da; ga = g; gs = segs[k]; } }
@@ -2049,12 +2155,13 @@ function stepHeavies(dt) {
   for (let i = S.heavies.length - 1; i >= 0; i--) {
     const h = S.heavies[i]; if (h.hp > 0) continue;
     S.heavies.splice(i, 1);
-    if (h.fled) continue;
+    if (h.fled || h.lit) continue;
     if (h.lost) { puff(h.x, h.y, 8, 1, 40, 3, .5); floatText(h.x, h.y, 'Crate lost', C.vellum, 14, 1.2); continue; }
     if (h.kind === 'crate') { grant(h.reward, h.x, h.y); continue; }
     S.kills += h.score; puff(h.x, h.y, h.kind === 'giant' ? 46 : h.kind === 'lord' ? 34 : 20, 0, 90, 4.5, .7); S.shake = Math.max(S.shake, h.kind === 'giant' ? 9 : h.kind === 'lord' ? 7 : 4); sfx('boss');
     if (h.kind === 'giant') { sfx('groan'); say('A giant falls in the ' + compass(Math.atan2(h.y, h.x)), C.gold); const r = pickReward(true); if (r) grant(r, h.x, h.y); }
     if (h.kind === 'siege') { const burnt = S.t - (h.burnT || -9) < 1; puff(h.x, h.y, 30, burnt ? 2 : 1, 100, 4.6, 1); sfx('crash'); floatText(h.x, h.y, burnt ? 'Siege tower burned' : 'Siege tower broken', C.gold, 16, 1.8); say('A siege tower ' + (burnt ? 'burns' : 'is broken') + ' in the ' + compass(Math.atan2(h.y, h.x)), C.gold); S.tally.sieges = (S.tally.sieges || 0) + 1; }
+    if (h.kind === 'sap') { floatText(h.x, h.y, 'Sappers killed', C.gold, 16, 1.8); say('Sappers are killed in the ' + compass(Math.atan2(h.y, h.x)) + ', and their cask goes off', C.gold); S.tally.saps = (S.tally.saps || 0) + 1; wyrmfire(h.x, h.y, false); }
     if (h.kind === 'lord') lordFalls(h);
   }
 }
@@ -2158,6 +2265,8 @@ function stepFx(dt) {
   for (let i = S.rgates.length - 1; i >= 0; i--) { const g = S.rgates[i]; g.pulse *= .88; g.flash *= .8; if (S.mode === 'play') { g.age += dt; g.life -= dt; } if (g.hp <= 0 || g.life <= 0) S.rgates.splice(i, 1); }
   for (let i = S.zaps.length - 1; i >= 0; i--) if ((S.zaps[i].t += dt) > .12) S.zaps.splice(i, 1);
   for (let i = S.pops.length - 1; i >= 0; i--) if ((S.pops[i].t += dt) > .16) S.pops.splice(i, 1);
+  for (let i = S.blasts.length - 1; i >= 0; i--) if ((S.blasts[i].t += dt) > BLAST_T) S.blasts.splice(i, 1);
+  for (let i = S.shards.length - 1; i >= 0; i--) if ((S.shards[i].t += dt) > TES.fall) S.shards.splice(i, 1);
   for (let i = S.strikes.length - 1; i >= 0; i--) if ((S.strikes[i].t += dt) > STRIKE_T) S.strikes.splice(i, 1);
   for (let i = S.scars.length - 1; i >= 0; i--) if ((S.scars[i].t += dt) > SCAR_T) S.scars.splice(i, 1);
   S.flash *= .8; if (S.flash < .02) S.flash = 0;
@@ -2181,9 +2290,14 @@ function oilWhereThickest(min) {                  // pour where the crowd at the
 function botAim(dt) {
   if ((S.botT -= dt) > 0) return;
   S.botT = S.botLag; bins.fill(0);
+  for (const c of S.casks) if (c.t < SAP.turn + S.botLag * 2) {              // a cask about to go off: the soundest stretch of wall is turned to face it (one with no tower on it, for choice)
+    const segs = S.rings[S.level].segs, n = segs.length; let bk = -1, bv = 0;
+    for (let k = 0; k < n; k++) { const q = segs[k]; if (q.gap) continue; const v = q.hp / q.max - (S.mounts.some((m, j) => j && segAt(S.rot + m.a) === k) ? .15 : 0) - Math.abs(angDiff(S.rot + (k + .5) * TAU / n, c.a)) * .01; if (v > bv) { bv = v; bk = k; } }
+    if (bk >= 0) { S.rotTarget = S.rot + angDiff(c.a, S.rot + (bk + .5) * TAU / n); return; }
+  }
   const near = d => 40 / Math.max(6, d - WALL_OUT + 6), rw = reliefLead(), col = (i, x, y) => rw && (S.sq[usq[i]].raid || (x - rw.x) * (x - rw.x) + (y - rw.y) * (y - rw.y) < 110 * 110) ? 2.5 : 0;   // whoever is closing on the relief column counts for more
   for (let i = 0; i < un; i++) { if (uin[i]) continue; const d = Math.hypot(ux[i], uy[i]); if (d < 290 && d > WALL_OUT + 6) bins[binOf(ux[i], uy[i])] += (ut[i] ? 3 : 1) * near(d) + col(i, ux[i], uy[i]); }
-  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y); if (d < 290) bins[binOf(h.x, h.y)] += h.kind === 'crate' ? 16 : h.kind === 'cat' ? 14 : (10 + h.hp * .5) * near(d) * (h.kind === 'lord' ? CAMP.botLord : h.kind === 'siege' ? SIEGE.bot : 1); }
+  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y); if (d < 290) bins[binOf(h.x, h.y)] += h.kind === 'crate' ? 16 : h.kind === 'cat' ? 14 : h.kind === 'sap' ? SAP.bot * near(d) : (10 + h.hp * .5) * near(d) * (h.kind === 'lord' ? CAMP.botLord : h.kind === 'siege' ? SIEGE.bot : 1); }
   for (const g of S.rgates) bins[binOf(Math.cos(g.a), Math.sin(g.a))] += 12;
   for (const v of S.wyverns) if (v.hp > 0 && v.st !== 'in' && v.st !== 'out') bins[binOf(v.x, v.y - v.z * WYV.lean)] += WYV.bot * (v.st === 'circle' ? 1 : 2);
   let b = -1, bv = .5;
@@ -2194,7 +2308,7 @@ function botAim(dt) {
   let ta = (b + .5) / BINS * TAU, td = 1e9;                                 // then pick the nearest thing in that sector
   const inSector = (x, y) => { const k = Math.abs(binOf(x, y) - b); return k <= 1 || k === BINS - 1; };
   for (let i = 0; i < un; i++) { if (uin[i]) continue; const d = Math.hypot(ux[i], uy[i]); if (d < td && d > WALL_OUT + 6 && inSector(ux[i], uy[i])) { td = d; ta = Math.atan2(uy[i], ux[i]); } }
-  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y) - (h.kind === 'crate' ? -200 : 30); if (d < td && inSector(h.x, h.y)) { td = d; ta = Math.atan2(h.y, h.x); } }
+  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y) - (h.kind === 'crate' ? -200 : h.kind === 'sap' ? 120 : 30); if (d < td && inSector(h.x, h.y)) { td = d; ta = Math.atan2(h.y, h.x); } }
   for (const g of S.rgates) if (g.r - 40 < td && inSector(Math.cos(g.a), Math.sin(g.a))) { td = g.r - 40; ta = g.a; }
   for (const v of S.wyverns) if (v.hp > 0 && v.st !== 'in' && v.st !== 'out' && inSector(v.x, v.y - v.z * WYV.lean)) { td = -1e6; ta = Math.atan2(v.y - v.z * WYV.lean, v.x) + (v.st === 'circle' ? v.dir * WYV.turn * .25 : 0); }   // a wyvern in that sector comes first, led a little
   if (S.botErr) ta += S.botErr * (Math.sin(S.t * .9) * .6 + Math.sin(S.t * 2.3 + 1) * .4);   // an unsteady hand, for balance runs
@@ -2217,7 +2331,7 @@ function step(dt) {
   if (S.mode === 'fall') { stepFall(dt); return; }
   if (S.mode === 'over' || S.mode === 'won') { S.overT += dt; if (S.fete) stepFete(); return; }
   stepWaves(dt); if (S.mode !== 'play') return;
-  stepOil(dt); stepWiz(dt); stepUnits(dt); stepGuard(dt); stepRelief(dt); stepMounts(dt); stepCollege(dt); stepCompanies(dt); stepRiders(dt); stepHeavies(dt); stepWyverns(dt); stepGarrison(dt);
+  stepOil(dt); stepWiz(dt); stepUnits(dt); stepGuard(dt); stepRelief(dt); stepMounts(dt); stepCollege(dt); stepCompanies(dt); stepRiders(dt); stepHeavies(dt); stepCasks(dt); stepWyverns(dt); stepGarrison(dt);
   if (!S.demo && S.inside + S.insideH >= overrun()) { loseRing(); return; }
   stepRocks(dt); stepShells(dt); stepBolts(dt); stepBarricades(); sweepUnits(); stepSound(dt);
 }
@@ -2450,7 +2564,7 @@ function makeView3(THREE) {
     for (let j = 0; j < 4; j++) { const a = j / 4 * TAU + .5; figure(tr, Math.cos(a) * 21.5, 22.2, Math.sin(a) * 21.5, .95, '#f2b632', a); }
     add(castle, model(st), masonry()); add(castle, model(tr), trimMat);
     keepFlag = add(castle, model([[box(10, 5.6, .3), '#f0442b', at(5.4, 0, 0)], [box(10.2, 1.2, .34), '#f2b632', at(5.4, 0, 0)]]), trimMat); keepFlag.position.set(-3.3, 78, 0); }
-  const STONE_C = STONE.map(c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace)), WHITE_C = new THREE.Color(1, 1, 1), GOLD_C = new THREE.Color(C.gold), RUIN_C = new THREE.Color('#93876f'), RUINK_C = new THREE.Color('#a1967e'), CHAR_C = new THREE.Color('#6a5a4e'), ASH_C = new THREE.Color('#4f463f'), SCORCH_C = new THREE.Color('#6e4b38'), tmpC = new THREE.Color();
+  const STONE_C = STONE.map(c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace)), WHITE_C = new THREE.Color(1, 1, 1), DOOM_C = new THREE.Color('#8fe000'), GOLD_C = new THREE.Color(C.gold), RUIN_C = new THREE.Color('#93876f'), RUINK_C = new THREE.Color('#a1967e'), CHAR_C = new THREE.Color('#6a5a4e'), ASH_C = new THREE.Color('#4f463f'), SCORCH_C = new THREE.Color('#6e4b38'), tmpC = new THREE.Color();
   function updCastle(t) {
     const L = S.level, f = S.fall, k = 1 / S.camR, yk = f ? lerp(WT / TOP[L], WT / TOP[L + 1], f.z) : WT / TOP[L];
     castle.scale.set(k, yk, k); castle.rotation.y = -S.rot; land.scale.setScalar(k); keepFlag.rotation.y = S.rot + .5 + Math.sin(t * 2.3) * .22 + Math.sin(t * 5.1) * .08;   // the banner streams the same way whichever way the citadel faces
@@ -2469,6 +2583,7 @@ function makeView3(THREE) {
         q.wall.scale.y = lerp(1, .05 + (j * 7 + i * 3) % 5 * .028, down); q.heap.visible = open || lost > .35;
         if (s.gap) tmpC.copy(SCORCH_C); else if (hp > .5) tmpC.copy(STONE_C[1]).lerp(STONE_C[0], (hp - .5) * 2); else tmpC.copy(STONE_C[2]).lerp(STONE_C[1], hp * 2);
         if (s.flash > .02) tmpC.lerp(WHITE_C, Math.min(.7, s.flash));
+        if (S.t - s.doom < .1) tmpC.lerp(DOOM_C, .5 + .3 * Math.sin(t * 9));                                // the stretch a lit cask is standing against: it shows through whatever else is happening to it
         q.wall.material.color.copy(tmpC).lerp(RUIN_C, lost);
       }
     }
@@ -2601,7 +2716,11 @@ function makeView3(THREE) {
   const LIVERY = [[1.1, .95, .88], [1, 1, 1], [.92, .98, 1.12], [1.12, 1.05, .84], [.9, .9, .96]], RISEN = [.62, 1.9, 1.3], RIMED = [.8, 1.5, 2.3], GHOST = [1.5, 2.15, 2.7];   // every squad marches in its own shade of the same red; the dead who have been got up again, in none. And whoever stands in hoarfrost, and the dead who fight for you
   const bannerM = tint(crowd(model([[cyl(.22, .22, 16, 4), '#3a2a20', at(0, 8, 0)], [box(7.6, 5.2, .2), '#c8301e', at(-4, 13.2, 0)], [box(7.7, .8, .26), '#f2b632', at(-4, 15.6, 0)], [box(2, 2, .3), '#efe3c2', at(-3.8, 12.9, 0)], [sph(.55, 4, 2), '#f2b632', at(0, 16.4, 0)]]), unitMat, 64, true)),
         deadM = tint(crowd(model([[box(3.3, .9, 1.6), '#a8301c', at(0, .45, 0)], [sph(.85, 4, 2), '#c49a78', at(2.3, .6, .1)], [box(1.9, .3, 1.9), '#b3a98c', at(-.4, .25, 1.7, 0, .5, 0)], [box(4.6, .16, .16), '#a89c7c', at(.6, .12, -1.5, 0, .3, 0)]]), unitMat, CORP));
+  /* a testudo's shields: one over every man of it, each lapped a little over the one behind. Struck, they all flash; let go, they are thrown up and come down among the men */
+  const SHN = 700, shieldM = tint(crowd(model([[box(4.7, .26, 4.3), '#3d130e', at(0, 0, 0)], [box(4.2, .3, 3.8), '#b32a1b', at(0, .06, 0)], [box(.55, .32, 3.8), '#f2b632', at(0, .08, 0)], [box(4.2, .32, .5), '#f2b632', at(0, .08, 0)], [sph(.8, 6, 3), '#d8dbe4', at(0, .22, 0)]]), unitMat, SHN, true));
+  const hs = v => { const q = Math.sin(v * 127.1) * 43758.5453; return q - Math.floor(q); };
   function updUnits(t) {
+    let nsh = 0; const sha = shieldM.instanceMatrix.array, shc = shieldM.instanceColor.array;
     const us = S.unitScale, s = us * UK, wallD = WALL_OUT + 6.5 * us, inD = innerEdge() + 6.5 * us, n = [0, 0, 0, 0];
     const frosts = S.frosts, dreads = S.dreads, rout = S.rout;
     for (let i = 0; i < un; i++) {
@@ -2615,6 +2734,11 @@ function makeView3(THREE) {
       a[o] = fx * s; a[o + 1] = 0; a[o + 2] = fz * s; a[o + 3] = 0; a[o + 4] = (fx * pitch - fz * lean) * s; a[o + 5] = s; a[o + 6] = (fz * pitch + fx * lean) * s; a[o + 7] = 0; a[o + 8] = -fz * s; a[o + 9] = 0; a[o + 10] = fx * s; a[o + 11] = 0;
       a[o + 12] = x + fx * fwd; a[o + 13] = hop; a[o + 14] = z + fz * fwd; a[o + 15] = 1;
       const sq = usq[i], f = .82 + (sq * 53 % 17) / 17 * .3, L = cold ? RIMED : S.sq[sq].risen ? RISEN : LIVERY[sq % 5]; c[q * 3] = f * L[0]; c[q * 3 + 1] = f * L[1]; c[q * 3 + 2] = f * L[2];
+      if (ush[i] && out && nsh < SHN) {                                         // his shield, held over him and lapped over the one behind
+        const so = nsh * 16, h1 = hs(usq[i] * 3.7 + (i % 7)), tau = .1 + .07 * h1, ct = Math.cos(tau), st = Math.sin(tau), lit = (S.t - S.sq[sq].hitT < .09 ? 1.6 : 1) * f * (ush[i] < TES.hits ? .62 : 1);   // one that has been struck already is darker
+        sha[so] = fx * ct * s; sha[so + 1] = -st * s; sha[so + 2] = fz * ct * s; sha[so + 3] = 0; sha[so + 4] = fx * st * s; sha[so + 5] = ct * s; sha[so + 6] = fz * st * s; sha[so + 7] = 0; sha[so + 8] = -fz * s; sha[so + 9] = 0; sha[so + 10] = fx * s; sha[so + 11] = 0;
+        sha[so + 12] = x; sha[so + 13] = hop + 6.6 * s; sha[so + 14] = z; sha[so + 15] = 1; shc[nsh * 3] = lit * L[0]; shc[nsh * 3 + 1] = lit * L[1]; shc[nsh * 3 + 2] = lit * L[2]; nsh++;
+      }
     }
     for (const f of S.flung) {                                                // the ridden-down and the blown-about, tumbling through the air
       const ty = f.type, m = uM[ty][0], a = m.instanceMatrix.array; if (n[ty * 2] >= MAXU) continue;
@@ -2630,6 +2754,15 @@ function makeView3(THREE) {
       a[o] = fx * sk; a[o + 1] = 0; a[o + 2] = fz * sk; a[o + 3] = 0; a[o + 4] = fx * pitch * sk; a[o + 5] = sk; a[o + 6] = fz * pitch * sk; a[o + 7] = 0; a[o + 8] = -fz * sk; a[o + 9] = 0; a[o + 10] = fx * sk; a[o + 11] = 0;
       a[o + 12] = q.x + fx * q.hit * 1.2 * s; a[o + 13] = up < 1 ? (up - 1) * 6.2 * s : Math.abs(Math.sin(t * 9 + q.x)) * .5 * s; a[o + 14] = q.y + fz * q.hit * 1.2 * s; a[o + 15] = 1;
     }
+    for (const d of S.shards) {                                               // shields knocked away or let go: thrown up, turning over, and down among the men
+      if (nsh >= SHN) break;
+      const so = nsh * 16, fall = d.t / TES.fall, h1 = hs(d.seed), h2 = hs(d.seed * 2.7 + 5), h3 = hs(d.seed * 5.1 + 9), fx = Math.cos(d.a), fz = Math.sin(d.a), L = LIVERY[d.l];
+      const rho = fall * (3 + 6 * h3) * (h2 < .5 ? -1 : 1), cr = Math.cos(rho), sr = Math.sin(rho), sk = s * Math.max(.02, fall > .75 ? (1 - fall) / .25 : 1), da = h2 * TAU, dd = fall * (3 + 9 * h1) * us;
+      sha[so] = fx * sk; sha[so + 1] = 0; sha[so + 2] = fz * sk; sha[so + 3] = 0; sha[so + 4] = -fz * sr * sk; sha[so + 5] = cr * sk; sha[so + 6] = fx * sr * sk; sha[so + 7] = 0; sha[so + 8] = -fz * cr * sk; sha[so + 9] = -sr * sk; sha[so + 10] = fx * cr * sk; sha[so + 11] = 0;
+      sha[so + 12] = d.x + Math.cos(da) * dd; sha[so + 13] = 6.6 * s * (1 - fall * fall) + Math.sin(fall * Math.PI) * (3 + 6 * h3) * us; sha[so + 14] = d.y + Math.sin(da) * dd; sha[so + 15] = 1;
+      shc[nsh * 3] = L[0]; shc[nsh * 3 + 1] = L[1]; shc[nsh * 3 + 2] = L[2]; nsh++;
+    }
+    shieldM.count = nsh; sent(shieldM.instanceMatrix, nsh, 16); sent(shieldM.instanceColor, nsh, 3);
     allyM[0].count = na; allyM[1].count = nb2; sent(allyM[0].instanceMatrix, na, 16); sent(allyM[1].instanceMatrix, nb2, 16);
     for (let k = 0; k < 4; k++) { const m = uM[k >> 1][k & 1]; m.count = n[k]; sent(m.instanceMatrix, n[k], 16); sent(m.instanceColor, n[k], 3); }
     { const a = bannerM.instanceMatrix.array, c = bannerM.instanceColor.array; let nb = 0;   // a banner over every squad worth the name. It always faces the camera, and streams away from the citadel
@@ -2700,8 +2833,23 @@ function makeView3(THREE) {
       for (const z of [.36, 0, -.36]) man(P, -1.04, z, .1, '#c2371f');                                              // and the men who push it
       return { body: model(P), ramp: model([[box(.06, .86, .84), F, at(0, .43, 0)], [box(.075, .08, .88), D, at(0, .8, 0)], [box(.075, .08, .88), D, at(0, .24, 0)], [box(.03, .5, .6), H1, at(.04, .5, 0)]]) };
     },
+    sap: () => {                                                              // sappers: a screen of planks on two wheels, leant back over the men who run it up to the wall. The four of them with the litter, the cask on it and the light in the cask are hung on separately
+      const T1 = '#8f7048', T2 = '#7a5a36', D = '#4a2f1a', I = '#3a3a42', P = [
+        ...[-.84, -.42, 0, .42, .84].map((z, i) => slab(i & 1 ? T2 : T1, 1.05, .2, z, -.35, 1.6, z, .41, .08)),
+        [box(.09, .09, 2.14), D, at(.66, .5, 0)], [box(.09, .09, 2.14), D, at(.0, 1.16, 0)], [box(.11, .11, 2.2), I, at(-.36, 1.61, 0)], [box(.11, .11, 2.2), I, at(1.04, .22, 0)],
+        slab('#5c4634', .84, .5, .5, .36, .98, .5, .86, .04), slab('#4f3c2c', .5, .84, -.52, -.1, 1.44, -.52, .8, .04),
+        slab(SAP.col, .47, .87, .02, .13, 1.21, .02, .5, .03), slab(D, .4, .94, .02, .2, 1.14, .02, .26, .04),
+        bone(D, -.33, 1.56, 1, -.95, .08, 1, .05), bone(D, -.33, 1.56, -1, -.95, .08, -1, .05),
+        bone(D, -.36, 1.6, .98, -.36, 2.7, .98, .03, .022), [box(.03, .34, .62), SAP.col, at(-.36, 2.5, .66)], [box(.035, .08, .63), D, at(-.36, 2.3, .66)],
+        [cyl(.27, .27, .12, 9), '#2f241c', at(.9, .27, 1.02, Math.PI / 2)], [cyl(.27, .27, .12, 9), '#2f241c', at(.9, .27, -1.02, Math.PI / 2)], [cyl(.05, .05, 2.1, 5), D, at(.9, .27, 0, Math.PI / 2)]];
+      const M = [[box(1.25, .06, .07), D, at(-.36, .6, .3)], [box(1.25, .06, .07), D, at(-.36, .6, -.3)], [box(.3, .05, .66), D, at(-.36, .62, 0)]];
+      for (const [x, z] of [[.14, .48], [.14, -.48], [-.86, .48], [-.86, -.48]]) man(M, x, z, .17, '#c2371f');
+      return { body: model(P), crew: model(M),
+        cask: model([[cyl(.25, .22, .56, 10), '#5a3a22', at(0, .28, 0)], [cyl(.262, .252, .06, 10), I, at(0, .1, 0)], [cyl(.262, .262, .06, 10), I, at(0, .46, 0)], [cyl(.2, .2, .04, 10), '#3a2a20', at(0, .575, 0)], bone('#d8c79a', .08, .58, 0, .2, .8, .06, .014)]),
+        lume: model([[cyl(.268, .262, .1, 10), '#fff', at(0, .28, 0)], [sph(.085, 7, 5), '#fff', at(0, .6, 0)]]), spark: sph(.07, 6, 4) };
+    },
     crate: () => ({ body: model([[box(1.5, 1.5, 1.5), '#c99c58', at(0, .78, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, .25, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, 1.32, 0)]]) }),
-  }, hGeo = {}, hPool = { ram: [], giant: [], cat: [], siege: [], crate: [] }, hUsed = { ram: 0, giant: 0, cat: 0, siege: 0, crate: 0 };
+  }, hGeo = {}, hPool = { ram: [], giant: [], cat: [], siege: [], sap: [], crate: [] }, hUsed = { ram: 0, giant: 0, cat: 0, siege: 0, sap: 0, crate: 0 };
   /* the warlord and his captains. No two are built alike: an ogre beating a kettledrum, a hag of bones who hangs in the air, a witch on a white stag, a fat priest
      crowned with candles, a crow-masked thing on stilts, and a lord in black plate who stands taller than a giant. Each is a body, the parts of it that move, and how they move */
   const IRON = '#3a3a42', BONE = '#e8e4d0', GILT = '#f2b632', WOOD = '#3a2a20';
@@ -2909,13 +3057,14 @@ function makeView3(THREE) {
   let beamGeo = null; const THRALL_C = new THREE.Color(1.75, .8, 1.4);
   function heavyMesh(kind, i) {
     const pool = hPool[kind]; if (pool[i]) return pool[i];
-    const G = hGeo[kind] || (hGeo[kind] = HGEO[kind]()), mat = lam('#ffffff', { vertexColors: true }), m = add(scene, G.body, mat), boss = BOSS[kind], seen = kind === 'ram' || kind === 'giant' || kind === 'siege' || !!boss;
+    const G = hGeo[kind] || (hGeo[kind] = HGEO[kind]()), mat = lam('#ffffff', { vertexColors: true }), m = add(scene, G.body, mat), boss = BOSS[kind], seen = kind === 'ram' || kind === 'giant' || kind === 'siege' || kind === 'sap' || !!boss;
     const part = (geo, x, y, z, on = m, mt = mat) => { const p = add(on, geo, mt, mt === mat, mt === mat); p.position.set(x, y, z); if (seen && mt === mat) p.layers.enable(1); return p; };   // a piece hung on the body, or on another piece
     if (seen) m.layers.enable(1);
     if (kind === 'ram') m.log = part(G.log, 0, .95, 0);
     if (kind === 'giant') { m.legs = [part(G.leg, 0, .78, .27), part(G.leg, 0, .78, -.27)]; m.armL = part(G.arm, 0, 1.85, .68); m.armR = part(G.club, 0, 1.85, -.68); }
     if (kind === 'cat') m.arm = part(G.arm, .15, 1.62, 0);
     if (kind === 'siege') m.ramp = part(G.ramp, .5, 1.57, 0);
+    if (kind === 'sap') { m.crew = part(G.crew, 0, 0, 0); m.cask = part(G.cask, -.36, .64, 0); m.lume = part(G.lume, 0, 0, 0, m.cask, glow(SAP.col)); m.ring = aura(m, SAP.col, discGeo); }
     if (boss) { m.rotation.order = 'YZX'; boss.rig(m, G, part, LORD[kind].col); }                               // turned to face, then leant, then rocked from foot to foot
     if (kind === 'crate') m.beam = add(m, beamGeo || (beamGeo = new THREE.CylinderGeometry(.5, 1.05, 9, 12, 1, true).translate(0, 5.2, 0)), glow(C.gold, { transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, fog: false }), false, false);
     return pool[i] = m;
@@ -2941,6 +3090,12 @@ function makeView3(THREE) {
         const down = h.atWall ? clamp((S.t - h.dockT) / .6, 0, 1) : 0, land = Math.atan2(Math.max(0, 1.57 * R - WT - 1.5 - turretUp(Math.atan2(h.y, h.x), WALL_R)), .86 * R);
         m.ramp.rotation.z = -(down * down) * (Math.PI / 2 + land) + (down >= 1 ? Math.max(0, .06 - (S.t - h.dockT - .6) * .3) * Math.sin(S.t * 40) : 0);   // it bounces once as it lands
         m.rotation.z = h.atWall ? 0 : Math.sin(t * 2.1 + h.max) * .014; m.rotation.x = h.atWall ? 0 : Math.sin(t * 1.3 + h.max * 2) * .01;                    // and the whole thing sways as it is pushed
+      }
+      else if (h.kind === 'sap') {                                            // they come at a run: the men bob under the screen, which jolts along on its wheels, and the cask rides the litter between them with the light in it beating
+        const ph = t * 10 + h.max, beat = .5 + .5 * Math.sin(t * 6 + h.max);
+        m.crew.position.y = Math.abs(Math.sin(ph)) * .06; m.cask.position.y = .64 + Math.abs(Math.sin(ph + .6)) * .05; m.cask.rotation.z = Math.sin(ph) * .05;
+        m.rotation.z = Math.sin(ph * .5) * .022; m.rotation.x = Math.sin(t * 5.3 + h.max) * .02;
+        m.lume.scale.setScalar(1 + .07 * beat); m.ring.position.x = -.36; m.ring.scale.setScalar(.75 + .2 * beat); m.ring.material.opacity = .22 + .2 * beat;
       }
       else if (h.kind === 'giant') {
         const ph = t * 3.2 + h.max, sw = Math.sin(ph);
@@ -3013,7 +3168,7 @@ function makeView3(THREE) {
         popM = tint(crowd(flat(new THREE.RingGeometry(.8, 1, 24)), glow('#ffffff', { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 96)),
         zapM = crowd(box(1, 1, 1), glow(C.gold, { transparent: true, opacity: .9, depthWrite: false }), 48), rockM = crowd(sph(1, 8, 6), lam('#bcae8a'), 16, true),
         boulderM = crowd(shotGeo, lam('#a89c84'), 40, true), shellM = crowd(shotGeo, lam('#c9bc98'), 48, true), potM = tint(crowd(potGeo, glow('#ffffff'), POTN)), POT_C = ['#ffe9a8', '#ffb640', '#ff7a2a', '#c8421c'].map(c => new THREE.Color(c));
-  const PCOL = [C.red, C.vellum, C.gold, MAGIC, FUME, STORM].map(c => new THREE.Color(c)), GOLD = new THREE.Color(C.gold), MAGIC_C = new THREE.Color(MAGIC);
+  const PCOL = [C.red, C.vellum, C.gold, MAGIC, FUME, STORM, SAP.col].map(c => new THREE.Color(c)), GOLD = new THREE.Color(C.gold), MAGIC_C = new THREE.Color(MAGIC);
   function updShots(t) {
     const us = S.unitScale, low = 2.6 * us; let a = boltM.instanceMatrix.array, c = boltM.instanceColor.array;
     for (let i = 0; i < bn; i++) {
@@ -3121,7 +3276,13 @@ function makeView3(THREE) {
   { const c = burnM.instanceColor.array, q = new THREE.Color(); for (let i = 0; i < 28 * FPF; i++) { q.setHSL(rnd(.055, .14), 1, rnd(.5, .62)); c[i * 3] = q.r; c[i * 3 + 1] = q.g; c[i * 3 + 2] = q.b; } burnM.instanceColor.needsUpdate = true; }
   scorchM.renderOrder = -1; emberM.renderOrder = -1;
   const sallyM = add(scene, flat(new THREE.RingGeometry(.94, 1, 80)), glow(C.gold, { transparent: true, depthWrite: false, fog: false }), false, false); sallyM.position.y = 1.6; sallyM.visible = false;
+  const fireHue = new Uint8Array(28);
   function updFires(t) {
+    for (let i = 0, n = Math.min(S.fires.length, 28), c = burnM.instanceColor.array, q = new THREE.Color(); i < n; i++) {   // what wyrmfire has set alight burns in its own colour
+      const w = S.fires[i].wyrm ? 1 : 0; if (fireHue[i] === w) continue; fireHue[i] = w;
+      for (let j = i * FPF; j < (i + 1) * FPF; j++) { q.setHSL(w ? rnd(.17, .24) : rnd(.055, .14), 1, w ? rnd(.55, .7) : rnd(.5, .62)); c[j * 3] = q.r; c[j * 3 + 1] = q.g; c[j * 3 + 2] = q.b; }
+      burnM.instanceColor.needsUpdate = true;
+    }
     const us = S.unitScale, a = burnM.instanceMatrix.array, sa = scorchM.instanceMatrix.array, ea = emberM.instanceMatrix.array, n = Math.min(S.fires.length, 28);
     for (let i = 0; i < n; i++) {
       const f = S.fires[i], k = Math.min(1, f.t / .25, (f.dur - f.t) / .7), o = i * 16, r = f.r * (.55 + .45 * k), g = f.r * 1.1 * k * (.9 + .1 * Math.sin(t * 11 + i));
@@ -3230,6 +3391,55 @@ function makeView3(THREE) {
         guardM = crowd(guardGeo, mountMat, GUARD.max, true), guardFlag = add(scene, model([[cyl(.2, .2, 10.5, 4), '#3a2a20', at(0, 5.25, 0)], [box(.2, 2.8, 4.2), '#efe3c2', at(0, 9, 2.2)], [box(.24, .8, 4.3), '#2f4a8e', at(0, 9, 2.2)], [sph(.34, 6, 4), '#f2b632', at(0, 10.6, 0)]]), mountMat);
   let gForm = 0, gLow = 0, gT = 0;
   const turretUp = (wa, r) => { const w = TAU / S.rings[S.level].segs.length, rel = angNorm(wa - S.rot), k = Math.round(rel / w) * w; return 4.4 * clamp((WALL_T * .68 + .5 - Math.hypot(Math.cos(rel) * r - Math.cos(k) * WALL_R, Math.sin(rel) * r - Math.sin(k) * WALL_R)) / 1.4, 0, 1); };   // how far above the wall-walk a man stands there: the turrets are a step up
+  /* a lit cask at the foot of the wall: the screen left propped over it, the light in it beating faster as the fuse burns down, a spark running up the fuse.
+     And wyrmfire going off: a ball of it, a ring going out along the ground, a pillar of light, and spokes thrown out from the middle */
+  const caskPool = [], blastPool = [], spokeGeo = cone(.05, 1, 4).translate(0, .5, 0).rotateZ(-Math.PI / 2), pillarGeo = new THREE.CylinderGeometry(.5, 1, 1, 14, 1, true).translate(0, .5, 0);
+  const addGlow = (on, geo, o) => add(on, geo, glow(SAP.col, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, ...o }), false, false);
+  function caskMesh(i) {
+    if (caskPool[i]) return caskPool[i];
+    const G = hGeo.sap || (hGeo.sap = HGEO.sap()), mat = lam('#ffffff', { vertexColors: true }), m = add(scene, G.body, mat);
+    m.cask = add(m, G.cask, mat); m.cask.position.set(.28, .03, 0); m.lume = add(m.cask, G.lume, glow(SAP.col), false, false);
+    m.spark = add(m.cask, G.spark, glow('#ffffff'), false, false); m.ring = aura(m, SAP.col, discGeo); m.ring.position.x = .28;
+    m.beam = addGlow(m, pillarGeo, { opacity: .2, side: THREE.DoubleSide }); m.beam.position.x = .28;
+    return caskPool[i] = m;
+  }
+  function blastMesh(i) {
+    if (blastPool[i]) return blastPool[i];
+    const g = new THREE.Group(); scene.add(g);
+    g.ball = addGlow(g, sph(1, 14, 10)); g.core = add(g, sph(1, 10, 8), glow('#ffffff', { transparent: true, depthWrite: false, fog: false }), false, false);
+    g.ring = addGlow(g, ringGeo); g.ring.position.y = .5; g.ring2 = addGlow(g, ringGeo); g.ring2.position.y = .4;
+    g.pillar = addGlow(g, pillarGeo, { side: THREE.DoubleSide });
+    g.spokes = Array.from({ length: 9 }, (_, k) => { const p = addGlow(g, spokeGeo); p.rotation.order = 'YZX'; return p; });
+    return blastPool[i] = g;
+  }
+  function updSap(t) {
+    const us = S.unitScale; let n = 0;
+    for (const c of S.casks) {
+      const m = caskMesh(n++), R = HV.sap.r * us, left = clamp(c.t / SAP.fuse, 0, 1), rate = lerp(22, 5, left), beat = .5 + .5 * Math.sin(c.age * rate), set = ease(clamp(c.age / .35, 0, 1));
+      m.visible = true; m.position.set(c.x, 0, c.y); m.scale.setScalar(R); m.rotation.y = -Math.atan2(-c.y, -c.x); m.rotation.z = -.05 * set;   // let go, the screen settles against the wall
+      m.cask.position.set(lerp(-.36, .28, set), lerp(.64, .03, set), 0);
+      m.lume.scale.setScalar(1 + (.1 + .18 * (1 - left)) * beat); m.spark.position.set(lerp(.2, .02, 1 - left), lerp(.8, .6, 1 - left), .06 * left); m.spark.scale.setScalar(.8 + .9 * Math.abs(Math.sin(c.age * 31)));
+      m.ring.position.x = m.cask.position.x; m.ring.scale.setScalar(.9 + .5 * (1 - left) + .25 * beat); m.ring.material.opacity = .28 + .3 * beat + .25 * (1 - left);
+      m.beam.position.x = m.cask.position.x; m.beam.scale.set(.42 + .1 * beat, (26 + 30 * (1 - left)) / R * us, .42 + .1 * beat); m.beam.material.opacity = (.07 + .13 * (1 - left)) * (.6 + .4 * beat) * set;
+    }
+    for (let i = n; i < caskPool.length; i++) caskPool[i].visible = false;
+    n = 0;
+    for (const b of S.blasts) {
+      const g = blastMesh(n++), k = b.t / BLAST_T, r = b.r;
+      g.visible = true; g.position.set(b.x, 0, b.y);
+      const grow = 1 - Math.pow(1 - Math.min(1, k * 2.2), 3), fade = clamp(1 - (k - .12) / .5, 0, 1);
+      g.ball.scale.set(r * (.25 + .75 * grow), r * (.2 + .7 * grow) * (1 + k * .6), r * (.25 + .75 * grow)); g.ball.position.y = r * .25 * grow + k * r * .5; g.ball.material.opacity = .75 * fade;
+      const ck = clamp(1 - k / .22, 0, 1); g.core.visible = ck > 0; g.core.scale.setScalar(r * (.2 + .5 * (1 - ck))); g.core.position.y = r * .2; g.core.material.opacity = ck;
+      const rk = clamp(k / .6, 0, 1); g.ring.scale.setScalar(r * lerp(.3, 1.9, 1 - Math.pow(1 - rk, 2))); g.ring.material.opacity = (1 - rk) * .9;
+      const r2 = clamp((k - .12) / .7, 0, 1); g.ring2.scale.setScalar(r * lerp(.2, 1.4, 1 - Math.pow(1 - r2, 2))); g.ring2.material.opacity = (1 - r2) * .6 * (k > .12 ? 1 : 0);
+      const pk = clamp(k / .9, 0, 1); g.pillar.scale.set(r * lerp(.3, .07, pk), r * lerp(1.2, 3.6, 1 - Math.pow(1 - pk, 2)), r * lerp(.3, .07, pk)); g.pillar.material.opacity = (1 - pk) * .4;
+      for (let j = 0; j < g.spokes.length; j++) {
+        const p = g.spokes[j], sk = clamp(k / .45, 0, 1), a = b.seed + j * TAU / g.spokes.length + Math.sin(b.seed * (j + 1)) * .3, up = .35 + .5 * Math.abs(Math.sin(b.seed * 3.1 + j * 1.7));
+        p.rotation.y = a; p.rotation.z = up; p.scale.set(r * lerp(.4, 1.7, 1 - Math.pow(1 - sk, 2)), r * 1.6 * (1 - sk), r * 1.6 * (1 - sk)); p.position.y = r * .15; p.material.opacity = 1 - sk;
+      }
+    }
+    for (let i = n; i < blastPool.length; i++) blastPool[i].visible = false;
+  }
   function updGuard(t) {
     const g = S.guard, a = guardM.instanceMatrix.array, dt = clamp(t - gT, 0, .1), n = g.n, hold = g.st === 'hold' && n > 0, march = g.st === 'march'; gT = t;
     const segs = S.rings[S.level].segs, under = segs[Math.floor(angNorm(g.a) / (TAU / segs.length)) % segs.length];
@@ -3526,7 +3736,7 @@ function makeView3(THREE) {
       if (cam.near > 12) { cam.near = 10; cam.updateProjectionMatrix(); }
     }
     cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    updFete(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updMounts(t); updUnits(t); updHeavies(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
+    updFete(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updMounts(t); updUnits(t); updHeavies(t); updSap(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
     renderer.info.reset(); renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
     cam.layers.set(1); scene.overrideMaterial = ghost; renderer.render(scene, cam); scene.overrideMaterial = null;   // whoever is behind a wall shows through it as a shadow
   }
@@ -3547,18 +3757,34 @@ function drawOverlay() {                          // numbers, markers and banner
   S.liveSq = S.liveSq.filter(id => S.sq[id].n > 0);
   for (const id of S.liveSq) {                                                // a number on every squad
     const q = S.sq[id], x = q.cx / q.n, y = q.cy / q.n;
-    if (offscreen(x, y)) { if (play) marker(Math.atan2(y, x), '' + q.n, .9); }
-    else if (q.n >= 3) { const sz = clamp(11 + Math.sqrt(q.n) * .9, 13, 24), flag = q.n >= BANNER_MIN && Math.hypot(x, y) >= WALL_OUT + 14; label(x, y, '' + q.n, sz, q.raid && S.relief ? '#ff9c86' : C.vellum, 1, (flag ? (q.type ? 24.5 : 19.6) : q.type ? 15.5 : 10.5) * us, flag ? -sz * .45 : 0); }
+    if (offscreen(x, y)) { if (play) { if (q.tes > 0) marker(Math.atan2(y, x), 'Testudo', .9, TES.col); else marker(Math.atan2(y, x), '' + q.n, .9); } }
+    else if (q.n >= 3) {
+      const sz = clamp(11 + Math.sqrt(q.n) * .9, 13, 24), flag = q.n >= BANNER_MIN && Math.hypot(x, y) >= WALL_OUT + 14, up = (flag ? (q.type ? 24.5 : 19.6) : q.type ? 15.5 : 10.5) * us, dy = flag ? -sz * .45 : 0;
+      label(x, y, '' + q.n, sz, q.raid && S.relief ? '#ff9c86' : C.vellum, 1, up, dy);
+      if (q.tes > 0) {                                                        // a testudo: its name, and how much is left of its shields
+        label(x, y, 'TESTUDO', 11, TES.col, 1, up, dy - sz * .5 - 10);
+        const p = toScreen(x, y, up), bw = 34, k = clamp(q.sh / q.sh0, 0, 1), by = p[1] + dy + sz * .5 + 1; ctx.fillStyle = C.ink; ctx.fillRect(p[0] - bw / 2 - 1.5, by - 1.5, bw + 3, 6); ctx.fillStyle = S.t - q.hitT < .09 ? '#fff' : TES.col; ctx.fillRect(p[0] - bw / 2, by, bw * k, 3);
+      }
+    }
   }
   for (const h of S.heavies) {
     if (h.kind === 'crate') {
       const a = Math.min(1, h.age * 2), top = h.r * us * 1.75 + 5;
       label(h.x, h.y, '' + h.hp, 16, '#fff', a, top, 3);
       label(h.x, h.y, REWARD[h.reward].name.toUpperCase(), 12, C.gold, a, top, -13);
-    } else if (offscreen(h.x, h.y)) marker(Math.atan2(h.y, h.x), h.kind === 'lord' ? LORD[h.role].who.toUpperCase() : h.kind === 'siege' ? 'Siege tower' : '' + Math.ceil(h.hp), .9, h.kind === 'lord' ? LORD[h.role].col : h.kind === 'siege' ? SIEGE.col : undefined);
+    } else if (offscreen(h.x, h.y)) marker(Math.atan2(h.y, h.x), h.kind === 'lord' ? LORD[h.role].who.toUpperCase() : h.kind === 'siege' ? 'Siege tower' : h.kind === 'sap' ? 'Sappers' : '' + Math.ceil(h.hp), .9, h.kind === 'lord' ? LORD[h.role].col : h.kind === 'siege' ? SIEGE.col : h.kind === 'sap' ? SAP.col : undefined);
     else if (h.kind === 'lord') { const L = LORD[h.role], top = h.r * us * L.tall + 4; label(h.x, h.y, '' + Math.ceil(h.hp), 17, C.vellum, 1, top, -9, true); label(h.x, h.y, L.who.toUpperCase(), 12, L.col, 1, top, -24, true); }   // clear of his head: each stands as tall as his own figure
+    else if (h.kind === 'sap') { const top = h.r * us * 1.75 + 5; label(h.x, h.y, '' + Math.ceil(h.hp), 16, C.vellum, 1, top, -8); label(h.x, h.y, 'SAPPERS', 12, SAP.col, 1, top, -23); }
     else if (h.kind === 'siege') { const top = h.r * us * 2.7 + 5; label(h.x, h.y, '' + Math.ceil(h.hp), 18, C.vellum, 1, top, -9); label(h.x, h.y, h.atWall ? 'RAMP DOWN' : 'SIEGE TOWER', 12, h.atWall ? C.red : SIEGE.col, h.atWall ? .6 + .4 * Math.abs(Math.sin(S.t * 5)) : 1, top, -25); }
     else label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
+  }
+  for (const c of S.casks) {                                                  // a lit cask: the seconds left on its fuse, and a bar burning down with it
+    const secs = Math.max(0, c.t), hot = secs < 3, col = hot ? C.red : SAP.col, top = 4 * us, d = Math.hypot(c.x, c.y);
+    if (offscreen(c.x, c.y)) { if (play) marker(c.a, 'Wyrmfire ' + Math.ceil(secs), 1, col); continue; }
+    const k0 = 17 * us / d, q0 = toScreen(c.x, c.y, top), ax = q0[0], ay = q0[1], q1 = toScreen(c.x * (1 + k0), c.y * (1 + k0), top), ko = k0 * Math.max(1, 40 / (Math.hypot(q1[0] - ax, q1[1] - ay) || 1));
+    const x = c.x * (1 + ko), y = c.y * (1 + ko), ly = toScreen(x, y, top)[1], near = ly > toScreen(0, 0, 0)[1];   // out in front of it, and far enough out on a small screen too, to be clear of the numbers on the wall. On the near side of the citadel the word goes under the bar, away from the wall
+    label(x, y, '' + Math.ceil(secs), hot ? 26 : 22, col, 1, top, -13, true); label(x, y, 'WYRMFIRE', 12, col, .6 + .4 * Math.abs(Math.sin(S.t * (hot ? 12 : 6))), top, near ? 16 : -35, true);
+    const p = toScreen(x, y, top), bw = 46, k = clamp(c.t / SAP.fuse, 0, 1); ctx.fillStyle = C.ink; ctx.fillRect(p[0] - bw / 2 - 1.5, p[1] - 3.5, bw + 3, 7); ctx.fillStyle = col; ctx.fillRect(p[0] - bw / 2, p[1] - 2, bw * k, 4);
   }
   for (const h of S.thralls) {
     const top = h.r * us * 3.1 + 5;
@@ -3600,7 +3826,7 @@ function drawOverlay() {                          // numbers, markers and banner
   if (play && S.mode !== 'over' && S.mode !== 'won') {                        // wall strength, where it is being tested
     const segs = S.rings[S.level].segs, n = segs.length;
     for (let k = 0; k < n; k++) {
-      const s = segs[k]; if (s.hp >= s.max * .6 && s.flash < .12 || s.hp <= 0) continue;
+      const s = segs[k]; if (s.hp >= s.max * .6 && s.flash < .12 && !S.casks.length || s.hp <= 0) continue;   // every stretch while a fuse burns, to pick the soundest by
       const a = S.rot + (k + .5) * TAU / n, r = WALL_R;
       label(Math.cos(a) * r, Math.sin(a) * r, '' + Math.ceil(s.hp), 12, s.hp < s.max * .3 ? C.red : C.vellum, S.fall ? 1 - S.fall.ghost : 1, 21);
     }
@@ -3828,7 +4054,9 @@ $('horn').addEventListener('click', () => { sortie(); S.botHold = Math.max(S.bot
 $('rally').addEventListener('click', () => { retake(); $('rally').blur(); });
 $('wiz').addEventListener('click', () => { strikeWorst(); S.botHold = Math.max(S.botHold, .3); $('wiz').blur(); });
 $('labRelief').addEventListener('click', () => sendRelief());
-$('labSiege').addEventListener('click', () => spawnSiege(S.rot + S.mounts[0].a + rand(-.4, .4)));   // on the side the ballista is looking
+$('labSiege').addEventListener('click', () => spawnSiege(S.rot + S.mounts[0].a + rand(-.4, .4)));
+$('labSap').addEventListener('click', () => spawnSap(S.rot + S.mounts[0].a + rand(-.4, .4)));
+$('labTes').addEventListener('click', () => spawnSquad(0, 40, S.rot + S.mounts[0].a + rand(-.4, .4), 0, true));   // on the side the ballista is looking
 $('labGuard').addEventListener('click', () => { const m = musterGuard(); floatText(0, -WALL_OUT - 26, m, C.gold, 16, 1.8); say(m, GUARD.col); });
 $('labWyv').addEventListener('click', () => spawnWyvern(S.rot + S.mounts[0].a + rand(-.5, .5), Math.max(WYV.from, S.wave)));   // from about where the ballista is looking
 $('labLord').addEventListener('click', () => {    // each press sends the next of them, the warlord last, from the side the ballista is looking
@@ -3925,7 +4153,7 @@ function start(data) {
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
   get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, FROST, BALL, DREAD, RISE, THRALL, lessonAt, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
-  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TES, breakTes, ush, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
@@ -3935,7 +4163,7 @@ window.__siege = {
   },
   sim(o = {}) {
     const keep = { ...CAMP }, keepR = { ...RALLY }, keepS = { ...save }, keepL = { ...LORD }, keepW = { ...LORD.war }; Object.assign(CAMP, o.camp || {}); Object.assign(RALLY, o.rally || {}); Object.assign(LORD, o.lord || {}); Object.assign(LORD.war, o.war || {});
-    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, HV }, keepT = {}; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; Object.assign(TUNE[k], o.set[k]); }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
+    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, HV }, keepT = {}; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; Object.assign(TUNE[k], o.set[k]); }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
     if (o.from) restore(o.from); else newGame(false);
     S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0; if (o.snapAt) { S.snaps = {}; S.snapAt = o.snapAt; }
     for (let i = 0; i < 60 * 60 * 110 && S.mode !== 'over' && S.mode !== 'won' && S.wave <= (o.until || WAVES); i++) step(DT);

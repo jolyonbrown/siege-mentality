@@ -6,8 +6,8 @@ A casual horde-defence game. You hold a round citadel in the middle of the field
 waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
 lightning, and send out the riders, while your towers, your Mages' College, your archer
 companies and your men-at-arms grow into an army of their own. The horde has siege towers,
-wyverns and named captains with spells of their own, and on the hundredth wave the Warlord comes
-himself.
+squads marching under locked shields, sappers with casks of wyrmfire, wyverns and named captains
+with spells of their own, and on the hundredth wave the Warlord comes himself.
 
 Play it: https://jolyonbrown.com/siege-mentality/ (served by GitHub Pages from this branch), or on
 itch.io at https://jolyonbrown.itch.io/siege-mentality (see itch.io below).
@@ -265,6 +265,32 @@ and more hits the later the wave.
   add up. Stop it on the way in if you can. If it docks, the men-at-arms hold the top of the
   ramp, where only four can come at them at once, while you burn it. The wave is not held while
   one stands. Its hit points are over it, and a marker at the edge of the screen points to it.
+- **The testudo.** From wave 18 one squad of spearmen in each wave (two from wave 30, three from
+  wave 60, and one more with every assault) comes on in a close block with its shields locked
+  overhead, one red shield over every man. **Arrows and bolts stop on the shields.** Each one
+  that lands is spent there, with no burst and no going on through the ranks, and a shield
+  takes two before it falls away. So the ballista, the archers on the towers and the companies
+  in the bailey have to strip a man before they can kill him. Whatever comes down heavy or
+  burns goes straight through: a mangonel's stone, fire pots, oil, lightning and every spell of
+  the college, and the riders and the men-at-arms cut into it as into anyone. It marches at
+  four fifths of a loose squad's pace. The shields come down when it reaches the wall or a
+  breach, or when dread sends it running. **TESTUDO** stands over it, with a bar for the
+  shields it has left, and shields knocked away are drawn falling.
+- **Sappers.** From wave 27 a party of sappers comes with every third wave (two parties from
+  wave 60, and one more with every assault): four men at a run under a timber screen on wheels,
+  carrying **a cask of wyrmfire**. They are quicker than any engine. The screen is as strong as
+  your ballista is: about five seconds of fire held on it at the middle of the field shoots it
+  to pieces, however far the siege has gone, and stones, fire and lightning break it too. Kill
+  the party on the way in and the cask goes off where it stands, among the horde, and sets off
+  any other cask in reach. If it gets to the wall the fuse is lit, and **nothing puts it out**.
+  A number counts eight seconds down over the cask, with a bar, and the stretch of wall standing
+  in front of it glows green. While a fuse burns every stretch of the wall shows its strength, so
+  the soundest is easy to pick. When the fuse has burnt down the cask takes 85% of a whole
+  stretch's strength off whichever stretch is in front of it at that moment: a sound stretch is
+  left on its last legs, one already battered is breached. So in those eight seconds **turn
+  your soundest wall to face the cask**, or a breach that is already lost (men-at-arms standing
+  in that breach lose a third of their number). Hoarfrost on the spot slows the fuse. A pour of
+  oil is four times as hard on the party as on a ram. The wave is not held while a fuse burns.
 - **Wyverns.** From wave 25 a wyvern comes with every third wave (and one more with each assault,
   two at a time from wave 61, never more than three in the air). It flies in over the horde and
   circles the wall, too high for the towers, the companies and every spell: **nothing reaches it
@@ -293,7 +319,9 @@ and more hits the later the wave.
   the field, a wall breached, lost or retaken, a tower lost and to what, a crate and what was in
   it, a lesson learned, every spell the college casts and where ("in the south-east": south is
   towards you), a giant walking or falling, a siege tower rolling up, docking and burning, the
-  men-at-arms taking a breach or a ramp, a wyvern, the relief column, the riders, the oil. A
+  men-at-arms taking a breach or a ramp, a testudo coming on or broken open, sappers running in,
+  killed, or lighting their fuse, and what the wyrmfire did, a wyvern, the relief column, the
+  riders, the oil. A
   line fades after about eleven seconds, and the same thing twice running is one line with a
   count. **Pause to read further back**: up to nine lines, none of them faded. It never takes a
   tap, it moves down out of the way of a captain's name, and a long line is never cut in half.
@@ -376,6 +404,10 @@ fire, oil, hooves, falling stone and the chimes.
   of a fire pot while it breathes. Shot down, it groans like a giant and lands like a stone.
 - **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
   a crash when a tower burns or breaks, and steel now and then where the men-at-arms are fighting.
+- **Sappers and the testudo.** A spit and a short hiss as a fuse is lit, a small tick for each of
+  its last three seconds, and one deep boom when the wyrmfire goes off, lower than a fire pot's
+  and longer in the ground. A clatter now and then as shields are knocked off a testudo, and
+  once more as the formation breaks. Each is quiet, and none of them goes on.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
   quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
@@ -444,7 +476,8 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
 their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
-last), send a wyvern or a siege tower (from about where the ballista is looking), muster
+last), send a wyvern, a siege tower, a party of sappers or a testudo of forty (each from about
+where the ballista is looking), muster
 men-at-arms (twelve, and six more with each press), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
@@ -498,7 +531,7 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
-`WYV`, the siege towers in `SIEGE`, the men-at-arms in `GUARD`, the chronicle in `SAGA`, the captains in
+`WYV`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
 towers in `TOWER_*`, `MANG` and `FIRE`.
@@ -514,17 +547,23 @@ mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies,
 dead, turned giants, men-at-arms; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
-they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), and how many men-at-arms fell
-(`guardLost`). The auto-defender uses the
+they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
+(`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
+lit their fuse, how many casks went off against the wall and how many of those breached it
+(`sapSeen`, `saps`, `fuses`, `blasts`, `blown`), and how many squads came on as a testudo, how
+many were shot open before the wall and how many arrows and bolts their shields stopped (`tes`,
+`tesShot`, `warded`). The auto-defender uses the
 wizard, pours oil (on a docked siege tower before anything else), sounds the horn, retakes walls,
-turns to shoot raiders off the relief column and turns on a wyvern as soon as one is over the wall.
+turns to shoot raiders off the relief column, turns on a wyvern as soon as one is over the wall,
+turns on a party of sappers once it is well into the field, and turns its soundest stretch of
+wall to a lit cask in the last second or so of the fuse.
 
 - `__siege.sim({ lag: .4, err: .12 })` gives the defender slower reactions and an unsteady aim,
   which reads closer to a person than a perfect shot does.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
-  (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers
-  and the men-at-arms (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 } } }`).
+  (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers,
+  the sappers, the testudo and the men-at-arms (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 } } }`).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.
