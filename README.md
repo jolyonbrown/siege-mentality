@@ -5,7 +5,8 @@
 A casual horde-defence game. You hold a round citadel in the middle of the field through a hundred
 waves, and the enemy comes from every bearing at once. You turn the citadel, pour oil, call down
 lightning, and send out the riders, while your towers, your Mages' College, your archer
-companies and your men-at-arms grow into an army of their own. The horde has siege towers,
+companies and your men-at-arms grow into an army of their own, with a ditch full of stakes
+before the wall and, late on, a trebuchet on the keep. The horde has siege towers,
 squads marching under locked shields, sappers with casks of wyrmfire, wyverns and named captains
 with spells of their own, and on the hundredth wave the Warlord comes himself.
 
@@ -106,8 +107,10 @@ for oil and lightning, and every button has a key.
 - **Numbers on everything.** Squads show their head-count, rams and giants show hit points.
 - **Crates.** A crate drifts in, stops short of the wall and waits there a while. Shoot it down to
   zero to claim a tower (or a storey on one), a ballista upgrade, another cauldron, riders, masons,
-  from wave 8 more men-at-arms, and from wave 11 archers, a tome for the college, or stonework. Crates favour towers while there
-  is a tower left to build.
+  from wave 8 more men-at-arms, from wave 11 archers, a tome for the college, or stonework, from
+  wave 13 a ditch, and from wave 31 a trebuchet. Crates favour towers while there is a tower
+  left to build, and the first crate after wave 13 is always the ditch and the first after wave
+  31 the trebuchet.
 - **Stonework.** A Stonework crate thickens every wall, and the towers on it, by an eighth of what
   they started with. Ten at most.
 - **Sortie.** Riders are a stored charge (you start with one, crates give more, three at most).
@@ -207,6 +210,39 @@ for oil and lightning, and every button has a key.
   the bigger companies shoot heavier arrows that tell on brutes. Standing in the bailey, each
   company also lets the ring take six more attackers inside before it is given up, and adds its
   blades to the garrison's.
+- **The ditch and stakes.** From wave 13 the first crate has a ditch cut round the wall you
+  hold: a trench with a bank of spoil behind it and sharpened stakes leaning out of it. It lies
+  in the ground, so it does not turn with the citadel, and it is kept in twenty-four stretches,
+  each with its own strength. Every man who comes over the lip treads his stretch down a little
+  (a stretch takes 140 of them), goes through it at two fifths of his pace, and about one in
+  seven stays on the stakes. A brute treads it three times as hard, and one caught on the
+  stakes loses a third of his strength. **A testudo has to open** its shields at the lip, well
+  short of the wall. **Rams and siege towers
+  cannot cross it**: each stops at the lip for three seconds and fills its stretch in (*Filling
+  the ditch* over it), and whatever follows that way walks straight over. Giants wade it at
+  half their pace and sappers scramble through. The ditch lies within reach of the oil, so a
+  pour catches whoever is held up in it. As a stretch is trodden down its stakes thin out, its
+  bank sinks and the trench fills with pale earth. **Your men dig a stretch out again once it
+  has been left alone for six seconds**, a twelfth of it a second, so turning the ballista on
+  one front buys the ditch back there; a Masons crate digs all of it out at once. Two more
+  crates (from waves 33 and 53) cut it deeper: 210 and then 280 men to a stretch, more stakes,
+  and four and five seconds for an engine to fill it. A wall that falls takes its ditch with
+  it, and a new one is cut the same way before the wall you fall back to, starting about
+  twelve seconds after you get there.
+- **The trebuchet.** From wave 31 the first crate raises a trebuchet on the keep, on a timber
+  deck that travels round the drum. It aims for itself, and comes round to face its mark
+  whichever way the citadel is turned. Every thirteen seconds it throws one great stone a long
+  way out: nothing nearer than 150 is for it (that ground is the towers') and nothing further
+  than 300. It picks the biggest thing standing out there: a catapult first, then a captain, a
+  siege tower, sappers, a giant, a ram, and failing those the thickest of the crowd, and it
+  leads whatever is walking. **A gold ring on the ground shows where the stone will come
+  down**, closing as it falls. It kills every man where it lands, smashes a catapult outright,
+  and takes two fifths off a siege tower, a third off a ram, a seventh off a giant and a
+  thirtieth off a captain. Then it bounds once, thirty further along the line it came in on,
+  for about a third as much, and lies where it stops. Two more crates (from waves 51 and 71)
+  hang a heavier counterweight on it: a stone every ten and a half seconds, then every eight
+  and a half, and a little wider each time. The horde answers it: a sixth catapult comes with
+  every wave from wave 31, and a seventh from wave 51.
 - **Relief column.** Every fourth wave three wagons come in from the edge of the field, beside one
   of the horde's roads, carrying masons, riders and oil. Three parties of raiders run out from the
   fog to stop the lead wagon, first on one flank and then the other, and any squad that passes
@@ -224,7 +260,7 @@ and more hits the later the wave.
 - **A hundred waves in ten chapters.** The horde grows fast for the first twelve waves and steadily
   after that. Every tenth wave is an assault from every side with two fifths more heads, and the
   wave after it is a lull. Fronts grow from one to six, a wave brings up to eight rams (ten in an
-  assault) and five catapults, and giants come every fifth wave and with every wave past the
+  assault) and five catapults (six from wave 31 and seven from wave 51), and giants come every fifth wave and with every wave past the
   twelfth. Brutes toughen slowly to wave 70 and quickly from there, so the last three chapters are
   the hard ones. A wave does not wait for the one before it to be cleared: the next comes on
   fourteen seconds after the last of them has marched.
@@ -320,8 +356,8 @@ and more hits the later the wave.
   it, a lesson learned, every spell the college casts and where ("in the south-east": south is
   towards you), a giant walking or falling, a siege tower rolling up, docking and burning, the
   men-at-arms taking a breach or a ramp, a testudo coming on or broken open, sappers running in,
-  killed, or lighting their fuse, and what the wyrmfire did, a wyvern, the relief column, the
-  riders, the oil. A
+  killed, or lighting their fuse, and what the wyrmfire did, the trebuchet smashing a catapult,
+  a wyvern, the relief column, the riders, the oil. A
   line fades after about eleven seconds, and the same thing twice running is one line with a
   count. **Pause to read further back**: up to nine lines, none of them faded. It never takes a
   tap, it moves down out of the way of a captain's name, and a long line is never cut in half.
@@ -408,6 +444,9 @@ fire, oil, hooves, falling stone and the chimes.
   its last three seconds, and one deep boom when the wyrmfire goes off, lower than a fire pot's
   and longer in the ground. A clatter now and then as shields are knocked off a testudo, and
   once more as the formation breaks. Each is quiet, and none of them goes on.
+- **The trebuchet.** A knock of timber and a rush of air as the arm comes over, and a low, short
+  thump when the stone lands, with a smaller one for the bound. Both are quieter than the
+  mangonels. The ditch has no sound of its own: men fall in it as they fall anywhere.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
   quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
@@ -478,7 +517,8 @@ send the next wave, raise a tower, hand out riders, muster a company of archers,
 their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
 last), send a wyvern, a siege tower, a party of sappers or a testudo of forty (each from about
 where the ballista is looking), muster
-men-at-arms (twelve, and six more with each press), go straight to the ending (**Break the siege**: it is not recorded
+men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
+counterweight), dig the ditch (press again to cut it deeper), go straight to the ending (**Break the siege**: it is not recorded
 as a win), fill the rally, charge the wizard, send a relief column, switch on
 an auto-defender, speed up time, or run the sound check.
 Towers and companies raised from the Lab do not wait for the chapter that would allow them. It stays in reach on the pause screen; what it changes there shows once the game
@@ -531,7 +571,8 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
-`WYV`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`, the chronicle in `SAGA`, the captains in
+`WYV`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`,
+the trebuchet in `TREB`, the ditch in `DITCH`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
 towers in `TOWER_*`, `MANG` and `FIRE`.
@@ -544,7 +585,7 @@ what the college learned and when (`learned`), which captains were killed and in
 (`lords`), which wall was held as each wave began (`ring`, one digit a wave), how the relief
 columns fared (`relief`), and who made the kills (`by`: ballista, tower archers, everything else,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
-dead, turned giants, men-at-arms; `at` is how things stood at the end of each chapter), how many wyverns
+dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
@@ -552,7 +593,10 @@ they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-ar
 lit their fuse, how many casks went off against the wall and how many of those breached it
 (`sapSeen`, `saps`, `fuses`, `blasts`, `blown`), and how many squads came on as a testudo, how
 many were shot open before the wall and how many arrows and bolts their shields stopped (`tes`,
-`tesShot`, `warded`). The auto-defender uses the
+`tesShot`, `warded`), how many counterweights the trebuchet ended with, how many stones it
+threw and how many catapults it smashed (`treb`, `stones`, `smashed`), and how deep the ditch
+ended, how many times a man came over its lip while it had strength there, and how many
+engines stopped to fill it (`ditch`, `ditched`, `filled`). The auto-defender uses the
 wizard, pours oil (on a docked siege tower before anything else), sounds the horn, retakes walls,
 turns to shoot raiders off the relief column, turns on a wyvern as soon as one is over the wall,
 turns on a party of sappers once it is well into the field, and turns its soundest stretch of
@@ -563,7 +607,8 @@ wall to a lit cask in the last second or so of the fuse.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
   (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers,
-  the sappers, the testudo and the men-at-arms (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 } } }`).
+  the sappers, the testudo, the men-at-arms, the trebuchet and the ditch
+  (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 }, DITCH: { rest: 4 } } }`).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
   and `__siege.sim({ from: snaps[71] })` plays on from there, which makes the late chapters quick
   to try again and again.

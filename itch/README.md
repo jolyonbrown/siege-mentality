@@ -73,6 +73,10 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > **relief wagons** that need covering on their way in.
 > **Men-at-arms** who go to whichever breach is being pressed, hold it, and shut it with timber
 > behind them.
+> **A ditch and stakes** before the wall: men cross it slowly and some never leave it, and rams
+> and siege towers have to stop and fill it in.
+> **A trebuchet** on the keep, late on, that throws one great stone at a time at whatever is
+> standing far out. Catapults first.
 >
 > The horde has rams, giants, catapults and red gates that multiply whoever marches through
 > them. (The gold gates are yours: they multiply your bolts.) From wave 15 it has **siege
