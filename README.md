@@ -749,18 +749,26 @@ wall to a lit cask in the last second or so of the fuse.
   taking a close picture of whatever stands there (`zoom` 1 is the usual distance, `.15` is a
   portrait; `side` and `height` are angles). Delete it to get the view back.
 
-How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes toughen after wave
-`CAMP.late`), then `RALLY.share`, and to who comes with the assaults. While the first five
+How hard the end was used to come down mostly to `CAMP.bruteLate` (how fast brutes toughen after
+wave `CAMP.late`), then `RALLY.share`, and to who came with the assaults. While the first five
 captains came back in pairs from wave 60, the bot won about nine campaigns in ten at 2.3, nine of
 twelve at 2.8, six of twelve at 3.2 (the shipped number) and ten of twenty-four at 3.4, and its
 losses fell mostly just after the wave-80 assault, when the Hex-speaker and the Drummer came
 together. The four later captains took that cliff away. Played out three times from each of eight
 saved wave-59 states, the bot won 13 of 24 under the old pairs and 18 of 24 under the new four,
 with every loss at the hundredth wave. Over full campaigns it won 25 of 36, about seven in ten,
-though those were played on gentler numbers for the four than the ones shipped. Raising
-`CAMP.bruteLate` to 3.8 did not change the count from wave 59. So for now the end is somewhat
-easier than "about half", and it is to be set again once the necromancers and the college's
-wards are in. Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
+though those were played on gentler numbers for the four than the ones shipped.
+
+With the necromancers and the college's wards in, the bot wins about two campaigns in three, which
+is easier than "about half". At the shipped numbers it won 15 of 21, and of twelve more played
+only as far as wave 96, eight got there. It loses in two places. About one campaign in ten falls
+somewhere between waves 20 and 55, and about one in four has the keep overrun between waves 80 and
+100, nearly always before wave 96: played on three times from each of eight states saved at wave
+96, it won 23 of 24. Three changes were tried and none moved it. `CAMP.bruteLate` at 3.8 gave 8 of
+12 campaigns, `RALLY.cap` at 3.5 gave 8 of 12, and over the last five waves a Warlord of 8 times a
+giant's strength gave 20 of 24, and one of 10 times with his rage at 1.5 gave 22 of 24. So the old
+levers no longer set how hard the end is, and the shipped numbers were left where they were.
+Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
 `CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
 line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,
 and `LORD.war.hp` for the Warlord.
