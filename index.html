@@ -228,6 +228,8 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" id="labLord" type="button">Send a captain</button>
     <button class="chip" id="labWyv" type="button">Send a wyvern</button>
     <button class="chip" id="labNecro" type="button">Send a necromancer</button>
+    <button class="chip" id="labForce" type="button">Wall of force</button>
+    <button class="chip" id="labDome" type="button">Raise the dome</button>
     <button class="chip" id="labSiege" type="button">Send a siege tower</button>
     <button class="chip" id="labSap" type="button">Send sappers</button>
     <button class="chip" id="labTes" type="button">Send a testudo</button>
@@ -278,6 +280,9 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
     <button class="chip" type="button" data-s="treb">Trebuchet</button>
     <button class="chip" type="button" data-s="greatstone">Great stone</button>
     <button class="chip" type="button" data-s="rumble">Far thunder</button>
+    <button class="chip" type="button" data-s="ward">Wall of force</button>
+    <button class="chip" type="button" data-s="dome">Dome</button>
+    <button class="chip" type="button" data-s="unward">Ward undone</button>
     <button class="chip" type="button" data-s="win">Victory</button>
     <button class="chip" type="button" data-s="spark">Sky light</button>
     <button class="chip" id="sndBack" type="button">Back</button>
@@ -355,6 +360,8 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
         <div><h3>Towers</h3><p>Towers aim for themselves: archers, stone throwers and fire pots. Each Tower crate after the fourth adds a storey, up to five, and the top two storeys throw two and three at a time. They can be knocked down. Rams and catapults are the worst for them, and a tower built again starts a storey short.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 9c5-2 10-2 15 1 5-3 10-3 15-1v21c-5-2-10-2-15 1-5-3-10-3-15-1z" style="stroke:var(--storm)"/><path d="M20 10v21" style="stroke:var(--storm)"/></svg>
         <div><h3>The Mages' College</h3><p>The keep holds a college of mages, and a siege is long enough to learn in. They cast everything they learn by themselves. Magic missiles fly at whoever is nearest the wall. Hoarfrost holds a crowd where it stands, and a poison cloud chokes one. A fireball bursts in the thickest of them. Dread turns a crowd round and sends it running. Later the mages raise the enemy's dead to fight for you: a ring of pale light burns where they climb out of the ground, bone-white, and each stands for a few blows. Last, they turn a giant on its own side. It clutches its head as the spell takes hold, then goes after the nearest ram or giant with its club until the count over its head runs out. Each spell is learned three times or more, stronger each time. The line under the wall's name says what is being studied and how long is left. A Tome crate hurries it.</p></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32a16 16 0 0 1 32 0" style="stroke:var(--storm)"/><path d="M11 32v-8h4v-4h10v4h4v8"/><path d="M2 32h36"/></svg>
+        <div><h3>Wards</h3><p>Later on the college learns two wards, and casts them by itself like the rest. A wall of force fills a breach the horde is pressing: a slab of blue light that nobody comes through, and behind it the breach is shut with timber. The dome goes up over the whole citadel when the wall is close to going: a stretch or a tower nearly done and still being hit, or a fuse about to burn down. For a few seconds nothing of theirs comes through it, by breach or ramp or through the air. Stones burst on it, a wyvern's fire washes over it, and a cask of wyrmfire is wasted on it. Only a captain's own blows and fire come through, at about a third of their strength. A necromancer undoes both: he unravels every wall of force at his next working, and has the dome out within a few seconds of its going up.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 5c10 6 10 24 0 30"/><path d="M12 5v30"/><path d="M6 20h27M28 15l5 5-5 5"/></svg>
         <div><h3>Archer companies</h3><p>From wave 11, companies of archers muster in the bailey. Every few seconds each looses a massed volley over the wall, and they stand in the way of whoever gets through a breach. Later crates make a company bigger, and a bigger company shoots heavier arrows.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17h9l5 12h7l5-12h8"/><path d="M18 29l-6-15M21 29l-4-17M24 29l-3-14" style="stroke:var(--gold)"/></svg>
@@ -381,7 +388,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 11h9v8H5zM15.5 11h9v8h-9zM26 11h9v8h-9zM5 21h9v8H5zM15.5 21h9v8h-9zM26 21h9v8h-9z" style="stroke:var(--vermilion)"/></svg>
         <div><h3>The testudo</h3><p>From wave 18 some squads of spearmen come on in a block, with their shields locked over their heads. Arrows and bolts stop on the shields. A shield takes two of them before it is knocked away, and a bolt that strikes one is spent: no burst, and it goes no further through the ranks. So the ballista, the tower archers and the companies have to strip a man's shield before they can kill him. Whatever falls heavy or burns goes straight through: stones, fire pots, oil, lightning and the mages' spells, and your riders ride it down like any other squad. It marches slower than the rest, and the shields come down when it reaches the wall.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c-7 0-11 6-11 13v7l-3 12h28l-3-12v-7c0-7-4-13-11-13z" style="stroke:var(--vermilion)"/><path d="M14.5 21c0-7 11-7 11 0 0 3-2 4-2.5 6h-6c-.5-2-2.5-3-2.5-6z" style="stroke:var(--vermilion)"/><circle cx="17.7" cy="20.5" r="1.2" style="stroke:var(--gold)"/><circle cx="22.3" cy="20.5" r="1.2" style="stroke:var(--gold)"/></svg>
-        <div><h3>Necromancers</h3><p>From wave 44 a necromancer comes on behind the horde every third wave, two of them from wave 72, and one more with every assault. He halts well out in the field and works against your mages. The dead the college raised he takes for his own. A giant it has turned he sets free. When there is nothing of theirs to undo, he gets the horde's own dead up again, a company at a time. All his dead are bound to him: kill him and his dead fall with him, every one. He never comes to the wall, and the wave does not end while he stands, so turn the ballista or the lightning on him first.</p></div></li>
+        <div><h3>Necromancers</h3><p>From wave 44 a necromancer comes on behind the horde every third wave, two of them from wave 72, and one more with every assault. He halts well out in the field and works against your mages. Their wards go first: he snuffs out the dome and unravels a wall of force. The dead the college raised he takes for his own. A giant it has turned he sets free. When there is nothing of theirs to undo, he gets the horde's own dead up again, a company at a time. All his dead are bound to him: kill him and his dead fall with him, every one. He never comes to the wall, and the wave does not end while he stands, so turn the ballista or the lightning on him first.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 16c0-3 16-3 16 0v15c0 3-16 3-16 0z" style="stroke:var(--vermilion)"/><path d="M12 21h16M12 27h16M20 13.5c0-5 5-3 6-7" style="stroke:var(--vermilion)"/><circle cx="26.5" cy="4.5" r="1.6" style="stroke:var(--gold)"/></svg>
         <div><h3>Sappers</h3><p>From wave 27 a party of sappers runs in under a timber screen, carrying a cask of wyrmfire. Hold the ballista on the screen for a few seconds and it is shot to pieces, and the cask goes off among their own men. If they reach the wall they light it, and after that nothing puts it out. A number counts the fuse down, and the stretch of wall it will take glows green. It takes most of a stretch, whichever one is standing in front of it when the fuse runs out: a sound stretch is left on its last legs, a battered one comes down. So in those eight seconds turn your soundest wall to face the cask, or a breach that is already lost.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20l4 5v23H8z"/><path d="M13 15h14M13 21h14M13 27h9"/></svg>
@@ -464,9 +471,13 @@ const BALL = { cd: [0, 26, 23, 20], r: [0, 34, 40, 46], heavy: [0, .08, .1, .12]
 const DREAD = { cd: [0, 30, 27, 24], r: [0, 32, 38, 44], dur: [0, 5, 6, 7], run: 1.25, edge: 7 };                // dread: seconds between, how wide, how long; how much faster than a march they run from it
 const RISE = { cd: [0, 34, 30, 26], n: [0, 8, 12, 16], hp: [0, 5, 7, 9], life: 14, spd: 22, see: 70, blow: .45, bite: .25, max: 48, up: 1.1, rite: 3.6 };   // the risen dead: seconds between, how many get up, how many blows each has in him, how long he lasts, how fast he goes and how far he looks for someone to fight, seconds between blows, what a blow takes off a brute (a share), how many can be up at once
 const THRALL = { cd: [0, 50, 44, 38], dur: [0, 14, 17, 20], spd: 9, see: 140, beat: 1.1, r: 22, hits: .5, heavy: .1, min: .3, turn: 1.7 };   // a giant turned: seconds between, how long it fights for you, how fast it walks and how far it looks for an engine, seconds between blows of its club, how wide a blow lands, what it takes off a brute (a share) and off a ram or another giant (a share of the thrall's own strength), how much of a giant must be left for it to be worth turning
-const SCHOOL = { bolt: 'Lightning', missile: 'Magic missiles', gas: 'Poison cloud', frost: 'Hoarfrost', fire: 'Fireball', dread: 'Dread', risen: 'Risen dead', thrall: 'Thrall' }, TOME = 40;   // a Tome crate is this many seconds of study
-const LESSONS = [['missile', 60], ['frost', 70], ['bolt', 80], ['gas', 90], ['fire', 100], ['missile', 100], ['dread', 100], ['bolt', 100], ['risen', 110], ['gas', 110], ['missile', 110], ['thrall', 110],
-  ['frost', 110], ['bolt', 110], ['fire', 110], ['missile', 110], ['gas', 110], ['dread', 110], ['bolt', 110], ['risen', 110], ['missile', 110], ['thrall', 110], ['gas', 110], ['frost', 110], ['bolt', 110], ['fire', 110], ['missile', 110], ['dread', 110], ['gas', 110], ['risen', 110], ['bolt', 110], ['thrall', 110], ['missile', 110]];
+const FORCE = { cd: [0, 34, 30, 26], n: [0, 1, 2, 3], dur: 8, col: '#8fd0ff' };   // the wall of force: seconds between castings, how many breaches one casting fills, how long each stands (the carpenters want six seconds of peace)
+const DOME = { cd: [0, 80, 70, 60], dur: [0, 6, 8, 10], lord: .35, low: .3, wood: .15, fuse: 2.2, snuff: 2.5, r: WALL_OUT + 4, col: '#a8e2ff' };   // the dome: seconds between, how long it stands; what share of a captain's own blow comes through it; how far gone a stretch, a tower or a timbered breach must be, or how short a fuse, before the mages spend it; how soon a necromancer in reach has it out
+const WARD_BY = { force: [32, 64, 88], dome: [48, 79, 97] };   // the wave by which a campaign has usually learned each of them (what a siege kept from before there were wards is given when it is taken up again)
+const SCHOOL = { bolt: 'Lightning', missile: 'Magic missiles', gas: 'Poison cloud', frost: 'Hoarfrost', fire: 'Fireball', dread: 'Dread', risen: 'Risen dead', thrall: 'Thrall', force: 'Wall of force', dome: 'Dome of warding' }, TOME = 40;   // a Tome crate is this many seconds of study
+const LESSONS = [['missile', 60], ['frost', 70], ['bolt', 80], ['gas', 90], ['fire', 100], ['missile', 100], ['dread', 100], ['bolt', 100], ['risen', 110], ['gas', 110], ['missile', 110], ['thrall', 110], ['force', 110],
+  ['frost', 110], ['bolt', 110], ['fire', 110], ['missile', 110], ['gas', 110], ['dome', 110], ['dread', 110], ['bolt', 110], ['risen', 110], ['missile', 110], ['thrall', 110], ['force', 110], ['gas', 110], ['frost', 110], ['bolt', 110], ['fire', 110], ['missile', 110], ['dome', 110],
+  ['dread', 110], ['gas', 110], ['risen', 110], ['force', 110], ['bolt', 110], ['thrall', 110], ['missile', 110], ['dome', 110]];   // (the wards come in among the rest: a siege saved before the college had them takes them up next)
 /* Archer companies stand in the bailey and shoot over the wall: every few seconds each looses one massed volley into the thickest crowd on its side. */
 const COMP = { max: 5, size: [16, 24, 32], bite: [1, 2, 3], more: 8, hold: 6, blades: .5, cd: 3.2, lo: WALL_OUT + 12, hi: 232, arc: 1.15, r: 13, burst: 6.5, spd: 190 };
 const COMP_SLOTS = [180, 36, 324, 108, 252].map(d => d * Math.PI / 180);   // where they stand, between the towers: the first behind the ballista's back
@@ -601,7 +612,7 @@ const SAVE_KEY = 'siege-mentality-save', WON_KEY = 'siege-mentality-won';
 function snap(w) {                                // the siege as it stands when wave w is about to begin: what was built and learned, not who is on the field
   return { wave: w, lab: S.lab, level: S.level, t: Math.round(S.t), kills: S.kills, crates: S.crates, stats: { ...S.stats }, oil: S.oil.max, sortie: S.sortie.n, stone: S.stone,
     rings: S.rings.map(r => r.segs.map(q => [q.gap ? 0 : Math.round(q.hp), q.wood ? 1 : 0])), mounts: S.mounts.slice(1).map(m => ({ slot: m.slot, type: m.type, lvl: m.lvl, hp: +(m.hp / m.max).toFixed(2) })), fell: S.fell.slice(),
-    col: { k: S.col.k, t: Math.round(S.col.t), bolt: S.col.bolt, missile: S.col.missile, gas: S.col.gas, frost: S.col.frost, fire: S.col.fire, dread: S.col.dread, risen: S.col.risen, thrall: S.col.thrall }, comp: S.companies.map(c => [c.slot, c.n]), rally: [S.rally.taken, S.kills - S.rally.from, S.rally.need],
+    col: { k: S.col.k, t: Math.round(S.col.t), bolt: S.col.bolt, missile: S.col.missile, gas: S.col.gas, frost: S.col.frost, fire: S.col.fire, dread: S.col.dread, risen: S.col.risen, thrall: S.col.thrall, force: S.col.force, dome: S.col.dome }, comp: S.companies.map(c => [c.slot, c.n]), rally: [S.rally.taken, S.kills - S.rally.from, S.rally.need],
     /* (the Fog-wife's fog is hers, not the sky's: what is kept is the weather she covered) */
     guard: S.guard.max, treb: S.treb.n, ditch: S.ditch.lvl, sky: [S.sky.hers ? S.sky.kept[0] : S.sky.kind, S.sky.hers ? S.sky.kept[1] : S.sky.left, S.sky.next, S.sky.bag.join(' '), S.sky.was], tally: JSON.parse(JSON.stringify(S.tally)), seen: Object.keys(seen) };
 }
@@ -612,13 +623,16 @@ function restore(q) {                             // a siege taken up again from
   q.rings.forEach((r, i) => r.forEach((v, k) => { const g = S.rings[i].segs[k]; if (!g) return; g.max = Math.round(RINGS[i].hp * (1 + THICK * S.stone)); g.wood = !!v[1] || v[0] <= 0; g.hp = v[0] > 0 ? Math.min(g.max, v[0]) : g.max * BARRICADE_HP; }));   // a breach left open has been barricaded since
   for (const m of q.mounts) { const max = towerMax(m.lvl); S.mounts.push({ slot: m.slot, a: MOUNT_SLOTS[m.slot], type: m.type, lvl: m.lvl, hp: max * m.hp, max, cd: rand(.3), kick: 0, aim: null, flash: 0 }); }
   S.fell = q.fell.slice(); S.wrecks = q.fell.map(f => f ? .01 : 0);
-  Object.assign(S.col, q.col); S.col.k = lessonAt(); setBolt(S.col.bolt); S.wiz.t = WIZ.cd;   // a place kept before the college had more to learn: it takes up whatever it has not yet learned
+  Object.assign(S.col, q.col);
+  if (q.col.force === undefined) { for (const sc in WARD_BY) S.col[sc] = WARD_BY[sc].filter(w => q.wave >= w).length; }   // kept from before the college had wards: it has learned since what it would have learned by now, and its other lessons are no further behind for it
+  S.col.k = lessonAt(); setBolt(S.col.bolt); S.wiz.t = WIZ.cd;   // a place kept before the college had more to learn: it takes up whatever it has not yet learned
   S.companies = q.comp.map(c => ({ slot: c[0], a: COMP_SLOTS[c[0]], n: c[1], cd: rand(1, 2.5), kick: 0, pop: 0 }));
   S.rally.taken = q.rally[0]; if (S.level > 0) { S.rally.need = q.rally[2]; S.rally.from = S.kills - q.rally[1]; }
   Object.assign(S.tally, JSON.parse(JSON.stringify(q.tally))); while (S.tally.by.length < 15) S.tally.by.push(0); S.treb.n = Math.min(TREB.top, q.treb || 0); S.treb.cd = 4; S.ditch.lvl = Math.min(DITCH.top, q.ditch || 0); mendDitch(1);
   if (q.sky) { const k = S.sky; k.kind = SKY[q.sky[0]] ? q.sky[0] : ''; k.left = q.sky[1] | 0; k.next = q.sky[2] | 0; k.bag = (q.sky[3] || '').split(' ').filter(v => SKY[v]); k.was = q.sky[4] || ''; if (k.kind) k[k.kind] = 1; }   // the weather it was left in
   S.guard.max = S.guard.n = q.guard || 0; for (const k of q.seen) seen[k] = 1;
   S.wave = q.wave - 1; startWave();
+  if (q.col.force === undefined && S.col.force) say('The mages have learned to ward the wall', STORM);
 }
 function newGame(demo) {
   setBolt(1);
@@ -629,7 +643,7 @@ function newGame(demo) {
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false, wood: false, busyT: 0 })) })),
     mounts: [{ slot: 0, a: 0, type: 'bow', cd: 0, kick: 0, aim: null }], wrecks: [0, 0, 0, 0, 0],
     stats: { rate: 1, multi: 3, pierce: 0 },
-    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
+    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, force: 0, dome: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, wT: 1, oT: 1, cast: 0, glow: 0 }, wards: [], dome: { t: 0, dur: 0, age: 0, out: 0, broke: false, ate: 0, hitT: 0, hits: [] }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
     sortie: { n: 1 }, guard: { max: 0, n: 0, a: 0, st: 'rest', way: null, post: -1, t: 0, cd: 0, hurt: 0, press: 0, big: null, fight: 0, pop: 0 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, retakes: 0, barricades: 0, strikes: 0, relief: [0, 0, 0], by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], at: {}, peak: 0, shed: 0, fled: 0, ring: '', tw: '' },
     wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, tough: 1, stoops: 1, engines: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
@@ -846,6 +860,9 @@ const SFX = {
             if (play('signal', { vol: .66, wet: .45 })) { hey(.24, 1.15, .6); play('corps', { off: 2.1, dur: 5, att: .15, rel: 1.6, vol: .42, wet: .35, delay: 1.3 }); }
             else { tone(196, .3, 'sawtooth', .09); tone(262, .3, 'sawtooth', .09, 0, .16); tone(330, .3, 'sawtooth', .09, 0, .32); tone(392, 1.1, 'sawtooth', .1, 0, .48); } }],
   spark:  [.22, () => { if (!play('boom', { rate: rand(.5, .72), vol: rand(.1, .16), lp: 800, wet: .7, pan: rand(-.5, .5) })) tone(64, .3, 'sine', .04, 38); }],   // one of the college's lights bursting, high over the keep: a soft thump, a long way up
+  ward:   [1,   () => { tone(392, .7, 'sine', .026, 523, 0, .25); tone(784, .6, 'sine', .011, 1046, .05, .3); }],                                         // a wall of force goes up: one soft rising note
+  dome:   [2,   () => { tone(98, 1.6, 'sine', .045, 147, 0, .5); tone(294, 1.4, 'sine', .02, 392, .1, .5); hiss(1.2, .01, 2400, 'bandpass', 5200, 0, .5); }],   // the dome: a low swell, and air
+  unward: [1,   () => { tone(1568, .35, 'sine', .018, 392); tone(2093, .25, 'sine', .01, 523, .04); hiss(.25, .016, 6000, 'highpass'); }],                 // a ward undone: glass, falling
   raise:  [1.5, () => { hiss(1.1, .035, 420, 'bandpass', 1300, 0, .4); tone(104, .9, 'sine', .035, 156); }],                                            // the Bone-caller's dead getting up: a breath out of the ground
   dread:  [1.5, () => { tone(74, 1.3, 'sine', .04, 55); tone(111, 1.1, 'sine', .018, 84, .1); hiss(1.2, .014, 300, 'lowpass', 120, 0, .5); }],                             // dread laid on a crowd: something low, under the ground
   frost:  [1,   () => { tone(2100, .5, 'sine', .016, 880); tone(3150, .3, 'sine', .008, 1500, .05); hiss(.3, .014, 7000, 'highpass'); }],                 // a tower frozen: glass, a long way off
@@ -989,6 +1006,8 @@ function necroWork(h, dt, d, a) {                 // one working at a time: the 
   h.cast *= .94;
   if (d > NECRO.work || (h.pow -= dt) > 0) return;
   h.pow = NECRO.cd;
+  if (S.dome.t > 0) { snuffDome(h); return; }                                // the wards before anything: the dome, then whatever walls of force are standing
+  if (S.wards.some(q => !q.out)) { unweave(h); return; }
   if (S.allies.length >= 3) {                                                // the dead the college raised: they are his now, where they stand
     let x = 0, y = 0; const n = S.allies.length; for (const q of S.allies) { x += q.x; y += q.y; } x /= n; y /= n;
     const q = spawnSquad(0, n, Math.atan2(y, x), Math.hypot(x, y)); if (!q) { h.pow = 2; return; }
@@ -1253,8 +1272,8 @@ function raiseTower() {                           // a new tower where there is 
   return m.lvl + ' storeys: ' + (m.type === 'archer' ? TOWER_ARROWS[m.lvl] + ' arrows a volley' : (m.type === 'mangonel' ? MANG : FIRE).n[m.lvl] > 1 ? (m.type === 'mangonel' ? MANG : FIRE).n[m.lvl] + (m.type === 'mangonel' ? ' stones' : ' fire pots') + ' a throw' : 'tower strengthened');
 }
 function hurtTower(m, dmg, why = 'battered') {
-  if (S.demo || S.mode !== 'play') return;
-  m.hp -= dmg; m.flash = Math.min(1, m.flash + dmg * .1 + .03);
+  if (S.demo || S.mode !== 'play' || !(dmg > 0)) return;
+  m.hp -= dmg; m.hitT = S.t; m.flash = Math.min(1, m.flash + dmg * .1 + .03);
   if (m.hp <= 0) loseTower(m, why);
   else if (m.hp < m.max * .6) hint('towerhit', 'Towers can be knocked down. Rams and catapult stones are the worst for them: shoot those first, or turn the tower out of the way', 7);
 }
@@ -1400,7 +1419,7 @@ function spawn(e) {
 }
 function win() {                                  // the hundredth wave is held: there is nobody left to send
   S.mode = 'won'; S.overT = 0; S.log.push({ ev: 'won', t: Math.round(S.t) }); S.tally.at[WAVES] = { t: Math.round(S.t), kills: S.kills, by: S.tally.by.slice(), level: S.level };
-  S.gates.length = S.rgates.length = 0; S.heavies = S.heavies.filter(h => h.kind !== 'crate'); S.fronts.length = 0; S.texts.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = 0;   // the field is theirs no longer
+  S.gates.length = S.rgates.length = 0; S.heavies = S.heavies.filter(h => h.kind !== 'crate'); S.fronts.length = 0; S.texts.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = 0; dropWards();   // the field is theirs no longer
   setSky(''); S.fete = makeFete(); banner('The siege is broken', 'A hundred waves, and the citadel stands', 3.4); say('The siege is broken', C.gold); sfx('win');   // gone before the victory screen comes up over it
 }
 /* The siege broken. The college lights the sky from the keep, colours go up on every tower, and the murk the horde came
@@ -1437,12 +1456,14 @@ function stepWaves(dt) {
    they batter the next wall in and its garrison picks them off. The ring is given up when too many are inside at once. */
 const segAt = (worldAng, L = S.level) => { const n = S.rings[L].segs.length; return Math.floor(angNorm(worldAng - S.rot) / (TAU / n)) % n; };
 const innerEdge = () => S.level + 1 < RINGS.length ? ringR(S.level + 1) + ringT(S.level + 1) / 2 : WALL_IN * .64;
-function wallDamage(worldAng, dmg) {
+function wallDamage(worldAng, dmg, lord) {        // lord: a captain's own blow or fire, which is all that comes through the dome, and that weakly
   if (S.demo || S.mode !== 'play') return;
+  if (S.dome.t > 0) { domeHit(worldAng, dmg, lord); if (!lord) return; dmg *= DOME.lord; }
+  { const q = S.rings[S.level].segs[segAt(worldAng)]; if (q.gap && q.ward > 0) return; }   // on a wall of force it is wasted
   for (let k = 1; k < S.mounts.length; k++) if (Math.abs(angDiff(worldAng, S.rot + S.mounts[k].a)) < TOWER_HW) { hurtTower(S.mounts[k], dmg * CAMP.batter); break; }   // the tower standing on this spot feels it too
   const i = segAt(worldAng), s = S.rings[S.level].segs[i];
   if (s.gap) return;
-  s.hp -= dmg; s.flash = Math.min(1, s.flash + dmg * .12 + .03);
+  s.hp -= dmg; s.hitT = S.t; s.flash = Math.min(1, s.flash + dmg * .12 + .03);
   if (dmg > 3 || Math.random() < dmg * 2) sfx('thud');
   if (s.hp <= 0) openBreach(i);
 }
@@ -1467,7 +1488,7 @@ function loseRing() {
   S.log.push({ ev: 'fall', ring: L, wave: S.wave, t: Math.round(S.t) }); say('The ' + RINGS[L].name.toLowerCase() + ' is lost', C.red);
   for (let k = 0; k < n; k++) { const a = S.rot + (k + .5) * TAU / n; puff(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, 8, 1, 90, 4, 1.1); }
   S.ditch.hp.fill(0); S.ditch.at.fill(S.t + DITCH.lost); S.ditch.dug = false;        // the ditch goes with the wall
-  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.strikes.length = 0; S.scars.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; S.flung.length = 0; S.shells.length = 0; S.stones.length = 0; S.dusts.length = 0; S.fires.length = 0; S.missiles.length = 0; S.clouds.length = 0; S.volleys.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.rites.length = S.casks.length = 0; sfx('lost');
+  S.shake = 14; S.rocks.length = 0; S.slicks.length = 0; S.strikes.length = 0; S.scars.length = 0; S.zaps.length = 0; S.pops.length = 0; S.riders.length = 0; S.flung.length = 0; S.shells.length = 0; S.stones.length = 0; S.dusts.length = 0; S.fires.length = 0; S.missiles.length = 0; S.clouds.length = 0; S.volleys.length = 0; S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.rites.length = S.casks.length = 0; dropWards(); sfx('lost');
   if (L === RINGS.length - 1) { S.mode = 'over'; S.overT = 0; return; }
   S.guard.way = null; S.guard.post = -1; S.guard.st = 'rest'; S.guard.press = 0; S.mode = 'fall'; S.fall = { p: 0, from: S.camR, to: RINGS[L + 1].rr, ghost: 0, z: 0 };
   const burn = WALL_OUT + 42;                      // the garrison fires the bailey as it falls back: whoever is inside or at the wall burns
@@ -1560,8 +1581,9 @@ function stepUnits(dt) {
   const us = S.unitScale, hv = S.heavies, segs = S.rings[S.level].segs, n = segs.length, w = TAU / n;
   const DD = S.ditch, dlv = DD.lvl, dhp = DD.hp, dr0 = DITCH.r0, dr1 = DITCH.r1;
   const gaps = [], gapSeg = [], ghw = GAP_HW * us, slicks = S.slicks, fires = S.fires, clouds = S.clouds, rg = S.rgates, oilR = WALL_OUT + OIL_DEPTH, innerR = innerEdge();
-  for (let k = 0; k < n; k++) if (segs[k].gap) { gaps.push(S.rot + (k + .5) * w); gapSeg.push(segs[k]); }
-  for (const h of hv) if (h.kind === 'siege' && h.atWall && h.hp > 0) { gaps.push(Math.atan2(h.y, h.x)); gapSeg.push(h); }   // a siege tower with its ramp down draws them as a breach does
+  const domed = S.dome.t > 0;                                                // under the dome there is no way in at all, by breach or by ramp
+  if (!domed) for (let k = 0; k < n; k++) if (segs[k].gap && !(segs[k].ward > 0)) { gaps.push(S.rot + (k + .5) * w); gapSeg.push(segs[k]); }   // (nor through a breach with a wall of force in it)
+  if (!domed) for (const h of hv) if (h.kind === 'siege' && h.atWall && h.hp > 0) { gaps.push(Math.atan2(h.y, h.x)); gapSeg.push(h); }   // a siege tower with its ramp down draws them as a breach does
   const kept = guardWay(); nFoe = nRamp = 0;
   const rwAll = S.relief ? S.relief.wag.filter(w => !w.in && !w.lost && w.hp > 0) : null, rw = rwAll && rwAll.length ? rwAll : null, see2 = RELIEF.see * RELIEF.see, wagR = RELIEF.r * us;
   let inside = 0, atWall = 0;
@@ -1613,7 +1635,7 @@ function stepUnits(dt) {
     x += hx * step + qx * .6; y += hy * step + qy * .6;
     for (let k = 0; k < hv.length; k++) {
       const h = hv[k], dx = x - h.x, dy = y - h.y, rr = r + h.r * us * .9, d2 = dx * dx + dy * dy;
-      if (d2 < rr * rr && d2 > 1e-4) { const dd = Math.sqrt(d2), f = (rr - dd) / dd; x += dx * f; y += dy * f; if (h.kind === 'siege' && h.atWall && !uin[i] && !held) climb = h; }
+      if (d2 < rr * rr && d2 > 1e-4) { const dd = Math.sqrt(d2), f = (rr - dd) / dd; x += dx * f; y += dy * f; if (h.kind === 'siege' && h.atWall && !uin[i] && !held && !domed) climb = h; }
     }
     if (climb) {                                                             // up against a siege tower with its ramp down: up it and over, a few at a time, unless the men-at-arms hold the top
       if (climb === kept) { if (nRamp < SIEGE.abreast) { nRamp++; S.guard.press += T.dps * S.rage * dt; if (nFoe < FOES) foes[nFoe++] = i; } }   // a ramp is narrow: only so many can come at them up it at once
@@ -1820,7 +1842,7 @@ function stepStones(dt) {                         // its stones in the air, and 
    which it casts by itself at whoever is nearest the wall, and a poison cloud, which it lays in front of the thickest crowd. Then it learns all three better. */
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], MT = Array.from({ length: 16 }, () => ({ x: 0, y: 0, h: null, key: 0 }));
 function setBolt(k) { WIZ.cd = BOLT.cd[k]; WIZ.r = BOLT.r[k]; WIZ.forks = BOLT.forks[k]; WIZ.hops = BOLT.hops[k]; WIZ.heavy = BOLT.heavy[k]; }
-const colStr = () => { const q = S.col; return q.bolt + '/' + q.missile + '/' + q.gas + ' ' + q.frost + q.fire + q.dread + q.risen + q.thrall; };   // for balance runs: what the college knows
+const colStr = () => { const q = S.col; return q.bolt + '/' + q.missile + '/' + q.gas + ' ' + q.frost + q.fire + q.dread + q.risen + q.thrall + ' ' + q.force + q.dome; };   // for balance runs: what the college knows
 const lessonName = () => { const q = S.col; if (q.k >= LESSONS.length) return ''; const sc = LESSONS[q.k][0]; return SCHOOL[sc] + (q[sc] ? ' ' + ROMAN[q[sc] + 1] : ''); };
 function lessonAt() {                             // which lesson comes next: the first in the list that what the college knows does not already cover
   const have = { bolt: 1 };
@@ -1839,6 +1861,8 @@ function learn() {                                // the lesson the college has 
   if (sc === 'fire') hint('ball', 'The mages throw a fireball into the thickest crowd they can see, and the ground burns after it', 6);
   if (sc === 'dread') hint('dread', 'Dread turns a crowd round. They run from it until it lifts', 6);
   if (sc === 'risen') hint('risen', 'The mages raise the enemy\'s dead where they fell. The pale ones fight for you, each for a few blows', 7);
+  if (sc === 'force') hint('force', 'A wall of force fills a breach they are pressing. Nothing comes through it, and the breach is timbered up behind it', 7);
+  if (sc === 'dome') hint('dome', 'When the wall is close to going the mages raise a dome over the whole citadel. Nothing comes through it but a captain\'s own blows, and those weakly', 8);
   if (sc === 'thrall') hint('thrall', 'The mages turn a giant on its own side. It fights for you until the spell wears off', 6);
 }
 const inZone = (Z, x, y) => { for (let k = 0; k < Z.length; k++) { const z = Z[k], dx = x - z.x, dy = y - z.y; if (dx * dx + dy * dy < z.r * z.r) return true; } return false; };
@@ -1896,6 +1920,64 @@ function stepAllies(dt) {                         // the risen: each makes for w
     else if (q.cd <= 0) { q.cd = RISE.blow; q.hp--; q.hit = 1; killSrc = 10; if (ut[j]) uhp[j] = Math.max(1, uhp[j] - Math.ceil(S.bruteHp * RISE.bite)); hurtUnit(j, q.x, q.y); killSrc = 2; }
   }
 }
+/* The wards. A wall of force fills a breach they are pressing: nobody comes through it, and since nobody can, the carpenters get their
+   six seconds and the breach is timbered up behind it. The dome goes over the whole citadel when the wall is close to going: nothing of
+   theirs comes through it, by breach or ramp or through the air, but a captain's own blows, and those weakly. A necromancer undoes both. */
+function raiseForce(k) {
+  const segs = S.rings[S.level].segs, s = segs[k], a = S.rot + (k + .5) * TAU / segs.length, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R; if (!s.gap || s.ward > 0) return false;
+  s.ward = FORCE.dur; s.busyT = S.t; S.wards.push({ s, k, L: S.level, t: 0, out: 0, broke: false }); S.tally.forces = (S.tally.forces || 0) + 1;
+  hint('force', 'A wall of force fills a breach they are pressing. Nothing comes through it, and the breach is timbered up behind it', 7);
+  floatText(x, y, 'Wall of force', FORCE.col, 16, 2); say('The mages fill the breach in the ' + compass(a) + ' with a wall of force', FORCE.col); puff(x, y, 10, 3, 50, 3, .6); return true;
+}
+function castForce() {                            // in each breach somebody is making for, as many as the mages can hold up at once; not the one the men-at-arms have
+  const segs = S.rings[S.level].segs, g = S.guard; let n = FORCE.n[S.col.force] - S.wards.reduce((c, q) => c + !q.out, 0), did = false;
+  for (let k = 0; k < segs.length && n > 0; k++) { const s = segs[k]; if (s.gap && !(s.ward > 0) && s !== g.way && S.t - s.busyT < 1.5 && raiseForce(k)) { n--; did = true; } }
+  if (did) { S.col.cast = 1; sfx('ward'); }
+  return did;
+}
+function unweave(h) {                              // a necromancer takes every wall of force down at one working, and the breaches are open again
+  let n = 0; const segs = S.rings[S.level].segs;
+  for (const q of S.wards) if (!q.out) { const a = S.rot + (q.k + .5) * TAU / segs.length, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R; q.s.ward = 0; q.s.busyT = S.t; q.out = .001; q.broke = true; n++; puff(x, y, 12, 4, 70, 3, .6); floatText(x, y, 'He unravels it', NECRO.col, 15, 2.2); rite(x, y, 12, 1.8, 3, h); }
+  if (!n) return; h.cast = 1; S.tally.unwoven = (S.tally.unwoven || 0) + n; say('A necromancer unravels the wall' + (n > 1 ? 's' : '') + ' of force', NECRO.col); sfx('raise'); sfx('unward');
+  hint('unward', 'A necromancer undoes the college\'s wards: a wall of force at his next working, the dome within a few seconds. Kill him first', 8);
+}
+function domeHit(a, dmg, lord, up = .03) {         // something the dome has stopped: it shows where. A spear's blow is one of hundreds, so only a few of those are drawn
+  const D = S.dome; D.ate += dmg * (lord ? 1 - DOME.lord : 1);
+  if (dmg < 8 && S.t - D.hitT < .09) return; D.hitT = S.t;
+  if (D.hits.length >= 8) D.hits.shift(); D.hits.push({ a, up: up + rand(.03), t: 0, k: clamp(dmg / 14, .4, 1), lord: !!lord });
+}
+function raiseDome(dur) {
+  const D = S.dome; D.t = D.dur = dur; D.age = 0; D.out = 0; D.broke = false; D.ate = 0; D.hits.length = 0; S.tally.domes = (S.tally.domes || 0) + 1; S.col.cast = 1;
+  hint('dome', 'When the wall is close to going the mages raise a dome over the whole citadel. Nothing comes through it but a captain\'s own blows, and those weakly', 8);
+  floatText(0, -WALL_R * .55, 'The dome is raised', DOME.col, 18, 2.4); say('The mages raise a dome over the citadel', DOME.col); sfx('dome');
+  for (const h of S.heavies) if (h.kind === 'necro' && h.hp > 0 && Math.hypot(h.x, h.y) <= NECRO.work) h.pow = Math.min(h.pow, DOME.snuff);   // a necromancer in reach turns to it at once
+}
+function castDome() {                             // spent only when the wall is close to going: a stretch or a tower nearly done and being hit, or a fuse about to burn down against standing wall
+  if (S.dome.t > 0 || S.rout) return false;
+  const segs = S.rings[S.level].segs, hot = q => S.t - (q.hitT || -9) < .7; let need = false;
+  for (const c of S.casks) if (c.t <= DOME.fuse && !segs[segAt(c.a)].gap) need = true;
+  for (const q of segs) if (!q.gap && hot(q) && q.hp < q.max * (q.wood ? DOME.wood : DOME.low)) need = true;
+  for (let k = 1; k < S.mounts.length; k++) { const m = S.mounts[k]; if (hot(m) && m.hp < m.max * DOME.low) need = true; }
+  if (!need) return false;
+  raiseDome(DOME.dur[S.col.dome]); return true;
+}
+function endDome(broke) { const D = S.dome; if (!(D.t > 0)) return; D.t = 0; D.out = .001; D.broke = !!broke; S.tally.domeAte = (S.tally.domeAte || 0) + Math.round(D.ate); D.ate = 0; }
+function snuffDome(h) {                           // a necromancer puts it out
+  const a = Math.atan2(h.y, h.x), x = Math.cos(a) * DOME.r, y = Math.sin(a) * DOME.r; endDome(true); h.cast = 1; S.tally.snuffed = (S.tally.snuffed || 0) + 1;
+  rite(x, y, 16, 2, 3, h); floatText(x, y, 'He snuffs out the dome', NECRO.col, 16, 2.4); say('A necromancer snuffs out the dome', NECRO.col); sfx('raise'); sfx('unward'); S.shake = Math.max(S.shake, 4);
+  hint('unward', 'A necromancer undoes the college\'s wards: a wall of force at his next working, the dome within a few seconds. Kill him first', 8);
+}
+function stepWards(dt) {                           // they run down. A wall of force goes when its time is up, or as soon as the timber is up behind it
+  for (let i = S.wards.length - 1; i >= 0; i--) {
+    const q = S.wards[i]; q.t += dt;
+    if (q.out > 0) { if ((q.out += dt) > .7) S.wards.splice(i, 1); continue; }
+    if (q.L !== S.level) { q.s.ward = 0; S.wards.splice(i, 1); continue; }
+    if ((q.s.ward -= dt) <= 0 || !q.s.gap) { q.s.ward = 0; q.out = .001; }
+  }
+  const D = S.dome; for (let i = D.hits.length - 1; i >= 0; i--) if ((D.hits[i].t += dt * 1.5) > 1) D.hits.splice(i, 1);
+  if (D.t > 0) { D.age += dt; if ((D.t -= dt) <= 0) { D.t = .001; endDome(); } } else if (D.out > 0 && (D.out += dt) > .9) D.out = 0;
+}
+const dropWards = () => { for (const q of S.wards) q.s.ward = 0; S.wards.length = 0; endDome(); S.dome.out = 0; S.dome.hits.length = 0; };   // the wall they stood on is given up, or the siege is over
 function castThrall() {                           // the strongest giant in sight is turned, the one at the wall before any other
   const q = S.col, k = q.thrall; let best = null, bv = 0;
   for (const h of S.heavies) { if (h.kind !== 'giant' || h.hp <= 0 || h.inside || h.hp < h.max * THRALL.min || Math.hypot(h.x, h.y) > S.sky.see - 30) continue; const v = h.hp * (h.atWall ? 2 : 1); if (v > bv) { bv = v; best = h; } }
@@ -1974,6 +2056,8 @@ function wyrmfire(x, y, atWall) {                  // the cask goes off: against
       if (guardWay() === s) { const lost = Math.min(g.n, Math.ceil(g.n * SAP.guard)); g.n -= lost; g.pop = 1; S.tally.guardLost = (S.tally.guardLost || 0) + lost; say('Wyrmfire goes off among the men-at-arms in the ' + compass(a), C.red); }
       else say('Wyrmfire goes off in the breach in the ' + compass(a), C.vellum);
       floatText(x, y, 'Wasted on a breach', C.gold, 15, 2);
+    } else if (S.dome.t > 0) {                                              // the dome takes all of it
+      domeHit(a, 40, false, .1); S.tally.domeCasks = (S.tally.domeCasks || 0) + 1; floatText(x, y, 'The dome takes it', DOME.col, 16, 2.2); say('Wyrmfire goes off against the dome in the ' + compass(a), DOME.col);
     } else {
       say('Wyrmfire goes off against the ' + name + ' in the ' + compass(a), C.red);
       wallDamage(a, s.max * SAP.blast);
@@ -2002,7 +2086,7 @@ function stepGuard(dt) {
   if (!g.n) { g.st = 'rest'; g.way = null; return; }
   if (!way || S.t - way.busyT > GUARD.see) {                                // nothing doing where they are: the nearest way in that somebody is making for
     let best = null, bd = 9;
-    for (let k = 0; k < n; k++) { const s = segs[k]; if (!s.gap || S.t - s.busyT > GUARD.see) continue; const da = Math.abs(angDiff((k + .5) * w, g.a)); if (da < bd) { bd = da; best = s; } }
+    for (let k = 0; k < n; k++) { const s = segs[k]; if (!s.gap || s.ward > 0 || S.t - s.busyT > GUARD.see) continue; const da = Math.abs(angDiff((k + .5) * w, g.a)); if (da < bd) { bd = da; best = s; } }
     for (const h of S.heavies) { if (h.kind !== 'siege' || !h.atWall || h.hp <= 0 || S.t - h.busyT > GUARD.see) continue; const da = Math.abs(angDiff(Math.atan2(h.y, h.x) - S.rot, g.a)); if (da < bd) { bd = da; best = h; } }
     if (best && best !== way) { way = g.way = best; g.st = 'march'; }
   }
@@ -2118,7 +2202,8 @@ function stepWyverns(dt) {
       put(a, R1, a + Math.PI, WYV.low + Math.sin(v.t * 9) * .8, 8); v.breath = clamp(Math.min(v.t / .2, (WYV.burn - v.t) / .25), 0, 1);
       let m = null; for (const q of S.mounts) if (q.type !== 'bow' && Math.abs(angDiff(S.rot + q.a, a)) < TOWER_HW * 1.4) m = q;
       v.mark = m ? m.slot : -1; v.mlvl = m ? m.lvl : 0;
-      if (m) { hurtTower(m, RINGS[S.level].hp * WYV.fire * dt / WYV.burn, 'wyvern'); if (!v.told) { v.told = true; say('A wyvern burns ' + towerName(m), C.red); } }
+      if (m && S.dome.t > 0) domeHit(a, .5, false, .34);                     // its fire washes over the dome
+      else if (m) { hurtTower(m, RINGS[S.level].hp * WYV.fire * dt / WYV.burn, 'wyvern'); if (!v.told) { v.told = true; say('A wyvern burns ' + towerName(m), C.red); } }
       else wallDamage(a, WYV.wall * S.rage * dt / WYV.burn);
       if (Math.random() < dt * 16) puff(Math.cos(a) * (WALL_OUT + 3) + rand(-4, 4), Math.sin(a) * (WALL_OUT + 3) + rand(-4, 4), 1, 2, 34, 3.2, .5);
       if (v.t >= WYV.burn) { v.st = 'climb'; v.t = 0; v.told = false; }
@@ -2220,6 +2305,9 @@ function stepCollege(dt) {
   if (q.dread && (q.dT -= fdt) <= 0) q.dT = castDread() ? DREAD.cd[q.dread] : 1;
   if (q.risen && (q.rT -= fdt) <= 0) q.rT = castRisen() ? RISE.cd[q.risen] : 1.5;
   if (q.thrall && (q.tT -= fdt) <= 0) q.tT = castThrall() ? THRALL.cd[q.thrall] : 1.5;
+  if (q.force && (q.wT -= fdt) <= 0) q.wT = castForce() ? FORCE.cd[q.force] : .5;
+  if (q.dome && (q.oT -= fdt) <= 0) q.oT = castDome() ? DOME.cd[q.dome] : .25;
+  stepWards(dt);
   for (let i = S.frosts.length - 1; i >= 0; i--) if ((S.frosts[i].t += dt) > S.frosts[i].dur) S.frosts.splice(i, 1);
   for (let i = S.dreads.length - 1; i >= 0; i--) { const z = S.dreads[i]; if ((z.t += dt) > z.dur) S.dreads.splice(i, 1); else if (Math.random() < dt * 5) { const a = rand(TAU), d = Math.sqrt(Math.random()) * z.r; puff(z.x + Math.cos(a) * d, z.y + Math.sin(a) * d, 1, 3, 8, 3, 1); } }
   for (let i = S.rites.length - 1; i >= 0; i--) { const z = S.rites[i]; if ((z.t += dt) > z.dur) S.rites.splice(i, 1); else if (z.k === 1 && z.h) { z.x = z.h.x; z.y = z.h.y; } }
@@ -2279,8 +2367,9 @@ function stepBarricades() {                       // a breach nobody has pressed
 }
 function barricade(k, guard) {                    // guard: the men-at-arms held it long enough for the carpenters behind them, whoever was pressing it
   const segs = S.rings[S.level].segs, s = segs[k], a = S.rot + (k + .5) * TAU / segs.length, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R;
+  const forced = s.ward > 0; if (forced) S.tally.forceShut = (S.tally.forceShut || 0) + 1;   // (the wall of force has done what it was for, and is let go)
   s.gap = false; s.wood = true; s.hp = s.max * BARRICADE_HP; s.flash = 1; S.tally.barricades++;
-  floatText(x, y, guard ? 'Breach shut behind the men-at-arms' : 'Breach barricaded', C.gold, 17, 1.8); say(guard ? 'The men-at-arms shut the breach with timber' : 'A breach is barricaded with timber', guard ? GUARD.col : C.vellum); puff(x, y, 14, 1, 60, 3.4, .6); sfx('wood');
+  floatText(x, y, guard ? 'Breach shut behind the men-at-arms' : forced ? 'Breach shut behind the wall of force' : 'Breach barricaded', C.gold, 17, 1.8); say(guard ? 'The men-at-arms shut the breach with timber' : forced ? 'A breach is shut with timber behind the wall of force' : 'A breach is barricaded with timber', guard ? GUARD.col : forced ? FORCE.col : C.vellum); puff(x, y, 14, 1, 60, 3.4, .6); sfx('wood');
   S.log.push({ ev: 'barricade', ring: S.level, wave: S.wave, t: Math.round(S.t), guard: !!guard });
 }
 function stepMounts(dt) {
@@ -2390,7 +2479,7 @@ function stepBolts(dt) {
   killSrc = 2;
 }
 function stepHeavies(dt) {
-  const us = S.unitScale, segs = S.rings[S.level].segs, n = segs.length, w = TAU / n, innerR = innerEdge(), slicks = S.slicks, DD = S.ditch;
+  const us = S.unitScale, segs = S.rings[S.level].segs, n = segs.length, w = TAU / n, innerR = innerEdge(), slicks = S.slicks, DD = S.ditch, domed = S.dome.t > 0;
   let insideH = 0, haste = 1, hex = 1, rage = 1, shields = 0, fog = false, tough = 1, stoops = 1, engines = 1;
   for (const h of S.heavies) if (h.kind === 'lord' && h.hp > 0) {
     if (h.role === 'shield') { shields = LORD.shield.tes; tough = LORD.shield.tough; }   // (her word reaches the companies still forming up in the dark)
@@ -2457,9 +2546,9 @@ function stepHeavies(dt) {
       if (h.kind === 'sap') { lightCask(h, a); continue; }                    // sappers batter nothing either: they set the cask down and light it
       if (wood) { if (!h.atWall) dock(h, a); h.cap = Math.min(2, h.cap + SIEGE.rate * dt); continue; }   // a siege tower batters nothing: it stands against the wall and lets them up
       let near = GAP_PULL, ga = null, gs = null;                             // at the wall: batter it, unless a breach is close by
-      for (let k = 0; k < n; k++) if (segs[k].gap) { const g = S.rot + (k + .5) * w, da = Math.abs(angDiff(g, a)); if (da < near) { near = da; ga = g; gs = segs[k]; } }
+      if (!domed) for (let k = 0; k < n; k++) if (segs[k].gap && !(segs[k].ward > 0)) { const g = S.rot + (k + .5) * w, da = Math.abs(angDiff(g, a)); if (da < near) { near = da; ga = g; gs = segs[k]; } }
       if (gs) gs.busyT = S.t;
-      if (ga === null) { h.atWall = true; wallDamage(a, h.dps * S.rage * dt * cold); }
+      if (ga === null) { h.atWall = true; wallDamage(a, h.dps * S.rage * dt * cold, h.kind === 'lord'); }
       else if (near > .05) { const na = a + (angDiff(ga, a) > 0 ? 1 : -1) * Math.min(near, mv / d); h.x = Math.cos(na) * d; h.y = Math.sin(na) * d; h.atWall = false; }
       else if (gs === guardWay()) { h.atWall = true; S.guard.press += h.dps * S.rage * dt * cold; S.guard.big = h; }   // the men-at-arms stand in it: it has to get through them first
       else { h.atWall = false; inward(.6); if (d < WALL_IN - R * .3) h.inside = true; }
@@ -2558,8 +2647,9 @@ function stepRocks(dt) {
     const r = S.rocks[i]; r.t += dt / r.dur; if (r.t < 1) continue;
     S.rocks.splice(i, 1); puff(Math.cos(r.a) * WALL_OUT, Math.sin(r.a) * WALL_OUT, r.fire ? 18 : 12, r.fire ? 2 : 1, 70, 3.4, .5); S.shake = Math.max(S.shake, r.fire ? 5 : 4);
     let m = null; for (const q of S.mounts) if (q.type !== 'bow' && Math.abs(angDiff(S.rot + q.a, r.a)) < TOWER_HW * 1.4) m = q;   // the citadel may have turned the tower out of the way
-    if (r.fire) { sfx('flames'); if (m) hurtTower(m, RINGS[S.level].hp * CAMP.rock * LORD.fire.tower, 'fire'); else wallDamage(r.a, LORD.fire.wall * S.rage); }   // the Ember-priest's fire
-    else if (m) { hurtTower(m, RINGS[S.level].hp * CAMP.rock, 'stone'); sfx('thud'); } else wallDamage(r.a, 16 * S.rage);
+    const lets = S.dome.t > 0 ? r.fire ? DOME.lord : 0 : 1; if (m && lets < 1) domeHit(r.a, 16, r.fire, .3);   // on the dome a stone bursts and does nothing; the Ember-priest's fire comes through it, weakly
+    if (r.fire) { sfx('flames'); if (m) hurtTower(m, RINGS[S.level].hp * CAMP.rock * LORD.fire.tower * lets, 'fire'); else wallDamage(r.a, LORD.fire.wall * S.rage, true); }   // the Ember-priest's fire
+    else if (m) { hurtTower(m, RINGS[S.level].hp * CAMP.rock * lets, 'stone'); sfx('thud'); } else wallDamage(r.a, 16 * S.rage);
   }
 }
 function puff(x, y, n, c, spd, size, life) {
@@ -4099,8 +4189,65 @@ function makeView3(THREE) {
   const LT = 700, ltM = tint(crowd(box(1, 1, 1), glow('#ffffff', { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), LT)), CORE_C = new THREE.Color(1, 1, 1);
   const boomM = [0, 1].map(() => { const m = add(scene, flat(new THREE.CircleGeometry(1, 28)), glow(STORM, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), false, false); m.position.y = .9; m.visible = false; return m; });
   const orbW = new THREE.Vector3();
+  /* The college's wards. A wall of force is a slab of pale light standing in the breach, streaked, with a frame burning round it. The dome is a
+     shell of the same light over the whole citadel: brightest at its rim and along its foot, ruled like a globe, and it flares wherever
+     something has just been stopped by it. Put out by a necromancer, it goes dark a pane at a time. */
+  const wardLit = (c, o) => glow(c, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, ...o });
+  const forceTex = tex(64, 128, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = rnd(w), ww = rnd(1, 5), y0 = rnd(h), len = rnd(30, 120), gr = g.createLinearGradient(0, y0, 0, y0 + len), b = rnd(60, 230) | 0; gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, `rgb(${b},${b},${b})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x, y0, ww, len); g.fillRect(x, y0 - h, ww, len); }
+    g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 4; i++) g.fillRect(0, (i + .5) * h / 4, w, 1.5); }, true);
+  const veilTex = tex(4, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#000'); gr.addColorStop(.75, '#555'); gr.addColorStop(1, '#fff'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const wardG = [0, 1, 2, 3].map(() => {
+    const g = new THREE.Group(); scene.add(g); g.visible = false;
+    g.slab = add(g, box(1, 1, 1).translate(0, .5, 0), glow('#3f9dff', { transparent: true, depthWrite: false, fog: false }), false, false);   // (a body of blue, not only light: light alone does not show against pale stone)
+    g.pane = add(g, new THREE.PlaneGeometry(1, 1).rotateY(Math.PI / 2).translate(0, .5, 0), wardLit('#dff2ff', { map: forceTex, side: THREE.DoubleSide }), false, false);
+    g.bars = [0, 1, 2].map(() => add(g, box(1, 1, 1), glow('#f2fbff', { transparent: true, depthWrite: false, fog: false }), false, false));
+    g.foot = add(g, flat(new THREE.PlaneGeometry(1, 1)), wardLit(FORCE.col, { opacity: .4 }), false, false); g.foot.position.y = .3;
+    g.veil = add(g, new THREE.PlaneGeometry(1, 1).rotateY(Math.PI / 2).translate(0, .5, 0), wardLit(FORCE.col, { map: veilTex, side: THREE.DoubleSide }), false, false);   // light going up off the top of it, so that it can be found from across the field
+    return g;
+  });
+  const domeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+    uniforms: { col: { value: new THREE.Color(DOME.col) }, hot: { value: new THREE.Color('#ffffff') }, op: { value: 0 }, time: { value: 0 }, crack: { value: 0 }, hits: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 1, 0, -1)) } },
+    vertexShader: `varying vec3 vP; varying vec3 vN; varying vec3 vV;
+      void main() { vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 col; uniform vec3 hot; uniform float op; uniform float time; uniform float crack; uniform vec4 hits[8]; varying vec3 vP; varying vec3 vN; varying vec3 vV;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main() {
+        vec3 p = normalize(vP); float rim = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.2);
+        vec2 cell = vec2(atan(p.z, p.x) * 3.8197, asin(clamp(p.y, -1., 1.)) * 5.093);            /* ruled like a globe: twenty-four round, eight from foot to crown */
+        vec2 f = abs(fract(cell) - .5); float line = smoothstep(.455, .5, max(f.x, f.y));
+        float sweep = exp(-pow((p.y - fract(time * .2)) * 8., 2.)), foot = exp(-p.y * 18.), rip = 0.;
+        for (int i = 0; i < 8; i++) { float a = hits[i].w; if (a >= 0.) { float d = acos(clamp(dot(p, hits[i].xyz), -1., 1.)), k = 1. - a; rip += k * (exp(-pow((d - a * .4) * 18., 2.)) + k * exp(-d * d * 90.)); } }
+        float gone = step(hash(floor(cell)), crack * 1.2 - .1);                                    /* put out: it goes dark a pane at a time */
+        float a = op * (1. - gone) * ((gl_FrontFacing ? 1. : .45) * (.055 + .6 * rim + .2 * line + .1 * sweep + .34 * foot + .5 * line * crack) + .9 * rip);
+        gl_FragColor = vec4(mix(col, hot, clamp(rip * .8, 0., 1.)), clamp(a, 0., 1.));
+      }` });
+  const domeM = add(scene, new THREE.SphereGeometry(1, 56, 20, 0, TAU, 0, Math.PI / 2), domeMat, false, false), domeFoot = add(scene, flat(new THREE.RingGeometry(.972, 1, 96)), wardLit(DOME.col, { side: THREE.DoubleSide }), false, false);
+  domeM.visible = domeFoot.visible = false; domeM.frustumCulled = false; domeM.renderOrder = 3; domeFoot.position.y = .5;
+  function updWards(t) {
+    const us = S.unitScale, n = S.rings[S.level].segs.length, H = WT + 10, wide = 2 * WALL_R * Math.sin(GAP_HW * us * 1.2) + 2; let i = 0;
+    forceTex.offset.y = -t * .3;
+    for (const q of S.wards) {
+      if (i >= wardG.length || q.L !== S.level) continue;
+      const g = wardG[i++], a = S.rot + (q.k + .5) * TAU / n, up = ease(clamp(q.t / .35, 0, 1)), u = q.out > 0 ? clamp(q.out / .7, 0, 1) : 0, last = !q.out && q.s.ward < 1.5 && !REDUCED ? .72 + .28 * Math.sin(t * 15) : 1;
+      const f = (1 - u) * last * (q.broke && !REDUCED ? .45 + .55 * Math.abs(Math.sin(t * 46)) : 1), h = H * up * (q.broke ? 1 - u * .85 : 1);   // unravelled, it gutters and comes down; let go, it only fades
+      g.visible = true; g.position.set(Math.cos(a) * WALL_R, 0, Math.sin(a) * WALL_R); g.rotation.y = -a;
+      g.slab.scale.set(WALL_T * .62, h, wide); g.slab.material.opacity = .3 * f;
+      g.pane.scale.set(1, h, wide); g.pane.position.x = WALL_T * .32; g.pane.material.opacity = .8 * f;
+      g.bars[0].scale.set(1.1, 1.1, wide + 1.1); g.bars[0].position.set(0, h, 0); g.bars[1].scale.set(1.1, h, 1.1); g.bars[1].position.set(0, h / 2, -wide / 2); g.bars[2].scale.set(1.1, h, 1.1); g.bars[2].position.set(0, h / 2, wide / 2);
+      for (const b of g.bars) b.material.opacity = .92 * f;
+      g.foot.scale.set(WALL_T * 1.9, 1, wide * 1.25); g.foot.material.opacity = .34 * f * up;
+      g.veil.scale.set(1, 38 * up, wide); g.veil.position.y = h; g.veil.material.opacity = .5 * f * up * (REDUCED ? 1 : .85 + .15 * Math.sin(t * 5 + q.k));
+    }
+    for (; i < wardG.length; i++) wardG[i].visible = false;
+    const D = S.dome, on = D.t > 0 || D.out > 0; domeM.visible = domeFoot.visible = on; if (!on) return;
+    const U = domeMat.uniforms, rise = D.t > 0 ? ease(clamp(D.age / .55, 0, 1)) : 1, fade = D.out > 0 ? clamp(1 - D.out / (D.broke ? .55 : .9), 0, 1) : 1, low = D.t > 0 && D.t < 1.2 && !REDUCED ? .7 + .3 * Math.sin(t * 17) : 1, R = DOME.r * (.2 + .8 * rise);
+    domeM.scale.set(R, R * .8, R); U.op.value = Math.min(1, rise * 1.4) * fade * low; U.time.value = REDUCED ? 0 : t; U.crack.value = D.broke && D.out > 0 ? clamp(D.out / .5, 0, 1) : 0;
+    for (let k = 0; k < 8; k++) { const q = D.hits[k], v = U.hits.value[k]; if (!q) { v.w = -1; continue; } const ce = Math.cos(q.up * 1.5); v.set(Math.cos(q.a) * ce, Math.sin(q.up * 1.5), Math.sin(q.a) * ce, q.t); }
+    domeFoot.scale.set(R, 1, R); domeFoot.material.opacity = .55 * fade * low * (D.broke ? 1 - U.crack.value : 1);
+  }
   const schoolOrb = col => { const g = new THREE.Group(); scene.add(g); add(g, sph(.8, 8, 6), glow(col, { fog: false }), false, false); const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color: col, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false, toneMapped: false })); h.scale.set(5.5, 5.5, 1); g.add(h); g.visible = false; return g; };
-  const ORBS = [['missile', MAGIC], ['gas', FUME], ['frost', '#a9d4ff'], ['fire', '#ff9a3c'], ['dread', '#7a4fd0'], ['risen', '#eef2e0'], ['thrall', '#ff8ad0']], schoolOrbs = ORBS.map(q => schoolOrb(q[1]));   // what else the college has learned circles the keep's tip, a light for each spell
+  const ORBS = [['missile', MAGIC], ['gas', FUME], ['frost', '#a9d4ff'], ['fire', '#ff9a3c'], ['dread', '#7a4fd0'], ['risen', '#eef2e0'], ['thrall', '#ff8ad0'], ['force', FORCE.col], ['dome', '#e9fbff']], schoolOrbs = ORBS.map(q => schoolOrb(q[1]));   // what else the college has learned circles the keep's tip, a light for each spell
   function updWiz(t, top) {                                                   // top: how high the keep's tip stands just now
     const q = S.wiz, ch = clamp(q.t / WIZ.cd, 0, 1), live = S.strikes.length ? S.strikes[S.strikes.length - 1] : null, face = live ? Math.atan2(live.y, live.x) : q.face === null || ch > .25 ? S.rot : q.face;
     wizG.position.y = top; wizG.rotation.y = -face; wizG.visible = S.mode !== 'over' || S.overT < .6;
@@ -4419,7 +4566,7 @@ function makeView3(THREE) {
       if (cam.near > 12) { cam.near = 10; cam.updateProjectionMatrix(); }
     }
     cam.updateMatrixWorld(); pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    updFete(t); updSky(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updTreb(t); updDitch(t); updMounts(t); updUnits(t); updHeavies(t); updSap(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
+    updFete(t); updSky(t); keepTop = updCastle(t); updWiz(t, keepTop * WIZ_Y / KEEP_TOP); updTreb(t); updDitch(t); updMounts(t); updUnits(t); updHeavies(t); updSap(t); updWyverns(t); updShots(t); updFires(t); updClouds(t); updZones(t); updRites(t); updWards(t); updCompanies(t); updGuard(t); updGates(S.gates, goldGates); updGates(S.rgates, redGates); updOil(t); updRelief(t); updRiders(t);
     renderer.info.reset(); renderer.clear(); cam.layers.set(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
     cam.layers.set(1); scene.overrideMaterial = ghost; renderer.render(scene, cam); scene.overrideMaterial = null;   // whoever is behind a wall shows through it as a shadow
   }
@@ -4463,6 +4610,7 @@ function drawOverlay() {                          // numbers, markers and banner
     else if (h.kind === 'siege') { const top = h.r * us * 2.7 + 5; label(h.x, h.y, '' + Math.ceil(h.hp), 18, C.vellum, 1, top, -9); label(h.x, h.y, h.atWall ? 'RAMP DOWN' : 'SIEGE TOWER', 12, h.atWall ? C.red : SIEGE.col, h.atWall ? .6 + .4 * Math.abs(Math.sin(S.t * 5)) : 1, top, -25); }
     else label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
   }
+  if (S.dome.t > 0 && play) { const top = DOME.r * .8 + 3; label(0, 0, 'DOME ' + Math.ceil(S.dome.t), 13, DOME.col, S.dome.t < 1.2 ? .6 + .4 * Math.abs(Math.sin(S.t * 9)) : 1, top, 0, true); }   // how long the dome has left, over its crown
   for (const c of S.casks) {                                                  // a lit cask: the seconds left on its fuse, and a bar burning down with it
     const secs = Math.max(0, c.t), hot = secs < 3, col = hot ? C.red : SAP.col, top = 4 * us, d = Math.hypot(c.x, c.y);
     if (offscreen(c.x, c.y)) { if (play) marker(c.a, 'Wyrmfire ' + Math.ceil(secs), 1, col); continue; }
@@ -4748,6 +4896,14 @@ $('labDitch').addEventListener('click', () => { const msg = digDitch(); floatTex
 $('labTreb').addEventListener('click', () => { const msg = raiseTreb(); floatText(0, -34, msg, C.gold, 17, 2); say(msg, C.gold); sfx('reward'); });
 $('labTes').addEventListener('click', () => spawnSquad(0, 40, S.rot + S.mounts[0].a + rand(-.4, .4), 0, true));   // on the side the ballista is looking
 $('labGuard').addEventListener('click', () => { const m = musterGuard(); floatText(0, -WALL_OUT - 26, m, C.gold, 16, 1.8); say(m, GUARD.col); });
+$('labForce').addEventListener('click', () => {   // a wall of force in every open breach, and a breach made for it if there is none
+  if (S.demo || S.mode !== 'play') return;
+  const segs = S.rings[S.level].segs, top = segAt(-Math.PI / 2); let did = false;
+  if (!segs.some(q => q.gap && !(q.ward > 0))) for (let k = 0; k < segs.length; k++) { const i = (top + k) % segs.length; if (!segs[i].gap) { openBreach(i); break; } }
+  for (let k = 0; k < segs.length; k++) if (raiseForce(k)) did = true;
+  if (did) sfx('ward');
+});
+$('labDome').addEventListener('click', () => { if (!S.demo && S.mode === 'play') raiseDome(DOME.dur[Math.max(1, S.col.dome)]); });
 $('labNecro').addEventListener('click', () => { if (!S.demo && S.mode === 'play') spawnNecro(S.rot + S.mounts[0].a + rand(-.4, .4), Math.max(NECRO.from, S.wave)); });   // from about where the ballista is looking
 $('labWyv').addEventListener('click', () => spawnWyvern(S.rot + S.mounts[0].a + rand(-.5, .5), Math.max(WYV.from, S.wave)));   // from about where the ballista is looking
 $('labLord').addEventListener('click', () => {    // each press sends the next of them, the warlord last, from the side the ballista is looking
@@ -4844,7 +5000,7 @@ function start(data) {
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
   get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, FROST, BALL, DREAD, RISE, THRALL, lessonAt, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
-  spawnSquad, spawnHeavy, spawnLord, spawnNecro, NECRO, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, ramHp, giantHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, uhp, ut, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  spawnSquad, spawnHeavy, spawnLord, spawnNecro, NECRO, FORCE, DOME, raiseForce, castForce, raiseDome, castDome, endDome, wallDamage, hurtTower, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, ramHp, giantHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, uhp, ut, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; dropWards(); }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
@@ -4854,7 +5010,7 @@ window.__siege = {
   },
   sim(o = {}) {
     const keep = { ...CAMP }, keepR = { ...RALLY }, keepS = { ...save }, keepL = { ...LORD }, keepW = { ...LORD.war }; Object.assign(CAMP, o.camp || {}); Object.assign(RALLY, o.rally || {}); for (const k in o.lord || {}) LORD[k] = LORD[k] && typeof LORD[k] === 'object' ? { ...LORD[k], ...o.lord[k] } : o.lord[k]; Object.assign(LORD.war, o.war || {});
-    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, TREB, DITCH, SKY, HV, NECRO, WYV }, keepT = {}, keepN = []; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; for (const f in o.set[k]) { const v = o.set[k][f], cur = TUNE[k][f]; if (v && cur && typeof v === 'object' && typeof cur === 'object' && !Array.isArray(v) && !Array.isArray(cur)) { keepN.push([cur, { ...cur }]); Object.assign(cur, v); } else TUNE[k][f] = v; } }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
+    const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, TREB, DITCH, SKY, HV, NECRO, WYV, FORCE, DOME }, keepT = {}, keepN = []; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; for (const f in o.set[k]) { const v = o.set[k][f], cur = TUNE[k][f]; if (v && cur && typeof v === 'object' && typeof cur === 'object' && !Array.isArray(v) && !Array.isArray(cur)) { keepN.push([cur, { ...cur }]); Object.assign(cur, v); } else TUNE[k][f] = v; } }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
     if (o.from) restore(o.from); else newGame(false);
     S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0; if (o.snapAt) { S.snaps = {}; S.snapAt = o.snapAt; }
     for (let i = 0; i < 60 * 60 * 110 && S.mode !== 'over' && S.mode !== 'won' && S.wave <= (o.until || WAVES); i++) step(DT);

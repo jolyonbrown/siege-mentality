@@ -68,7 +68,9 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > **Boiling oil** for whatever reaches the foot of the wall.
 > **A wizard** on the keep who calls down lightning where you point.
 > **The Mages' College**, which studies all siege long: magic missiles, poison cloud, hoarfrost,
-> fireball, dread, the risen dead, and a giant turned to fight for you.
+> fireball, dread, the risen dead, and a giant turned to fight for you. Later it learns wards: a
+> **wall of force** that fills a breach until it can be shut with timber, and a **dome** of light
+> over the whole citadel for a few seconds when the wall is about to go.
 > **Archer companies** in the bailey, **riders** who charge out when you sound the horn, and
 > **relief wagons** that need covering on their way in.
 > **Men-at-arms** who go to whichever breach is being pressed, hold it, and shut it with timber
@@ -87,7 +89,7 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > until you turn and shoot them down. One brought down ploughs through the horde and burns where
 > it lies, and one brought down with the fire in its throat bursts. From wave 44 it has **necromancers**,
 > who stand well back and work against your mages: the dead your college raised become theirs, a giant
-> your college turned is turned back, and the horde's own dead get up again. Kill one and his dead fall
+> your college turned is turned back, its wards are snuffed out, and the horde's own dead get up again. Kill one and his dead fall
 > with him. From wave 27 **sappers** run a cask of wyrmfire up to the
 > wall under a timber screen. Shoot them down on the way, or the fuse is lit and you have eight
 > seconds to turn your soundest stretch of wall to face it. Lose a wall and you fall back to

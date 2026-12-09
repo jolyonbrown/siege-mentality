@@ -162,8 +162,8 @@ for oil and lightning, and every button has a key.
   (`WIZ.own`) and there is a crowd or an engine worth it, he strikes by himself where the horde is
   worst. A tap, the button or L before then puts the stroke where you want it.
 - **The Mages' College.** The keep holds a college of mages, and it studies for the whole siege:
-  one lesson after another, thirty-three in all (about an hour of study from first to last). Eight spells, each
-  met by the twelfth lesson and deepened by the lessons after. The line under the wall's name says
+  one lesson after another, thirty-nine in all (about an hour and ten minutes of study from first to last). Ten
+  spells: eight met by the twelfth lesson and deepened by the lessons after, and two wards that come later. The line under the wall's name says
   what is being learned and how long is left, and a Tome crate is worth forty seconds of study.
   Apart from lightning the mages cast everything by themselves, and a small light for each spell
   they know circles the top of the keep.
@@ -204,6 +204,25 @@ for oil and lightning, and every button has a key.
     its head (and on the marker at the edge of the screen when it is out of sight). When the
     spell wears off it falls, and leaves a giant's spoils. A giant nearly dead is not worth
     turning, and no more than two are held at once.
+  - **Wall of force** is the thirteenth lesson, and is learned three times. When the horde is
+    making for a breach the mages fill it: a slab of blue light with a white frame, taller than
+    the wall, with light going up off the top of it. Nobody comes through it and blows on it are
+    wasted, and since nobody is in the breach the carpenters get their six seconds: the breach is
+    shut with timber behind it, and the wall of force is let go. It stands eight seconds at most.
+    One breach at a casting at first, then two, then three, and a casting every 34, 30 and 26
+    seconds. A breach the men-at-arms are holding is left to them.
+  - **Dome of warding** is the nineteenth lesson, and is learned three times. The mages spend it
+    only when the wall is close to going: a stretch of the wall or a tower under a third of its
+    strength and still being hit (a timbered breach, under half the timber), or a fuse with about
+    two seconds left to burn against standing wall. A shell of pale light goes up over the whole
+    citadel for six, eight or ten seconds, with the seconds left over its crown, and for that
+    long **nothing of theirs comes through it**: nobody gets in by a breach or a siege tower's
+    ramp, blows on the wall do nothing, catapult stones burst on it, a wyvern's fire washes over
+    it, and a cask of wyrmfire that goes off against it is wasted. It flares wherever something
+    has been stopped. **A captain's own blows and fire come through it at 35%** (a captain at the
+    wall, Father Tallow's fire, the Warlord's club); what his horde does under his eye does not.
+    Your own arrows, stones and spells go out through it freely. It can be raised again 80, 70 or
+    60 seconds after the last casting.
 - **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
   bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
   Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
@@ -377,8 +396,11 @@ and more hits the later the wave.
   with a skull for a face, alone, with three more skulls going round him. He halts 170 out, well
   short of the wall, and comes no nearer. Three seconds after he is within 240 he begins to
   work, and he works again every eight seconds, one thing at a time. **The college's work is
-  undone first.** If three or more of the dead your mages raised are standing, they are his at
-  his next working, where they stand. Failing that, a giant the college has turned is the
+  undone first**, and its wards before anything. If the dome is up he snuffs it out: it goes
+  dark a pane at a time, and a necromancer already in reach when it is raised turns to it and
+  has it out in two and a half seconds. If walls of force are standing he unravels every one of
+  them at one working, and those breaches are open again. If three or more of the dead your mages
+  raised are standing, they are his at his next working, where they stand. Failing that, a giant the college has turned is the
   horde's again and goes back to walking on the wall. Otherwise **he gets the horde's own dead
   up**: a company of spearmen (fourteen at wave 44, twenty-one at wave 100) rises from the
   fallen who lie near him, or out of the ground in front of him, and marches on the wall. He
@@ -450,6 +472,10 @@ and more hits the later the wave.
   (kept on this device, in the browser).
 - **Your place is kept.** The game saves as each wave begins (on this device, in the browser), so
   the title screen offers **Continue** next time. A wave taken up again starts with a clear field.
+  A siege saved before the college had wards is taken up again already knowing the ones a new
+  campaign would have learned by that wave (Wall of force by waves 32, 64 and 88, the Dome by 48,
+  79 and 97; the waves are in `WARD_BY`), and the chronicle says so. Otherwise its next six
+  lessons would all be wards, and its killing spells would fall behind.
 - **Try again from the chapter.** If the keep falls, **Try again from wave N** goes back to the
   start of that chapter, with everything as it stood then. **New siege** starts over.
 - **The garrison and the heavy things.** A ram or giant that gets inside a wall is worn down by the
@@ -515,6 +541,10 @@ fire, oil, hooves, falling stone and the chimes.
 - **Necromancers.** Nothing new to hear. The breath out of the earth that goes with any raising
   of the dead, once as he arrives and once at each working, and a giant's roar, quieter, when he
   frees one the college had turned.
+- **Wards.** One soft rising note as a wall of force goes up, a low swell with a little air in it
+  as the dome is raised, and a thin glassy note falling away when a necromancer undoes either.
+  Each is quieter than the lesson chime, and nothing sounds while a ward stands or when something
+  is stopped by one.
 - **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
   a crash when a tower burns or breaks, and steel now and then where the men-at-arms are fighting.
 - **Sappers and the testudo.** A spit and a short hiss as a fuse is lit, a small tick for each of
@@ -597,7 +627,8 @@ The **Lab** button (bottom right, once a run starts) can open a breach, give up 
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
 their next lesson, skip ten waves, send a captain (each press sends the next of the ten, the Warlord
 last), send a wyvern, a siege tower, a party of sappers, a necromancer or a testudo of forty (each from about
-where the ballista is looking), muster
+where the ballista is looking), put a wall of force in every open breach (it opens one first if there is
+none), raise the dome, muster
 men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
 counterweight), dig the ditch (press again to cut it deeper), change the weather (each press
 brings rain, then fog, then a storm, then a clear sky), go straight to the ending (**Break the siege**: it is not recorded
@@ -667,7 +698,7 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
-`FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
+`FROST`, `BALL`, `DREAD`, `RISE`, `THRALL`, `FORCE`, `DOME` and `LESSONS`, the wizard in `WIZ`, the wyverns in
 `WYV`, the necromancers in `NECRO`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`,
 the trebuchet in `TREB`, the ditch in `DITCH`, the weather in `SKY`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
@@ -684,7 +715,7 @@ columns fared (`relief`), and who made the kills (`by`: ballista, tower archers,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
 dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down, how many of those burst and how often one breathed (`wyvSeen`,
-`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how
+`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how many walls of force the mages raised, how many breaches were shut behind one and how many a necromancer unravelled (`forces`, `forceShut`, `unwoven`), how many times the dome went up, how much harm it stopped (in the wall's own hit points), how many casks were wasted on it and how many times a necromancer snuffed it out (`domes`, `domeAte`, `domeCasks`, `snuffed`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
 (`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
@@ -707,8 +738,8 @@ wall to a lit cask in the last second or so of the fuse.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
   (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers,
-  the sappers, the testudo, the men-at-arms, the trebuchet, the ditch, the weather, the wyverns
-  and the necromancers (`NECRO`)
+  the sappers, the testudo, the men-at-arms, the trebuchet, the ditch, the weather, the wyverns,
+  the necromancers (`NECRO`) and the wards (`FORCE`, `DOME`)
   (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 }, DITCH: { rest: 4 }, SKY: { from: 5, storm: { lose: .3 } } } }`;
   one number inside a kind of weather can be changed and the rest of it is left alone).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
