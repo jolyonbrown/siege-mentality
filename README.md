@@ -372,6 +372,23 @@ and more hits the later the wave.
   within 44 dies, a giant loses a fifth, a captain a tenth, and catapults are wrecked. Turning the
   citadel while it breathes takes the tower out of the fire. The wave is not held while one is
   still up. Its hit points are over it, and a marker at the edge of the screen points to it.
+- **Necromancers.** From wave 44 a necromancer comes on behind the horde with every third wave
+  (two of them from wave 72, and one more with every assault): a thin figure in a black cowl
+  with a skull for a face, alone, with three more skulls going round him. He halts 170 out, well
+  short of the wall, and comes no nearer. Three seconds after he is within 240 he begins to
+  work, and he works again every eight seconds, one thing at a time. **The college's work is
+  undone first.** If three or more of the dead your mages raised are standing, they are his at
+  his next working, where they stand. Failing that, a giant the college has turned is the
+  horde's again and goes back to walking on the wall. Otherwise **he gets the horde's own dead
+  up**: a company of spearmen (fourteen at wave 44, twenty-one at wave 100) rises from the
+  fallen who lie near him, or out of the ground in front of him, and marches on the wall. He
+  holds up ninety at most. His dead have a cold light on them, so they can be told from the
+  rest, and **when he dies every one of them falls where it stands**. He has less than half a
+  giant's strength. The wizard, left to himself, strikes a necromancer before anything but a
+  giant; the mangonels and the trebuchet put only catapults ahead of him, and a trebuchet stone
+  takes seven tenths of what it would take off a catapult. In ordinary fog he can still be seen
+  where he stands; in Widow Sorrel's he cannot, and then only the ballista, shooting blind, can
+  reach him. The wave is not held while he stands. If the Warlord falls he runs with the rest.
 - **Weather.** From wave 9 the weather turns now and then. A spell of it lasts two or three
   waves, three to five clear waves follow, and the kinds come round in no fixed order, never the
   same twice running. The first is always rain, and the hundredth wave is always fought under a
@@ -495,6 +512,9 @@ fire, oil, hooves, falling stone and the chimes.
   turned.
 - **Wyverns.** A thin high screech as one arrives and again each time it stoops, then the sound
   of a fire pot while it breathes. Shot down, it groans like a giant and lands like a stone.
+- **Necromancers.** Nothing new to hear. The breath out of the earth that goes with any raising
+  of the dead, once as he arrives and once at each working, and a giant's roar, quieter, when he
+  frees one the college had turned.
 - **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
   a crash when a tower burns or breaks, and steel now and then where the men-at-arms are fighting.
 - **Sappers and the testudo.** A spit and a short hiss as a fuse is lit, a small tick for each of
@@ -576,7 +596,7 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
 their next lesson, skip ten waves, send a captain (each press sends the next of the ten, the Warlord
-last), send a wyvern, a siege tower, a party of sappers or a testudo of forty (each from about
+last), send a wyvern, a siege tower, a party of sappers, a necromancer or a testudo of forty (each from about
 where the ballista is looking), muster
 men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
 counterweight), dig the ditch (press again to cut it deeper), change the weather (each press
@@ -648,7 +668,7 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
 All rules and numbers are in the constants at the top of the script in `index.html`. The campaign's
 curve is in `CAMP`, the cost of retaking a wall in `RALLY`, the spells in `BOLT`, `MISSILE`, `GAS`,
 `FROST`, `BALL`, `DREAD`, `RISE`, `THRALL` and `LESSONS`, the wizard in `WIZ`, the wyverns in
-`WYV`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`,
+`WYV`, the necromancers in `NECRO`, the siege towers in `SIEGE`, the sappers in `SAP`, the testudo in `TES`, the men-at-arms in `GUARD`,
 the trebuchet in `TREB`, the ditch in `DITCH`, the weather in `SKY`, the chronicle in `SAGA`, the captains in
 `LORD` (and which wave each leads in `LORDS`; how each is built and moves is in `BOSS`, in the
 drawing code, one entry apiece with its `geo`, `rig` and `pose`), the companies in `COMP`, and the
@@ -664,7 +684,7 @@ columns fared (`relief`), and who made the kills (`by`: ballista, tower archers,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
 dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down, how many of those burst and how often one breathed (`wyvSeen`,
-`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how
+`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
 (`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
@@ -687,7 +707,8 @@ wall to a lit cask in the last second or so of the fuse.
 - `__siege.sim({ camp: { bruteLate: 1.5 }, rally: { share: .5 } })` tries other numbers for one
   run without changing the file. `lord` and `war` do the same for the captains and the Warlord
   (`{ lord: { hp: 1.2 }, war: { hp: 4 } }`), and `set` for the spell tables, the siege towers,
-  the sappers, the testudo, the men-at-arms, the trebuchet, the ditch and the weather
+  the sappers, the testudo, the men-at-arms, the trebuchet, the ditch, the weather, the wyverns
+  and the necromancers (`NECRO`)
   (`{ set: { FROST: { cd: [0, 30, 27, 24] }, GUARD: { hp: .2 }, SAP: { secs: 7 }, DITCH: { rest: 4 }, SKY: { from: 5, storm: { lose: .3 } } } }`;
   one number inside a kind of weather can be changed and the rest of it is left alone).
 - `__siege.sim({ snapAt: [71] })` also returns the siege as it stood when wave 71 began (`snaps`),
