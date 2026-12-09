@@ -70,7 +70,8 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > **The Mages' College**, which studies all siege long: magic missiles, poison cloud, hoarfrost,
 > fireball, dread, the risen dead, and a giant turned to fight for you. Later it learns wards: a
 > **wall of force** that fills a breach until it can be shut with timber, and a **dome** of light
-> over the whole citadel for a few seconds when the wall is about to go.
+> over the keep, for when the keep is the last wall you hold and is about to go. It holds until
+> its strength is spent.
 > **Archer companies** in the bailey, **riders** who charge out when you sound the horn, and
 > **relief wagons** that need covering on their way in.
 > **Men-at-arms** who go to whichever breach is being pressed, hold it, and shut it with timber

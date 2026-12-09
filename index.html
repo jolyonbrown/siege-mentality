@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Siege Mentality</title>
+<meta name="claude:search" content="Siege Mentality is a horde-defence game played in the browser. You turn a round, three-walled citadel so its ballista and towers face the attackers, pour boiling oil, sound the horn for riders, and hold out through a hundred waves against rams, giants, wyverns, necromancers, captains and a warlord. It is drawn in 3D from a tilted view above the castle, in pale stone and gold on a dark field, with a mages' college, weather and siege engines. Also called a castle defence, tower defence or wave survival game.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -361,7 +362,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 9c5-2 10-2 15 1 5-3 10-3 15-1v21c-5-2-10-2-15 1-5-3-10-3-15-1z" style="stroke:var(--storm)"/><path d="M20 10v21" style="stroke:var(--storm)"/></svg>
         <div><h3>The Mages' College</h3><p>The keep holds a college of mages, and a siege is long enough to learn in. They cast everything they learn by themselves. Magic missiles fly at whoever is nearest the wall. Hoarfrost holds a crowd where it stands, and a poison cloud chokes one. A fireball bursts in the thickest of them. Dread turns a crowd round and sends it running. Later the mages raise the enemy's dead to fight for you: a ring of pale light burns where they climb out of the ground, bone-white, and each stands for a few blows. Last, they turn a giant on its own side. It clutches its head as the spell takes hold, then goes after the nearest ram or giant with its club until the count over its head runs out. Each spell is learned three times or more, stronger each time. The line under the wall's name says what is being studied and how long is left. A Tome crate hurries it.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32a16 16 0 0 1 32 0" style="stroke:var(--storm)"/><path d="M11 32v-8h4v-4h10v4h4v8"/><path d="M2 32h36"/></svg>
-        <div><h3>Wards</h3><p>Later on the college learns two wards, and casts them by itself like the rest. A wall of force fills a breach the horde is pressing: a slab of blue light that nobody comes through, and behind it the breach is shut with timber. The dome goes up over the whole citadel when the wall is close to going: a stretch or a tower nearly done and still being hit, or a fuse about to burn down. For a few seconds nothing of theirs comes through it, by breach or ramp or through the air. Stones burst on it, a wyvern's fire washes over it, and a cask of wyrmfire is wasted on it. Only a captain's own blows and fire come through, at about a third of their strength. A necromancer undoes both: he unravels every wall of force at his next working, and has the dome out within a few seconds of its going up.</p></div></li>
+        <div><h3>Wards</h3><p>Later on the college learns two wards, and casts them by itself like the rest. A wall of force fills a breach the horde is pressing: a slab of blue light that nobody comes through, and behind it the breach is shut with timber. The dome covers the keep and no more, so the mages save it for when the keep is the last wall you hold and is close to going: a stretch or a tower nearly done and still being hit, a fuse about to burn down, or the keep most of the way to being overrun. While it stands nothing of theirs comes through it, by breach or ramp or through the air. Stones burst on it, a wyvern's fire washes over it, and a cask of wyrmfire is wasted on it. Only a captain's own blows and fire come through, at about a third of their strength. It has only so much strength, shown over its crown. That runs down by itself in a few seconds and faster with every blow it stops, its panes go dark as it weakens, and under a hard assault it breaks. A necromancer undoes both: he unravels every wall of force at his next working, and has the dome out within a few seconds of its going up, whatever strength it had left.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 5c10 6 10 24 0 30"/><path d="M12 5v30"/><path d="M6 20h27M28 15l5 5-5 5"/></svg>
         <div><h3>Archer companies</h3><p>From wave 11, companies of archers muster in the bailey. Every few seconds each looses a massed volley over the wall, and they stand in the way of whoever gets through a breach. Later crates make a company bigger, and a bigger company shoots heavier arrows.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17h9l5 12h7l5-12h8"/><path d="M18 29l-6-15M21 29l-4-17M24 29l-3-14" style="stroke:var(--gold)"/></svg>
@@ -472,7 +473,7 @@ const DREAD = { cd: [0, 30, 27, 24], r: [0, 32, 38, 44], dur: [0, 5, 6, 7], run:
 const RISE = { cd: [0, 34, 30, 26], n: [0, 8, 12, 16], hp: [0, 5, 7, 9], life: 14, spd: 22, see: 70, blow: .45, bite: .25, max: 48, up: 1.1, rite: 3.6 };   // the risen dead: seconds between, how many get up, how many blows each has in him, how long he lasts, how fast he goes and how far he looks for someone to fight, seconds between blows, what a blow takes off a brute (a share), how many can be up at once
 const THRALL = { cd: [0, 50, 44, 38], dur: [0, 14, 17, 20], spd: 9, see: 140, beat: 1.1, r: 22, hits: .5, heavy: .1, min: .3, turn: 1.7 };   // a giant turned: seconds between, how long it fights for you, how fast it walks and how far it looks for an engine, seconds between blows of its club, how wide a blow lands, what it takes off a brute (a share) and off a ram or another giant (a share of the thrall's own strength), how much of a giant must be left for it to be worth turning
 const FORCE = { cd: [0, 34, 30, 26], n: [0, 1, 2, 3], dur: 8, col: '#8fd0ff' };   // the wall of force: seconds between castings, how many breaches one casting fills, how long each stands (the carpenters want six seconds of peace)
-const DOME = { cd: [0, 80, 70, 60], dur: [0, 6, 8, 10], lord: .35, low: .3, wood: .15, fuse: 2.2, snuff: 2.5, r: WALL_OUT + 4, col: '#a8e2ff' };   // the dome: seconds between, how long it stands; what share of a captain's own blow comes through it; how far gone a stretch, a tower or a timbered breach must be, or how short a fuse, before the mages spend it; how soon a necromancer in reach has it out
+const DOME = { cd: [0, 80, 70, 60], dur: [0, 6, 8, 10], hp: [0, 1200, 1800, 2400], lord: .35, low: .3, wood: .15, fuse: 2.2, press: .6, snuff: 2.5, r: WALL_OUT + 4, col: '#a8e2ff' };   // the dome over the keep: seconds between; how long it stands if nothing touches it, and how much harm it can stop before it breaks (its strength runs down by itself over that time, and faster under every blow it stops); what share of a captain's own blow comes through it; how far gone a stretch, a tower or a timbered breach must be, how short a fuse, or how near the keep is to being overrun, before the mages spend it; how soon a necromancer in reach has it out
 const WARD_BY = { force: [32, 64, 88], dome: [48, 79, 97] };   // the wave by which a campaign has usually learned each of them (what a siege kept from before there were wards is given when it is taken up again)
 const SCHOOL = { bolt: 'Lightning', missile: 'Magic missiles', gas: 'Poison cloud', frost: 'Hoarfrost', fire: 'Fireball', dread: 'Dread', risen: 'Risen dead', thrall: 'Thrall', force: 'Wall of force', dome: 'Dome of warding' }, TOME = 40;   // a Tome crate is this many seconds of study
 const LESSONS = [['missile', 60], ['frost', 70], ['bolt', 80], ['gas', 90], ['fire', 100], ['missile', 100], ['dread', 100], ['bolt', 100], ['risen', 110], ['gas', 110], ['missile', 110], ['thrall', 110], ['force', 110],
@@ -643,7 +644,7 @@ function newGame(demo) {
     rings: RINGS.map(r => ({ segs: Array.from({ length: r.segs }, () => ({ hp: r.hp, max: r.hp, flash: 0, gap: false, wood: false, busyT: 0 })) })),
     mounts: [{ slot: 0, a: 0, type: 'bow', cd: 0, kick: 0, aim: null }], wrecks: [0, 0, 0, 0, 0],
     stats: { rate: 1, multi: 3, pierce: 0 },
-    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, force: 0, dome: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, wT: 1, oT: 1, cast: 0, glow: 0 }, wards: [], dome: { t: 0, dur: 0, age: 0, out: 0, broke: false, ate: 0, hitT: 0, hits: [] }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
+    oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, force: 0, dome: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, wT: 1, oT: 1, cast: 0, glow: 0 }, wards: [], dome: { t: 0, dur: 0, hp: 0, max: 0, age: 0, out: 0, broke: false, ate: 0, hitT: 0, hits: [] }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
     sortie: { n: 1 }, guard: { max: 0, n: 0, a: 0, st: 'rest', way: null, post: -1, t: 0, cd: 0, hurt: 0, press: 0, big: null, fight: 0, pop: 0 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, retakes: 0, barricades: 0, strikes: 0, relief: [0, 0, 0], by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], at: {}, peak: 0, shed: 0, fled: 0, ring: '', tw: '' },
     wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, tough: 1, stoops: 1, engines: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
@@ -1517,6 +1518,7 @@ function retake() {                               // the garrison has rallied: i
     if (h.kind !== 'crate') { h.hp = Math.max(1, h.hp - Math.ceil(h.max * .4)); h.flash = 1; }
   }
   S.rocks.length = S.slicks.length = S.strikes.length = S.scars.length = S.zaps.length = S.pops.length = S.riders.length = S.shells.length = S.stones.length = S.fires.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.casks.length = 0; S.inside = S.insideH = 0;
+  dropWards();                                    // the wards stood on the wall behind
   for (const s of S.rings[M].segs) { s.gap = false; s.wood = false; s.hp = s.max * RALLY.hp; s.flash = 1; }           // the lost wall, made good enough to hold
   for (const s of S.rings[L].segs) { if (s.gap) { s.gap = false; s.hp = s.max * .5; } else s.hp = Math.min(s.max, s.hp + s.max * .25); s.wood = false; }   // and the one behind it patched while there is time
   S.ditch.hp.fill(0); S.ditch.at.fill(S.t + DITCH.lost); S.ditch.dug = false;
@@ -1862,7 +1864,7 @@ function learn() {                                // the lesson the college has 
   if (sc === 'dread') hint('dread', 'Dread turns a crowd round. They run from it until it lifts', 6);
   if (sc === 'risen') hint('risen', 'The mages raise the enemy\'s dead where they fell. The pale ones fight for you, each for a few blows', 7);
   if (sc === 'force') hint('force', 'A wall of force fills a breach they are pressing. Nothing comes through it, and the breach is timbered up behind it', 7);
-  if (sc === 'dome') hint('dome', 'When the wall is close to going the mages raise a dome over the whole citadel. Nothing comes through it but a captain\'s own blows, and those weakly', 8);
+  if (sc === 'dome') hint('domeL', 'The mages can now raise a dome over the keep. They keep it for when the keep is the last wall you hold and is close to going', 8);
   if (sc === 'thrall') hint('thrall', 'The mages turn a giant on its own side. It fights for you until the spell wears off', 6);
 }
 const inZone = (Z, x, y) => { for (let k = 0; k < Z.length; k++) { const z = Z[k], dx = x - z.x, dy = y - z.y; if (dx * dx + dy * dy < z.r * z.r) return true; } return false; };
@@ -1942,26 +1944,31 @@ function unweave(h) {                              // a necromancer takes every 
   hint('unward', 'A necromancer undoes the college\'s wards: a wall of force at his next working, the dome within a few seconds. Kill him first', 8);
 }
 function domeHit(a, dmg, lord, up = .03) {         // something the dome has stopped: it shows where. A spear's blow is one of hundreds, so only a few of those are drawn
-  const D = S.dome; D.ate += dmg * (lord ? 1 - DOME.lord : 1);
-  if (dmg < 8 && S.t - D.hitT < .09) return; D.hitT = S.t;
-  if (D.hits.length >= 8) D.hits.shift(); D.hits.push({ a, up: up + rand(.03), t: 0, k: clamp(dmg / 14, .4, 1), lord: !!lord });
+  const D = S.dome, took = dmg * (lord ? 1 - DOME.lord : 1); D.ate += took; D.hp -= took; D.t = Math.max(.001, D.hp / D.max * D.dur);   // and it is that much nearer breaking
+  if (!(dmg < 8 && S.t - D.hitT < .09)) { D.hitT = S.t; if (D.hits.length >= 8) D.hits.shift(); D.hits.push({ a, up: up + rand(.03), t: 0, k: clamp(dmg / 14, .4, 1), lord: !!lord }); }
+  if (D.hp <= 0) breakDome(a);
 }
-function raiseDome(dur) {
-  const D = S.dome; D.t = D.dur = dur; D.age = 0; D.out = 0; D.broke = false; D.ate = 0; D.hits.length = 0; S.tally.domes = (S.tally.domes || 0) + 1; S.col.cast = 1;
-  hint('dome', 'When the wall is close to going the mages raise a dome over the whole citadel. Nothing comes through it but a captain\'s own blows, and those weakly', 8);
-  floatText(0, -WALL_R * .55, 'The dome is raised', DOME.col, 18, 2.4); say('The mages raise a dome over the citadel', DOME.col); sfx('dome');
+function breakDome(a) {                            // spent under their blows, it goes all at once
+  const x = Math.cos(a) * DOME.r, y = Math.sin(a) * DOME.r; endDome(true); S.tally.domeBroke = (S.tally.domeBroke || 0) + 1;
+  floatText(0, -WALL_R * .55, 'The dome breaks', DOME.col, 18, 2.2); say('The dome over the keep is broken', DOME.col); sfx('unward'); S.shake = Math.max(S.shake, 5); puff(x, y, 14, 4, 80, 3, .6);
+}
+function raiseDome(k = Math.max(1, S.col.dome)) {   // at this rank of the lesson
+  const D = S.dome; D.t = D.dur = DOME.dur[k]; D.hp = D.max = DOME.hp[k]; D.age = 0; D.out = 0; D.broke = false; D.ate = 0; D.hits.length = 0; S.tally.domes = (S.tally.domes || 0) + 1; S.col.cast = 1;
+  hint('dome', 'The keep is the last wall, and close to going: the mages raise a dome over it. It stops all but a captain\'s own blows until its strength is spent', 8);
+  floatText(0, -WALL_R * .55, 'The dome is raised', DOME.col, 18, 2.4); say('The mages raise a dome over the keep', DOME.col); sfx('dome');
   for (const h of S.heavies) if (h.kind === 'necro' && h.hp > 0 && Math.hypot(h.x, h.y) <= NECRO.work) h.pow = Math.min(h.pow, DOME.snuff);   // a necromancer in reach turns to it at once
 }
-function castDome() {                             // spent only when the wall is close to going: a stretch or a tower nearly done and being hit, or a fuse about to burn down against standing wall
-  if (S.dome.t > 0 || S.rout) return false;
+function castDome() {                             // it covers the keep and no more, so it is spent only when the keep is the wall being held, and close to going: a stretch or a tower nearly done and being hit, a fuse about to burn down against standing wall, or the keep most of the way to being overrun
+  if (S.dome.t > 0 || S.rout || S.level < RINGS.length - 1) return false;
   const segs = S.rings[S.level].segs, hot = q => S.t - (q.hitT || -9) < .7; let need = false;
   for (const c of S.casks) if (c.t <= DOME.fuse && !segs[segAt(c.a)].gap) need = true;
   for (const q of segs) if (!q.gap && hot(q) && q.hp < q.max * (q.wood ? DOME.wood : DOME.low)) need = true;
   for (let k = 1; k < S.mounts.length; k++) { const m = S.mounts[k]; if (hot(m) && m.hp < m.max * DOME.low) need = true; }
+  if (S.inside + S.insideH >= overrun() * DOME.press) need = true;
   if (!need) return false;
-  raiseDome(DOME.dur[S.col.dome]); return true;
+  raiseDome(S.col.dome); return true;
 }
-function endDome(broke) { const D = S.dome; if (!(D.t > 0)) return; D.t = 0; D.out = .001; D.broke = !!broke; S.tally.domeAte = (S.tally.domeAte || 0) + Math.round(D.ate); D.ate = 0; }
+function endDome(broke) { const D = S.dome; if (!(D.t > 0)) return; D.t = 0; D.out = .001; D.broke = !!broke; S.tally.domeAte = (S.tally.domeAte || 0) + Math.round(D.ate); S.tally.domeSecs = (S.tally.domeSecs || 0) + D.age; D.ate = 0; }
 function snuffDome(h) {                           // a necromancer puts it out
   const a = Math.atan2(h.y, h.x), x = Math.cos(a) * DOME.r, y = Math.sin(a) * DOME.r; endDome(true); h.cast = 1; S.tally.snuffed = (S.tally.snuffed || 0) + 1;
   rite(x, y, 16, 2, 3, h); floatText(x, y, 'He snuffs out the dome', NECRO.col, 16, 2.4); say('A necromancer snuffs out the dome', NECRO.col); sfx('raise'); sfx('unward'); S.shake = Math.max(S.shake, 4);
@@ -1975,7 +1982,7 @@ function stepWards(dt) {                           // they run down. A wall of f
     if ((q.s.ward -= dt) <= 0 || !q.s.gap) { q.s.ward = 0; q.out = .001; }
   }
   const D = S.dome; for (let i = D.hits.length - 1; i >= 0; i--) if ((D.hits[i].t += dt * 1.5) > 1) D.hits.splice(i, 1);
-  if (D.t > 0) { D.age += dt; if ((D.t -= dt) <= 0) { D.t = .001; endDome(); } } else if (D.out > 0 && (D.out += dt) > .9) D.out = 0;
+  if (D.t > 0) { D.age += dt; D.hp -= dt * D.max / D.dur; D.t = Math.max(.001, D.hp / D.max * D.dur); if (D.hp <= 0) endDome(); } else if (D.out > 0 && (D.out += dt) > .9) D.out = 0;   // its strength runs down by itself, and it fades when that is gone
 }
 const dropWards = () => { for (const q of S.wards) q.s.ward = 0; S.wards.length = 0; endDome(); S.dome.out = 0; S.dome.hits.length = 0; };   // the wall they stood on is given up, or the siege is over
 function castThrall() {                           // the strongest giant in sight is turned, the one at the wall before any other
@@ -2057,7 +2064,7 @@ function wyrmfire(x, y, atWall) {                  // the cask goes off: against
       else say('Wyrmfire goes off in the breach in the ' + compass(a), C.vellum);
       floatText(x, y, 'Wasted on a breach', C.gold, 15, 2);
     } else if (S.dome.t > 0) {                                              // the dome takes all of it
-      domeHit(a, 40, false, .1); S.tally.domeCasks = (S.tally.domeCasks || 0) + 1; floatText(x, y, 'The dome takes it', DOME.col, 16, 2.2); say('Wyrmfire goes off against the dome in the ' + compass(a), DOME.col);
+      S.tally.domeCasks = (S.tally.domeCasks || 0) + 1; floatText(x, y, 'The dome takes it', DOME.col, 16, 2.2); say('Wyrmfire goes off against the dome in the ' + compass(a), DOME.col); domeHit(a, s.max * SAP.blast, false, .1);
     } else {
       say('Wyrmfire goes off against the ' + name + ' in the ' + compass(a), C.red);
       wallDamage(a, s.max * SAP.blast);
@@ -2202,7 +2209,7 @@ function stepWyverns(dt) {
       put(a, R1, a + Math.PI, WYV.low + Math.sin(v.t * 9) * .8, 8); v.breath = clamp(Math.min(v.t / .2, (WYV.burn - v.t) / .25), 0, 1);
       let m = null; for (const q of S.mounts) if (q.type !== 'bow' && Math.abs(angDiff(S.rot + q.a, a)) < TOWER_HW * 1.4) m = q;
       v.mark = m ? m.slot : -1; v.mlvl = m ? m.lvl : 0;
-      if (m && S.dome.t > 0) domeHit(a, .5, false, .34);                     // its fire washes over the dome
+      if (m && S.dome.t > 0) domeHit(a, RINGS[S.level].hp * WYV.fire * dt / WYV.burn, false, .34);                     // its fire washes over the dome
       else if (m) { hurtTower(m, RINGS[S.level].hp * WYV.fire * dt / WYV.burn, 'wyvern'); if (!v.told) { v.told = true; say('A wyvern burns ' + towerName(m), C.red); } }
       else wallDamage(a, WYV.wall * S.rage * dt / WYV.burn);
       if (Math.random() < dt * 16) puff(Math.cos(a) * (WALL_OUT + 3) + rand(-4, 4), Math.sin(a) * (WALL_OUT + 3) + rand(-4, 4), 1, 2, 34, 3.2, .5);
@@ -2647,7 +2654,7 @@ function stepRocks(dt) {
     const r = S.rocks[i]; r.t += dt / r.dur; if (r.t < 1) continue;
     S.rocks.splice(i, 1); puff(Math.cos(r.a) * WALL_OUT, Math.sin(r.a) * WALL_OUT, r.fire ? 18 : 12, r.fire ? 2 : 1, 70, 3.4, .5); S.shake = Math.max(S.shake, r.fire ? 5 : 4);
     let m = null; for (const q of S.mounts) if (q.type !== 'bow' && Math.abs(angDiff(S.rot + q.a, r.a)) < TOWER_HW * 1.4) m = q;   // the citadel may have turned the tower out of the way
-    const lets = S.dome.t > 0 ? r.fire ? DOME.lord : 0 : 1; if (m && lets < 1) domeHit(r.a, 16, r.fire, .3);   // on the dome a stone bursts and does nothing; the Ember-priest's fire comes through it, weakly
+    const lets = S.dome.t > 0 ? r.fire ? DOME.lord : 0 : 1; if (m && lets < 1) domeHit(r.a, RINGS[S.level].hp * CAMP.rock * (r.fire ? LORD.fire.tower : 1), r.fire, .3);   // on the dome a stone bursts and does nothing; the Ember-priest's fire comes through it, weakly
     if (r.fire) { sfx('flames'); if (m) hurtTower(m, RINGS[S.level].hp * CAMP.rock * LORD.fire.tower * lets, 'fire'); else wallDamage(r.a, LORD.fire.wall * S.rage, true); }   // the Ember-priest's fire
     else if (m) { hurtTower(m, RINGS[S.level].hp * CAMP.rock * lets, 'stone'); sfx('thud'); } else wallDamage(r.a, 16 * S.rage);
   }
@@ -4242,7 +4249,7 @@ function makeView3(THREE) {
     for (; i < wardG.length; i++) wardG[i].visible = false;
     const D = S.dome, on = D.t > 0 || D.out > 0; domeM.visible = domeFoot.visible = on; if (!on) return;
     const U = domeMat.uniforms, rise = D.t > 0 ? ease(clamp(D.age / .55, 0, 1)) : 1, fade = D.out > 0 ? clamp(1 - D.out / (D.broke ? .55 : .9), 0, 1) : 1, low = D.t > 0 && D.t < 1.2 && !REDUCED ? .7 + .3 * Math.sin(t * 17) : 1, R = DOME.r * (.2 + .8 * rise);
-    domeM.scale.set(R, R * .8, R); U.op.value = Math.min(1, rise * 1.4) * fade * low; U.time.value = REDUCED ? 0 : t; U.crack.value = D.broke && D.out > 0 ? clamp(D.out / .5, 0, 1) : 0;
+    domeM.scale.set(R, R * .8, R); U.op.value = Math.min(1, rise * 1.4) * fade * low; U.time.value = REDUCED ? 0 : t; { const worn = D.max ? (1 - clamp(D.hp / D.max, 0, 1)) * .42 : 0; U.crack.value = D.broke && D.out > 0 ? worn + (1 - worn) * clamp(D.out / .5, 0, 1) : worn; }   // panes go dark as it weakens, and all of them when it is broken or put out
     for (let k = 0; k < 8; k++) { const q = D.hits[k], v = U.hits.value[k]; if (!q) { v.w = -1; continue; } const ce = Math.cos(q.up * 1.5); v.set(Math.cos(q.a) * ce, Math.sin(q.up * 1.5), Math.sin(q.a) * ce, q.t); }
     domeFoot.scale.set(R, 1, R); domeFoot.material.opacity = .55 * fade * low * (D.broke ? 1 - U.crack.value : 1);
   }
@@ -4610,7 +4617,7 @@ function drawOverlay() {                          // numbers, markers and banner
     else if (h.kind === 'siege') { const top = h.r * us * 2.7 + 5; label(h.x, h.y, '' + Math.ceil(h.hp), 18, C.vellum, 1, top, -9); label(h.x, h.y, h.atWall ? 'RAMP DOWN' : 'SIEGE TOWER', 12, h.atWall ? C.red : SIEGE.col, h.atWall ? .6 + .4 * Math.abs(Math.sin(S.t * 5)) : 1, top, -25); }
     else label(h.x, h.y, '' + Math.ceil(h.hp), h.kind === 'giant' ? 22 : 16, C.vellum, 1, h.r * us * (h.kind === 'giant' ? 3.1 : h.kind === 'ram' ? 1.9 : 2.4) + 5, h.kind === 'giant' ? -8 : 0);
   }
-  if (S.dome.t > 0 && play) { const top = DOME.r * .8 + 3; label(0, 0, 'DOME ' + Math.ceil(S.dome.t), 13, DOME.col, S.dome.t < 1.2 ? .6 + .4 * Math.abs(Math.sin(S.t * 9)) : 1, top, 0, true); }   // how long the dome has left, over its crown
+  if (S.dome.t > 0 && play) { const top = DOME.r * .8 + 3; label(0, 0, 'DOME ' + Math.max(1, Math.ceil(100 * S.dome.hp / S.dome.max)) + '%', 13, DOME.col, S.dome.t < 1.2 ? .6 + .4 * Math.abs(Math.sin(S.t * 9)) : 1, top, 0, true); }   // how much strength the dome has left, over its crown
   for (const c of S.casks) {                                                  // a lit cask: the seconds left on its fuse, and a bar burning down with it
     const secs = Math.max(0, c.t), hot = secs < 3, col = hot ? C.red : SAP.col, top = 4 * us, d = Math.hypot(c.x, c.y);
     if (offscreen(c.x, c.y)) { if (play) marker(c.a, 'Wyrmfire ' + Math.ceil(secs), 1, col); continue; }
@@ -4903,7 +4910,11 @@ $('labForce').addEventListener('click', () => {   // a wall of force in every op
   for (let k = 0; k < segs.length; k++) if (raiseForce(k)) did = true;
   if (did) sfx('ward');
 });
-$('labDome').addEventListener('click', () => { if (!S.demo && S.mode === 'play') raiseDome(DOME.dur[Math.max(1, S.col.dome)]); });
+$('labDome').addEventListener('click', () => {   // it covers the keep and no more
+  if (S.demo || S.mode !== 'play') return;
+  if (S.level < RINGS.length - 1) { floatText(0, -WALL_R * .55, 'The dome covers only the keep', DOME.col, 16, 2.6); say('The dome covers only the keep: lose the walls outside it first', DOME.col); return; }
+  raiseDome();
+});
 $('labNecro').addEventListener('click', () => { if (!S.demo && S.mode === 'play') spawnNecro(S.rot + S.mounts[0].a + rand(-.4, .4), Math.max(NECRO.from, S.wave)); });   // from about where the ballista is looking
 $('labWyv').addEventListener('click', () => spawnWyvern(S.rot + S.mounts[0].a + rand(-.5, .5), Math.max(WYV.from, S.wave)));   // from about where the ballista is looking
 $('labLord').addEventListener('click', () => {    // each press sends the next of them, the warlord last, from the side the ballista is looking

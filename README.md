@@ -211,18 +211,27 @@ for oil and lightning, and every button has a key.
     shut with timber behind it, and the wall of force is let go. It stands eight seconds at most.
     One breach at a casting at first, then two, then three, and a casting every 34, 30 and 26
     seconds. A breach the men-at-arms are holding is left to them.
-  - **Dome of warding** is the nineteenth lesson, and is learned three times. The mages spend it
-    only when the wall is close to going: a stretch of the wall or a tower under a third of its
-    strength and still being hit (a timbered breach, under half the timber), or a fuse with about
-    two seconds left to burn against standing wall. A shell of pale light goes up over the whole
-    citadel for six, eight or ten seconds, with the seconds left over its crown, and for that
-    long **nothing of theirs comes through it**: nobody gets in by a breach or a siege tower's
+  - **Dome of warding** is the nineteenth lesson, and is learned three times. **It covers the
+    keep and no more**, so the mages save it for when the keep is the last wall you hold and is
+    close to going: a stretch of it or a tower under three tenths of its strength and still being
+    hit (a timbered breach, under half the timber), a fuse with about two seconds left to burn
+    against standing wall, or the keep three fifths of the way to being overrun. On the outer and
+    inner walls it is never raised. A shell of pale light goes up over the keep, and while it
+    stands **nothing of theirs comes through it**: nobody gets in by a breach or a siege tower's
     ramp, blows on the wall do nothing, catapult stones burst on it, a wyvern's fire washes over
     it, and a cask of wyrmfire that goes off against it is wasted. It flares wherever something
     has been stopped. **A captain's own blows and fire come through it at 35%** (a captain at the
     wall, Father Tallow's fire, the Warlord's club); what his horde does under his eye does not.
-    Your own arrows, stones and spells go out through it freely. It can be raised again 80, 70 or
-    60 seconds after the last casting.
+    Your own arrows, stones and spells go out through it freely. **It has only so much
+    strength**: enough to stop 1,200, 1,800 or 2,400 points of harm (a stretch of the keep's wall
+    has 340). That runs down by itself in six, eight or ten seconds, and everything the dome
+    stops comes off it as well, at its full weight: a spear's blow, a stone (68), a cask (289),
+    the 65% of a captain's blow that it bears. What is left is shown over its crown (**DOME
+    58%**), and its panes go dark as it weakens. Nothing touching it, it fades when its time is
+    up; under a hard assault it is spent sooner, and **breaks**. Over four of the bot's
+    late games it stood three and a half seconds on average; about two domes in five were broken,
+    one in five was snuffed out, and the rest ran down. It can
+    be raised again 80, 70 or 60 seconds after the last casting.
 - **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
   bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
   Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
@@ -396,9 +405,9 @@ and more hits the later the wave.
   with a skull for a face, alone, with three more skulls going round him. He halts 170 out, well
   short of the wall, and comes no nearer. Three seconds after he is within 240 he begins to
   work, and he works again every eight seconds, one thing at a time. **The college's work is
-  undone first**, and its wards before anything. If the dome is up he snuffs it out: it goes
-  dark a pane at a time, and a necromancer already in reach when it is raised turns to it and
-  has it out in two and a half seconds. If walls of force are standing he unravels every one of
+  undone first**, and its wards before anything. If the dome is up he snuffs it out, whatever
+  strength it has left: it goes dark a pane at a time, and a necromancer already in reach when
+  it is raised turns to it and has it out in two and a half seconds. If walls of force are standing he unravels every one of
   them at one working, and those breaches are open again. If three or more of the dead your mages
   raised are standing, they are his at his next working, where they stand. Failing that, a giant the college has turned is the
   horde's again and goes back to walking on the wall. Otherwise **he gets the horde's own dead
@@ -542,7 +551,8 @@ fire, oil, hooves, falling stone and the chimes.
   of the dead, once as he arrives and once at each working, and a giant's roar, quieter, when he
   frees one the college had turned.
 - **Wards.** One soft rising note as a wall of force goes up, a low swell with a little air in it
-  as the dome is raised, and a thin glassy note falling away when a necromancer undoes either.
+  as the dome is raised, and a thin glassy note falling away when a necromancer undoes either or
+  the dome is broken.
   Each is quieter than the lesson chime, and nothing sounds while a ward stands or when something
   is stopped by one.
 - **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
@@ -628,7 +638,8 @@ send the next wave, raise a tower, hand out riders, muster a company of archers,
 their next lesson, skip ten waves, send a captain (each press sends the next of the ten, the Warlord
 last), send a wyvern, a siege tower, a party of sappers, a necromancer or a testudo of forty (each from about
 where the ballista is looking), put a wall of force in every open breach (it opens one first if there is
-none), raise the dome, muster
+none), raise the dome (on the keep only: it says so anywhere else, and **Lose this wall** twice
+gets you there), muster
 men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
 counterweight), dig the ditch (press again to cut it deeper), change the weather (each press
 brings rain, then fog, then a storm, then a clear sky), go straight to the ending (**Break the siege**: it is not recorded
@@ -715,7 +726,7 @@ columns fared (`relief`), and who made the kills (`by`: ballista, tower archers,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
 dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down, how many of those burst and how often one breathed (`wyvSeen`,
-`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how many walls of force the mages raised, how many breaches were shut behind one and how many a necromancer unravelled (`forces`, `forceShut`, `unwoven`), how many times the dome went up, how much harm it stopped (in the wall's own hit points), how many casks were wasted on it and how many times a necromancer snuffed it out (`domes`, `domeAte`, `domeCasks`, `snuffed`), how
+`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how many walls of force the mages raised, how many breaches were shut behind one and how many a necromancer unravelled (`forces`, `forceShut`, `unwoven`), how many times the dome went up, how much harm it stopped (in the wall's own hit points), how many seconds it stood in all, how many times it was broken by blows, how many casks went off against it and how many times a necromancer snuffed it out (`domes`, `domeAte`, `domeSecs`, `domeBroke`, `domeCasks`, `snuffed`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
 (`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
@@ -768,6 +779,9 @@ somewhere between waves 20 and 55, and about one in four has the keep overrun be
 12 campaigns, `RALLY.cap` at 3.5 gave 8 of 12, and over the last five waves a Warlord of 8 times a
 giant's strength gave 20 of 24, and one of 10 times with his rage at 1.5 gave 22 of 24. So the old
 levers no longer set how hard the end is, and the shipped numbers were left where they were.
+The wards themselves matter less to the bot than they look: with both learned but switched off
+it won 7 of 12, and with the dome cut down to the keep alone and given a strength that blows wear
+away (as it is now) it won 8 of 12, losing twice near wave 50 and twice at the hundredth wave.
 Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
 `CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
 line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,
