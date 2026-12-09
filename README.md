@@ -268,27 +268,54 @@ and more hits the later the wave.
 
 ![The five captains and the Warlord, each seen from the front and from behind: Old Thrum, an ogre with a kettledrum; Mother Marrow, robed, with antlers and a staff of bones; Eirwen, riding a white stag; Father Tallow, in a red bell of a robe crowned with candles; Corvin, on stilts in a beaked mask; and Hargast, in black plate with a sword as long as he is.](docs/captains.jpg)
 
-- **Captains.** Every tenth wave is led by one of the Warlord's captains, guarded by brutes. No
-  two look alike (see below). He comes to within sight of the wall, stops there for about forty
-  seconds working his craft, and then advances on the wall like a giant. Kill him and
-  his craft stops at once, and he leaves spoils. Each comes back in a later wave beside another,
-  and the Warlord brings two with him. The first two times a captain is beaten he is only driven
-  off; the third time he is slain, and the screen says so.
-  - **Old Thrum, Drummer of the Host** (waves 10, 60, 80): a squat ogre with a kettledrum slung
+![The four captains of the later waves, each seen from the front and from behind: Hesper, in a coat of wyvern hide with a fledgling on her glove and a lure whirling over her head; Master Hobb, broad, in a leather apron, with a hoist and a lantern over his head and a cog on his back; Dame Orla, in plate behind a tall blue pavise with a standard at her back; and Widow Sorrel, grey under a veil, with a distaff of cloud and mist round her feet.](docs/captains2.jpg)
+
+- **Captains.** Every tenth wave is led by captains of the Warlord, guarded by brutes. No
+  two look alike (see above). A captain comes to within sight of the wall, stops there for about
+  forty seconds working his craft, and then advances on the wall like a giant. Kill him and
+  his craft stops at once, and he leaves spoils. The first five come one at a time over the first
+  fifty waves. Three of them are slain where you meet them; the Ember-priest and the Hex-speaker
+  are only driven off, and come back beside the Warlord. From wave 60 four more come two at a
+  time, each of them twice: driven off the first time and slain the second, and the screen says
+  so.
+  - **Old Thrum, Drummer of the Host** (wave 10): a squat ogre with a kettledrum slung
     on his belly and a rack of trophies on his back. While he lives the whole horde marches three
     tenths faster, and the march is beaten quicker.
-  - **Mother Marrow, the Bone-caller** (20, 60, 90): tall, thin and antlered, ribs worn outside
+  - **Mother Marrow, the Bone-caller** (20): tall, thin and antlered, ribs worn outside
     her robe, hanging a little above the ground with skulls circling her. Every nine seconds a
     squad of their dead gets up, green, near where men have just fallen.
-  - **Eirwen Whitebreath, the Rime-witch** (30, 70, 90): rides a white stag with antlers of ice.
+  - **Eirwen Whitebreath, the Rime-witch** (30): rides a white stag with antlers of ice.
     Every nine seconds she freezes the tower nearest her for five and a half seconds. A frozen tower turns white and does not shoot.
     Turning the citadel takes a tower out of her reach.
-  - **Father Tallow, the Ember-priest** (40, 70, 100): a fat priest in a bell of red robes,
+  - **Father Tallow, the Ember-priest** (40, 100): a fat priest in a bell of red robes,
     crowned with lit candles and swinging a censer. Throws fire at the nearest tower, or at the
     wall if no tower is in reach.
-  - **Corvin Nine-tongues, the Hex-speaker** (50, 80, 100): a beaked mask under a crooked hat, a
+  - **Corvin Nine-tongues, the Hex-speaker** (50, 100): a beaked mask under a crooked hat, a
     cloak of feathers, and stilts. While he lives the wizard's orb and all the mages' spells go at
     less than half speed. A violet thread runs from his beak to the keep.
+  - **Hesper Hookglove, the Wyvern-keeper** (60, 80): a huntress in a coat of wyvern hide under a
+    wyvern's skull, a fledgling on her glove and a lure whirling over her head. Five seconds
+    after she comes into sight, and every eight after that, she whistles a wyvern down, for as
+    long as there are fewer than three in the air. The ones she calls take half as much again
+    to bring down, and while she is in the field every wyvern stoops again in a little over
+    four seconds, not seven. When she falls, the wyverns still up turn back into the dark.
+  - **Master Hobb, the Engine-wright** (60, 90): as broad as he is tall, in a leather apron, with
+    a maul, a cog on his back and his lantern hung from a hoist over his head. Every ten
+    seconds an engine is knocked together beside him, a catapult and then a ram, turn about:
+    up to four catapults standing and three rams rolling, and wreck one and another goes up in
+    its place. While he is in the field every catapult out there loads in half the time. His
+    engines outlive him, and the wave is not held until they are wrecked too.
+  - **Dame Orla Steelhedge, the Shield-marshal** (70, 90): bright plate, a crest across her helm,
+    a pavise as tall as her shoulder, a mace, and a standard at her back. From the moment she
+    takes the field every company big enough comes on as a testudo, and the brutes who set out
+    while she lives take two fifths more killing. When she falls, every shield on the field
+    comes down.
+  - **Widow Sorrel, the Fog-wife** (70, 80): grey under a long veil, with a distaff of cloud and
+    a spindle that never stops. Fog comes down as she comes into sight, whatever the weather
+    was, and it is thicker than the sky's own: nothing is seen beyond 150, not 200. She comes
+    in to 132 to stand inside it herself, so a captain who stands off with her at 188 is hidden
+    from your towers, your mages and the trebuchet. The ballista can still shoot blind into
+    the fog. When she falls the sky goes back to what it was doing.
 - **Siege towers.** From wave 15 a siege tower rolls up with every other wave and with every
   assault, two at a time from wave 45 and three from wave 75: timber on four wheels, hung with
   hides and pushed by its crew at about a giant's walk, with half a giant's strength. It batters
@@ -337,7 +364,12 @@ and more hits the later the wave.
   with no tower in reach it burns the wall. Then it climbs away and comes round again. Turn the
   ballista on it and it comes down in three to five seconds of fire, since its strength is
   measured in what your ballista throws: aim at the beast where you see it, and the bolts that
-  find it are drawn going up. A wyvern shot down falls outside the wall and crushes whatever is under it. Turning the
+  find it are drawn going up. A wyvern shot down coasts away from the wall on dead wings for a
+  second and a half and comes down on whoever is under it. It does not stop there: it cuts a
+  furrow through them, and what is left of it lies burning for six seconds (three in rain). A
+  giant in its way loses a tenth of his strength, and a catapult is wrecked. **Shot down as it
+  stoops or breathes, with the fire in its throat, it bursts where it lands**: everything small
+  within 44 dies, a giant loses a fifth, a captain a tenth, and catapults are wrecked. Turning the
   citadel while it breathes takes the tower out of the fire. The wave is not held while one is
   still up. Its hit points are over it, and a marker at the edge of the screen points to it.
 - **Weather.** From wave 9 the weather turns now and then. A spell of it lasts two or three
@@ -475,7 +507,9 @@ fire, oil, hooves, falling stone and the chimes.
 - **Weather.** Rain and fog are silent. A storm has far thunder: a low, soft roll a second or two
   after some of its flashes, never louder than the battle and never continuous.
 - **Captains.** They have no sound of their own beyond what their craft makes. Old Thrum
-  quickens the beat of the march while he lives, and Hargast groans like a giant when he falls.
+  quickens the beat of the march while he lives, Hesper's wyverns screech as they come, Master
+  Hobb's catapults and rams go up with a knock of timber, Dame Orla's shields come down with a clatter,
+  and Hargast groans like a giant when he falls.
 - **Victory.** Your horn's whole signal and the band, when the hundredth wave is held. Each of the
   college's lights bursts with a soft thump, a long way up.
 - **The relief column.** A soft horn far off, then its band coming on. The band again, close, and
@@ -541,7 +575,7 @@ join up with themselves, then 0.3 seconds of lead-out. The overall level is `AU.
 
 The **Lab** button (bottom right, once a run starts) can open a breach, give up the current wall,
 send the next wave, raise a tower, hand out riders, muster a company of archers, teach the mages
-their next lesson, skip ten waves, send a captain (each press sends the next of the six, the Warlord
+their next lesson, skip ten waves, send a captain (each press sends the next of the ten, the Warlord
 last), send a wyvern, a siege tower, a party of sappers or a testudo of forty (each from about
 where the ballista is looking), muster
 men-at-arms (twelve, and six more with each press), raise the trebuchet (press again for each
@@ -585,7 +619,13 @@ nothing about the camera: they run in flat field coordinates, and the drawing re
   every beat. Mother Marrow drifts, and throws her arms up when she calls the dead. Eirwen's stag
   trots, and she levels her staff at the tower she freezes. Father Tallow's candles gutter and his
   censer swings on its chain. Corvin strides on his stilts with his wings folded, and spreads them
-  when he stands off to speak his hex. Hargast walks with the point of his sword ahead of him,
+  when he stands off to speak his hex. Hesper's lure goes round over her head, faster when she
+  calls, and the fledgling on her glove mantles and beats its wings. Master Hobb rolls from foot
+  to foot with his maul on his shoulder, stands it on its head to read his plans, and throws it
+  up when a catapult is raised; the cog on his back turns, and the catapult comes up out of the
+  ground. Dame Orla grounds her pavise and levels her mace at your wall, and raises it when a
+  company locks shields. Widow Sorrel drifts, her spindle turning, with wisps of mist going
+  round her, and lifts her distaff as the fog thickens. Hargast walks with the point of his sword ahead of him,
   levels it at the keep while he stands off, raises it when he calls his guard, and at the wall
   brings it down over his head. The dead a captain raises are green, a tower he freezes is
   white. The college's hoarfrost is a pale patch with shards of ice standing in it, its dread a
@@ -623,7 +663,8 @@ what the college learned and when (`learned`), which captains were killed and in
 columns fared (`relief`), and who made the kills (`by`: ballista, tower archers, everything else,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
 dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
-came, how many were shot down and how often one breathed (`wyvSeen`, `wyverns`, `wyvBurns`), how
+came, how many were shot down, how many of those burst and how often one breathed (`wyvSeen`,
+`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
 (`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
@@ -657,10 +698,17 @@ wall to a lit cask in the last second or so of the fuse.
   portrait; `side` and `height` are angles). Delete it to get the view back.
 
 How hard the end is comes down mostly to `CAMP.bruteLate` (how fast brutes toughen after wave
-`CAMP.late`), then `RALLY.share`. Measured with the bot over full campaigns, weather on: at 2.3 it
-won about nine in ten, at 2.8 nine of twelve, at 3.2 (the shipped number) six of twelve, and at 3.4
-ten of twenty-four. Twelve campaigns is a small sample, so read one batch as "about half" and no
-finer; the losses fall mostly just after the wave-80 assault and in the last five waves.
+`CAMP.late`), then `RALLY.share`, and to who comes with the assaults. While the first five
+captains came back in pairs from wave 60, the bot won about nine campaigns in ten at 2.3, nine of
+twelve at 2.8, six of twelve at 3.2 (the shipped number) and ten of twenty-four at 3.4, and its
+losses fell mostly just after the wave-80 assault, when the Hex-speaker and the Drummer came
+together. The four later captains took that cliff away. Played out three times from each of eight
+saved wave-59 states, the bot won 13 of 24 under the old pairs and 18 of 24 under the new four,
+with every loss at the hundredth wave. Over full campaigns it won 25 of 36, about seven in ten,
+though those were played on gentler numbers for the four than the ones shipped. Raising
+`CAMP.bruteLate` to 3.8 did not change the count from wave 59. So for now the end is somewhat
+easier than "about half", and it is to be set again once the necromancers and the college's
+wards are in. Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
 `CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
 line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,
 and `LORD.war.hp` for the Warlord.

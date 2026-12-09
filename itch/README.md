@@ -84,7 +84,8 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > squads come on as a **testudo**, shields locked overhead, and arrows and bolts glance off
 > until the shields are beaten down: stones, fire and spells are what break it. From wave 25 it has **wyverns**
 > too, which circle the wall out of reach of everything but your ballista and burn your towers
-> until you turn and shoot them down. From wave 27 **sappers** run a cask of wyrmfire up to the
+> until you turn and shoot them down. One brought down ploughs through the horde and burns where
+> it lies, and one brought down with the fire in its throat bursts. From wave 27 **sappers** run a cask of wyrmfire up to the
 > wall under a timber screen. Shoot them down on the way, or the fuse is lit and you have eight
 > seconds to turn your soundest stretch of wall to face it. Lose a wall and you fall back to
 > the next one in: the outer wall, the inner wall, the keep, then nothing. Kill enough and you
@@ -95,10 +96,11 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > time. Fog hides the horde until it is close, and hides your towers from their catapults. A
 > storm carries off half your arrows and has the wizard throwing lightning twice as fast.
 >
-> **Five named captains** lead the worst of it, each with a spell of his or her own: Old Thrum the
+> **Nine named captains** lead the worst of it, each with a craft of his or her own. Old Thrum the
 > Drummer, Mother Marrow the Bone-caller, Eirwen the Rime-witch, Father Tallow the Ember-priest
-> and Corvin the Hex-speaker. On the hundredth wave Hargast, Lord of the Long Siege, comes
-> himself.
+> and Corvin the Hex-speaker come one at a time. From wave 60 Hesper the Wyvern-keeper, Master
+> Hobb the Engine-wright, Dame Orla the Shield-marshal and Widow Sorrel the Fog-wife come two at
+> a time. On the hundredth wave Hargast, Lord of the Long Siege, comes himself.
 >
 > It is beatable, and it is very tough. Your siege is saved as you go, so you can leave and take
 > it up again.

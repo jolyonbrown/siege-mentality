@@ -372,9 +372,9 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 25h25v-6H6z"/><path d="M8 19c0-7 3-10 10.5-10S29 12 29 19"/><circle cx="12" cy="29.5" r="4"/><circle cx="26" cy="29.5" r="4"/><path d="M31 22h5"/></svg>
         <div><h3>Relief column</h3><p>Every fourth wave, three wagons make for the wall with masons, riders and oil. Raiders run out to stop them. Shoot the raiders down, and each wagon that gets in delivers.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 29 4 12l9 7 7-12 7 12 9-7-2 17z" style="stroke:var(--vermilion)"/><path d="M6 34h28" style="stroke:var(--vermilion)"/></svg>
-        <div><h3>Captains</h3><p>Every tenth wave, one of the Warlord's captains comes with the assault. He halts out in the field and works against you until he is dead. No two look alike. Old Thrum the Drummer, an ogre with a kettledrum, quickens the whole horde. Mother Marrow the Bone-caller, antlered and afloat, raises its dead. Eirwen the Rime-witch, on her white stag, freezes a tower, and Father Tallow the Ember-priest, crowned with candles, burns one. Corvin the Hex-speaker, on his stilts, smothers your mages. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. With the last wave comes Hargast, the Warlord himself, in black plate and taller than a giant: kill him and his horde breaks and runs.</p></div></li>
+        <div><h3>Captains</h3><p>Every tenth wave, captains of the Warlord come with the assault. A captain halts out in the field and works against you until he is dead. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. No two look alike. The first five come one at a time. Old Thrum the Drummer, an ogre with a kettledrum, quickens the whole horde. Mother Marrow the Bone-caller, antlered and afloat, raises its dead. Eirwen the Rime-witch, on her white stag, freezes a tower, and Father Tallow the Ember-priest, crowned with candles, burns one. Corvin the Hex-speaker, on his stilts, smothers your mages. From wave 60 four more come two at a time. Hesper the Wyvern-keeper, with a fledgling on her glove, whistles wyverns down, tougher ones that stoop more often, and they leave when she falls. Master Hobb the Engine-wright, under his own hoist and lantern, has catapults and rams knocked together beside him, and every catapult loads twice as fast while he stands there. While Dame Orla the Shield-marshal stands behind her pavise, every company comes on as a testudo and the brutes are harder to kill, and every shield drops when she falls. Widow Sorrel the Fog-wife, grey under her veil, brings a fog thicker than the sky's own. A captain who stands off with her is hidden in it from all but the ballista, so kill her first. It lifts when she falls. With the last wave comes Hargast, the Warlord himself, in black plate and taller than a giant: kill him and his horde breaks and runs.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15c5-6 10-6 14 1l3 5 3-5c4-7 9-7 14-1-5-1-8 1-10 5l-4 9h-6l-4-9c-2-4-5-6-10-5z" style="stroke:var(--vermilion)"/><path d="M20 29v6" style="stroke:var(--vermilion)"/></svg>
-        <div><h3>Wyverns</h3><p>From wave 25 a wyvern comes in over the heads of the horde. It circles the wall where no tower, spell or rider can touch it, and every few seconds it stoops on the nearest tower and burns it. Only the ballista reaches it: point at the beast itself and the bolts climb to it. Bring it down and it falls on whoever is underneath. Turning the tower out of its way spares the tower, and the wall takes the fire instead.</p></div></li>
+        <div><h3>Wyverns</h3><p>From wave 25 a wyvern comes in over the heads of the horde. It circles the wall where no tower, spell or rider can touch it, and every few seconds it stoops on the nearest tower and burns it. Only the ballista reaches it: point at the beast itself and the bolts climb to it. Bring it down and it coasts out over the horde on dead wings, cuts a furrow through them and lies there burning. Bring it down as it stoops, with the fire in its throat, and it bursts where it lands. Turning the tower out of its way spares the tower, and the wall takes the fire instead.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 30 13 8h12l2 22z" style="stroke:var(--vermilion)"/><path d="M12.5 16h13M12 23h14.5" style="stroke:var(--vermilion)"/><circle cx="13.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><circle cx="24.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><path d="M25 9l10 4" style="stroke:var(--vermilion)"/></svg>
         <div><h3>Siege towers</h3><p>From wave 15 siege towers roll up with the horde. One that reaches the wall drops its ramp, and they climb it and come straight over, breach or no breach. It batters nothing, but it is timber and fire is what it fears: boiling oil, fire pots and the mages' fireball eat it fast, and stones break it. Stop it on the way in. If it gets there, the men-at-arms hold the ramp while you burn it.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 11h9v8H5zM15.5 11h9v8h-9zM26 11h9v8h-9zM5 21h9v8H5zM15.5 21h9v8h-9zM26 21h9v8h-9z" style="stroke:var(--vermilion)"/></svg>
@@ -497,10 +497,11 @@ const HV = {                                   // big things with a number on th
    reaches it but the ballista, and every few seconds stoops on the nearest tower and burns it (the wall, if no tower is near). Shot down, it falls on whoever is under it. */
 const SAGA = { show: 4, all: 9, keep: 11, fade: 2.5, dim: '#8f99bd', why: { stone: ' is knocked down by a catapult', fire: ' is burned down by the Ember-priest', breach: ' comes down with its wall', wyvern: ' is burned down by a wyvern', battered: ' is battered down' } };   // the chronicle: how many lines show, and how many while paused; how long a line stays, and how long it takes to go; what is said of a tower lost
 const WYV = { from: 25, every: 3, two: 61, max: 3, r: 14, orbit: 64, near: 30, spd: 44, turn: .2, high: 26, low: 34, first: 4, cd: 7, stoop: 1.3, burn: 1.7, climb: 1.5, arc: 1.1, fire: .32, wall: 30,
-  secs: [3.2, 4.4], fall: 1.1, crush: 30, score: 40, bot: 2500, lean: .73, col: '#7fe0b4' };   // how big a mark it is; how far out it circles and hangs, how fast, how high; seconds before its first stoop and between them; how long each part of a stoop takes; how far round it looks for a tower; what a breath takes off a tower (a share of the wall's strength) or off the wall; how many seconds of the ballista's whole fire it takes, first and last; its fall, and how wide it lands
-/* The warlord and his five captains. A captain comes with the assault that closes a chapter, the warlord with the last wave of all. Each halts out in the field and
-   works one thing against the citadel for as long as he lives; when he has stood there long enough he comes on to the wall himself. Twice a captain is only driven
-   off, to come back with another; the third time he is killed. Kill the warlord and what is left of the horde runs. */
+  secs: [3.2, 4.4], glide: 1.5, coast: 46, skid: .9, plough: 11, crush: 26, lie: 8, pyre: 15, pyreT: 6, burst: 44, burstHv: .2, score: 40, bot: 2500, lean: .73, col: '#7fe0b4' };   // how big a mark it is; how far out it circles and hangs, how fast, how high; seconds before its first stoop and between them; how long each part of a stoop takes; how far round it looks for a tower; what a breath takes off a tower (a share of the wall's strength) or off the wall; how many seconds of the ballista's whole fire it takes, first and last; its fall, and how wide it lands
+/* The warlord and his nine captains. A captain comes with the assault that closes a chapter, the warlord with the last wave of all. Each halts out in the field and
+   works one thing against the citadel for as long as he lives; when he has stood there long enough he comes on to the wall himself. The first five come one at a
+   time, over the first fifty waves. The other four come two at a time over the next forty: the first time one of them is only driven off, the second he is killed.
+   Two of the first five get away, and stand beside the warlord at the end. Kill the warlord and what is left of the horde runs. */
 /* Siege towers. From wave 15 the horde pushes one up with it every other wave, and more of them as the siege goes on. It batters nothing. Once it stands against the wall its ramp comes
    down, and from then on the men round it go up it and over, a few a second, as they would through a breach, whatever stretch of wall is turned to face it. It is timber and hides:
    fire, burning oil and a mangonel's stone are what it fears. */
@@ -541,8 +542,12 @@ const LORD = { stand: 188, hold: 38, hp: 1.4, share: .1, guard: 7, guardW: .06, 
   frost: { who: 'Eirwen',        name: 'Eirwen Whitebreath',  title: 'the Rime-witch',         does: 'she freezes your towers',            col: '#bcd8ff', cd: 9, dur: 5.5, arc: 1.3, tall: 5.4 },          // she freezes the nearest tower within this arc of her, for this long
   fire:  { who: 'Father Tallow', name: 'Father Tallow',       title: 'the Ember-priest',       does: 'he burns your towers',               col: '#ffb640', cd: 6.5, tower: 1.5, wall: 40, tall: 5.5 },       // his fire against a tower (as so many catapult stones) and against the wall
   hex:   { who: 'Corvin',        name: 'Corvin Nine-tongues', title: 'the Hex-speaker',        does: 'your mages falter while he lives',   col: '#b79cff', slow: .45, tall: 5.3 },                      // the college and the wizard's orb work at this rate
+  wyrm:  { who: 'Hesper',        name: 'Hesper Hookglove',    title: 'the Wyvern-keeper',      does: 'she whistles wyverns down on you',   col: '#6fe3c8', cd: 8, first: 5, max: 3, quick: .6, hard: 1.5, tall: 5.5 },       // she keeps this many in the air, and while she is in the field every wyvern stoops again this much sooner; the ones she calls take this much more bringing down
+  wright: { who: 'Master Hobb',  name: 'Master Hobb',         title: 'the Engine-wright',      does: 'he raises engines where he stands', col: '#e2b07a', cd: 10, first: 6, max: 4, at: [.2, -.2, .38, -.38], rams: 3, quick: .5, tall: 6.1 },   // a catapult and then a ram, turn about (never more of his own than this standing, or rolling); and while he is in the field every catapult out there loads in this share of the time
+  shield: { who: 'Dame Orla',    name: 'Dame Orla Steelhedge', title: 'the Shield-marshal',    does: 'they march under shields while she lives', col: '#9fb8e8', tes: 1, tough: 1.4, tall: 6.1 },   // the share of companies that come on under shields, and how much harder the brutes who set out while she lives are to kill
+  fog:   { who: 'Widow Sorrel',  name: 'Widow Sorrel',        title: 'the Fog-wife',           does: 'she brings the fog with her',        col: '#d5dbe0', cd: 8, see: 150, stand: 132, tall: 5.5 },   // her fog is thicker than the sky's own: she has to stand this close to be inside it herself, and a captain who stands off with her is hidden
   war:   { who: 'Hargast',       name: 'Hargast',             title: 'Lord of the Long Siege', does: 'kill him and the siege is broken',   col: '#f2b632', cd: 11, n: 6, rage: 1.2, hp: 5, share: .05, hold: 12, r: 13, spd: 6, dps: 16, score: 500, tall: 5.15 } };   // he calls up more of his guard, every blow on the wall lands harder, and he takes some killing
-const LORDS = { 10: ['drum'], 20: ['bones'], 30: ['frost'], 40: ['fire'], 50: ['hex'], 60: ['drum', 'bones'], 70: ['frost', 'fire'], 80: ['hex', 'drum'], 90: ['bones', 'frost'], 100: ['war', 'fire', 'hex'] };   // who comes with which wave
+const LORDS = { 10: ['drum'], 20: ['bones'], 30: ['frost'], 40: ['fire'], 50: ['hex'], 60: ['wyrm', 'wright'], 70: ['shield', 'fog'], 80: ['wyrm', 'fog'], 90: ['wright', 'shield'], 100: ['war', 'fire', 'hex'] };   // who comes with which wave
 const lastStand = role => Math.max(...Object.keys(LORDS).filter(w => LORDS[w].includes(role)));
 const lordNews = w => { const L = LORDS[w]; return !L ? '' : L.length === 1 || L[0] === 'war' ? LORD[L[0]].name + ', ' + LORD[L[0]].title : LORD[L[0]].who + ' and ' + LORD[L[1]].who + ' lead them'; };   // what the wave's banner says of them
 const cap = t => t[0].toUpperCase() + t.slice(1);
@@ -589,7 +594,8 @@ function snap(w) {                                // the siege as it stands when
   return { wave: w, lab: S.lab, level: S.level, t: Math.round(S.t), kills: S.kills, crates: S.crates, stats: { ...S.stats }, oil: S.oil.max, sortie: S.sortie.n, stone: S.stone,
     rings: S.rings.map(r => r.segs.map(q => [q.gap ? 0 : Math.round(q.hp), q.wood ? 1 : 0])), mounts: S.mounts.slice(1).map(m => ({ slot: m.slot, type: m.type, lvl: m.lvl, hp: +(m.hp / m.max).toFixed(2) })), fell: S.fell.slice(),
     col: { k: S.col.k, t: Math.round(S.col.t), bolt: S.col.bolt, missile: S.col.missile, gas: S.col.gas, frost: S.col.frost, fire: S.col.fire, dread: S.col.dread, risen: S.col.risen, thrall: S.col.thrall }, comp: S.companies.map(c => [c.slot, c.n]), rally: [S.rally.taken, S.kills - S.rally.from, S.rally.need],
-    guard: S.guard.max, treb: S.treb.n, ditch: S.ditch.lvl, sky: [S.sky.kind, S.sky.left, S.sky.next, S.sky.bag.join(' '), S.sky.was], tally: JSON.parse(JSON.stringify(S.tally)), seen: Object.keys(seen) };
+    /* (the Fog-wife's fog is hers, not the sky's: what is kept is the weather she covered) */
+    guard: S.guard.max, treb: S.treb.n, ditch: S.ditch.lvl, sky: [S.sky.hers ? S.sky.kept[0] : S.sky.kind, S.sky.hers ? S.sky.kept[1] : S.sky.left, S.sky.next, S.sky.bag.join(' '), S.sky.was], tally: JSON.parse(JSON.stringify(S.tally)), seen: Object.keys(seen) };
 }
 function keep() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 function restore(q) {                             // a siege taken up again from a snap: the field is empty, and that wave begins
@@ -617,7 +623,7 @@ function newGame(demo) {
     stats: { rate: 1, multi: 3, pierce: 0 },
     oil: { n: 3, max: 3, t: 0 }, wiz: { t: WIZ.cd, face: null }, col: { k: 0, t: 0, bolt: 1, missile: 0, gas: 0, frost: 0, fire: 0, dread: 0, risen: 0, thrall: 0, mT: 1, gT: 3, fT: 2, bT: 4, dT: 5, rT: 6, tT: 3, cast: 0, glow: 0 }, missiles: [], clouds: [], frosts: [], dreads: [], balls: [], allies: [], thralls: [], rites: [], wyverns: [], casks: [], blasts: [], shards: [], stones: [], dusts: [], ditch: { lvl: 0, hp: new Array(DITCH.n).fill(0), at: new Array(DITCH.n).fill(-99), dug: false }, sky: { kind: '', left: 0, next: SKY.from, bag: ['rain'], was: '', rain: 0, fog: 0, storm: 0, burn: 1, bog: 1, see: FOG_R, blind: false, wiz: 1, lose: 0, aim: 0, flashT: 3, thunderT: 0, bolt: null }, treb: { n: 0, a: -Math.PI / 2, want: -Math.PI / 2, cd: 0, st: 'load', t: 0, tx: 0, ty: 0, peek: 0, has: false, out: false, pop: 0 }, said: [], companies: [], volleys: [], stone: 0, fell: [0, 0, 0, 0, 0], lab: false, strikes: [], scars: [], flash: 0, botWizT: 1, slicks: [], zaps: [], pops: [], shells: [], fires: [], sally: null, relief: null, rally: { from: 0, need: 0, taken: 0 }, inside: 0, insideH: 0, atWall: 0, garT: 0,
     sortie: { n: 1 }, guard: { max: 0, n: 0, a: 0, st: 'rest', way: null, post: -1, t: 0, cd: 0, hurt: 0, press: 0, big: null, fight: 0, pop: 0 }, riders: [], flung: [], riderId: 0, botHornT: 0, tally: { pours: 0, sorties: 0, crates: 0, got: 0, towersLost: 0, retakes: 0, barricades: 0, strikes: 0, relief: [0, 0, 0], by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], at: {}, peak: 0, shed: 0, fled: 0, ring: '', tw: '' },
-    wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
+    wave: 0, rage: 1, rage0: 1, haste: 1, hex: 1, tough: 1, stoops: 1, engines: 1, rout: 0, bruteHp: UT[1].hp, waveT: 0, queue: [], lastSpawnT: 0, calm: 0, cleared: true, gateT: 5, demoT: .4, crates: 0, gateId: 0,
     fronts: [], frontT: 0,
     kills: 0, heavies: [], gates: [], rgates: [], rocks: [], texts: [], sq: [], liveSq: [],
     banner: null, shake: 0, overT: 0, fete: null, log: [],
@@ -886,12 +892,12 @@ function spawnSquad(type, n, ang, dist, tes) {
       const row = (k / cols) | 0, inRow = row === rows - 1 ? n - row * cols : cols, u = (row - (rows - 1) / 2) * sp + (dist ? 0 : rows * sp / 2), v = (k % cols - (inRow - 1) / 2) * sp;
       ux[un] = cx + rx * u - ry * v; uy[un] = cy + ry * u + rx * v; uhp[un] = 1; ut[un] = 0; usq[un] = id; uin[un] = 0; ugate[un] = 0; ush[un] = TES.hits; un++;
     }
-    say('A testudo comes on in the ' + compass(ang), TES.col); if (!S.demo) hint('tes', 'A testudo: shields locked overhead. Arrows and bolts glance off until the shields are beaten down. Stones, fire, oil and spells go straight through', 8);
+    if (!S.shields) say('A testudo comes on in the ' + compass(ang), TES.col); if (!S.demo) hint('tes', 'A testudo: shields locked overhead. Arrows and bolts glance off until the shields are beaten down. Stones, fire, oil and spells go straight through', 8);
     return q;
   }
   for (let k = 0; k < n; k++) {
     const a = rand(TAU), d = Math.sqrt(Math.random()) * blob;
-    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = type ? S.bruteHp : 1; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; ush[un] = 0; un++;
+    ux[un] = cx + Math.cos(a) * d; uy[un] = cy + Math.sin(a) * d; uhp[un] = type ? Math.round(S.bruteHp * S.tough) : 1; ut[un] = type; usq[un] = id; uin[un] = 0; ugate[un] = 0; ush[un] = 0; un++;
   }
   return S.sq[id];
 }
@@ -917,7 +923,7 @@ function spawnHeavy(kind, ang, hp, dist = SPAWN_R + 12) {
 }
 function spawnLord(role, ang, w = Math.max(1, S.wave), last = w >= lastStand(role)) {   // a captain, or the warlord, and the brutes who walk with him
   const L = LORD[role], h = spawnHeavy('lord', ang, Math.round(giantHp(w) * (L.hp || LORD.hp)));
-  h.role = role; h.last = last; h.hold = L.hold || LORD.hold; h.pow = 3; h.cast = 0; h.mark = -1;
+  h.role = role; h.last = last; h.hold = L.hold || LORD.hold; h.stand = L.stand || LORD.stand; h.pow = L.first || 3; h.cast = 0; h.mark = -1;
   for (const k of ['r', 'spd', 'dps', 'score']) if (L[k]) h[k] = L[k];
   spawnSquad(1, (LORD.guard + w * LORD.guardW) * (role === 'war' ? 2 : 1), ang);
   say(L.who + ', ' + L.title + ', takes the field in the ' + compass(ang), L.col);
@@ -943,11 +949,34 @@ function lordWork(h, dt, d, a) {                  // what a captain does to you 
     let ta = a, near = ROCK_ARC, tw = false; if (!S.sky.blind) for (const q of S.mounts) if (q.type !== 'bow') { const da = Math.abs(angDiff(S.rot + q.a, a)); if (da < near) { near = da; ta = S.rot + q.a; tw = true; } }
     S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: .8 + d / 170, tw, fire: true }); h.cast = 1; sfx('pot');
   } else if (h.role === 'war') { spawnSquad(1, L.n, a + rand(-.25, .25)); h.cast = 1; }   // more of his guard, out of the dark behind him
+  else if (h.role === 'fog') h.cast = 1;                                     // (the distaff goes up now and then: it is her being there that brings the fog)
+  else if (h.role === 'wyrm') {                                              // one more wyvern, out of the dark behind her, whenever she has fewer than three in the air
+    if (S.wyverns.reduce((n, q) => n + (q.hp > 0), 0) >= L.max) { h.pow = 2; return; }
+    if (!h.said) { h.said = true; say(L.who + ' whistles a wyvern down', L.col); }
+    const v = spawnWyvern(a + rand(-.35, .35)); if (v) v.hp = v.max = Math.round(v.max * L.hard); h.cast = 1; S.tally.called = (S.tally.called || 0) + 1;
+  } else if (h.role === 'wright') {                                          // one more engine, knocked together beside him: a catapult and then a ram, turn about, for as long as he has fewer of each than he may
+    h.made = (h.made || []).filter(q => q.hp > 0); h.rams = (h.rams || []).filter(q => q.hp > 0);
+    const k = L.at.findIndex((_, i) => !h.made.some(q => q.slot === i)), cat = h.made.length < L.max && k >= 0, ram = h.rams.length < L.rams;
+    if (!cat && !ram) { h.pow = 2; return; }
+    let c; h.turn = !h.turn;
+    if (cat && (h.turn || !ram)) { c = spawnHeavy('cat', a + L.at[k], 50 + S.wave * 10, Math.max(CAT_R, d) + 8); c.slot = k; c.cd = 5; h.made.push(c); S.tally.raised = (S.tally.raised || 0) + 1; }
+    else { c = spawnHeavy('ram', a + (h.rams.length % 2 ? -.09 : .09), ramHp(S.wave), d - 12); h.rams.push(c); S.tally.rammed = (S.tally.rammed || 0) + 1; }
+    c.built = S.t; h.cast = 1; puff(c.x, c.y, 16, 1, 60, 3.6, .7); floatText(c.x, c.y, c.kind === 'cat' ? 'A catapult is raised' : 'A ram is built', L.col, 15, 2.2); sfx('wood'); if (!h.said) { h.said = true; say(L.who + ' sets them to building engines', L.col); }
+  }
+}
+function herFog(on) {                              // the Fog-wife's own weather. It comes with her whatever the sky was doing, and goes with her: what the sky was doing before, it goes back to
+  const q = S.sky; if (on === !!q.hers) return;
+  if (on) { q.hers = 1; q.kept = [q.kind, q.left]; q.kind = 'fog'; q.left = 99; say(LORD.fog.who + ' brings the fog with her', LORD.fog.col); hint('sky-fog', SKY.fog.how, 8); return; }
+  const [k, n] = q.kept || ['', 0]; q.hers = 0; q.kept = null; q.kind = k; q.left = n; if (k !== 'fog') say(SKY.fog.off, C.gold);
+  if (!k) { q.was = 'fog'; q.next = Math.max(q.next, S.wave + SKY.gap[0]); } else if (k === 'storm') q.flashT = 1.2;
 }
 function lordFalls(h) {
   const L = LORD[h.role]; S.log.push({ ev: 'lord', role: h.role, wave: S.wave, t: Math.round(S.t), last: h.last });
   say(L.who + (h.last ? ' is slain' : ' is driven off'), C.gold);
   if (h.role === 'war') { sfx('groan'); rout(); return; }
+  if (h.role === 'wyrm') { let n = 0; for (const v of S.wyverns) if (v.hp > 0 && v.st !== 'out') { v.st = 'out'; v.t = 0; v.breath = 0; v.mark = -1; n++; } if (n) say('Her wyverns go back into the dark', C.gold); }   // they came at her whistle, and without it they go
+  else if (h.role === 'shield') { let n = 0; for (const id of S.liveSq) if (S.sq[id].tes > 0) { breakTes(S.sq[id]); n++; } if (n) say('Their shields come down', C.gold); }                                          // nobody is left to hold them to it
+  else if (h.role === 'fog' && !S.heavies.some(q => q !== h && q.kind === 'lord' && q.role === 'fog' && q.hp > 0)) herFog(false);
   if (h.last) banner(L.who + ' is slain', cap(L.title), 2.8); else floatText(h.x, h.y - 16, L.who + ' is driven off', C.gold, 17, 2.6);
   const r = pickReward(true); if (r) grant(r, h.x, h.y);
 }
@@ -1238,6 +1267,7 @@ function setSky(kind, waves) {                     // the weather turns: a spell
 }
 function turnSky(w) {                             // as each wave begins: a spell of weather runs out its waves, and after some clear ones another sets in. Returns a line for the wave's banner when one does
   const q = S.sky, pick = v => v[0] + (Math.random() * (v[1] - v[0] + 1) | 0), was = q.kind; if (S.demo) return '';
+  if (q.hers) { S.tally.sky = S.tally.sky || {}; S.tally.sky.fog = (S.tally.sky.fog || 0) + 1; return ''; }   // while the Fog-wife lives the sky's own weather waits
   if (q.kind && --q.left <= 0) { setSky(''); q.next = w + pick(SKY.gap); }
   if (w === WAVES) setSky('storm', 1);                                        // the last wave is fought under a storm
   else if (!q.kind && w >= q.next) {
@@ -1251,7 +1281,8 @@ function stepSky(dt) {                            // it comes on and passes over
   const q = S.sky, r = dt / SKY.turn;
   for (const k of SKY.kinds) q[k] = clamp(q[k] + (q.kind === k ? r : -r), 0, 1);
   q.burn = 1 - (1 - SKY.rain.burn) * q.rain; q.bog = 1 - (1 - SKY.rain.bog) * q.rain;
-  q.see = FOG_R - (FOG_R - SKY.fog.see) * ease(q.fog); q.blind = q.fog > .5;
+  q.thick = clamp((q.thick || 0) + (q.hers ? r : -r), 0, 1); q.far = lerp(SKY.fog.see, LORD.fog.see, ease(q.thick));   // her fog closes in further than the sky's own
+  q.see = FOG_R - (FOG_R - q.far) * ease(q.fog); q.blind = q.fog > .5;
   q.wiz = 1 + (SKY.storm.wiz - 1) * q.storm; q.lose = SKY.storm.lose * q.storm; q.aim = SKY.storm.aim * q.storm;
   if (q.storm > .5 && (q.flashT -= dt) <= 0) {                                // lightning out beyond the field, and after it the thunder
     q.flashT = rand(SKY.storm.flash[0], SKY.storm.flash[1]); q.bolt = { a: -Math.PI * rand(.33, .67), t: 0, seed: rand(1000) }; S.flash = Math.max(S.flash, .34); if (Math.random() < .7) q.thunderT = rand(.8, 1.9);
@@ -1306,7 +1337,10 @@ function startWave() {
   if (w === 3) hint('ram', 'Rams hit one stretch of wall hard. Shoot them down, or turn a fresh stretch to face them', 6);
 }
 function spawn(e) {
-  if (e.kind === 'grunt' || e.kind === 'brute') { spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a, 0, e.tes); }
+  if (e.kind === 'grunt' || e.kind === 'brute') {
+    const hers = !e.tes && e.kind === 'grunt' && e.n >= TES.min && S.shields > 0 && Math.random() < S.shields, q = spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a, 0, e.tes || hers);
+    if (hers && q) { const h = S.heavies.find(h => h.kind === 'lord' && h.role === 'shield' && h.hp > 0); if (h) { h.cast = 1; if (!h.said) { h.said = true; say(LORD.shield.who + ' has them lock shields', LORD.shield.col); } } }
+  }
   else if (e.kind === 'crate') spawnCrate(e.a, e.spare);
   else if (e.kind === 'rgate') addRedGate(e.a);
   else if (e.kind === 'relief') sendRelief();
@@ -1342,7 +1376,7 @@ function stepWaves(dt) {
   const q = S.queue;
   while (q.length && q[0].t <= S.waveT) { spawn(q.shift()); S.lastSpawnT = S.waveT; }
   if (q.length) return;
-  if (un === 0 && !S.heavies.some(h => h.kind !== 'crate') && !S.wyverns.length && !S.casks.length) {   // (a wave is not held while a fuse is still burning)
+  if (un === 0 && !S.heavies.some(h => h.kind !== 'crate') && !S.wyverns.some(v => v.st !== 'dead') && !S.casks.length) {   // (a wave is not held while a fuse is still burning)
     if (!S.cleared) { S.cleared = true; masons(.2); floatText(0, -WALL_OUT - 26, 'Wave held. Masons patch the wall', C.vellum, 16, 2); if (S.wave) say('Wave ' + S.wave + ' is held. Masons patch the wall', C.gold); S.guard.n = S.guard.max; }
     S.calm += dt;
     if (S.wave >= WAVES) { if (S.calm > 2.2) win(); }
@@ -1690,8 +1724,8 @@ function trebTarget() {                           // where its next stone should
     const v = w + 9 * h.hp / h.max; if (v > best) { best = v; bh = h; }
   }
   if (!bh) return shellTarget(0, 0, TREB.min, TREB.max, true, 80, null, 0, TREB.crowd);
-  const d = Math.hypot(bh.x, bh.y), still = bh.kind === 'cat' && d <= CAT_R || bh.kind === 'lord' && bh.hold > 0 && d <= LORD.stand;   // led by as far as it will have come when the stone lands
-  const stop = bh.kind === 'cat' ? CAT_R : bh.kind === 'lord' && bh.hold > 0 ? LORD.stand : TREB.min * .85;                    // a catapult stops where it shoots from, a captain where he means to stand
+  const d = Math.hypot(bh.x, bh.y), still = bh.kind === 'cat' && d <= CAT_R || bh.kind === 'lord' && bh.hold > 0 && d <= bh.stand;   // led by as far as it will have come when the stone lands
+  const stop = bh.kind === 'cat' ? CAT_R : bh.kind === 'lord' && bh.hold > 0 ? bh.stand : TREB.min * .85;                    // a catapult stops where it shoots from, a captain where he means to stand
   const nd = still ? d : Math.max(stop, d - bh.spd * (TREB.fly + TREB.let) * (S.frosts.length && inZone(S.frosts, bh.x, bh.y) ? FROST.slow : 1));
   ST.x = bh.x * nd / d; ST.y = bh.y * nd / d; return true;
 }
@@ -1962,27 +1996,64 @@ function stepGuard(dt) {
   if (!way.kind && (g.t += dt) >= GUARD.wall) { barricade(segs.indexOf(way), true); g.way = null; g.st = 'rest'; }
 }
 function spawnWyvern(ang, w = Math.max(1, S.wave)) {
-  if (S.wyverns.length >= WYV.max) return null;
+  if (S.wyverns.reduce((n, v) => n + (v.hp > 0), 0) >= WYV.max) return null;
   const hp = Math.max(40, Math.round(lerp(WYV.secs[0], WYV.secs[1], clamp((w - WYV.from) / (WAVES - WYV.from), 0, 1)) * 8 * S.stats.rate * S.stats.multi));   // measured in what the ballista throws, since nothing else can touch it
   const v = { x: Math.cos(ang) * (SPAWN_R + 10), y: Math.sin(ang) * (SPAWN_R + 10), z: WYV.high + 16, hp, max: hp, r: WYV.r, st: 'in', t: 0, cd: WYV.first, dir: Math.random() < .5 ? 1 : -1, face: ang + Math.PI, flash: 0, age: 0, seed: rand(100), mark: -1, breath: 0 };
   S.wyverns.push(v); S.tally.wyvSeen = (S.tally.wyvSeen || 0) + 1; sfx('screech'); say('A wyvern comes in from the ' + compass(ang), WYV.col);
   if (!S.demo) hint('wyvern', 'A wyvern. Nothing reaches it but the ballista: turn it on the beast before it burns your towers', 7);
   return v;
 }
+function wyvPlough(v, R) {                        // whoever is under it, or in its way: the small ones die, catapults are wrecked, and anything bigger is hurt once
+  killSrc = 0; splash(v.x, v.y, R, 99); killSrc = 2;
+  for (const h of S.heavies) if (h.kind !== 'crate' && h.hp > 0 && !h.inside && !v.hit.includes(h) && Math.hypot(h.x - v.x, h.y - v.y) < R + h.r * S.unitScale) { v.hit.push(h); h.hp -= h.kind === 'cat' ? h.max : Math.max(60, h.max * .1); h.flash = 1; }
+}
+function wyvBurst(v) {                            // brought down with the fire still in its throat: it goes up where it lands
+  const us = S.unitScale, R = WYV.burst * us, x = v.x, y = v.y;
+  killSrc = 0; splash(x, y, R, 99); killSrc = 2;
+  for (const h of S.heavies) if (h.kind !== 'crate' && h.hp > 0 && !h.inside && Math.hypot(h.x - x, h.y - y) < R + h.r * us) { h.hp -= h.kind === 'cat' ? h.max : Math.max(60, h.max * WYV.burstHv * (h.kind === 'lord' ? .5 : 1)); h.flash = 1; if (h.kind === 'siege') h.burnT = S.t; }
+  v.st = 'dead'; v.t = 0; v.burst = 1; S.tally.wyvBurst = (S.tally.wyvBurst || 0) + 1;
+  if (S.fires.length < 28) S.fires.push({ x, y, r: R * .6, t: 0, dur: WYV.pyreT * S.sky.burn });
+  S.scars.push({ x, y, r: R * .8, t: 0 }); if (S.scars.length > 6) S.scars.shift();
+  puff(x, y, 44, 2, 170, 5, .8); puff(x, y, 18, 1, 90, 4, 1.1); puff(x, y, 10, 0, 120, 3.4, .6); S.shake = Math.max(S.shake, 13); S.flash = Math.max(S.flash, .5); if (S.pops.length < 90) S.pops.push({ x, y, r: R, t: 0 });
+  S.blasts.push({ x, y, r: R * .8, t: 0, wall: false, seed: rand(1000), hot: 1 });
+  floatText(x, y, 'It bursts', '#ffb060', 17, 2.2); say('A wyvern bursts among them in the ' + compass(Math.atan2(y, x)), '#ffb060'); sfx('flames'); sfx('crash'); sfx('boss');
+}
 function stepWyverns(dt) {
   const us = S.unitScale, R0 = WALL_OUT + WYV.orbit, R1 = WALL_OUT + WYV.near;
   for (let i = S.wyverns.length - 1; i >= 0; i--) {
     const v = S.wyverns[i], d = Math.hypot(v.x, v.y) || 1, a = Math.atan2(v.y, v.x); v.flash *= .85; v.age += dt; v.t += dt; v.breath = 0;
     const put = (na, nd, tf, z, q = 5) => { v.x = Math.cos(na) * nd; v.y = Math.sin(na) * nd; v.face += angDiff(tf, v.face) * Math.min(1, dt * q); v.z += (z - v.z) * Math.min(1, dt * 3); };
-    if (v.st === 'fall') {                                                   // shot down: knocked back from the wall, it comes down on whoever is under it
-      const k = v.t / WYV.fall; v.x += v.x / d * 16 * dt; v.y += v.y / d * 16 * dt; v.z = v.z0 * (1 - k * k);
-      if (k < 1) continue;
-      S.wyverns.splice(i, 1); killSrc = 0; splash(v.x, v.y, WYV.crush * us, 99); killSrc = 2;
-      for (const h of S.heavies) if (h.kind !== 'crate' && h.hp > 0 && !h.inside && Math.hypot(h.x - v.x, h.y - v.y) < WYV.crush * us + h.r * us) { h.hp -= h.kind === 'cat' ? h.max : Math.max(60, h.max * .1); h.flash = 1; }
-      puff(v.x, v.y, 40, 1, 110, 4.4, .8); puff(v.x, v.y, 14, 0, 70, 3.6, .7); S.shake = Math.max(S.shake, 10); S.scars.push({ x: v.x, y: v.y, r: WYV.crush * us * .7, t: 0 }); if (S.scars.length > 6) S.scars.shift(); sfx('crash'); sfx('boss');
+    if (v.st === 'dead') {                                                   // what is left of it lies where it stopped, and burns
+      if (v.t > WYV.lie) S.wyverns.splice(i, 1); else if (v.t < WYV.pyreT * S.sky.burn && Math.random() < dt * 5) puff(v.x + rand(-5, 5) * us, v.y + rand(-5, 5) * us - 4, 1, 1, 16, 3.6, 1.1);
       continue;
     }
-    if (v.hp <= 0) { v.st = 'fall'; v.t = 0; v.z0 = v.z; S.kills += WYV.score; S.tally.wyverns = (S.tally.wyverns || 0) + 1; floatText(v.x, v.y, 'Wyvern brought down', C.gold, 17, 2.2); say('The ballista brings a wyvern down', C.gold); sfx('groan'); continue; }
+    if (v.st === 'fall') {                                                   // shot down: it coasts away from the wall on dead wings, and comes down on whoever is under it
+      const k = v.t / WYV.glide, c = WYV.coast * (1 - .25 * k) * dt; v.x += v.hx * c; v.y += v.hy * c; v.z = v.z0 * (1 - Math.pow(Math.min(1, k), 1.7));
+      v.face += angDiff(Math.atan2(v.hy, v.hx), v.face) * Math.min(1, dt * 5);
+      if (Math.random() < dt * (v.hot ? 34 : 14)) puff(v.x - v.hx * 6 * us, v.y - v.z * WYV.lean - v.hy * 6 * us, 1, v.hot ? 2 : 1, 22, v.hot ? 3.6 : 3, v.hot ? .5 : .8);   // smoke behind it, or the fire it never let go
+      if (k < 1) continue;
+      v.z = 0; v.t = 0; v.hit = [];
+      if (v.hot) { wyvBurst(v); continue; }
+      v.st = 'skid'; wyvPlough(v, WYV.crush * us);
+      puff(v.x, v.y, 30, 1, 100, 4.2, .8); S.shake = Math.max(S.shake, 9); S.scars.push({ x: v.x, y: v.y, r: WYV.crush * us * .6, t: 0 }); if (S.scars.length > 6) S.scars.shift(); sfx('crash'); sfx('boss');
+      say('A wyvern comes down among them in the ' + compass(Math.atan2(v.y, v.x)), C.gold);
+      if (!S.demo) hint('wyvhot', 'Bring a wyvern down as it stoops, with the fire in its throat, and it bursts where it lands', 7);
+      continue;
+    }
+    if (v.st === 'skid') {                                                   // and it does not stop where it lands: it cuts a furrow through them
+      const k = Math.min(1, v.t / WYV.skid), c = WYV.coast * .8 * (1 - k) * (1 - k) * dt; v.x += v.hx * c; v.y += v.hy * c; v.face += v.dir * 1.5 * (1 - k) * dt;
+      wyvPlough(v, WYV.plough * us); if (Math.random() < dt * 40 * (1 - k)) puff(v.x + rand(-6, 6) * us, v.y + rand(-6, 6) * us, 2, 1, 60, 3.4, .6);
+      if (!v.scar && k > .5) { v.scar = 1; S.scars.push({ x: v.x, y: v.y, r: WYV.plough * us, t: 0 }); if (S.scars.length > 6) S.scars.shift(); }
+      if (k < 1) continue;
+      v.st = 'dead'; v.t = 0; if (S.fires.length < 28) S.fires.push({ x: v.x, y: v.y, r: WYV.pyre * us, t: 0, dur: WYV.pyreT * S.sky.burn });
+      S.scars.push({ x: v.x, y: v.y, r: WYV.pyre * us * .9, t: 0 }); if (S.scars.length > 6) S.scars.shift(); sfx('flames', .5);
+      continue;
+    }
+    if (v.hp <= 0) {                                                          // the ballista has killed it. Which way it goes down: out from the wall, and on round the way it was flying if it was circling
+      const hot = v.st === 'stoop' || v.st === 'burn', th = a + v.dir * (v.st === 'circle' || v.st === 'in' || v.st === 'out' ? .75 : .25);
+      v.hot = hot; v.st = 'fall'; v.t = 0; v.z0 = v.z; v.hx = Math.cos(th); v.hy = Math.sin(th); v.breath = 0; v.mark = -1;
+      S.kills += WYV.score; S.tally.wyverns = (S.tally.wyverns || 0) + 1; floatText(v.x, v.y, 'Wyvern brought down', C.gold, 17, 2.2); say('The ballista brings a wyvern down', C.gold); sfx('groan'); continue;
+    }
     if (S.rout && v.st !== 'out') { v.st = 'out'; v.t = 0; }                      // the warlord is dead: it goes back into the dark with the rest
     if (v.st === 'out') { put(a, d + WYV.spd * 1.5 * dt, a, WYV.high + 20); if (d > SPAWN_R + 20) S.wyverns.splice(i, 1); }
     else if (v.st === 'in') { const nd = Math.max(R0, d - WYV.spd * dt); put(a, nd, a + Math.PI, WYV.high); if (nd <= R0) { v.st = 'circle'; v.t = 0; } }   // coming in over their heads
@@ -2005,7 +2076,7 @@ function stepWyverns(dt) {
       if (v.t >= WYV.burn) { v.st = 'climb'; v.t = 0; v.told = false; }
     } else {                                                                 // and back up and out
       const k = ease(clamp(v.t / WYV.climb, 0, 1)), na = a + v.dir * WYV.turn * dt * k; put(na, lerp(R1, R0, k), na + (k < .35 ? Math.PI : v.dir * Math.PI / 2), lerp(WYV.low, WYV.high, k), 3.5);
-      if (v.t >= WYV.climb) { v.st = 'circle'; v.t = 0; v.cd = WYV.cd; }
+      if (v.t >= WYV.climb) { v.st = 'circle'; v.t = 0; v.cd = WYV.cd * S.stoops; }
     }
   }
 }
@@ -2272,9 +2343,15 @@ function stepBolts(dt) {
 }
 function stepHeavies(dt) {
   const us = S.unitScale, segs = S.rings[S.level].segs, n = segs.length, w = TAU / n, innerR = innerEdge(), slicks = S.slicks, DD = S.ditch;
-  let insideH = 0, haste = 1, hex = 1, rage = 1;
-  for (const h of S.heavies) if (h.kind === 'lord' && h.hp > 0 && Math.hypot(h.x, h.y) < FOG_R) { if (h.role === 'drum') haste = LORD.drum.haste; else if (h.role === 'hex') hex = LORD.hex.slow; else if (h.role === 'war') rage = LORD.war.rage; }
-  S.haste = haste; S.hex = hex; S.rage = S.rage0 * rage;                      // what the captains in sight are doing to you just by being there
+  let insideH = 0, haste = 1, hex = 1, rage = 1, shields = 0, fog = false, tough = 1, stoops = 1, engines = 1;
+  for (const h of S.heavies) if (h.kind === 'lord' && h.hp > 0) {
+    if (h.role === 'shield') { shields = LORD.shield.tes; tough = LORD.shield.tough; }   // (her word reaches the companies still forming up in the dark)
+    if (Math.hypot(h.x, h.y) >= FOG_R) continue;
+    if (h.role === 'drum') haste = LORD.drum.haste; else if (h.role === 'hex') hex = LORD.hex.slow; else if (h.role === 'war') rage = LORD.war.rage; else if (h.role === 'fog') fog = true;
+    else if (h.role === 'wyrm') stoops = LORD.wyrm.quick; else if (h.role === 'wright') engines = LORD.wright.quick;
+  }
+  S.haste = haste; S.hex = hex; S.rage = S.rage0 * rage; S.shields = shields; S.tough = tough; S.stoops = stoops; S.engines = engines;   // what the captains in sight are doing to you just by being there
+  if (fog !== !!S.sky.hers) herFog(fog);
   for (const h of S.heavies) {
     h.flash *= .85; h.age += dt;
     if (h.hp <= 0) continue;
@@ -2294,14 +2371,14 @@ function stepHeavies(dt) {
     const inward = k => { h.x -= h.x / d * mv * k; h.y -= h.y / d * mv * k; };
     if (h.kind === 'lord') {                                                 // he halts out in the field, and comes on only when he has stood there long enough (the warlord, when his captains are dead)
       lordWork(h, dt, d, a);
-      if (!h.inside && h.hold > 0 && d <= LORD.stand) { if (h.role !== 'war' || !S.heavies.some(q => q !== h && q.kind === 'lord' && q.hp > 0)) h.hold -= dt; continue; }
+      if (!h.inside && h.hold > 0 && d <= h.stand) { if (h.role !== 'war' || !S.heavies.some(q => q !== h && q.kind === 'lord' && q.hp > 0)) h.hold -= dt; continue; }
     }
     if (h.kind === 'cat') {
       if (d > CAT_R) inward(1);
       else if ((h.cd -= dt) <= 0) {                                          // it shells the nearest tower it can see (none, in fog), else the wall in front of it
         let ta = a, near = ROCK_ARC, tw = false;
         if (!S.sky.blind) for (const m of S.mounts) if (m.type !== 'bow') { const da = Math.abs(angDiff(S.rot + m.a, a)); if (da < near) { near = da; ta = S.rot + m.a; tw = true; } }
-        h.cd = 4.2; S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: 1.5, tw });
+        h.cd = 4.2 * S.engines; S.rocks.push({ x0: h.x, y0: h.y, a: ta, t: 0, dur: 1.5, tw });
       }
     } else if (h.kind === 'crate') {
       if (d > CRATE_PARK) inward(1); else if ((h.wait = (h.wait || 0) + dt) > CRATE_WAIT) { h.hp = 0; h.lost = true; }   // it stops short and waits
@@ -2486,7 +2563,7 @@ function botAim(dt) {
   }
   const near = d => 40 / Math.max(6, d - WALL_OUT + 6), rw = reliefLead(), col = (i, x, y) => rw && (S.sq[usq[i]].raid || (x - rw.x) * (x - rw.x) + (y - rw.y) * (y - rw.y) < 110 * 110) ? 2.5 : 0;   // whoever is closing on the relief column counts for more
   for (let i = 0; i < un; i++) { if (uin[i]) continue; const d = Math.hypot(ux[i], uy[i]); if (d < 290 && d > WALL_OUT + 6) bins[binOf(ux[i], uy[i])] += (ut[i] ? 3 : 1) * near(d) + col(i, ux[i], uy[i]); }
-  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y); if (d < 290) bins[binOf(h.x, h.y)] += h.kind === 'crate' ? 16 : h.kind === 'cat' ? 14 : h.kind === 'sap' ? SAP.bot * near(d) : (10 + h.hp * .5) * near(d) * (h.kind === 'lord' ? CAMP.botLord : h.kind === 'siege' ? SIEGE.bot : 1); }
+  for (const h of S.heavies) { if (h.inside) continue; const d = Math.hypot(h.x, h.y); if (d < 290 && !(h.kind === 'lord' && d > S.sky.see + 4)) bins[binOf(h.x, h.y)] += h.kind === 'crate' ? 16 : h.kind === 'cat' ? 14 : h.kind === 'sap' ? SAP.bot * near(d) : (10 + h.hp * .5) * near(d) * (h.kind === 'lord' ? CAMP.botLord : h.kind === 'siege' ? SIEGE.bot : 1); }
   for (const g of S.rgates) bins[binOf(Math.cos(g.a), Math.sin(g.a))] += 12;
   for (const v of S.wyverns) if (v.hp > 0 && v.st !== 'in' && v.st !== 'out') bins[binOf(v.x, v.y - v.z * WYV.lean)] += WYV.bot * (v.st === 'circle' ? 1 : 2);
   let b = -1, bv = .5;
@@ -3042,7 +3119,8 @@ function makeView3(THREE) {
     crate: () => ({ body: model([[box(1.5, 1.5, 1.5), '#c99c58', at(0, .78, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, .25, 0)], [box(1.56, .26, 1.56), '#f2b632', at(0, 1.32, 0)]]) }),
   }, hGeo = {}, hPool = { ram: [], giant: [], cat: [], siege: [], sap: [], crate: [] }, hUsed = { ram: 0, giant: 0, cat: 0, siege: 0, sap: 0, crate: 0 };
   /* the warlord and his captains. No two are built alike: an ogre beating a kettledrum, a hag of bones who hangs in the air, a witch on a white stag, a fat priest
-     crowned with candles, a crow-masked thing on stilts, and a lord in black plate who stands taller than a giant. Each is a body, the parts of it that move, and how they move */
+     crowned with candles, a crow-masked thing on stilts; then a falconer with a wyvern chick on her glove, a wright under his own hoist, a knight behind a pavise and
+     a grey widow spinning fog; and a lord in black plate who stands taller than a giant. Each is a body, the parts of it that move, and how they move */
   const IRON = '#3a3a42', BONE = '#e8e4d0', GILT = '#f2b632', WOOD = '#3a2a20';
   const dome = (r, a, b, th = 1.5708) => new THREE.SphereGeometry(r, a, b, 0, TAU, 0, th), bowl = (r, a = 10, b = 4) => new THREE.SphereGeometry(r, a, b, 0, TAU, 1.5708, 1.5708),
         oct = r => new THREE.OctahedronGeometry(r), hoop = (R, r, n = 12) => new THREE.TorusGeometry(R, r, 4, n).rotateX(Math.PI / 2);
@@ -3203,6 +3281,146 @@ function makeView3(THREE) {
         m.ring.rotation.y = t * .5; m.ring.scale.setScalar(1 + .04 * Math.sin(t * 3)); m.ring.material.opacity = .45 + .15 * Math.sin(t * 3);
       }
     },
+    wyrm: {                                                                   // Hesper Hookglove: a long coat of wyvern hide, a wyvern's skull for a hood, a fledgling on her glove, and a lure going round over her head
+      k: 1.15,
+      geo() {
+        const hide = '#35917c', dark = '#1f5a50', belly = '#e0c56a', skin = '#e2c3a4', glove = '#8a5a30', web = '#c2371f';
+        const P = [[cyl(.3, .6, 1.45, 9), hide, at(0, 1.62, 0)], [cyl(.61, .61, .07, 9), belly, at(0, .93, 0)], [cyl(.4, .4, .11, 9), glove, at(0, 2.02, 0)], [box(.1, .16, .2), GILT, at(.4, 2.02, 0)],
+          [pill(.3, .42, 8), hide, ats(0, 2.5, 0, 0, 1, 1, 1.15)], [sph(.42, 8, 5), dark, ats(-.02, 2.86, 0, 0, 1, .55, 1.3)], [sph(.22, 7, 5), skin, at(.08, 3.14, 0)],
+          [dome(.3, 8, 4), BONE, at(.02, 3.16, 0)], [box(.46, .15, .3), BONE, at(.34, 3.3, 0, 0, 0, -.22)], [box(.2, .08, .22), '#cfc9b2', at(.5, 3.2, 0, 0, 0, -.22)],
+          drape(dark, -.26, 2.9, 0, -.6, 1.9, 0, .6, 1), drape(dark, -.58, 1.92, 0, -.82, 1, 0, 1, 1.15),
+          bone(BONE, .06, 2.52, .22, .2, 2.34, .3, .035), [sph(.05, 5, 4), BONE, at(.2, 2.3, .3)]];                                                             // a bone whistle on a cord
+        for (const s of [1, -1]) P.push(bone(BONE, -.1, 3.36, s * .16, -.48, 3.66, s * .3, .07, .015), [cone(.035, .14, 4), '#cfc9b2', at(.46, 3.16, s * .1, Math.PI, 0, 0)], [cone(.035, .14, 4), '#cfc9b2', at(.32, 3.18, s * .12, Math.PI, 0, 0)]);
+        for (let k = 0; k < 9; k++) { const a = k / 9 * TAU; P.push([cone(.15, .36, 4), k & 1 ? hide : belly, at(Math.cos(a) * .4, 2.7, Math.sin(a) * .47, Math.PI, 0, 0)]); }    // a mantle of scales
+        for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; P.push([cone(.12, .3, 4), k & 1 ? dark : hide, at(Math.cos(a) * .58, .98, Math.sin(a) * .58, Math.PI, 0, 0)]); }   // and the hem cut to match
+        return { body: model(P),
+          leg: model([bone(dark, 0, .1, 0, 0, -.78, 0, .15, .11), bone(glove, 0, -.6, 0, 0, -1.16, 0, .13, .1), [box(.36, .13, .2), glove, at(.08, -1.22, 0)]]),
+          fist: model([bone(hide, 0, 0, 0, .1, -.46, 0, .13, .11), bone(glove, .1, -.46, 0, .66, -.36, 0, .21, .17, 7), [sph(.2, 6, 5), glove, at(.72, -.35, 0)], [hoop(.22, .035, 8), GILT, at(.2, -.44, 0, 0, 0, 1.4)]]),
+          chick: model([[sph(.2, 7, 5), hide, ats(0, .2, 0, 0, 1.5, .9, 1)], [sph(.15, 6, 4), belly, ats(.04, .13, 0, 0, 1.3, .7, .8)], bone(hide, .2, .26, 0, .4, .52, 0, .09, .07), [box(.26, .12, .15), hide, at(.5, .56, 0)],
+            [cone(.07, .2, 4), hide, at(.68, .55, 0, 0, 0, -1.5708)], [cone(.03, .14, 4), BONE, at(.38, .68, .06, 0, 0, .9)], [cone(.03, .14, 4), BONE, at(.38, .68, -.06, 0, 0, .9)], [cone(.09, .5, 4), dark, at(-.5, .16, 0, 0, 0, 1.5708)],
+            [box(.04, .06, .05), '#ffd23a', at(.56, .62, .08)], [box(.04, .06, .05), '#ffd23a', at(.56, .62, -.08)]]),
+          wing: model([bone(dark, 0, 0, 0, .12, 0, .6, .03), [box(.36, .025, .6), web, at(-.1, 0, .32)], [box(.24, .025, .3), web, at(-.18, 0, .66, 0, .5, 0)]]),
+          lure: model([bone('#cdb98a', 0, 0, 0, 1.12, 0, 0, .014), [oct(.13), IRON, mtx(1.18, 0, 0, 0, 0, 0, 1.4, 1, 1)], [cone(.07, .34, 4), web, at(1, 0, .1, 1.5708, 0, .5)], [cone(.07, .34, 4), belly, at(1, 0, -.1, -1.5708, 0, .5)]]),
+          arm: model([bone(hide, 0, 0, 0, 0, -.56, 0, .12, .1), bone(skin, 0, -.56, 0, 0, -1.14, 0, .08, .07), [sph(.09, 5, 4), skin, at(0, -1.18, 0)]]),
+          lit: model([[box(.05, .06, .07), '#8ff5dc', at(.27, 3.14, .09)], [box(.05, .06, .07), '#8ff5dc', at(.27, 3.14, -.09)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [part(G.leg, 0, 1.3, .2), part(G.leg, 0, 1.3, -.2)]; m.armL = part(G.fist, 0, 2.76, .5); m.chick = part(G.chick, .5, -.2, 0, m.armL);
+        m.cw = [part(G.wing, -.02, .34, .1, m.chick), part(G.wing, -.02, .34, -.1, m.chick)]; m.cw[1].scale.z = -1;
+        m.armR = part(G.arm, 0, 2.76, -.5); m.lure = part(G.lure, .28, 3.92, -.5); m.orb = mkOrb(m.lure, c, 1.18, 0, 0, .9); part(G.lit, 0, 0, 0, m, litMat); m.ring = aura(m, c, ringGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 4.2 + h.max) * walk, fl = .5 + .5 * Math.sin(t * (5 + 17 * c) + h.max);
+        m.legs[0].rotation.z = sw * .5; m.legs[1].rotation.z = -sw * .5; m.position.y = Math.abs(sw) * .04 * R; m.rotation.z = -.05 * walk;
+        m.armL.rotation.z = lerp(.12 + Math.sin(t * 1.3 + h.max) * .04, .95, c); m.chick.rotation.z = -m.armL.rotation.z + .1 + .45 * c;                      // the glove goes up to throw her call out, and the fledgling on it keeps its feet and screams
+        for (let i = 0; i < 2; i++) m.cw[i].rotation.x = (i ? 1 : -1) * (.2 + (.25 + .8 * c) * fl);                                                         // it mantles all the time, and beats hard when she calls
+        m.armR.rotation.z = 2.9 + Math.sin(t * 8) * .04; m.lure.rotation.y = -t * (6.5 + 9 * c); m.lure.rotation.z = .1 + .06 * Math.sin(t * 1.7 + h.max); m.lure.position.y = 3.92 + .22 * c;   // the lure goes round over her head, and faster
+        m.ring.scale.setScalar(1.5 + .1 * Math.sin(t * 2.1)); m.ring.material.opacity = .14 + .45 * c;
+      }
+    },
+    wright: {                                                                 // Master Hobb: as broad as he is tall, in a leather apron, with a maul, a cog on his back, and a hoist over his head with his lantern hung on its hook
+      k: 1.25,
+      geo() {
+        const skin = '#e0a882', tunic = '#a8703f', leather = '#6b452a', apron = '#d2a66a', grey = '#e4dfd2', rope = '#d8c493';
+        const P = [[sph(.8, 9, 6), tunic, ats(0, 1.5, 0, 0, 1, 1.02, 1.12)], [box(.1, 1.2, 1), apron, at(.72, 1.28, 0, 0, 0, -.1)], [box(.08, .5, .62), apron, at(.62, 2.08, 0, 0, 0, .12)],
+          [cyl(.82, .82, .15, 10), leather, at(0, 1.3, 0)], [box(.1, .2, .26), GILT, at(.84, 1.3, 0)], [sph(.66, 8, 5), tunic, ats(-.04, 2.18, 0, 0, 1, .78, 1.36)],
+          [sph(.3, 8, 6), skin, at(.14, 2.78, 0)], [cone(.27, .56, 6), grey, at(.32, 2.5, 0, Math.PI, 0, .12)], [box(.2, .1, .34), grey, at(.4, 2.72, 0)],
+          [cyl(.3, .34, .16, 8), leather, at(.12, 3, 0)], [cyl(.5, .5, .04, 10), leather, at(.12, 2.93, 0)],
+          bone(WOOD, -.5, 1.3, .52, -.72, 4.15, 0, .07, .05), bone(WOOD, -.5, 1.3, -.52, -.72, 4.15, 0, .07, .05), bone(WOOD, -.6, 2.7, .3, -.6, 2.7, -.3, .05),
+          bone(WOOD, -.72, 4.15, 0, 1.05, 4.5, 0, .055, .045), bone(rope, -.6, 2.7, .3, .3, 4.36, 0, .018), [cyl(.13, .13, .08, 8), IRON, at(1.05, 4.44, 0, 1.5708, 0, 0)],
+          [hoop(.2, .06, 8), rope, at(.1, 1.2, .82, 0, 0, 1.5708)], [box(.3, .1, .12), IRON, at(.1, 1.02, -.84)], bone(WOOD, .1, 1, -.84, .1, .6, -.84, .035)];   // a coil of rope on one hip, a hammer on the other
+        return { body: model(P),
+          leg: model([bone(leather, 0, .1, 0, 0, -.68, 0, .24, .19), [box(.44, .2, .34), '#33241a', at(.08, -.78, 0)]]),
+          maul: model([[pill(.2, .52, 6), tunic, at(0, -.4, 0)], [cyl(.24, .22, .2, 7), leather, at(0, -.74, 0)], [sph(.22, 6, 4), skin, at(0, -.96, 0)],
+            bone(WOOD, 0, -.7, 0, 0, -1.95, 0, .06), [box(.5, .46, .74), '#6b4a30', at(0, -2.06, 0)], [box(.52, .09, .76), IRON, at(0, -1.9, 0)], [box(.52, .09, .76), IRON, at(0, -2.22, 0)]]),
+          arm: model([[pill(.19, .5, 6), tunic, at(0, -.38, 0)], [sph(.2, 6, 4), skin, at(0, -.9, 0)], [cyl(.07, .07, .7, 6), '#efe6cf', at(.12, -.92, 0, 1.5708, 0, 0)]]),   // his plans, rolled, in the other fist
+          cog: model([[cyl(.44, .44, .1, 12), IRON, at(0, 0, 0, 0, 0, 1.5708)], [cyl(.16, .16, .16, 8), GILT, at(0, 0, 0, 0, 0, 1.5708)],
+            ...Array.from({ length: 8 }, (_, k) => [box(.1, .16, .16), IRON, mtx(0, Math.cos(k / 8 * TAU) * .5, Math.sin(k / 8 * TAU) * .5, k / 8 * TAU, 0, 0, 1, 1, 1)])]),
+          hook: model([bone(rope, 0, 0, 0, 0, -.34, 0, .02), [box(.18, .2, .13), IRON, at(0, -.44, 0)], [hoop(.1, .03, 8), IRON, at(0, -.62, 0, 1.5708, 0, 0)], [cone(.17, .12, 6), '#3a2a20', at(0, -.7, 0)], [cyl(.1, .13, .26, 6), '#3a2a20', at(0, -.88, 0)]]),
+          lit: model([[box(.05, .09, .1), '#ffd9a0', at(.42, 2.84, .11)], [box(.05, .09, .1), '#ffd9a0', at(.42, 2.84, -.11)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [part(G.leg, 0, .98, .32), part(G.leg, 0, .98, -.32)]; m.armR = part(G.maul, 0, 2.4, -.84); m.armL = part(G.arm, 0, 2.4, .84); m.cog = part(G.cog, -.78, 1.95, 0);
+        m.hook = part(G.hook, 1.05, 4.38, 0); m.orb = mkOrb(m.hook, c, 0, -.88, 0, 1.15); part(G.lit, 0, 0, 0, m, litMat); m.ring = aura(m, c, discGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 3.4 + h.max) * walk;
+        m.legs[0].rotation.z = sw * .45; m.legs[1].rotation.z = -sw * .45; m.position.y = Math.abs(sw) * .05 * R; m.rotation.x = sw * .06;                    // he rolls from foot to foot
+        m.armR.rotation.z = lerp(walk ? 3.3 + sw * .04 : .2 + Math.sin(t * 1.2 + h.max) * .03, 2.85, c);                                                    // the maul rides his shoulder on the march and stands on its head when he halts. Up it goes when he sets them to work
+        m.armL.rotation.z = walk ? -sw * .4 : 1.1 + Math.sin(t * .9 + h.max) * .05;                                                                         // and he reads his plans
+        m.cog.rotation.x = t * (.8 + 7 * c); m.hook.rotation.z = Math.sin(t * 2.1 + h.max) * (.1 + .16 * walk) - c * .4; m.hook.rotation.x = Math.sin(t * 1.6 + h.max) * .08;
+        m.ring.scale.setScalar(2 + .12 * Math.sin(t * 1.6)); m.ring.material.opacity = .1 + .3 * c;
+      }
+    },
+    shield: {                                                                 // Dame Orla Steelhedge: bright plate, a crest across her helm like a centurion's, a pavise as tall as her shoulder, a mace, and a standard at her back
+      k: 1.2,
+      geo() {
+        const steel = '#c9d2de', shade = '#8e99aa', blue = '#3d5fa8', white = '#f1f3f7', deep = '#27407a';
+        const P = [[cyl(.42, .64, .86, 9), blue, at(0, 1.36, 0)], [cyl(.65, .65, .08, 9), white, at(0, .96, 0)], [cyl(.45, .45, .12, 9), GILT, at(0, 1.8, 0)],
+          [pill(.42, .42, 8), steel, ats(0, 2.12, 0, 0, 1, 1, 1.2)], [box(.06, .78, .46), white, at(.43, 1.98, 0)], [box(.07, .3, .3), blue, at(.44, 2.1, 0, .7854, 0, 0)],
+          [cyl(.22, .32, .2, 8), shade, at(0, 2.64, 0)], [cyl(.25, .27, .4, 8), steel, at(.04, 2.98, 0)], [dome(.26, 8, 4), steel, at(.04, 3.18, 0)], [box(.08, .09, .4), '#20242c', at(.27, 3.03, 0)], [box(.1, .34, .07), steel, at(.29, 2.98, 0)],
+          drape(blue, -.3, 2.72, 0, -.62, 1.25, 0, .9, 1.25), drape(white, -.61, 1.28, 0, -.65, 1.14, 0, 1.25, 1.3, .12),
+          bone(WOOD, -.42, 1.4, 0, -.52, 4.5, 0, .045), [oct(.12), GILT, at(-.52, 4.6, 0)]];
+        for (let k = -3; k <= 3; k++) P.push(bone(k & 1 ? white : blue, .04, 3.38, k * .07, .04, 3.92 - Math.abs(k) * .07, k * .2, .075, .02));                 // the crest goes across, from ear to ear
+        for (const s of [1, -1]) P.push([sph(.34, 8, 5), steel, ats(0, 2.62, s * .64, 0, 1, .7, 1)], [hoop(.34, .04, 10), GILT, at(0, 2.54, s * .64)]);
+        const PV = at(.5, -1, .08);
+        return { body: model(P),
+          leg: model([[pill(.2, .46, 7), steel, at(0, -.4, 0)], [sph(.17, 6, 4), GILT, at(.1, -.66, 0)], [cyl(.15, .18, .5, 7), shade, at(0, -.94, 0)], [box(.44, .15, .28), shade, at(.1, -1.2, 0)]]),
+          pavise: model([[pill(.18, .56, 7), steel, at(0, -.46, 0)], [sph(.2, 6, 4), shade, at(.1, -.98, 0)],
+            ...grp(PV, [[box(.1, 2.3, 1.34), deep, null], [box(.11, 2.1, 1.14), blue, at(.01, 0, 0)], [box(.12, 2.1, .2), white, at(.02, 0, 0)], [box(.12, .2, 1.14), white, at(.02, .3, 0)], [box(.13, .1, 1.36), GILT, at(0, 1.15, 0)], [box(.13, .1, 1.36), GILT, at(0, -1.15, 0)],
+              [sph(.2, 7, 5), IRON, ats(.08, .3, 0, 0, .6, 1, 1)], [cone(.08, .34, 4), IRON, at(0, -1.36, .45, Math.PI, 0, 0)], [cone(.08, .34, 4), IRON, at(0, -1.36, -.45, Math.PI, 0, 0)]])]),
+          mace: model([[pill(.18, .56, 7), steel, at(0, -.46, 0)], [cyl(.22, .2, .2, 7), GILT, at(0, -.78, 0)], [sph(.2, 6, 4), shade, at(0, -1, 0)], bone(WOOD, 0, -.9, 0, 0, -1.9, 0, .05), [cyl(.1, .1, .1, 6), GILT, at(0, -1.72, 0)],
+            ...[0, 1, 2, 3].map(k => [box(.34, .4, .05), steel, mtx(0, -2.02, 0, 0, k * .7854, 0, 1, 1, 1)]), [cone(.07, .22, 4), steel, at(0, -2.3, 0, Math.PI, 0, 0)]]),
+          flag: model([[box(.9, .05, .05), WOOD, null], [box(.8, .92, .04), blue, at(0, -.5, 0)], [box(.82, .12, .05), GILT, at(0, -.98, 0)], [box(.3, .46, .06), white, at(0, -.46, 0)], [box(.44, .14, .07), white, at(0, -.26, 0)],
+            ...[-.27, 0, .27].map(x => [cone(.11, .26, 4), blue, at(x, -1.16, 0, Math.PI, 0, 0)])]),
+          lit: model([[box(.05, .06, .1), '#cfe0ff', at(.3, 3.04, .1)], [box(.05, .06, .1), '#cfe0ff', at(.3, 3.04, -.1)]]) };
+      },
+      rig(m, G, part, c) {
+        m.legs = [part(G.leg, 0, 1.32, .26), part(G.leg, 0, 1.32, -.26)]; m.armL = part(G.pavise, 0, 2.58, .7); m.armR = part(G.mace, 0, 2.58, -.7); m.flag = part(G.flag, -.52, 4.32, 0); m.flag.rotation.order = 'YXZ';
+        m.orb = mkOrb(m.armR, c, 0, -2.04, 0, 1); part(G.lit, 0, 0, 0, m, litMat); m.ring = aura(m, c, ringGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        const sw = Math.sin(t * 2.9 + h.max) * walk;
+        m.legs[0].rotation.z = sw * .4; m.legs[1].rotation.z = -sw * .4; m.position.y = Math.abs(sw) * .035 * R; m.rotation.x = sw * .02;
+        m.armR.rotation.z = lerp(walk ? .9 + sw * .08 : 1.75 + Math.sin(t * 1.1 + h.max) * .03, 2.95, c);                                                   // the mace points the way. Standing, it is levelled at your wall, and it goes up when a company locks shields at her word
+        m.armL.rotation.z = (walk ? .16 - sw * .05 : .04) + .3 * c; m.armL.position.y = 2.58 - (walk ? 0 : .12) + .1 * c;                                   // the pavise is carried on the march and grounded at the halt
+        m.flag.rotation.y = -m.rotation.y; m.flag.rotation.x = Math.sin(t * 1.9 + h.max) * .08 - .1 * walk;                                                   // the standard faces you wherever she stands
+        const k = (t * .45 + h.max) % 1; m.ring.scale.setScalar(lerp(1.2, 3.4, k)); m.ring.material.opacity = (1 - k) * (.16 + .5 * c);
+      }
+    },
+    fog: {                                                                    // Widow Sorrel: grey from head to foot under a long veil, a distaff with a cloud on it for wool, a spindle turning on its thread, and mist going round her
+      k: 1.2,
+      geo() {
+        const grey = '#8d96a1', dark = '#59616c', pale = '#dfe4ea', wool = '#f2f4f7', skin = '#cfc8c2';
+        const P = [[cyl(.3, .8, 2.3, 10), grey, at(0, 1.15, 0)], [cyl(.4, .72, .6, 10), dark, at(0, 1.95, 0)], [cyl(.34, .5, .5, 10), grey, at(.04, 2.3, 0)],
+          [sph(.5, 8, 5), dark, ats(.06, 2.5, 0, 0, 1, .6, 1.25)], [sph(.24, 7, 5), skin, at(.26, 2.9, 0)], [box(.05, .46, .34), pale, at(.47, 2.84, 0, 0, 0, -.1)],
+          [cone(.38, 1, 7), dark, at(.1, 3.38, 0, 0, 0, .3)], [cyl(.4, .42, .1, 8), pale, at(.2, 2.98, 0, 0, 0, .12)],
+          drape(pale, -.06, 3.6, 0, -.46, 2.7, 0, .26, .62, .06), drape(pale, -.46, 2.72, 0, -.72, 1.75, 0, .62, .5, .06), drape(grey, -.36, 2.3, 0, -1.02, .5, 0, .9, 1.25, .08),
+          drape(dark, -.3, 1.7, .34, -.95, .14, .6, .34, .5), drape(dark, -.3, 1.7, -.34, -.95, .14, -.6, .34, .5)];
+        for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + .3; P.push([sph(.34, 6, 4), k & 1 ? pale : wool, ats(Math.cos(a) * .82, .16, Math.sin(a) * .82, 0, 1.3, .5, 1.3)]); }   // she stands in her own mist
+        return { body: model(P),
+          staff: model([bone(grey, 0, 0, 0, .36, -.3, .04, .13, .07), [sph(.08, 5, 4), skin, at(.38, -.32, .04)], bone(WOOD, .38, -2.3, .04, .38, 1.2, .04, .035), bone(WOOD, .38, 1, .04, .38, 1.5, .04, .06, .02),
+            [sph(.3, 7, 5), wool, at(.38, 1.42, .04)], [sph(.24, 7, 5), pale, at(.56, 1.3, .16)], [sph(.25, 7, 5), wool, at(.22, 1.3, -.12)], [sph(.2, 6, 4), pale, at(.4, 1.68, .02)], [sph(.2, 6, 4), wool, at(.3, 1.2, .22)],
+            [hoop(.2, .025, 8), '#b08a4a', at(.38, 1.1, .04)]]),
+          arm: model([bone(grey, 0, 0, 0, .34, -.34, 0, .13, .07), [sph(.08, 5, 4), skin, at(.36, -.36, 0)]]),
+          spin: model([bone(wool, 0, 0, 0, 0, -.8, 0, .012), [cyl(.14, .14, .05, 8), WOOD, at(0, -.84, 0)], [sph(.11, 6, 4), wool, ats(0, -.96, 0, 0, 1, 1.3, 1)], [cone(.05, .36, 5), WOOD, at(0, -1.2, 0, Math.PI, 0, 0)]]),
+          wisp: model([[sph(.5, 7, 5), '#ffffff', ats(0, 0, 0, 0, 1.5, .5, 1)], [sph(.36, 7, 5), '#ffffff', ats(.5, .06, .2, 0, 1.3, .5, 1)], [sph(.32, 7, 5), '#ffffff', ats(-.5, -.04, -.16, 0, 1.3, .5, 1)]]),
+          lit: model([[box(.05, .05, .07), '#ffffff', at(.5, 2.92, .09)], [box(.05, .05, .07), '#ffffff', at(.5, 2.92, -.09)]]) };
+      },
+      rig(m, G, part, c) {
+        m.staff = part(G.staff, .1, 2.52, .56); m.orb = mkOrb(m.staff, c, .38, 1.42, .04, .7); m.arm = part(G.arm, .1, 2.52, -.56); m.spin = part(G.spin, .46, 2.16, -.56);
+        const mist = glow('#e9eef4', { transparent: true, opacity: .42, depthWrite: false }); m.wisps = [0, 1, 2, 3].map(() => part(G.wisp, 0, 0, 0, m, mist));
+        part(G.lit, 0, 0, 0, m, litMat); m.ring = aura(m, c, discGeo);
+      },
+      pose(m, h, t, R, walk, c) {
+        m.position.y = (.03 + .03 * Math.sin(t * 1.3 + h.max)) * R; m.rotation.z = -.05 * walk + Math.sin(t * .9 + h.max) * .02; m.rotation.x = Math.sin(t * .7 + h.max) * .03;   // she does not so much walk as drift
+        m.staff.rotation.z = -.06 + Math.sin(t * 1.1 + h.max) * .03 - .28 * c; m.staff.position.y = 2.52 + .34 * c;                                          // the distaff goes up, and the fog thickens
+        m.spin.rotation.y = t * 13; m.spin.rotation.z = Math.sin(t * 1.4 + h.max) * .16; m.spin.rotation.x = Math.cos(t * 1.1 + h.max) * .1;                 // the spindle never stops
+        for (let i = 0; i < 4; i++) { const a = t * .5 * (i & 1 ? 1 : -1) + i * TAU / 4 + h.max, rr = 1.5 + .35 * Math.sin(t * .6 + i * 2) + .9 * c, q = m.wisps[i];
+          q.position.set(Math.cos(a) * rr, .4 + .5 * (i & 1) + .16 * Math.sin(t * .9 + i * 1.7), Math.sin(a) * rr); q.rotation.y = -a + 1.5708; q.scale.setScalar(.8 + .2 * Math.sin(t * .8 + i) + .3 * c); }
+        m.ring.scale.setScalar(2.5 + .15 * Math.sin(t * 1.2)); m.ring.material.opacity = .1 + .22 * c;
+      }
+    },
     war: {                                                                    // Hargast: black plate, a crowned and horned helm, a cloak, two banners at his back, and a sword as long as he is tall
       k: 1.12,
       geo() {
@@ -3271,12 +3489,12 @@ function makeView3(THREE) {
       }
       m.position.set(h.x, 0, h.y); m.scale.setScalar(R); m.rotation.y = ours ? -h.face : -Math.atan2(-h.y, -h.x) + (S.rout ? Math.PI : 0);   // in a rout they show you their backs
       if (h.kind === 'lord') {
-        const halted = h.atWall || h.hold > 0 && Math.hypot(h.x, h.y) <= LORD.stand + 1;
+        const halted = h.atWall || h.hold > 0 && Math.hypot(h.x, h.y) <= h.stand + 1;
         m.rotation.x = m.rotation.z = 0; BOSS[key].pose(m, h, t, R, halted ? 0 : 1, Math.pow(h.cast, .45));
         if (m.orb) m.orb.scale.setScalar(m.orb.k * (1 + .16 * Math.sin(t * 6 + h.max) + h.cast * 1.2));
         if (m.ring) { m.ring.rotation.x = -m.rotation.x; m.ring.rotation.z = -m.rotation.z; }                     // however he leans, the light under him lies flat
         let v = tips.get(h); if (!v) tips.set(h, v = new THREE.Vector3()); (m.tip || m.orb || m).getWorldPosition(v);
-      } else if (h.kind === 'ram') { const u = (t * 1.15 + h.max * .37) % 1; m.log.position.x = h.atWall ? (u < .72 ? -.6 * ease(u / .72) : lerp(-.6, .32, (u - .72) / .28)) : Math.sin(t * 2.2 + h.max) * .05; }   // drawn back slowly, then let go
+      } else if (h.kind === 'ram') { if (h.built !== undefined) m.scale.setScalar(R * (.25 + .75 * ease(clamp((S.t - h.built) / .9, 0, 1)))); const u = (t * 1.15 + h.max * .37) % 1; m.log.position.x = h.atWall ? (u < .72 ? -.6 * ease(u / .72) : lerp(-.6, .32, (u - .72) / .28)) : Math.sin(t * 2.2 + h.max) * .05; }   // drawn back slowly, then let go
       else if (h.kind === 'siege') {                                          // the ramp stands up as the front of the top storey until the tower is at the wall; then it falls onto the wall-walk, however far over the wall the tower stands
         const down = h.atWall ? clamp((S.t - h.dockT) / .6, 0, 1) : 0, land = Math.atan2(Math.max(0, 1.57 * R - WT - 1.5 - turretUp(Math.atan2(h.y, h.x), WALL_R)), .86 * R);
         m.ramp.rotation.z = -(down * down) * (Math.PI / 2 + land) + (down >= 1 ? Math.max(0, .06 - (S.t - h.dockT - .6) * .3) * Math.sin(S.t * 40) : 0);   // it bounces once as it lands
@@ -3296,12 +3514,12 @@ function makeView3(THREE) {
           const u = ours ? clamp(1 - h.cd / THRALL.beat, 0, 1) * .72 : (t * .8 + h.max * .37) % 1, th = u < .55 ? lerp(.95, 3.3, ease(u / .55)) : u < .7 ? lerp(3.3, .95, Math.pow((u - .55) / .15, 2)) : .95;
           m.armR.rotation.z = th; m.armL.rotation.z = -.25; m.legs[0].rotation.z = .24; m.legs[1].rotation.z = -.24; m.rotation.z = lerp(-.07, .09, (th - .95) / 2.35);
         } else { m.legs[0].rotation.z = sw * .5; m.legs[1].rotation.z = -sw * .5; m.armL.rotation.z = -sw * .4; m.armR.rotation.z = 1.2 + sw * .12; m.rotation.z = Math.sin(ph * 2) * .03; m.position.y = Math.abs(sw) * .05 * R; }
-      } else m.arm.rotation.z = lerp(.5, -2, h.cd < .5 ? 1 - h.cd * 2 : 0);
+      } else { m.arm.rotation.z = lerp(.5, -2, h.cd < .5 ? 1 - h.cd * 2 : 0); if (h.built !== undefined) m.scale.setScalar(R * (.25 + .75 * ease(clamp((S.t - h.built) / .9, 0, 1)))); }   // one Master Hobb has just had knocked together goes up as you watch
     }
     for (const k in hPool) for (let i = hUsed[k]; i < hPool[k].length; i++) hPool[k][i].visible = false;
   }
 
-  /* the wyvern: a long body hung between two wings of two panels each, which beat; a head that looks down at what it burns; a tail that trails. Its fire is a cone from its mouth to the tower */
+  /* the wyvern: a long body hung between two wings of two panels each, which beat; a head that looks down at what it burns; a tail that trails. Its fire is a cone from its mouth to the tower. Shot down, it coasts, ploughs in, and lies there burning black */
   const wyvPool = [], WYV_K = 2.5, wyvGeo = (() => {
     const HIDE = '#2f6650', BELLY = '#cdb86a', DARK = '#1b3a30', HORN = '#eadfc4';
     const sheet = pts => { const g = new THREE.BufferGeometry(), p = []; for (let i = 1; i + 1 < pts.length; i++) p.push(pts[0][0], 0, pts[0][1], pts[i][0], 0, pts[i][1], pts[i + 1][0], 0, pts[i + 1][1]); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };   // a membrane: a fan of flat triangles from its first corner
@@ -3318,7 +3536,7 @@ function makeView3(THREE) {
       fire: new THREE.ConeGeometry(1, 1, 10, 1, true).translate(0, -.5, 0).rotateZ(Math.PI / 2),
     };
   })();
-  const wyvAxis = new THREE.Vector3(1, 0, 0), wyvA = new THREE.Vector3(), wyvB = new THREE.Vector3(), blobGeo = flat(new THREE.CircleGeometry(1, 20));
+  const WEB_C = new THREE.Color('#a3301f'), wyvAxis = new THREE.Vector3(1, 0, 0), wyvA = new THREE.Vector3(), wyvB = new THREE.Vector3(), blobGeo = flat(new THREE.CircleGeometry(1, 20));
   function wyvMesh(i) {
     if (wyvPool[i]) return wyvPool[i];
     const G = wyvGeo, mat = lam('#ffffff', { vertexColors: true }), web = lam('#a3301f', { side: THREE.DoubleSide }), m = add(scene, G.body, mat); m.rotation.order = 'YZX'; m.mat = mat; m.web = web;
@@ -3333,12 +3551,28 @@ function makeView3(THREE) {
   function updWyverns(t) {
     const us = S.unitScale, K = WYV_K * us; let i = 0;
     for (const v of S.wyverns) {
-      const m = wyvMesh(i++), fall = v.st === 'fall', hov = v.st === 'burn', gl = v.st === 'stoop', ph = t * (hov ? 15 : 8.5) + v.seed;
-      const f = fall ? 1.15 : gl ? .5 + .08 * Math.sin(ph) : .12 + .62 * Math.sin(ph), g = fall ? .5 : gl ? -.2 : .5 * Math.sin(ph - 1.1);   // how far up the wings are, and how far the outer panels trail behind them
-      m.visible = true; m.scale.setScalar(K); m.position.set(v.x, v.z - (fall || gl ? 0 : Math.sin(ph) * .45 * K), v.y); m.rotation.y = -v.face;
+      const m = wyvMesh(i++), fall = v.st === 'fall', skid = v.st === 'skid', dead = v.st === 'dead', down = skid || dead, hov = v.st === 'burn', gl = v.st === 'stoop', ph = t * (hov ? 15 : 8.5) + v.seed;
+      m.visible = true; m.scale.setScalar(K); m.rotation.y = -v.face;
+      if (fall || down) {                                                     // shot down. In the air its wings are dead: one still half out and shaking, the other folded over its back. On the ground it lies on its side, blackens, and goes into the earth
+        const lie = dead ? Math.min(1, v.t / .6) : 0, char = dead ? (v.burst ? 1 : clamp(v.t / 3, 0, 1)) : 0, sink = dead ? clamp((v.t - WYV.lie + 1.5) / 1.5, 0, 1) : 0, sk = skid ? 1 - Math.min(1, v.t / WYV.skid) : 0;
+        const fR = fall ? .22 + .12 * Math.sin(t * 23 + v.seed) : -.1, fL = fall ? 1.2 : lerp(.12, .6, lie), g = fall ? .55 : .8;
+        m.wR.rotation.x = -fR; m.wL.rotation.x = fL; m.oR.rotation.x = m.oL.rotation.x = -g;
+        m.position.set(v.x, fall ? v.z + 1.2 * K * (1 - v.z / (v.z0 || 1)) : (1.2 + Math.abs(Math.sin(v.t * 15)) * .5 * sk - .25 * lie - 2.8 * sink) * K, v.y);
+        m.rotation.z += ((fall ? -.4 + .1 * Math.sin(v.t * 6) : -.05) - m.rotation.z) * .25; m.rotation.x += (v.dir * (fall ? .4 + .25 * Math.sin(v.t * 5.5) : lerp(.16, .46, lie)) - m.rotation.x) * .25;
+        m.head.rotation.z += ((fall ? -.5 : -.8) - m.head.rotation.z) * .2; m.tail.rotation.y = fall ? Math.sin(t * 9 + v.seed) * .4 : v.dir * .5 * (1 - sk); m.tail.rotation.z = fall ? .25 : -.06;
+        m.mat.color.setScalar(lerp(1, .2, char)); m.web.color.copy(WEB_C).multiplyScalar(lerp(1, .22, char)); m.mat.emissive.setScalar(0); m.web.emissive.setScalar(0);
+        const bs = 9.5 * us * (1 - v.z / 130); m.blob.visible = fall; m.blob.position.set(v.x, .5, v.y); m.blob.scale.set(bs * 1.3, 1, bs); m.blob.rotation.y = -v.face;
+        const hot = fall && v.hot; m.fire[0].visible = m.fire[1].visible = hot;
+        if (hot) {                                                            // the fire it never let go streams back from its mouth
+          m.head.getWorldPosition(wyvA); wyvB.set(-v.hx, .5, -v.hy).normalize();
+          for (let k = 0; k < 2; k++) { const c = m.fire[k], len = (k ? 6 : 8.5) * K * (.8 + .2 * Math.sin(t * 31 + k * 2 + v.seed)), w = len * (k ? .15 : .3); c.position.copy(wyvA); c.quaternion.setFromUnitVectors(wyvAxis, wyvB); c.scale.set(len, w, w); }
+        }
+        continue;
+      }
+      const f = gl ? .5 + .08 * Math.sin(ph) : .12 + .62 * Math.sin(ph), g = gl ? -.2 : .5 * Math.sin(ph - 1.1);   // how far up the wings are, and how far the outer panels trail behind them
+      m.position.set(v.x, v.z - (gl ? 0 : Math.sin(ph) * .45 * K), v.y); m.mat.color.setScalar(1); m.web.color.copy(WEB_C);
       m.wR.rotation.x = -f; m.wL.rotation.x = f; m.oR.rotation.x = m.oL.rotation.x = -g;
-      if (fall) { m.rotation.z = -.9; m.rotation.x = v.t * 7; }                // shot down: nose first, and rolling
-      else { m.rotation.z += ((hov ? .5 : gl ? -.3 : .05 * Math.sin(ph)) - m.rotation.z) * .2; m.rotation.x += ((v.st === 'circle' ? v.dir * .32 : 0) - m.rotation.x) * .12; }   // nose up to hang in the air, down to stoop; leaning into its turn
+      m.rotation.z += ((hov ? .5 : gl ? -.3 : .05 * Math.sin(ph)) - m.rotation.z) * .2; m.rotation.x += ((v.st === 'circle' ? v.dir * .32 : 0) - m.rotation.x) * .12;   // nose up to hang in the air, down to stoop; leaning into its turn
       m.head.rotation.z = hov ? -.95 : gl ? -.3 : -.18 + .05 * Math.sin(t * 2 + v.seed); m.tail.rotation.y = Math.sin(t * 3.1 + v.seed) * .22; m.tail.rotation.z = Math.sin(t * 2.3 + v.seed) * .1;
       const fl = v.flash > .05 ? v.flash * .45 : 0; m.mat.emissive.setScalar(fl); m.web.emissive.setScalar(fl);
       const bs = 9.5 * us * (1 - v.z / 130); m.blob.visible = true; m.blob.position.set(v.x, .5, v.y); m.blob.scale.set(bs * 1.3, 1, bs); m.blob.rotation.y = -v.face;
@@ -3601,6 +3835,7 @@ function makeView3(THREE) {
     g.ring = addGlow(g, ringGeo); g.ring.position.y = .5; g.ring2 = addGlow(g, ringGeo); g.ring2.position.y = .4;
     g.pillar = addGlow(g, pillarGeo, { side: THREE.DoubleSide });
     g.spokes = Array.from({ length: 9 }, (_, k) => { const p = addGlow(g, spokeGeo); p.rotation.order = 'YZX'; return p; });
+    g.parts = [g.ball, g.ring, g.ring2, g.pillar, ...g.spokes]; g.hue = 0;
     return blastPool[i] = g;
   }
   function updSap(t) {
@@ -3616,8 +3851,8 @@ function makeView3(THREE) {
     for (let i = n; i < caskPool.length; i++) caskPool[i].visible = false;
     n = 0;
     for (const b of S.blasts) {
-      const g = blastMesh(n++), k = b.t / BLAST_T, r = b.r;
-      g.visible = true; g.position.set(b.x, 0, b.y);
+      const g = blastMesh(n++), k = b.t / BLAST_T, r = b.r, hue = b.hot ? 1 : 0;
+      g.visible = true; g.position.set(b.x, 0, b.y); if (g.hue !== hue) { g.hue = hue; for (const p of g.parts) p.material.color.set(hue ? '#ff8a24' : SAP.col); }   // a wyvern going up burns like fire, not like wyrmfire
       const grow = 1 - Math.pow(1 - Math.min(1, k * 2.2), 3), fade = clamp(1 - (k - .12) / .5, 0, 1);
       g.ball.scale.set(r * (.25 + .75 * grow), r * (.2 + .7 * grow) * (1 + k * .6), r * (.25 + .75 * grow)); g.ball.position.y = r * .25 * grow + k * r * .5; g.ball.material.opacity = .75 * fade;
       const ck = clamp(1 - k / .22, 0, 1); g.core.visible = ck > 0; g.core.scale.setScalar(r * (.2 + .5 * (1 - ck))); g.core.position.y = r * .2; g.core.material.opacity = ck;
@@ -4062,7 +4297,7 @@ function makeView3(THREE) {
     const q = S.sky, rain = q.rain, fog = ease(q.fog), storm = q.storm, fete = S.mode === 'won' && S.fete, any = rain + fog + storm > 0;
     if (!fete && (any || skyOn)) {                                            // the light goes grey and wet, or dark; in fog the murk closes in and pales
       skyOn = any; sunI = 3.5 * (1 - .2 * rain - .34 * storm - .14 * fog); skyI = 1.05 * (1 - .05 * rain - .16 * storm + .14 * fog); sun.color.copy(SUN0).lerp(WET_C, Math.min(1, .6 * rain + .8 * storm + .6 * fog));
-      tmpC.copy(NIGHT_C).lerp(MIST_C, fog); scene.fog.color.copy(tmpC); renderer.setClearColor(tmpC, 1); scene.fog.near = lerp(FOG0[0], SKY.fog.see - 64, fog); scene.fog.far = lerp(FOG0[1], SKY.fog.see + 22, fog);
+      tmpC.copy(NIGHT_C).lerp(MIST_C, fog); scene.fog.color.copy(tmpC); renderer.setClearColor(tmpC, 1); scene.fog.near = lerp(FOG0[0], Math.max(WALL_OUT + 6, (q.far || SKY.fog.see) - 64), fog); scene.fog.far = lerp(FOG0[1], (q.far || SKY.fog.see) + 22, fog);
     }
     const gale = storm > rain, w = Math.max(rain, storm), n = Math.round(RAINN * (REDUCED ? .45 : quality ? 1 : .55) * w), tr = REDUCED ? 0 : t, a = rainM.instanceMatrix.array;   // with reduced motion the streaks hang still
     if (n) {                                                                  // rain falls almost straight; a gale drives its streaks flat across the field
@@ -4160,7 +4395,7 @@ function drawOverlay() {                          // numbers, markers and banner
     else { label(h.x, h.y, '' + Math.ceil(h.dur - h.t), 20, C.vellum, 1, top, -8); label(h.x, h.y, 'TURNED', 12, CHARM, 1, top, -26); }
   }
   for (const v of S.wyverns) {                                                // a wyvern: what it still has in it, written over it where it flies
-    if (v.st === 'fall' || fogged(v.x, v.y)) continue; const top = v.z + 11 * us;
+    if (v.hp <= 0 || fogged(v.x, v.y)) continue; const top = v.z + 11 * us;
     if (offscreen(v.x, v.y)) { if (play) marker(Math.atan2(v.y, v.x), 'WYVERN', .9, WYV.col); }
     else { label(v.x, v.y, '' + Math.ceil(v.hp), 17, C.vellum, 1, top, -9, true); label(v.x, v.y, 'WYVERN', 12, WYV.col, 1, top, -24, true); }
   }
@@ -4432,7 +4667,7 @@ $('labTes').addEventListener('click', () => spawnSquad(0, 40, S.rot + S.mounts[0
 $('labGuard').addEventListener('click', () => { const m = musterGuard(); floatText(0, -WALL_OUT - 26, m, C.gold, 16, 1.8); say(m, GUARD.col); });
 $('labWyv').addEventListener('click', () => spawnWyvern(S.rot + S.mounts[0].a + rand(-.5, .5), Math.max(WYV.from, S.wave)));   // from about where the ballista is looking
 $('labLord').addEventListener('click', () => {    // each press sends the next of them, the warlord last, from the side the ballista is looking
-  if (S.demo || S.mode !== 'play') return; const R = ['drum', 'bones', 'frost', 'fire', 'hex', 'war'], k = S.labLord = ((S.labLord || 0) % R.length) + 1;
+  if (S.demo || S.mode !== 'play') return; const R = ['drum', 'bones', 'frost', 'fire', 'hex', 'wyrm', 'wright', 'shield', 'fog', 'war'], k = S.labLord = ((S.labLord || 0) % R.length) + 1;
   spawnLord(R[k - 1], S.rot + S.mounts[0].a + rand(-.5, .5), Math.max(10, S.wave), true); banner(LORD[R[k - 1]].name, cap(LORD[R[k - 1]].title), 2.6);
 });
 $('labWiz').addEventListener('click', () => { if (!S.demo && S.mode === 'play') S.wiz.t = WIZ.cd; });
@@ -4525,7 +4760,7 @@ function start(data) {
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
   get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, FROST, BALL, DREAD, RISE, THRALL, lessonAt, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
-  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  spawnSquad, spawnHeavy, spawnLord, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, ramHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, uhp, ut, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
@@ -4534,7 +4769,7 @@ window.__siege = {
       slickHw: OIL_HW, slickDepth: OIL_DEPTH, towerRange: TOWER_REACH[1], overrun: overrun() };
   },
   sim(o = {}) {
-    const keep = { ...CAMP }, keepR = { ...RALLY }, keepS = { ...save }, keepL = { ...LORD }, keepW = { ...LORD.war }; Object.assign(CAMP, o.camp || {}); Object.assign(RALLY, o.rally || {}); Object.assign(LORD, o.lord || {}); Object.assign(LORD.war, o.war || {});
+    const keep = { ...CAMP }, keepR = { ...RALLY }, keepS = { ...save }, keepL = { ...LORD }, keepW = { ...LORD.war }; Object.assign(CAMP, o.camp || {}); Object.assign(RALLY, o.rally || {}); for (const k in o.lord || {}) LORD[k] = LORD[k] && typeof LORD[k] === 'object' ? { ...LORD[k], ...o.lord[k] } : o.lord[k]; Object.assign(LORD.war, o.war || {});
     const TUNE = { WIZ, FROST, BALL, DREAD, RISE, THRALL, MISSILE, GAS, SIEGE, GUARD, SAP, TES, TREB, DITCH, SKY, HV }, keepT = {}, keepN = []; for (const k in o.set || {}) { keepT[k] = { ...TUNE[k] }; for (const f in o.set[k]) { const v = o.set[k][f], cur = TUNE[k][f]; if (v && cur && typeof v === 'object' && typeof cur === 'object' && !Array.isArray(v) && !Array.isArray(cur)) { keepN.push([cur, { ...cur }]); Object.assign(cur, v); } else TUNE[k][f] = v; } }   // set: { FROST: { cd: [0, 30, 27, 24] } } and the like
     if (o.from) restore(o.from); else newGame(false);
     S.silent = true; S.auto = o.bot !== false; S.botLag = o.lag || 0; S.botErr = o.err || 0; if (o.snapAt) { S.snaps = {}; S.snapAt = o.snapAt; }
