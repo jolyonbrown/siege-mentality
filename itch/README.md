@@ -69,7 +69,8 @@ waiting for a change, run **Publish to itch.io** by hand from the repository's *
 > **A wizard** on the keep who calls down lightning where you point.
 > **The Mages' College**, which studies all siege long: magic missiles, poison cloud, hoarfrost,
 > fireball, dread, the risen dead, and a giant turned to fight for you. Later it learns wards: a
-> **wall of force** that fills a breach until it can be shut with timber, and a **dome** of light
+> **wall of force** that fills a breach until it can be shut with timber (unless a ram, a giant
+> or a captain gets to it first and batters it down), and a **dome** of light
 > over the keep, for when the keep is the last wall you hold and is about to go. It holds until
 > its strength is spent.
 > **Archer companies** in the bailey, **riders** who charge out when you sound the horn, and

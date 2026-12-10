@@ -206,11 +206,20 @@ for oil and lightning, and every button has a key.
     turning, and no more than two are held at once.
   - **Wall of force** is the thirteenth lesson, and is learned three times. When the horde is
     making for a breach the mages fill it: a slab of blue light with a white frame, taller than
-    the wall, with light going up off the top of it. Nobody comes through it and blows on it are
-    wasted, and since nobody is in the breach the carpenters get their six seconds: the breach is
-    shut with timber behind it, and the wall of force is let go. It stands eight seconds at most.
-    One breach at a casting at first, then two, then three, and a casting every 34, 30 and 26
-    seconds. A breach the men-at-arms are holding is left to them.
+    the wall, with light going up off the top of it. No man comes through it, and since nobody is
+    in the breach the carpenters get their six seconds: the breach is shut with timber behind it,
+    and the wall of force is let go. It stands eight seconds at most. One breach at a casting at
+    first, then two, then three, and a casting every 34, 30 and 26 seconds. A breach the
+    men-at-arms are holding is left to them. **A ram, a giant or a captain can break it.** One
+    within reach of a breach makes for the wall of force in it as it would for the breach, and
+    batters it down: a ram in a second and a half, a captain (or the Warlord) in two, a giant in
+    two and a half, and two at once sooner. **Breaking** and a red bar show over it, its frame
+    goes from white to red and it shudders, and when it goes the chronicle says who did it: *A
+    ram breaks the wall of force in the south-east*, or the captain by name. Brutes, siege towers
+    and catapults do not break one. The seconds are in `FORCE.brk`. Over eight of the bot's late
+    games (waves 59 to 100) the mages raised about 165 walls of force a game: a little over half
+    were let go with the breach timbered up behind them, a quarter were unravelled by a
+    necromancer, and about one in six was battered down.
   - **Dome of warding** is the nineteenth lesson, and is learned three times. **It covers the
     keep and no more**, so the mages save it for when the keep is the last wall you hold and is
     close to going: a stretch of it or a tower under three tenths of its strength and still being
@@ -228,10 +237,11 @@ for oil and lightning, and every button has a key.
     stops comes off it as well, at its full weight: a spear's blow, a stone (68), a cask (289),
     the 65% of a captain's blow that it bears. What is left is shown over its crown (**DOME
     58%**), and its panes go dark as it weakens. Nothing touching it, it fades when its time is
-    up; under a hard assault it is spent sooner, and **breaks**. Over four of the bot's
-    late games it stood three and a half seconds on average; about two domes in five were broken,
-    one in five was snuffed out, and the rest ran down. It can
-    be raised again 80, 70 or 60 seconds after the last casting.
+    up; under a hard assault it is spent sooner, and **breaks**. It counts as broken if blows
+    took a quarter of its strength or more (`DOME.brk`), whether a blow or the clock took the
+    last of it. Over eight of the bot's late games it stood three and a third seconds on
+    average; seven domes in ten were broken, nearly three in ten were snuffed out, and hardly
+    any ran down untouched. It can be raised again 80, 70 or 60 seconds after the last casting.
 - **Archer companies.** From wave 11 an Archers crate musters a company of sixteen bows in the
   bailey: two companies at most to begin with, one more each chapter, five in all from wave 41.
   Every three seconds or so each company looses a massed volley over the wall onto the thickest crowd on its side of the field.
@@ -551,8 +561,8 @@ fire, oil, hooves, falling stone and the chimes.
   of the dead, once as he arrives and once at each working, and a giant's roar, quieter, when he
   frees one the college had turned.
 - **Wards.** One soft rising note as a wall of force goes up, a low swell with a little air in it
-  as the dome is raised, and a thin glassy note falling away when a necromancer undoes either or
-  the dome is broken.
+  as the dome is raised, and a thin glassy note falling away when a necromancer undoes either,
+  the dome is broken, or a wall of force is battered down.
   Each is quieter than the lesson chime, and nothing sounds while a ward stands or when something
   is stopped by one.
 - **Siege towers and men-at-arms.** Nothing new to hear. Timber and a thud as a ramp comes down,
@@ -726,7 +736,7 @@ columns fared (`relief`), and who made the kills (`by`: ballista, tower archers,
 mangonels, fire pots, lightning, magic missiles, poison cloud, archer companies, fireball, risen
 dead, turned giants, men-at-arms, the trebuchet, the stakes in the ditch; `at` is how things stood at the end of each chapter), how many wyverns
 came, how many were shot down, how many of those burst and how often one breathed (`wyvSeen`,
-`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how many walls of force the mages raised, how many breaches were shut behind one and how many a necromancer unravelled (`forces`, `forceShut`, `unwoven`), how many times the dome went up, how much harm it stopped (in the wall's own hit points), how many seconds it stood in all, how many times it was broken by blows, how many casks went off against it and how many times a necromancer snuffed it out (`domes`, `domeAte`, `domeSecs`, `domeBroke`, `domeCasks`, `snuffed`), how
+`wyverns`, `wyvBurst`, `wyvBurns`), how many wyverns Hesper called and how many catapults and rams Master Hobb had built (`called`, `raised`, `rammed`), how many necromancers came, how many were killed, how many dead they got up, how many of those were still standing to fall with them, how many of the college's risen they took and how many turned giants they freed (`necros`, `necroSlain`, `necroRaised`, `unbound`, `taken`, `freed`), how many walls of force the mages raised, how many breaches were shut behind one, how many a necromancer unravelled and how many a ram, a giant or a captain broke (`forces`, `forceShut`, `unwoven`, `forceBroke`), how many times the dome went up, how much harm it stopped (in the wall's own hit points), how many seconds it stood in all, how many times it was broken by blows, how many casks went off against it and how many times a necromancer snuffed it out (`domes`, `domeAte`, `domeSecs`, `domeBroke`, `domeCasks`, `snuffed`), how
 many siege towers came, how many were destroyed, how many reached the wall and how many men
 they put over it (`siegeSeen`, `sieges`, `docks`, `climbed`), how many men-at-arms fell
 (`guardLost`), how many parties of sappers came, how many were killed on the way in, how many
@@ -782,6 +792,8 @@ levers no longer set how hard the end is, and the shipped numbers were left wher
 The wards themselves matter less to the bot than they look: with both learned but switched off
 it won 7 of 12, and with the dome cut down to the keep alone and given a strength that blows wear
 away (as it is now) it won 8 of 12, losing twice near wave 50 and twice at the hundredth wave.
+Letting a ram, a giant or a captain batter down a wall of force did not make it harder for the bot
+either: it won 9 of 12, falling at waves 37, 64 and 96.
 Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
 `CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
 line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,

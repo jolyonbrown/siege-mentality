@@ -362,7 +362,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 9c5-2 10-2 15 1 5-3 10-3 15-1v21c-5-2-10-2-15 1-5-3-10-3-15-1z" style="stroke:var(--storm)"/><path d="M20 10v21" style="stroke:var(--storm)"/></svg>
         <div><h3>The Mages' College</h3><p>The keep holds a college of mages, and a siege is long enough to learn in. They cast everything they learn by themselves. Magic missiles fly at whoever is nearest the wall. Hoarfrost holds a crowd where it stands, and a poison cloud chokes one. A fireball bursts in the thickest of them. Dread turns a crowd round and sends it running. Later the mages raise the enemy's dead to fight for you: a ring of pale light burns where they climb out of the ground, bone-white, and each stands for a few blows. Last, they turn a giant on its own side. It clutches its head as the spell takes hold, then goes after the nearest ram or giant with its club until the count over its head runs out. Each spell is learned three times or more, stronger each time. The line under the wall's name says what is being studied and how long is left. A Tome crate hurries it.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32a16 16 0 0 1 32 0" style="stroke:var(--storm)"/><path d="M11 32v-8h4v-4h10v4h4v8"/><path d="M2 32h36"/></svg>
-        <div><h3>Wards</h3><p>Later on the college learns two wards, and casts them by itself like the rest. A wall of force fills a breach the horde is pressing: a slab of blue light that nobody comes through, and behind it the breach is shut with timber. The dome covers the keep and no more, so the mages save it for when the keep is the last wall you hold and is close to going: a stretch or a tower nearly done and still being hit, a fuse about to burn down, or the keep most of the way to being overrun. While it stands nothing of theirs comes through it, by breach or ramp or through the air. Stones burst on it, a wyvern's fire washes over it, and a cask of wyrmfire is wasted on it. Only a captain's own blows and fire come through, at about a third of their strength. It has only so much strength, shown over its crown. That runs down by itself in a few seconds and faster with every blow it stops, its panes go dark as it weakens, and under a hard assault it breaks. A necromancer undoes both: he unravels every wall of force at his next working, and has the dome out within a few seconds of its going up, whatever strength it had left.</p></div></li>
+        <div><h3>Wards</h3><p>Later on the college learns two wards, and casts them by itself like the rest. A wall of force fills a breach the horde is pressing: a slab of blue light that no man comes through, and behind it the breach is shut with timber. A ram, a giant or a captain is another matter. One that reaches it batters it down in a couple of seconds, its frame reddening as it goes, and the chronicle says who broke it. The dome covers the keep and no more, so the mages save it for when the keep is the last wall you hold and is close to going: a stretch or a tower nearly done and still being hit, a fuse about to burn down, or the keep most of the way to being overrun. While it stands nothing of theirs comes through it, by breach or ramp or through the air. Stones burst on it, a wyvern's fire washes over it, and a cask of wyrmfire is wasted on it. Only a captain's own blows and fire come through, at about a third of their strength. It has only so much strength, shown over its crown. That runs down by itself in a few seconds and faster with every blow it stops, its panes go dark as it weakens, and under a hard assault it breaks. A necromancer undoes both: he unravels every wall of force at his next working, and has the dome out within a few seconds of its going up, whatever strength it had left.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 5c10 6 10 24 0 30"/><path d="M12 5v30"/><path d="M6 20h27M28 15l5 5-5 5"/></svg>
         <div><h3>Archer companies</h3><p>From wave 11, companies of archers muster in the bailey. Every few seconds each looses a massed volley over the wall, and they stand in the way of whoever gets through a breach. Later crates make a company bigger, and a bigger company shoots heavier arrows.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17h9l5 12h7l5-12h8"/><path d="M18 29l-6-15M21 29l-4-17M24 29l-3-14" style="stroke:var(--gold)"/></svg>
@@ -472,8 +472,8 @@ const BALL = { cd: [0, 26, 23, 20], r: [0, 34, 40, 46], heavy: [0, .08, .1, .12]
 const DREAD = { cd: [0, 30, 27, 24], r: [0, 32, 38, 44], dur: [0, 5, 6, 7], run: 1.25, edge: 7 };                // dread: seconds between, how wide, how long; how much faster than a march they run from it
 const RISE = { cd: [0, 34, 30, 26], n: [0, 8, 12, 16], hp: [0, 5, 7, 9], life: 14, spd: 22, see: 70, blow: .45, bite: .25, max: 48, up: 1.1, rite: 3.6 };   // the risen dead: seconds between, how many get up, how many blows each has in him, how long he lasts, how fast he goes and how far he looks for someone to fight, seconds between blows, what a blow takes off a brute (a share), how many can be up at once
 const THRALL = { cd: [0, 50, 44, 38], dur: [0, 14, 17, 20], spd: 9, see: 140, beat: 1.1, r: 22, hits: .5, heavy: .1, min: .3, turn: 1.7 };   // a giant turned: seconds between, how long it fights for you, how fast it walks and how far it looks for an engine, seconds between blows of its club, how wide a blow lands, what it takes off a brute (a share) and off a ram or another giant (a share of the thrall's own strength), how much of a giant must be left for it to be worth turning
-const FORCE = { cd: [0, 34, 30, 26], n: [0, 1, 2, 3], dur: 8, col: '#8fd0ff' };   // the wall of force: seconds between castings, how many breaches one casting fills, how long each stands (the carpenters want six seconds of peace)
-const DOME = { cd: [0, 80, 70, 60], dur: [0, 6, 8, 10], hp: [0, 1200, 1800, 2400], lord: .35, low: .3, wood: .15, fuse: 2.2, press: .6, snuff: 2.5, r: WALL_OUT + 4, col: '#a8e2ff' };   // the dome over the keep: seconds between; how long it stands if nothing touches it, and how much harm it can stop before it breaks (its strength runs down by itself over that time, and faster under every blow it stops); what share of a captain's own blow comes through it; how far gone a stretch, a tower or a timbered breach must be, how short a fuse, or how near the keep is to being overrun, before the mages spend it; how soon a necromancer in reach has it out
+const FORCE = { cd: [0, 34, 30, 26], n: [0, 1, 2, 3], dur: 8, brk: { ram: 1.5, lord: 2, giant: 2.5 }, col: '#8fd0ff' };   // the wall of force: seconds between castings, how many breaches one casting fills, how long each stands (the carpenters want six seconds of peace), and how many seconds at it a ram, a captain or a giant needs to break one
+const DOME = { cd: [0, 80, 70, 60], dur: [0, 6, 8, 10], hp: [0, 1200, 1800, 2400], lord: .35, brk: .25, low: .3, wood: .15, fuse: 2.2, press: .6, snuff: 2.5, r: WALL_OUT + 4, col: '#a8e2ff' };   // the dome over the keep: seconds between; how long it stands if nothing touches it, and how much harm it can stop before it breaks (its strength runs down by itself over that time, and faster under every blow it stops); what share of a captain's own blow comes through it; how far gone a stretch, a tower or a timbered breach must be, how short a fuse, or how near the keep is to being overrun, before the mages spend it; how soon a necromancer in reach has it out
 const WARD_BY = { force: [32, 64, 88], dome: [48, 79, 97] };   // the wave by which a campaign has usually learned each of them (what a siege kept from before there were wards is given when it is taken up again)
 const SCHOOL = { bolt: 'Lightning', missile: 'Magic missiles', gas: 'Poison cloud', frost: 'Hoarfrost', fire: 'Fireball', dread: 'Dread', risen: 'Risen dead', thrall: 'Thrall', force: 'Wall of force', dome: 'Dome of warding' }, TOME = 40;   // a Tome crate is this many seconds of study
 const LESSONS = [['missile', 60], ['frost', 70], ['bolt', 80], ['gas', 90], ['fire', 100], ['missile', 100], ['dread', 100], ['bolt', 100], ['risen', 110], ['gas', 110], ['missile', 110], ['thrall', 110], ['force', 110],
@@ -1863,7 +1863,7 @@ function learn() {                                // the lesson the college has 
   if (sc === 'fire') hint('ball', 'The mages throw a fireball into the thickest crowd they can see, and the ground burns after it', 6);
   if (sc === 'dread') hint('dread', 'Dread turns a crowd round. They run from it until it lifts', 6);
   if (sc === 'risen') hint('risen', 'The mages raise the enemy\'s dead where they fell. The pale ones fight for you, each for a few blows', 7);
-  if (sc === 'force') hint('force', 'A wall of force fills a breach they are pressing. Nothing comes through it, and the breach is timbered up behind it', 7);
+  if (sc === 'force') hint('force', 'A wall of force fills a breach they are pressing. No man comes through it, and the breach is timbered up behind it', 7);
   if (sc === 'dome') hint('domeL', 'The mages can now raise a dome over the keep. They keep it for when the keep is the last wall you hold and is close to going', 8);
   if (sc === 'thrall') hint('thrall', 'The mages turn a giant on its own side. It fights for you until the spell wears off', 6);
 }
@@ -1928,8 +1928,20 @@ function stepAllies(dt) {                         // the risen: each makes for w
 function raiseForce(k) {
   const segs = S.rings[S.level].segs, s = segs[k], a = S.rot + (k + .5) * TAU / segs.length, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R; if (!s.gap || s.ward > 0) return false;
   s.ward = FORCE.dur; s.busyT = S.t; S.wards.push({ s, k, L: S.level, t: 0, out: 0, broke: false }); S.tally.forces = (S.tally.forces || 0) + 1;
-  hint('force', 'A wall of force fills a breach they are pressing. Nothing comes through it, and the breach is timbered up behind it', 7);
+  hint('force', 'A wall of force fills a breach they are pressing. No man comes through it, and the breach is timbered up behind it', 7);
   floatText(x, y, 'Wall of force', FORCE.col, 16, 2); say('The mages fill the breach in the ' + compass(a) + ' with a wall of force', FORCE.col); puff(x, y, 10, 3, 50, 3, .6); return true;
+}
+function batterForce(s, h, dt) {                   // what men cannot get through, these can: each needs its own short while at it, and two at once are quicker
+  const q = S.wards.find(z => z.s === s && !z.out); if (!q) return;
+  q.brk = (q.brk || 0) + dt / (FORCE.brk[h.kind] || 2); q.hitT = S.t;
+  if (q.brk >= 1) breakForce(q, h);
+}
+function breakForce(q, h) {                        // and the breach is open again; the chronicle says who did it
+  const segs = S.rings[S.level].segs, a = S.rot + (q.k + .5) * TAU / segs.length, x = Math.cos(a) * WALL_R, y = Math.sin(a) * WALL_R, lord = h.kind === 'lord' ? LORD[h.role].who : '';
+  q.s.ward = 0; q.s.busyT = S.t; q.out = .001; q.broke = true; S.tally.forceBroke = (S.tally.forceBroke || 0) + 1;
+  puff(x, y, 14, 4, 80, 3, .6); floatText(x, y, (lord || (h.kind === 'ram' ? 'The ram' : 'The giant')) + ' breaks it', C.red, 15, 2.2);
+  say((lord || (h.kind === 'ram' ? 'A ram' : 'A giant')) + ' breaks the wall of force in the ' + compass(a), C.red); sfx('unward'); S.shake = Math.max(S.shake, 4);
+  hint('forceBrk', 'A ram, a giant or a captain can break a wall of force in a couple of seconds. Bring it down before it gets there', 7);
 }
 function castForce() {                            // in each breach somebody is making for, as many as the mages can hold up at once; not the one the men-at-arms have
   const segs = S.rings[S.level].segs, g = S.guard; let n = FORCE.n[S.col.force] - S.wards.reduce((c, q) => c + !q.out, 0), did = false;
@@ -1982,7 +1994,7 @@ function stepWards(dt) {                           // they run down. A wall of f
     if ((q.s.ward -= dt) <= 0 || !q.s.gap) { q.s.ward = 0; q.out = .001; }
   }
   const D = S.dome; for (let i = D.hits.length - 1; i >= 0; i--) if ((D.hits[i].t += dt * 1.5) > 1) D.hits.splice(i, 1);
-  if (D.t > 0) { D.age += dt; D.hp -= dt * D.max / D.dur; D.t = Math.max(.001, D.hp / D.max * D.dur); if (D.hp <= 0) endDome(); } else if (D.out > 0 && (D.out += dt) > .9) D.out = 0;   // its strength runs down by itself, and it fades when that is gone
+  if (D.t > 0) { D.age += dt; D.hp -= dt * D.max / D.dur; D.t = Math.max(.001, D.hp / D.max * D.dur); if (D.hp <= 0) { if (D.ate >= D.max * DOME.brk) breakDome(D.hits.length ? D.hits[D.hits.length - 1].a : S.rot); else endDome(); } } else if (D.out > 0 && (D.out += dt) > .9) D.out = 0;   // its strength runs down by itself. Left alone it fades when that is gone; if blows took a quarter of it or more, it breaks, whichever took the last of it
 }
 const dropWards = () => { for (const q of S.wards) q.s.ward = 0; S.wards.length = 0; endDome(); S.dome.out = 0; S.dome.hits.length = 0; };   // the wall they stood on is given up, or the siege is over
 function castThrall() {                           // the strongest giant in sight is turned, the one at the wall before any other
@@ -2553,10 +2565,11 @@ function stepHeavies(dt) {
       if (h.kind === 'sap') { lightCask(h, a); continue; }                    // sappers batter nothing either: they set the cask down and light it
       if (wood) { if (!h.atWall) dock(h, a); h.cap = Math.min(2, h.cap + SIEGE.rate * dt); continue; }   // a siege tower batters nothing: it stands against the wall and lets them up
       let near = GAP_PULL, ga = null, gs = null;                             // at the wall: batter it, unless a breach is close by
-      if (!domed) for (let k = 0; k < n; k++) if (segs[k].gap && !(segs[k].ward > 0)) { const g = S.rot + (k + .5) * w, da = Math.abs(angDiff(g, a)); if (da < near) { near = da; ga = g; gs = segs[k]; } }
-      if (gs) gs.busyT = S.t;
+      if (!domed) for (let k = 0; k < n; k++) if (segs[k].gap) { const g = S.rot + (k + .5) * w, da = Math.abs(angDiff(g, a)); if (da < near) { near = da; ga = g; gs = segs[k]; } }   // (one with a wall of force in it too: these can break that)
+      if (gs && !(gs.ward > 0)) gs.busyT = S.t;
       if (ga === null) { h.atWall = true; wallDamage(a, h.dps * S.rage * dt * cold, h.kind === 'lord'); }
       else if (near > .05) { const na = a + (angDiff(ga, a) > 0 ? 1 : -1) * Math.min(near, mv / d); h.x = Math.cos(na) * d; h.y = Math.sin(na) * d; h.atWall = false; }
+      else if (gs.ward > 0) { h.atWall = true; batterForce(gs, h, dt * cold); }   // a wall of force stands in it: a ram, a giant or a captain can break one, given a moment at it
       else if (gs === guardWay()) { h.atWall = true; S.guard.press += h.dps * S.rage * dt * cold; S.guard.big = h; }   // the men-at-arms stand in it: it has to get through them first
       else { h.atWall = false; inward(.6); if (d < WALL_IN - R * .3) h.inside = true; }
     }
@@ -4238,11 +4251,12 @@ function makeView3(THREE) {
       if (i >= wardG.length || q.L !== S.level) continue;
       const g = wardG[i++], a = S.rot + (q.k + .5) * TAU / n, up = ease(clamp(q.t / .35, 0, 1)), u = q.out > 0 ? clamp(q.out / .7, 0, 1) : 0, last = !q.out && q.s.ward < 1.5 && !REDUCED ? .72 + .28 * Math.sin(t * 15) : 1;
       const f = (1 - u) * last * (q.broke && !REDUCED ? .45 + .55 * Math.abs(Math.sin(t * 46)) : 1), h = H * up * (q.broke ? 1 - u * .85 : 1);   // unravelled, it gutters and comes down; let go, it only fades
-      g.visible = true; g.position.set(Math.cos(a) * WALL_R, 0, Math.sin(a) * WALL_R); g.rotation.y = -a;
+      const brk = clamp(q.brk || 0, 0, 1), hit = !q.out && S.t - (q.hitT || -9) < .12, jig = hit && !REDUCED ? Math.sin(t * 61) * .7 : 0;   // being battered down: the frame reddens, and it shudders
+      g.visible = true; g.position.set(Math.cos(a) * (WALL_R + jig), 0, Math.sin(a) * (WALL_R + jig)); g.rotation.y = -a;
       g.slab.scale.set(WALL_T * .62, h, wide); g.slab.material.opacity = .3 * f;
       g.pane.scale.set(1, h, wide); g.pane.position.x = WALL_T * .32; g.pane.material.opacity = .8 * f;
       g.bars[0].scale.set(1.1, 1.1, wide + 1.1); g.bars[0].position.set(0, h, 0); g.bars[1].scale.set(1.1, h, 1.1); g.bars[1].position.set(0, h / 2, -wide / 2); g.bars[2].scale.set(1.1, h, 1.1); g.bars[2].position.set(0, h / 2, wide / 2);
-      for (const b of g.bars) b.material.opacity = .92 * f;
+      for (const b of g.bars) { b.material.opacity = .92 * f; b.material.color.setRGB(.95, .98 - .6 * brk, 1 - .82 * brk); }
       g.foot.scale.set(WALL_T * 1.9, 1, wide * 1.25); g.foot.material.opacity = .34 * f * up;
       g.veil.scale.set(1, 38 * up, wide); g.veil.position.y = h; g.veil.material.opacity = .5 * f * up * (REDUCED ? 1 : .85 + .15 * Math.sin(t * 5 + q.k));
     }
@@ -4684,6 +4698,12 @@ function drawOverlay() {                          // numbers, markers and banner
       label(wx, wy, 'Barricading', 12, C.gold, 1, 22, -11);
     }
   }
+  if (play && S.mode === 'play') for (const q of S.wards) {                   // a wall of force being battered down: how near it is to going
+    if (q.out || q.L !== S.level || !(q.brk > .08) || S.t - (q.hitT || -9) > .6) continue;
+    const n = S.rings[S.level].segs.length, a = S.rot + (q.k + .5) * TAU / n, wx = Math.cos(a) * WALL_R, wy = Math.sin(a) * WALL_R, p = toScreen(wx, wy, 22), w = 38, x = p[0] - w / 2, y = p[1] - 20;
+    ctx.fillStyle = C.ink; ctx.fillRect(x - 1.5, y - 1.5, w + 3, 7); ctx.fillStyle = C.red; ctx.fillRect(x, y, w * clamp(q.brk, 0, 1), 4);
+    label(wx, wy, 'Breaking', 12, C.red, 1, 22, -31);
+  }
   if (play && S.frontT > 0) for (const a of S.fronts) marker(a, '', clamp(S.frontT, 0, 1) * (.5 + .5 * Math.abs(Math.sin(S.t * 6))));
   if (S.mode !== 'won') for (const m of S.mounts) if (m.type !== 'bow' && m.hp < m.max - .5) {   // a hurt tower shows how much it has left
     const a = S.rot + m.a, p = toScreen(Math.cos(a) * WALL_R, Math.sin(a) * WALL_R, V3.towerTop(m.lvl, m.type)), k = clamp(m.hp / m.max, 0, 1), w = 30, x = p[0] - w / 2, y = p[1] - 4;
@@ -5011,7 +5031,7 @@ function start(data) {
 /* headless balance run: await __siege.sim({ bot: true }) */
 window.__siege = {
   get S() { return S; }, get paused() { return paused; }, get save() { return save; }, begin, restore, snap, LESSONS, CAMP, COMP, FROST, BALL, DREAD, RISE, THRALL, lessonAt, overrun, learn, muster, win, setPause, showHow, audio: AU, sounds: { SFX, drum, tramp, CLIPS, AMB, DRUM, play, graph: audioGraph, fraySync, hush }, V3, step, render, newGame, openBreach, loseRing, retake, rallyFrac, pourOil, sortie, strike, strikeWorst, wizTarget, wizReady, tap, WIZ, sendRelief, RELIEF, get ST() { return ST; }, grant, startWave,
-  spawnSquad, spawnHeavy, spawnLord, spawnNecro, NECRO, FORCE, DOME, raiseForce, castForce, raiseDome, castDome, endDome, wallDamage, hurtTower, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, ramHp, giantHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, uhp, ut, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; dropWards(); }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
+  spawnSquad, spawnHeavy, spawnLord, spawnNecro, NECRO, FORCE, DOME, raiseForce, castForce, batterForce, raiseDome, castDome, endDome, wallDamage, hurtTower, spawnWyvern, WYV, say, spawnSiege, SIEGE, siegeHp, ramHp, giantHp, spawnSap, SAP, sapHp, wyrmfire, lightCask, TREB, raiseTreb, trebTarget, volleyAt, VA, ST, SKY, setSky, turnSky, stepSky, DITCH, digDitch, mendDitch, stepDitch, ditchK, pickReward, CAT_R, TES, breakTes, ush, uhp, ut, GUARD, musterGuard, guardWay, barricade, LORD, LORDS, rout, planWave, lordNews, spawnCrate, addGate, addRedGate, clear() { un = bn = pn = 0; S.heavies.length = S.gates.length = S.rgates.length = S.rocks.length = S.shells.length = S.stones.length = S.dusts.length = S.fires.length = S.queue.length = S.missiles.length = S.clouds.length = S.volleys.length = S.frosts.length = S.dreads.length = S.balls.length = S.allies.length = S.thralls.length = S.rites.length = S.wyverns.length = S.casks.length = S.blasts.length = S.shards.length = 0; dropWards(); }, wipe() { un = 0; }, counts: () => ({ un, bn, pn }), inside: () => { let n = 0; for (let i = 0; i < un; i++) n += uin[i]; return n; },
   dump() {                                        // the whole field as plain data, for mock-ups of other views
     const U = [], B = []; for (let i = 0; i < un; i++) U.push(+ux[i].toFixed(1), +uy[i].toFixed(1), ut[i], uin[i], usq[i]); for (let i = 0; i < bn; i++) B.push(+bx[i].toFixed(1), +by[i].toFixed(1), +bvx[i].toFixed(1), +bvy[i].toFixed(1));
     return { rot: S.rot, level: S.level, mode: S.mode, wave: S.wave, kills: S.kills, inside: S.inside + S.insideH, oil: S.oil, sortie: S.sortie.n, stats: S.stats, rings: S.rings.map(r => r.segs.map(q => ({ hp: q.hp, max: q.max, gap: q.gap }))),
