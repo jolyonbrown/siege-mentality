@@ -381,7 +381,7 @@ kbd{font:inherit;font-size:13px;display:inline-block;min-width:1.75em;text-align
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 25h25v-6H6z"/><path d="M8 19c0-7 3-10 10.5-10S29 12 29 19"/><circle cx="12" cy="29.5" r="4"/><circle cx="26" cy="29.5" r="4"/><path d="M31 22h5"/></svg>
         <div><h3>Relief column</h3><p>Every fourth wave, three wagons make for the wall with masons, riders and oil. Raiders run out to stop them. Shoot the raiders down, and each wagon that gets in delivers.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 29 4 12l9 7 7-12 7 12 9-7-2 17z" style="stroke:var(--vermilion)"/><path d="M6 34h28" style="stroke:var(--vermilion)"/></svg>
-        <div><h3>Captains</h3><p>Every tenth wave, captains of the Warlord come with the assault. A captain halts out in the field and works against you until he is dead. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. No two look alike. The first five come one at a time. Old Thrum the Drummer, an ogre with a kettledrum, quickens the whole horde. Mother Marrow the Bone-caller, antlered and afloat, raises its dead. Eirwen the Rime-witch, on her white stag, freezes a tower, and Father Tallow the Ember-priest, crowned with candles, burns one. Corvin the Hex-speaker, on his stilts, smothers your mages. From wave 60 four more come two at a time. Hesper the Wyvern-keeper, with a fledgling on her glove, whistles wyverns down, tougher ones that stoop more often, and they leave when she falls. Master Hobb the Engine-wright, under his own hoist and lantern, has catapults and rams knocked together beside him, and every catapult loads twice as fast while he stands there. While Dame Orla the Shield-marshal stands behind her pavise, every company comes on as a testudo and the brutes are harder to kill, and every shield drops when she falls. Widow Sorrel the Fog-wife, grey under her veil, brings a fog thicker than the sky's own. A captain who stands off with her is hidden in it from all but the ballista, so kill her first. It lifts when she falls. With the last wave comes Hargast, the Warlord himself, in black plate and taller than a giant: kill him and his horde breaks and runs.</p></div></li>
+        <div><h3>Captains</h3><p>Every tenth wave, captains of the Warlord come with the assault. A captain halts out in the field and works against you until he is dead. His name and his strength show at the top of the screen for as long as he is on the field. Turn the ballista on him. No two look alike. The first five come one at a time. Old Thrum the Drummer, an ogre with a kettledrum, quickens the whole horde. Mother Marrow the Bone-caller, antlered and afloat, raises its dead. Eirwen the Rime-witch, on her white stag, freezes a tower, and Father Tallow the Ember-priest, crowned with candles, burns one. Corvin the Hex-speaker, on his stilts, smothers your mages. From wave 60 four more come two at a time. Hesper the Wyvern-keeper, with a fledgling on her glove, whistles wyverns down, tougher ones that stoop more often, and they leave when she falls. Master Hobb the Engine-wright, under his own hoist and lantern, has catapults and rams knocked together beside him, and every catapult loads twice as fast while he stands there. While Dame Orla the Shield-marshal stands behind her pavise, every company comes on as a testudo and the brutes are harder to kill, and every shield drops when she falls. Widow Sorrel the Fog-wife, grey under her veil, brings a fog thicker than the sky's own. A captain who stands off with her is hidden in it from all but the ballista, so kill her first. It lifts when she falls. With the last wave comes Hargast, the Warlord himself, in black plate and taller than a giant. His horde does not thin out while he stands: fresh companies keep coming out of the dark behind him. Kill him and it breaks and runs, every man of it.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 15c5-6 10-6 14 1l3 5 3-5c4-7 9-7 14-1-5-1-8 1-10 5l-4 9h-6l-4-9c-2-4-5-6-10-5z" style="stroke:var(--vermilion)"/><path d="M20 29v6" style="stroke:var(--vermilion)"/></svg>
         <div><h3>Wyverns</h3><p>From wave 25 a wyvern comes in over the heads of the horde. It circles the wall where no tower, spell or rider can touch it, and every few seconds it stoops on the nearest tower and burns it. Only the ballista reaches it: point at the beast itself and the bolts climb to it. Bring it down and it coasts out over the horde on dead wings, cuts a furrow through them and lies there burning. Bring it down as it stoops, with the fire in its throat, and it bursts where it lands. Turning the tower out of its way spares the tower, and the wall takes the fire instead.</p></div></li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 30 13 8h12l2 22z" style="stroke:var(--vermilion)"/><path d="M12.5 16h13M12 23h14.5" style="stroke:var(--vermilion)"/><circle cx="13.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><circle cx="24.5" cy="33" r="2.6" style="stroke:var(--vermilion)"/><path d="M25 9l10 4" style="stroke:var(--vermilion)"/></svg>
@@ -566,7 +566,7 @@ const LORD = { stand: 188, hold: 38, hp: 1.4, share: .1, guard: 7, guardW: .06, 
   wright: { who: 'Master Hobb',  name: 'Master Hobb',         title: 'the Engine-wright',      does: 'he raises engines where he stands', col: '#e2b07a', cd: 10, first: 6, max: 4, at: [.2, -.2, .38, -.38], rams: 3, quick: .5, tall: 6.1 },   // a catapult and then a ram, turn about (never more of his own than this standing, or rolling); and while he is in the field every catapult out there loads in this share of the time
   shield: { who: 'Dame Orla',    name: 'Dame Orla Steelhedge', title: 'the Shield-marshal',    does: 'they march under shields while she lives', col: '#9fb8e8', tes: 1, tough: 1.4, tall: 6.1 },   // the share of companies that come on under shields, and how much harder the brutes who set out while she lives are to kill
   fog:   { who: 'Widow Sorrel',  name: 'Widow Sorrel',        title: 'the Fog-wife',           does: 'she brings the fog with her',        col: '#d5dbe0', cd: 8, see: 150, stand: 132, tall: 5.5 },   // her fog is thicker than the sky's own: she has to stand this close to be inside it herself, and a captain who stands off with her is hidden
-  war:   { who: 'Hargast',       name: 'Hargast',             title: 'Lord of the Long Siege', does: 'kill him and the siege is broken',   col: '#f2b632', cd: 11, n: 6, rage: 1.2, hp: 5, share: .05, hold: 12, r: 13, spd: 6, dps: 16, score: 500, tall: 5.15 } };   // he calls up more of his guard, every blow on the wall lands harder, and he takes some killing
+  war:   { who: 'Hargast',       name: 'Hargast',             title: 'Lord of the Long Siege', does: 'his horde keeps coming until he falls', col: '#f2b632', cd: 11, n: 6, rage: 1.2, hp: 5, share: .05, hold: 12, r: 13, spd: 6, dps: 16, score: 500, tall: 5.15, field: 500, more: 3, moreN: .5, run: 2.4, runHv: 26, calm: 1.2 } };   // he calls up more of his guard, every blow on the wall lands harder, and he takes some killing; and while he stands the last wave does not thin out: whenever fewer than so many of his horde are left on the field another company comes, one every so many seconds, this share of the wave's own in size. When he falls they run: so many times a march for the men, at least so fast for anything bigger, and the siege is called broken so many seconds after the last of them is gone
 const LORDS = { 10: ['drum'], 20: ['bones'], 30: ['frost'], 40: ['fire'], 50: ['hex'], 60: ['wyrm', 'wright'], 70: ['shield', 'fog'], 80: ['wyrm', 'fog'], 90: ['wright', 'shield'], 100: ['war', 'fire', 'hex'] };   // who comes with which wave
 const lastStand = role => Math.max(...Object.keys(LORDS).filter(w => LORDS[w].includes(role)));
 const lordNews = w => { const L = LORDS[w]; return !L ? '' : L.length === 1 || L[0] === 'war' ? LORD[L[0]].name + ', ' + LORD[L[0]].title : LORD[L[0]].who + ' and ' + LORD[L[1]].who + ' lead them'; };   // what the wave's banner says of them
@@ -1047,7 +1047,7 @@ function lordFalls(h) {
   const r = pickReward(true); if (r) grant(r, h.x, h.y);
 }
 function rout() {                                 // the warlord is dead: what is left of his horde runs for the dark, and the garrison finishes whoever is inside
-  S.rout = 1; S.queue.length = 0; S.rgates.length = 0; S.rocks.length = 0; S.fronts.length = 0; S.shake = Math.max(S.shake, 12);
+  S.tally.tWar = Math.round(S.t); S.tally.unWar = un; S.rout = 1; S.queue.length = 0; S.rgates.length = 0; S.rocks.length = 0; S.fronts.length = 0; S.shake = Math.max(S.shake, 12);
   banner(LORD.war.who + ' is slain', 'His horde breaks and runs', 3.2); say('His horde breaks and runs', C.gold);
 }
 function pickReward(spare) {                      // spare: a wave's second crate or a giant's spoils, which never hold masons
@@ -1390,7 +1390,7 @@ function planWave(w) {
 function startWave() {
   if (!S.demo && !S.silent) { save.now = snap(S.wave + 1); if (S.wave % 10 === 0) save.cp = save.now; keep(); }   // your place is kept as each wave begins, and each chapter
   if (S.snaps && S.snapAt.includes(S.wave + 1)) S.snaps[S.wave + 1] = snap(S.wave + 1);   // for balance runs: a place to start later runs from
-  const w = ++S.wave, plan = planWave(w);
+  const w = ++S.wave, plan = planWave(w); if (w === WAVES) { S.tally.t100 = Math.round(S.t); S.tally.k100 = S.kills; }   // for balance runs: when the last wave began
   S.tally.ring += S.level; S.tally.tw += Math.min(9, S.mounts.slice(1).reduce((n, m) => n + m.lvl, 0) >> 1);   // for balance runs: which wall was held as each wave began, and how much tower stood (storeys, halved)
   if (w % 10 === 1) S.tally.at[w - 1] = { t: Math.round(S.t), kills: S.kills, by: S.tally.by.slice(), level: S.level, towers: S.mounts.slice(1).map(m => m.type[0] + m.lvl).join(' '), lost: S.tally.towersLost, falls: S.log.filter(e => e.ev === 'fall').length, retakes: S.tally.retakes, col: colStr(), comp: S.companies.map(c => c.n).join(' '), stone: S.stone, peak: S.tally.peak, shed: S.tally.shed };   // for balance runs: how things stood at the end of each chapter
   S.rout = 0; S.rage = S.rage0 = w <= CAMP.rageKnee ? Math.pow(1.07, w - 1) : Math.pow(1.07, CAMP.rageKnee - 1) + (w - CAMP.rageKnee) * CAMP.rage;   // every wave hits the stone a little harder
@@ -1405,6 +1405,7 @@ function startWave() {
 }
 function spawn(e) {
   if (e.kind === 'grunt' || e.kind === 'brute') {
+    if (e.more) S.tally.more = (S.tally.more || 0) + 1;
     const hers = !e.tes && e.kind === 'grunt' && e.n >= TES.min && S.shields > 0 && Math.random() < S.shields, q = spawnSquad(e.kind === 'brute' ? 1 : 0, e.n, e.a, 0, e.tes || hers);
     if (hers && q) { const h = S.heavies.find(h => h.kind === 'lord' && h.role === 'shield' && h.hp > 0); if (h) { h.cast = 1; if (!h.said) { h.said = true; say(LORD.shield.who + ' has them lock shields', LORD.shield.col); } } }
   }
@@ -1417,6 +1418,13 @@ function spawn(e) {
   else if (e.kind === 'sap') spawnSap(e.a);
   else if (e.kind === 'necro') spawnNecro(e.a);
   else { spawnHeavy(e.kind, e.a, e.hp); if (e.kind === 'giant') { sfx('roar'); say('A giant walks in the ' + compass(e.a), C.vellum); } }
+}
+function moreHorde(q) {                            // the last wave: for as long as the warlord stands in the field his horde keeps coming. Whenever it has thinned, one more company comes out of the dark every few seconds, so that he is never left to face the keep alone. It ends when he does
+  const W = LORD.war;
+  if (un >= W.field || q.some(e => e.kind === 'grunt' || e.kind === 'brute') || !S.heavies.some(h => h.kind === 'lord' && h.role === 'war' && h.hp > 0)) return;   // not while there are plenty out there, nor while the wave's own are still to come (or one of these is on its way), and not without him
+  const w = S.wave, brute = Math.random() < clamp((w - 3) * .07, 0, .75), n = squadSize(w) * W.moreN * rand(.7, 1.3), f = S.fronts.length ? S.fronts : [rand(TAU)];
+  q.push({ t: S.waveT + W.more * rand(.7, 1.3), kind: brute ? 'brute' : 'grunt', n: Math.round(brute ? n / 3 : n), a: f[(Math.random() * f.length) | 0] + rand(-.3, .3), more: true }); q.sort((a, b) => a.t - b.t);
+  if (!S.tally.more) { S.tally.more = 0; say('More of them come out of the dark, and will while ' + W.who + ' stands', W.col); hint('more', 'His horde keeps coming for as long as ' + W.who + ' stands. Kill him, and it breaks and runs', 8); }
 }
 function win() {                                  // the hundredth wave is held: there is nobody left to send
   S.mode = 'won'; S.overT = 0; S.log.push({ ev: 'won', t: Math.round(S.t) }); S.tally.at[WAVES] = { t: Math.round(S.t), kills: S.kills, by: S.tally.by.slice(), level: S.level };
@@ -1443,11 +1451,12 @@ function stepWaves(dt) {
   S.waveT += dt; S.frontT -= dt; if (un > S.tally.peak) S.tally.peak = un;
   const q = S.queue;
   while (q.length && q[0].t <= S.waveT) { spawn(q.shift()); S.lastSpawnT = S.waveT; }
+  if (S.wave >= WAVES && !S.rout) moreHorde(q);
   if (q.length) return;
   if (un === 0 && !S.heavies.some(h => h.kind !== 'crate') && !S.wyverns.some(v => v.st !== 'dead') && !S.casks.length) {   // (a wave is not held while a fuse is still burning)
-    if (!S.cleared) { S.cleared = true; masons(.2); floatText(0, -WALL_OUT - 26, 'Wave held. Masons patch the wall', C.vellum, 16, 2); if (S.wave) say('Wave ' + S.wave + ' is held. Masons patch the wall', C.gold); S.guard.n = S.guard.max; }
+    if (!S.cleared) { S.cleared = true; masons(.2); if (S.wave < WAVES) { floatText(0, -WALL_OUT - 26, 'Wave held. Masons patch the wall', C.vellum, 16, 2); if (S.wave) say('Wave ' + S.wave + ' is held. Masons patch the wall', C.gold); } S.guard.n = S.guard.max; }
     S.calm += dt;
-    if (S.wave >= WAVES) { if (S.calm > 2.2) win(); }
+    if (S.wave >= WAVES) { if (S.calm > (S.rout ? LORD.war.calm : 2.2)) win(); }   // the last of them out of sight, and it is over
     else if (S.calm > (S.wave ? 2.2 : 1)) startWave();
   } else if (S.wave < WAVES && S.waveT - S.lastSpawnT > CAMP.grace) startWave();
 }
@@ -1589,7 +1598,7 @@ function stepUnits(dt) {
   const kept = guardWay(); nFoe = nRamp = 0;
   const rwAll = S.relief ? S.relief.wag.filter(w => !w.in && !w.lost && w.hp > 0) : null, rw = rwAll && rwAll.length ? rwAll : null, see2 = RELIEF.see * RELIEF.see, wagR = RELIEF.r * us;
   let inside = 0, atWall = 0;
-  const haste = S.haste, rout = S.rout, far2 = (SPAWN_R + 4) * (SPAWN_R + 4), frosts = S.frosts, dreads = S.dreads;
+  const haste = S.haste, rout = S.rout, far2 = (FOG_R + 6) * (FOG_R + 6), frosts = S.frosts, dreads = S.dreads;
   gridBuild();
   for (let i = 0; i < un; i++) {
     if (uhp[i] <= 0) continue;
@@ -1608,7 +1617,7 @@ function stepUnits(dt) {
     const Q = S.sq[usq[i]], tes = Q.tes > 0 && !uin[i];
     let step = T.spd * dt * haste * (tes ? TES.slow : 1), hx = tes ? Q.hx : -x / d0, hy = tes ? Q.hy : -y / d0, open = false, held = false, fear = 0, fight = false, climb = null;   // heading: straight for the centre (a testudo: the way the whole block is going)...
     if (rout && !uin[i]) {                                                   // ...unless the warlord is dead: then it is back the way they came, and whoever reaches the dark is gone
-      x += x / d0 * step * 1.8 + qx * .6; y += y / d0 * step * 1.8 + qy * .6; ux[i] = x; uy[i] = y;
+      x += x / d0 * step * LORD.war.run + qx * .6; y += y / d0 * step * LORD.war.run + qy * .6; ux[i] = x; uy[i] = y;
       if (x * x + y * y > far2) { uhp[i] = 0; S.tally.fled++; }
       continue;
     }
@@ -2514,7 +2523,7 @@ function stepHeavies(dt) {
     const d = Math.hypot(h.x, h.y) || 1, R = h.r * us, cold = S.frosts.length && !h.inside && inZone(S.frosts, h.x, h.y) ? FROST.slow : 1, mv = h.spd * dt * cold * (h.kind === 'ram' || h.kind === 'siege' ? S.sky.bog : 1), a = Math.atan2(h.y, h.x);   // cold: in hoarfrost it can barely move or strike
     if (S.rout && h.kind !== 'crate') {                                      // the warlord is dead: engines and giants go back into the dark
       h.atWall = false; if (h.inside) { h.hp = 0; continue; }
-      h.x += h.x / d * mv * 2.6; h.y += h.y / d * mv * 2.6; if (d > SPAWN_R + 6) { h.hp = 0; h.fled = true; }
+      { const run = Math.max(mv * 2.6, LORD.war.runHv * dt); h.x += h.x / d * run; h.y += h.y / d * run; } if (d > FOG_R + 8) { h.hp = 0; h.fled = true; }   // (even a giant runs)
       continue;
     }
     if (h.kind === 'ram' || h.kind === 'giant') {                            // heard as they are seen: the log and the club land on the same beat they are drawn on
@@ -2620,9 +2629,9 @@ function stepRiders(dt) {                         // each sortie is a wedge of r
       uhp[i] = 0; S.kills++; q.kills++; hit++; fling(ux[i], uy[i], ut[i], c, s, off);
     }
     for (const h of S.heavies) {
-      if (h.hp <= 0 || h.inside || h.rid === q.id) continue;
+      if (h.hp <= 0 || h.inside || (h.rid && h.rid.includes(q.id))) continue;   // each charge strikes it once, however many are riding over it together
       const al = h.x * c + h.y * s, R = h.r * us; if (al < lo - R || al > hi + R || Math.abs(h.y * c - h.x * s) > LANE_HW + R) continue;
-      h.rid = q.id; h.flash = 1; hit++;
+      (h.rid || (h.rid = [])).push(q.id); h.flash = 1; hit++;
       if (h.kind === 'crate' || h.kind === 'cat') h.hp = 0;                  // crates are carried home, catapults are wrecked
       else h.hp -= 80 + S.wave * 16;                                         // rams go under; a giant feels it
       S.shake = Math.max(S.shake, 5); sfx('boss');

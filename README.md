@@ -118,7 +118,9 @@ for oil and lightning, and every button has a key.
   Sound the horn and a wedge of fifteen charges out along the ballista's line to the edge of the
   field. The lane lights up as they set off. They ride down everything small in it, slowing where
   they bite into a crowd, and a running count over the wedge shows how many. They also wreck
-  catapults and red gates, hurt rams and giants, and carry home any crate they pass.
+  catapults and red gates, hurt rams and giants, and carry home any crate they pass. A charge
+  strikes a ram, a giant or a captain once as it goes over him, for 80 and 16 more a wave, and
+  two or three charges sent out together strike him two or three times.
 - **Gold gates** multiply your bolts. **Red gates** multiply any squad that marches through them, and
   soak up bolts until their number is shot down to zero.
 - **Breach, swarm, overrun.** A stretch that runs out of hit points becomes a breach. Attackers near
@@ -458,8 +460,17 @@ and more hits the later the wave.
   at his side: black plate, a crowned and horned helm, two banners at his back, taller than a
   giant, with a sword as long as he is. He has several times a captain's strength, he sends brutes on ahead, and the horde
   hits the walls a fifth harder while he lives. He stays back until both his captains are dead
-  and then comes on himself. **Kill him and the siege is broken**: the whole horde turns and runs
-  for the edge of the field, and the garrison cuts down whoever is still inside the walls.
+  and then comes on himself. **His horde does not thin out while he stands.** Once the wave's
+  own companies have all come, another comes out of the dark every three seconds or so whenever
+  fewer than five hundred of them are left on the field, each about half the size of one of the
+  wave's own, so he is never left to face the keep alone. **Kill him and the siege is broken**:
+  no more come, the whole horde turns and runs for the dark at more than twice its marching
+  pace, giants and engines with it, and the garrison cuts down whoever is still inside the
+  walls. The ending begins about a second after the last of them is out of sight, some six
+  seconds after he falls. The numbers are in `LORD.war`: `field` (how many on the field is
+  enough), `more` (seconds between companies), `moreN` (their size against one of the wave's
+  own), `run` and `runHv` (how fast men and engines run), and `calm` (the pause before the
+  ending).
 - **A name and a bar.** While a captain is on the field his name and title are at the top of the
   screen, with his strength as a bar under them and a line saying what he is doing to you. His
   short name is over his head with his hit points, and on the marker at the edge of the screen
@@ -748,7 +759,9 @@ threw and how many catapults it smashed (`treb`, `stones`, `smashed`), and how d
 ended, how many times a man came over its lip while it had strength there, and how many
 engines stopped to fill it (`ditch`, `ditched`, `filled`), how many waves were fought under
 each kind of weather (`sky`), and how many arrows the archers loosed and how many of them the
-wind took (`loosed`, `blown`). The auto-defender uses the
+wind took (`loosed`, `blown`), and for the last wave how many companies came after the wave's
+own, the clock and the count of the slain when it began, the clock when the Warlord fell and
+how many of his horde were left to run (`more`, `t100`, `k100`, `tWar`, `unWar`). The auto-defender uses the
 wizard, pours oil (on a docked siege tower before anything else), sounds the horn, retakes walls,
 turns to shoot raiders off the relief column, turns on a wyvern as soon as one is over the wall,
 turns on a party of sappers once it is well into the field, and turns its soundest stretch of
@@ -780,8 +793,9 @@ saved wave-59 states, the bot won 13 of 24 under the old pairs and 18 of 24 unde
 with every loss at the hundredth wave. Over full campaigns it won 25 of 36, about seven in ten,
 though those were played on gentler numbers for the four than the ones shipped.
 
-With the necromancers and the college's wards in, the bot wins about two campaigns in three, which
-is easier than "about half". At the shipped numbers it won 15 of 21, and of twelve more played
+With the necromancers and the college's wards in, the bot won about two campaigns in three, which
+is easier than "about half"; most of that turned out to be a fault in the sortie, put right since
+(see below). At the numbers shipped then it won 15 of 21, and of twelve more played
 only as far as wave 96, eight got there. It loses in two places. About one campaign in ten falls
 somewhere between waves 20 and 55, and about one in four has the keep overrun between waves 80 and
 100, nearly always before wave 96: played on three times from each of eight states saved at wave
@@ -794,6 +808,23 @@ it won 7 of 12, and with the dome cut down to the keep alone and given a strengt
 away (as it is now) it won 8 of 12, losing twice near wave 50 and twice at the hundredth wave.
 Letting a ram, a giant or a captain batter down a wall of force did not make it harder for the bot
 either: it won 9 of 12, falling at waves 37, 64 and 96.
+Nor does keeping the horde coming on the last wave. Played on twice from each of eight states
+saved at wave 96, the bot won 13 of 16 with that rule and 13 of 16 without it, and every loss
+with it came in the first three quarters of a minute of wave 100, before any extra company had
+been sent. What the rule changes is how the siege ends. Without it the Warlord fell with three
+of his horde left on the field, on average, and never more than six; with it he falls with
+about 380 still round him (240 to 790), who then run. The last wave takes the same two and a
+half minutes, and about 7,200 are killed in it instead of 4,900.
+
+Those games turned up a fault that had been making the whole campaign easier. A charge of riders
+is meant to strike a ram, a giant or a captain once as it goes over him, but each of them
+remembered only the last charge to strike it, so two charges out together struck it in turn at
+every step for as long as both were over it: twenty blows and more in a second. The bot sounds
+the horn again as soon as it has riders and a crowded lane, so it could do this whenever it had
+two charges, and in one game that was recorded blow by blow it took 38,640 of the Warlord's
+40,000 that way in a single second. Two sorties sent a moment apart killed him outright, where
+they should have taken 3,360. With that put right the bot won 5 of 12 campaigns, falling at
+waves 48, 52, 54, 82, 90, 94 and 100, which is the "about half" the numbers were first set for.
 Twelve campaigns is a small sample: read a batch as a rough figure and no finer.
 `CAMP.rage` (how much harder each wave hits the stone than the one before) climbs in a straight
 line and moves the result much less. How long a captain's craft lasts is his strength: `LORD.hp`,
